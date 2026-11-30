@@ -257,7 +257,8 @@ function bookingCardHtml(b, meta) {
       ? `納品済み（${b.delivered_at.slice(0, 10)}）`
       : `<span style="${overdue ? 'color:var(--pm-warn-text);font-weight:700' : ''}">納品期限：${fmtDate(due.date)}${due.speed ? '（スピード納品）' : ''}${overdue ? '　期限を過ぎています' : ''}</span>`);
   }
-  const payout = photographerPayoutFor(b);
+  // インボイス未登録の人は、未登録者の報酬額（明細と同じ）。
+  const payout = photographerPayoutFor(b) - recordedOrEstimatedTaxDeduction(b, state.photographer);
   if (payout) lines.push(`報酬：${yen(payout)}　${b.payout_status === 'released' ? '送金済み' : '未送金'}`);
   const awaitingAck = awaitingPhotographerAck(b);
   if (awaitingAck) lines.push(`<b style="color:var(--pm-warn-text)">未確認：内容を確認したら「確認しました」を押してください（${PHOTOGRAPHER_ACK_HOURS}時間以内に確認がない場合、運営からご連絡します）</b>`);
@@ -407,7 +408,7 @@ function renderEarnings() {
   rows.forEach((b) => {
     const m = b.booking_date.slice(0, 7);
     const g = (months[m] = months[m] || { total: 0, released: 0, count: 0, undelivered: 0 });
-    // インボイス未登録で消費税相当額を差し引く場合は、差し引いた後の額（明細と同じ）。
+    // インボイス未登録の人は、未登録者の報酬額（旧ルールは消費税相当額を差し引いた後の額。明細と同じ）。
     const amount = photographerPayoutFor(b) - recordedOrEstimatedTaxDeduction(b, state.photographer);
     g.total += amount; g.count += 1;
     if (b.payout_status === 'released') g.released += amount;
@@ -431,7 +432,7 @@ function bankAccountFormHtml(account) {
   const a = account || {};
   return `
     <div style="font:700 15px var(--pm-font-body);margin-bottom:6px">報酬の振込先を登録する</div>
-    <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px">お客様からのお支払いは一旦PhotoMatchでお預かりし、納品月末締め・翌月25日払い（納品した月の翌月25日）で運営より銀行振込にてお支払いします。報酬は「プラン料金の50%＋オプション1件につき¥1,500」です（「あんしん振替プラン」「異性スタッフ写真セレクト」は報酬の対象外）。お客様の当日キャンセルの場合は、補償として¥2,000（税込）をお支払いします。インボイス（適格請求書発行事業者）に未登録の方は、契約で定めた日以降の撮影分について、報酬から消費税相当額（10/110）を差し引きます。</p>
+    <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px">お客様からのお支払いは一旦PhotoMatchでお預かりし、納品月末締め・翌月25日払い（納品した月の翌月25日）で運営より銀行振込にてお支払いします。報酬（税込）は撮影1件につき、スマホプラン¥3,000、スタンダード・スタンダードプラス・結婚相談所プラン¥4,000で、オプションのある予約は1予約につき¥1,500を加算します（「あんしん振替プラン」「異性スタッフ写真セレクト」は対象外）。インボイス（適格請求書発行事業者）に未登録の方は、それぞれ¥2,700・¥3,600・¥1,350です。お客様の当日キャンセルの場合は、補償として¥2,000（税込）をお支払いします。振込手数料は運営が負担します。</p>
     <div style="display:flex;flex-direction:column;gap:14px;max-width:400px">
       <div class="pm-field">
         <label>金融機関名</label>

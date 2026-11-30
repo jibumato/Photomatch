@@ -226,7 +226,7 @@ export const LEGAL_PAGES = {
       { h: '3. 予約が入ったら', b: '予約が確定すると、メールでお知らせします。管理画面の予約一覧で、日時・プラン・オプション・連絡先・集合場所と、お客様の事前カウンセリングの回答を確認できます。お客様との連絡は、サイト内のメッセージで行ってください（新着メッセージはメールでもお知らせします）。集合場所は、エリアごとに決まった場所です。' },
       { h: '4. 撮影当日', b: '撮影は、公園や街なかなど公共の場所で行い、密室での撮影は行わないでください。お客様から遅れる連絡があった場合、15分未満の遅れであれば、そのまま撮影してください（次の予約が空いていれば、できる範囲で時間をずらして撮影時間を確保してください）。お客様が集合時間に15分以上遅れた場合は、運営にご連絡ください。事前の連絡がなかった場合や、お客様のご都合による遅れの場合は、運営が当日キャンセルとして処理します。公共交通機関の運休・遅延による遅れの場合は、運営が1回に限り無料で日程を変更します（この場合、当日キャンセルの補償はありません。変更後の撮影で通常どおり報酬をお支払いします）。ご自身が遅れそうな場合は、すぐにお客様と運営にご連絡ください。遅れた分だけ終了時間を延ばして撮影してください。' },
       { h: '5. 納品', b: '撮影日から3営業日以内（スピード納品のオプションがある場合は翌営業日。土日・祝日を除く）に、写真をGoogleドライブのフォルダにアップロードし、共有設定を「リンクを知っている全員（閲覧者）」にしたうえで、管理画面の「納品する」からそのフォルダのリンクを登録してください。お客様にメールで届き、マイページにも表示されます。期限は予約一覧に表示されます。全データ納品・スキンレタッチ（20枚まで）・スピード納品のオプションが付いた予約は、その内容で納品してください。「異性スタッフ写真セレクト」は、運営のスタッフが行います。' },
-      { h: '6. 報酬', b: '報酬は「プラン料金の50%＋オプション1件につき¥1,500」です（モニター価格の予約は、実際のプラン料金の50%）。ただし、「あんしん振替プラン」と「異性スタッフ写真セレクト」は、カメラマンの作業が増えないオプションのため、報酬の対象外です（お客様が追加しても報酬は増えません）。お客様の当日キャンセル・遅刻によるキャンセルの場合は、補償として¥2,000をお支払いします。それ以外のキャンセル、運営の判断によるキャンセル、マッチング数保証による無料再撮影は、報酬の対象外です。お支払いは納品月末締め・翌月25日に、ご登録の口座へ銀行振込します（納品した月の翌月25日。当日キャンセルの補償は撮影した月の翌月25日）。インボイス（適格請求書発行事業者）に未登録の方は、契約で定めた日以降の撮影分について、報酬から消費税相当額（10/110）を差し引きます。登録された方は、登録番号を運営にお知らせください。不審請求の申し立てなどがあった予約は、確認が済むまでお支払いを保留します。報酬の見込みと送金の状況は、管理画面の「報酬」で確認できます。' },
+      { h: '6. 報酬', b: '撮影1件あたりの報酬（税込）は、インボイス（適格請求書発行事業者）の登録の有無に応じて、次のとおりです。スマホプラン：登録者¥3,000／未登録者¥2,700。スタンダード・スタンダードプラス・結婚相談所プラン：登録者¥4,000／未登録者¥3,600（モニター価格の予約も同じ額です）。お客様がオプションを申し込み、対応した場合は、オプション報酬として1予約につき登録者¥1,500／未登録者¥1,350を加算します。オプション報酬は、オプションの内容・数にかかわらず1予約につき1回です。ただし、「あんしん振替プラン」と「異性スタッフ写真セレクト」は、カメラマンの作業が増えないオプションのため、オプション報酬の対象外です（これらだけを追加した予約には、オプション報酬はつきません）。報酬には、撮影・写真選定・レタッチ・データ納品など、業務に付随する作業の対価を含みます。交通費・駐車場代・通信費など、業務に必要な費用はご自身の負担となり、別途お支払いしません。お客様の当日キャンセル・遅刻によるキャンセルの場合は、補償として¥2,000をお支払いします。それ以外のキャンセル、運営の判断によるキャンセル、マッチング数保証による無料再撮影は、報酬の対象外です。お支払いは納品月末締め・翌月25日に、ご登録の口座へ銀行振込します（納品した月の翌月25日。当日キャンセルの補償は撮影した月の翌月25日）。振込手数料は運営が負担します。インボイスに登録された方は、登録番号を運営にお知らせください（お知らせ後に送金する分から、登録者の報酬額になります）。不審請求の申し立てなどがあった予約は、確認が済むまでお支払いを保留します。報酬の見込みと送金の状況は、管理画面の「報酬」で確認できます。' },
       { h: '7. 日程変更・キャンセル', b: 'お客様は、撮影日の3日前まで無料で日程を変更・キャンセルできます。2日前以降の日程変更は、「あんしん振替プラン」に加入したお客様だけが1回できます。悪天候やカメラマンのご都合で撮影できないときは、運営が日程変更またはキャンセルを行います。いずれの場合も、メールでお知らせし、元の枠は再び予約を受け付けられる状態になります。ご都合で撮影できなくなったときは、できるだけ早く運営にご連絡ください。' },
       { h: '8. マッチング数保証', b: 'お客様の申請を運営が承認した場合、同じプランで無料の再撮影を行います。お客様がマイページから日時を選ぶと、通常の予約と同じくメールでお知らせします。受け付けられる日時は、シフトで開けておいてください。' },
       { h: '9. 禁止事項', b: 'お客様と、サイト外の連絡先（電話番号・SNSなど）を交換すること、サイトを通さずに取引することは禁止です。撮影した写真を、お客様の事前の許諾なく、作例やSNSなどに掲載・二次利用しないでください。お客様の個人情報は、撮影と納品以外の目的に使わないでください。違反があった場合は、掲載を停止することがあります。' },
@@ -791,13 +791,26 @@ export function addMinutes(timeStr, mins) {
   return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
 }
 
-// カメラマンが受け取る割合（残りがPhotoMatchのプラットフォーム手数料）。
-// EXTRA_OPTIONS の料金とあわせ、サーバー側（functions/_lib/pricing.js）も
-// ここを直接参照して請求額を計算する。変更はここだけでよい。
-// 報酬 = プラン料金 × PHOTOGRAPHER_PAYOUT_RATE ＋ 報酬対象のオプション1件につき OPTION_PAYOUT_PER_ITEM。
-// カメラマンの作業が増えないオプション（NON_PAYOUT_OPTION_KEYS）は、報酬の対象外。
-export const PHOTOGRAPHER_PAYOUT_RATE = 0.5;
-export const OPTION_PAYOUT_PER_ITEM = 1500;
+// カメラマンへの報酬。サーバー側（functions/_lib/payouts.js など）もここを直接参照する。
+//
+// 撮影日が PAYOUT_FIXED_FROM 以降の予約（カメラマン契約 第4条）：プランごとの定額＋オプション報酬。
+//   ・金額はインボイス（適格請求書発行事業者）の登録の有無で変わる（FIXED_PLAN_PAYOUT / FIXED_OPTION_PAYOUT）
+//   ・オプション報酬は、報酬対象のオプションが1件以上あれば、件数・内容にかかわらず1予約1回
+//   ・モニター価格の予約も同じ定額。マッチング数保証の無料再撮影（plan_price 0）は報酬なし
+//   photographerPayoutFor は「登録者の報酬額」を返し、未登録者との差額は taxDeductionFor が返す
+//   （送金時に bookings.payout_tax_deduction へ記録。送金後に登録状況が変わっても額は変わらない）。
+// それより前の撮影（旧ルール）：プラン料金 × PHOTOGRAPHER_PAYOUT_RATE ＋ 報酬対象のオプション1件につき
+//   OPTION_PAYOUT_PER_ITEM。未登録者は tax_deduction_from 以降の撮影分から消費税相当額（10/110）を差し引く。
+// カメラマンの作業が増えないオプション（NON_PAYOUT_OPTION_KEYS）は、どちらのルールでも報酬の対象外。
+export const PAYOUT_FIXED_FROM = '2026-12-01';
+export const usesFixedPayout = (b) => !!b && String(b.booking_date || '') >= PAYOUT_FIXED_FROM;
+export const FIXED_PLAN_PAYOUT = {
+  smartphone: { registered: 3000, unregistered: 2700 },  // スマホプラン
+  standard: { registered: 4000, unregistered: 3600 },    // スタンダード・スタンダードプラス・結婚相談所
+};
+export const FIXED_OPTION_PAYOUT = { registered: 1500, unregistered: 1350 };
+export const PHOTOGRAPHER_PAYOUT_RATE = 0.5;   // 旧ルール
+export const OPTION_PAYOUT_PER_ITEM = 1500;    // 旧ルール
 // 報酬の対象外のオプション：あんしん振替プラン（日程変更の権利）、異性スタッフ写真セレクト（運営スタッフが選ぶ）。
 export const NON_PAYOUT_OPTION_KEYS = ['reschedule', 'oppositeSexPick'];
 export const isPayoutOption = (option) => !NON_PAYOUT_OPTION_KEYS.includes(option && option.key);
@@ -1020,24 +1033,49 @@ export function allocateWithholding(amounts, total) {
 // 送金を記録したときの額は bookings.payout_tax_deduction に残す（明細・売上管理はその額を使う）。
 export const INVOICE_NUMBER_RE = /^T\d{13}$/;
 export const isInvoiceRegistered = (photographer) => INVOICE_NUMBER_RE.test(String((photographer && photographer.invoice_number) || ''));
+// 定額ルール（usesFixedPayout）の撮影は、契約で未登録者の報酬額が決まっているので、
+// tax_deduction_from に関係なく、未登録なら差額を差し引く。
 export function taxDeductionApplies(booking, photographer) {
   if (!booking || !photographer || booking.status === 'canceled') return false;
-  if (isInvoiceRegistered(photographer) || !photographer.tax_deduction_from) return false;
+  if (isInvoiceRegistered(photographer)) return false;
+  if (usesFixedPayout(booking)) return photographerPayoutFor(booking) > 0;
+  if (!photographer.tax_deduction_from) return false;
   return String(booking.booking_date) >= String(photographer.tax_deduction_from);
 }
 export const consumptionTaxIncluded = (amount) => Math.floor((Math.max(0, amount || 0) * 10) / 110);
-// 1件の予約の、消費税相当額の控除（未送金の見込み）。送金済みは payout_tax_deduction を使う。
+// 1件の予約の、インボイス未登録による差し引き（未送金の見込み）。送金済みは payout_tax_deduction を使う。
+// 定額ルール：登録者と未登録者の報酬額の差（例 スタンダード＋オプション ¥5,500 − ¥4,950 ＝ ¥550）。
+// 旧ルール：消費税相当額（10/110）。
 export function taxDeductionFor(booking, photographer) {
-  return taxDeductionApplies(booking, photographer) ? consumptionTaxIncluded(photographerPayoutFor(booking)) : 0;
+  if (!taxDeductionApplies(booking, photographer)) return 0;
+  if (usesFixedPayout(booking)) {
+    const f = fixedPayoutParts(booking);
+    return (f.plan.registered - f.plan.unregistered) + (f.option ? f.option.registered - f.option.unregistered : 0);
+  }
+  return consumptionTaxIncluded(photographerPayoutFor(booking));
 }
 // 送金済みなら記録した額、未送金なら今の設定での見込み。
 export function recordedOrEstimatedTaxDeduction(booking, photographer) {
   return booking.payout_status === 'released' ? (booking.payout_tax_deduction || 0) : taxDeductionFor(booking, photographer);
 }
 
-// 1件の予約についてカメラマンへ振り込む額。キャンセル済みは当日キャンセル補償のみ。
+// 定額ルールの報酬の内訳（登録者・未登録者の両方の額）。無料の再撮影は null。
+export function fixedPayoutParts(booking) {
+  if (booking.reshoot_of || !(booking.plan_price > 0)) return null;
+  const smartphone = isSmartphoneOnlyPlan({ name: booking.plan_name, plan_description: booking.plan_description });
+  return {
+    plan: smartphone ? FIXED_PLAN_PAYOUT.smartphone : FIXED_PLAN_PAYOUT.standard,
+    option: payoutOptionCount(booking) > 0 ? FIXED_OPTION_PAYOUT : null,
+  };
+}
+// 1件の予約についてカメラマンへ振り込む額（定額ルールは登録者の額。未登録者は taxDeductionFor を引く）。
+// キャンセル済みは当日キャンセル補償のみ。
 export function photographerPayoutFor(booking) {
   if (booking.status === 'canceled') return booking.photographer_cancel_comp || 0;
+  if (usesFixedPayout(booking)) {
+    const f = fixedPayoutParts(booking);
+    return f ? f.plan.registered + (f.option ? f.option.registered : 0) : 0;
+  }
   return Math.round(booking.plan_price * PHOTOGRAPHER_PAYOUT_RATE)
     + OPTION_PAYOUT_PER_ITEM * payoutOptionCount(booking);
 }

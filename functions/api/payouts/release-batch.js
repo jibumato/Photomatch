@@ -5,6 +5,7 @@
 import { verifyUser, getProfile, restSelect } from '../../_lib/supabaseAdmin.js';
 import { releaseOne, recordWithholding } from '../../_lib/payouts.js';
 import { sendEmail } from '../../_lib/email.js';
+import { usesFixedPayout } from '../../../js/data.js';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -59,12 +60,17 @@ export async function onRequestPost({ request, env }) {
       if (!photographer || !photographer.profile_id) continue;
       const [pro] = await restSelect(env, 'profiles', { id: `eq.${photographer.profile_id}`, select: 'email' });
       if (!pro || !pro.email) continue;
-      const total = items.reduce((sum, r) => sum + r.amount, 0);
+      // 定額ルールの撮影は、その人の報酬額（インボイス未登録なら未登録者の額）をそのまま載せる。
+      // 「消費税相当額の控除」は旧ルールの撮影の分だけ（明細 js/payslip.js と同じ見せ方）。
+      const fixed = (r) => usesFixedPayout(r.booking) && r.booking.status !== 'canceled';
+      const shown = (r) => (fixed(r) ? r.amount - (r.taxDeduction || 0) : r.amount);
+      const total = items.reduce((sum, r) => sum + shown(r), 0);
       const t = transfers[photographerId];
-      const taxLines = (t.taxDeduction ? `\n消費税相当額の控除（インボイス未登録）：−¥${t.taxDeduction.toLocaleString()}` : '')
+      const oldDeduction = items.reduce((n, r) => n + (fixed(r) ? 0 : (r.taxDeduction || 0)), 0);
+      const taxLines = (oldDeduction ? `\n消費税相当額の控除（インボイス未登録）：−¥${oldDeduction.toLocaleString()}` : '')
         + (t.withholding ? `\n源泉徴収税額（所得税及び復興特別所得税）：−¥${t.withholding.toLocaleString()}` : '')
-        + (t.taxDeduction || t.withholding ? `\nお振込額：¥${t.net.toLocaleString()}` : '');
-      const lines = items.map((r) => `・${r.booking.booking_date} ${r.booking.status === 'canceled' ? '当日キャンセル補償' : r.booking.plan_name}　¥${r.amount.toLocaleString()}`).join('\n');
+        + (oldDeduction || t.withholding ? `\nお振込額：¥${t.net.toLocaleString()}` : '');
+      const lines = items.map((r) => `・${r.booking.booking_date} ${r.booking.status === 'canceled' ? '当日キャンセル補償' : r.booking.plan_name}　¥${shown(r).toLocaleString()}`).join('\n');
       await sendEmail(env, {
         to: pro.email,
         subject: `【PhotoMatch】報酬をお振り込みしました（¥${t.net.toLocaleString()}）`,

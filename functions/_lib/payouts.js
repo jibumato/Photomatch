@@ -5,7 +5,8 @@ import { photographerPayoutFor, taxDeductionFor, withholdingTaxFor, allocateWith
 import { restSelect, restUpdate } from './supabaseAdmin.js';
 
 // Resolves to { ok: true, amount, taxDeduction, booking } or { error, status }.
-// amount は報酬（税込）、taxDeduction はインボイス未登録の人から差し引く消費税相当額。
+// amount は報酬（税込。定額ルールは登録者の額）、taxDeduction はインボイス未登録の人から差し引く額
+// （定額ルールは未登録者の額との差、旧ルールは消費税相当額。js/data.js の taxDeductionFor）。
 export async function releaseOne(env, bookingId, note) {
   const [booking] = await restSelect(env, 'bookings', { id: `eq.${bookingId}`, select: '*' });
   if (!booking) return { error: '予約が見つかりません。', status: 404 };
@@ -44,7 +45,7 @@ export async function releaseOne(env, bookingId, note) {
 
 // 1回の振込（同じカメラマンの、同時に記録した予約）について源泉徴収額を計算し、予約ごとに
 // 割り振って bookings.payout_withholding に記録する。items: releaseOne の成功結果の配列。
-// 源泉徴収は、消費税相当額を差し引いた後の報酬額を基準にする。
+// 源泉徴収は、インボイス未登録分を差し引いた後の報酬額を基準にする。
 // 返り値 { gross, taxDeduction, withholding, net }（net＝実際に振り込む額）。
 export async function recordWithholding(env, photographerId, items) {
   const gross = items.reduce((n, r) => n + r.amount, 0);
