@@ -402,7 +402,7 @@ const DICT = {
   'top.howItWorks.link': { ja: '集合場所・持ち物・服装のくわしい案内を見る', en: 'See details on meeting points, what to bring, and what to wear' },
   'top.faq.title': { ja: 'よくある質問', en: 'Frequently Asked Questions' },
   'top.finalCta.title': { ja: '次のマッチングは、この一枚から。', en: 'Your next match starts with this photo.' },
-  'top.finalCta.desc': { ja: '名古屋エリアの審査済みカメラマンを、今すぐ比較できます。', en: 'Compare vetted photographers in the Nagoya area right now.' },
+  'top.finalCta.desc': { ja: 'プロのカメラマンが、あなたの魅力が伝わる一枚を撮影します。', en: 'A professional photographer will take the shot that shows the real you.' },
 };
 
 export function t(key) {
