@@ -45,7 +45,7 @@ export function mountStaffPickForm(container, { send }) {
   function read() {
     const rows = [...container.querySelectorAll('.spf-row')];
     return {
-      picks: rows.map((r) => ({ file: r.querySelector('.spf-file').value, note: r.querySelector('.spf-note').value })),
+      picks: rows.map((r) => ({ file: r.querySelector('.spf-file').value, note: r.querySelector('.spf-note').value, url: r.querySelector('.spf-url').value })),
       best: rows.findIndex((r) => r.querySelector('.spf-best').checked),
       comment: $('spf-comment').value,
     };
@@ -56,7 +56,7 @@ export function mountStaffPickForm(container, { send }) {
     $('spf-count').textContent = `${input.comment.trim().length}／${STAFF_PICK_LIMITS.comment}文字`;
     // 入力途中でもカードの形が分かるように、空欄は「（未入力）」で埋めて見せる。
     const filled = {
-      picks: input.picks.map((x, i) => ({ file: x.file.trim() || `（${i + 1}枚目：未入力）`, note: x.note.trim() })),
+      picks: input.picks.map((x, i) => ({ file: x.file.trim() || `（${i + 1}枚目：未入力）`, note: x.note.trim(), url: x.url.trim() })),
       best: input.best < 0 ? 0 : input.best,
       comment: input.comment.trim() || '（コメント未入力）',
     };
@@ -95,13 +95,14 @@ export function mountStaffPickForm(container, { send }) {
       const customer = { male: '男性', female: '女性' }[booking.customer_gender] || '性別不明';
       $('spf-label').textContent = `${booking.customer_name || '依頼者'} 様（${customer}）・ ${booking.booking_date} ${String(booking.start_time).slice(0, 5)}〜`;
       const folder = isValidDeliveryUrl(booking.delivery_url) ? booking.delivery_url : '';
-      $('spf-lead').innerHTML = `依頼者が${escapeHtml(customer)}のため、<b>${escapeHtml(staffPickStaffLabel(booking.customer_gender))}</b>が選んでください。納品フォルダの写真から${STAFF_PICK_COUNT}枚を選び、ファイル名（または何枚目か）と、写真ごとのひとこと（任意）を入れます。${folder ? `<br><a href="${escapeHtml(folder)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:oklch(0.45 0.14 210)">納品フォルダを開く ↗</a>` : ''}${existing && existing.legacy ? `<br>以前に送った内容：${escapeHtml(existing.legacy)}` : ''}`;
+      $('spf-lead').innerHTML = `依頼者が${escapeHtml(customer)}のため、<b>${escapeHtml(staffPickStaffLabel(booking.customer_gender))}</b>が選んでください。納品フォルダの写真から${STAFF_PICK_COUNT}枚を選び、ファイル名（または何枚目か）と、写真ごとのひとこと（任意）を入れます。写真のリンクも貼ると、お客様がカードのファイル名をタップするだけでその写真を開けます。${folder ? `<br><a href="${escapeHtml(folder)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:oklch(0.45 0.14 210)">納品フォルダを開く ↗</a>` : ''}${existing && existing.legacy ? `<br>以前に送った内容：${escapeHtml(existing.legacy)}` : ''}`;
       $('spf-rows').innerHTML = Array.from({ length: STAFF_PICK_COUNT }, (_, i) => {
         const p = prev ? prev.picks[i] || {} : {};
         return `<div class="spf-row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--pm-border);border-radius:12px;padding:10px 12px">
           <label style="display:flex;align-items:center;gap:4px;font:700 12px var(--pm-font-body);white-space:nowrap;cursor:pointer"><input type="radio" name="spf-best" class="spf-best" ${(prev ? prev.best === i : i === 0) ? 'checked' : ''}>いちばん</label>
           <input class="pm-input spf-file" type="text" maxlength="${STAFF_PICK_LIMITS.file}" placeholder="${i + 1}枚目：ファイル名（例：IMG_0123.jpg）" value="${escapeHtml(p.file || '')}" style="flex:1 1 200px;min-width:0;padding:8px 10px">
           <input class="pm-input spf-note" type="text" maxlength="${STAFF_PICK_LIMITS.note}" placeholder="ひとこと（任意）例：自然な笑顔" value="${escapeHtml(p.note || '')}" style="flex:1 1 200px;min-width:0;padding:8px 10px">
+          <input class="pm-input spf-url" type="url" inputmode="url" maxlength="${STAFF_PICK_LIMITS.url}" placeholder="写真のリンク（任意）：Googleドライブで写真を右クリック →「共有」→「リンクをコピー」" value="${escapeHtml(p.url || '')}" style="flex:1 1 100%;min-width:0;padding:8px 10px;font-size:12px">
         </div>`;
       }).join('');
       container.querySelectorAll('.spf-row input').forEach((el) => el.addEventListener('input', preview));

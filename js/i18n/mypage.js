@@ -72,6 +72,7 @@ const ENTRIES = {
   'sp.othersTitle': { ja: 'ほかのおすすめ', en: 'Also recommended' },
   'sp.others': { ja: 'ほかのおすすめ：{files}', en: 'Also recommended: {files}' },
   'sp.tip': { ja: 'いちばんのおすすめをプロフィールのメイン写真に、ほかの2枚をサブ写真に使うのがおすすめです。', en: 'Try the top pick as your main profile photo and the other two as additional photos.' },
+  'sp.tapHint': { ja: 'ファイル名をタップすると、その写真が開きます。', en: 'Tap a file name to open that photo.' },
   'sp.folder': { ja: '写真フォルダを開く', en: 'Open your photo folder' },
   'sp.folderPrint': { ja: '写真フォルダ：', en: 'Photo folder:' },
   'sp.order': { ja: '注文番号 {n}', en: 'Order {n}' },

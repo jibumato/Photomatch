@@ -908,4 +908,6 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .sp-note { font: 12px/1.7 var(--pm-font-body); color: var(--pm-text-3); }
 .sp-tip { font: 12px/1.8 var(--pm-font-body); color: oklch(0.4 0.03 230); background: var(--pm-bg-mint); border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
 .sp-foot { font: 10px var(--pm-font-body); color: var(--pm-text-muted); text-align: right; margin-top: 16px; letter-spacing: .04em; }
+.sp-link { color: oklch(0.42 0.14 210); text-decoration: underline; text-underline-offset: 3px; }
+@media print { .sp-link span { display: none; } }
 #spf-preview .sp-card { max-width: none; padding: 20px 18px 16px; }

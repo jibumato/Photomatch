@@ -466,9 +466,11 @@ export const OPPOSITE_SEX_OPTION_KEY = 'oppositeSexPick';
 // 「異性スタッフ写真セレクト」でお渡しする内容（bookings.staff_pick_note に JSON 文字列で保存）。
 // おすすめの写真3枚（Googleドライブのファイル名＋ひとこと）と、そのうち「いちばんのおすすめ」1枚
 // へのコメント。以前の自由入力のテキストは { legacy } として読む。
-//   { v: 1, picks: [{ file, note }, …3件], best: 0〜2, comment }
+//   { v: 1, picks: [{ file, note, url }, …3件], best: 0〜2, comment }
+// url は任意：その写真の Googleドライブのリンク（カードのファイル名をタップすると、その写真が開く）。
 export const STAFF_PICK_COUNT = 3;
-export const STAFF_PICK_LIMITS = { file: 120, note: 80, comment: 600 };
+export const STAFF_PICK_LIMITS = { file: 120, note: 80, comment: 600, url: 500 };
+export const isStaffPickPhotoUrl = (u) => /^https:\/\/(drive|docs)\.google\.com\/[^\s<>"']+$/.test(String(u || '')) && String(u).length <= STAFF_PICK_LIMITS.url;
 export function parseStaffPick(raw) {
   const text = String(raw || '').trim();
   if (!text) return null;
@@ -483,10 +485,13 @@ export function parseStaffPick(raw) {
 // 入力を確かめて整える。{ error } か { value（保存する JSON 文字列）, pick }。
 export function normalizeStaffPick(input) {
   const picks = (Array.isArray(input && input.picks) ? input.picks : []).slice(0, STAFF_PICK_COUNT)
-    .map((x) => ({ file: String((x && x.file) || '').trim(), note: String((x && x.note) || '').trim() }));
+    .map((x) => ({ file: String((x && x.file) || '').trim(), note: String((x && x.note) || '').trim(), url: String((x && x.url) || '').trim() }));
   if (picks.length !== STAFF_PICK_COUNT || picks.some((x) => !x.file)) return { error: `おすすめの写真を${STAFF_PICK_COUNT}枚とも入力してください（ファイル名や何枚目か）。` };
   if (picks.some((x) => x.file.length > STAFF_PICK_LIMITS.file)) return { error: `ファイル名は${STAFF_PICK_LIMITS.file}文字以内で入力してください。` };
   if (picks.some((x) => x.note.length > STAFF_PICK_LIMITS.note)) return { error: `写真ごとのひとことは${STAFF_PICK_LIMITS.note}文字以内で入力してください。` };
+  const badUrl = picks.findIndex((x) => x.url && !isStaffPickPhotoUrl(x.url));
+  if (badUrl >= 0) return { error: `${badUrl + 1}枚目の写真のリンクは、Googleドライブのリンク（https://drive.google.com/…）を貼ってください（空欄でも送れます）。` };
+  picks.forEach((x) => { if (!x.url) delete x.url; });
   const best = Number(input && input.best);
   if (!Number.isInteger(best) || best < 0 || best >= STAFF_PICK_COUNT) return { error: 'いちばんのおすすめを1枚選んでください。' };
   const comment = String((input && input.comment) || '').trim();
