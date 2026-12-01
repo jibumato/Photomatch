@@ -1,10 +1,11 @@
-// POST /api/bookings/reschedule  { booking_id, booking_date, start_time }
+// POST /api/bookings/reschedule  { booking_id, booking_date, start_time, reason? }
+// reason（運営のみ）：OPS_RESCHEDULE_REASONS のキー。理由の文をお客様・カメラマン・運営へのメールに入れる。
 // A customer moves their booking to another date/time with the same
 // photographer and plan. The rules are rescheduleQuote() in js/data.js:
 // free until 3 days before; from 2 days before, only with the あんしん振替プラン
 // option (its one free change). The new slot goes through the same checks as a
 // new booking (opened by the photographer, not taken, inside the booking window).
-import { rescheduleQuote, RESCHEDULE_DENIED_MESSAGE, RESCHEDULABLE_STATUSES } from '../../../js/data.js';
+import { rescheduleQuote, RESCHEDULE_DENIED_MESSAGE, RESCHEDULABLE_STATUSES, OPS_RESCHEDULE_REASONS } from '../../../js/data.js';
 import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { bookingWindowError, checkSlot } from '../../_lib/slots.js';
 import { notifyBooking } from '../../_lib/notifications.js';
@@ -81,6 +82,8 @@ export async function onRequestPost({ request, env }) {
   );
   if (!updated.length) return jsonResponse({ error: 'ご予約の状態が変わったため、日程変更できませんでした。画面を読み込み直してください。' }, 409);
 
-  await notifyBooking(env, booking.id, byOps ? 'ops_rescheduled' : 'rescheduled', new URL(request.url).origin);
+  const reason = byOps && OPS_RESCHEDULE_REASONS[payload.reason] ? OPS_RESCHEDULE_REASONS[payload.reason] : null;
+  await notifyBooking(env, booking.id, byOps ? 'ops_rescheduled' : 'rescheduled', new URL(request.url).origin,
+    reason ? { rescheduleReason: reason.text, rescheduleReasonLabel: reason.label } : {});
   return jsonResponse({ ok: true, booking_date: newDate, start_time: newStart, end_time: slot.endTime, used_plan: quote.usesPlan });
 }

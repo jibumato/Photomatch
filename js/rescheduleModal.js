@@ -5,7 +5,7 @@
 import { t, tf, planNameText } from './i18n.js';
 import { jaText } from './i18n/mypage.js';
 import { getTakenSlots, getOpenShifts, rescheduleBooking, createReshoot } from './repo.js';
-import { SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, rescheduleQuote } from './data.js';
+import { SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, rescheduleQuote, OPS_RESCHEDULE_REASONS } from './data.js';
 import { takenIntervalsFrom, openSetFrom, canStartAt, timeToMinutes } from './availability.js';
 import { escapeHtml } from './util.js';
 
@@ -28,6 +28,12 @@ export function mountRescheduleModal(container) {
       </div>
       <div class="pm-sheet-body">
         <p id="resched-rule" style="font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px;padding:12px 14px;background:oklch(0.97 0.015 210);border-radius:12px"></p>
+        <label id="resched-reason-wrap" style="display:none;font:700 13px var(--pm-font-body);margin:0 0 14px">変更の理由（お客様へのメールに入ります）<br>
+          <select id="resched-reason" class="pm-select" style="width:auto;max-width:100%;margin-top:6px">
+            <option value="">選んでください</option>
+            ${Object.entries(OPS_RESCHEDULE_REASONS).map(([k, r]) => `<option value="${k}">${escapeHtml(r.label)}</option>`).join('')}
+          </select>
+        </label>
         <div id="resched-loading" class="pm-loading">${t('resched.loading')}</div>
         <div id="resched-picker" style="display:none">
           <div id="resched-pick-date" style="font:700 13px var(--pm-font-body);margin-bottom:8px">${t('resched.pickDate')}</div>
@@ -111,7 +117,12 @@ export function mountRescheduleModal(container) {
   $('resched-save').addEventListener('click', async () => {
     if (!current || !current.dayIso || !current.time) return;
     const day = current.days.find((d) => d.iso === current.dayIso);
-    const planNote = current.quote.usesPlan ? '\n\n' + tr('resched.planNote') : '';
+    const reason = current.asOps ? $('resched-reason').value : null;
+    if (current.asOps && !reason) { showError('変更の理由を選んでください。'); return; }
+    const transitNote = reason === 'transit' && current.booking.rescheduled_count
+      ? `\n\n※この予約は、すでに${current.booking.rescheduled_count}回日程変更しています。交通機関の乱れによる無料の日程変更は1回限りです。`
+      : '';
+    const planNote = (current.quote.usesPlan ? '\n\n' + tr('resched.planNote') : '') + transitNote;
     const when = whenText(day, current.time, current.booking.duration_min);
     const reshoot = current.reshootClaimId;
     if (reshoot && !confirm(tr('resched.confirmReshoot', { when }))) return;
@@ -121,7 +132,7 @@ export function mountRescheduleModal(container) {
     showError('');
     try {
       if (reshoot) await createReshoot(reshoot, current.dayIso, current.time);
-      else await rescheduleBooking(current.booking.id, current.dayIso, current.time);
+      else await rescheduleBooking(current.booking.id, current.dayIso, current.time, reason);
       const done = current.onDone;
       const asOps = current.asOps;
       close();
@@ -179,6 +190,8 @@ export function mountRescheduleModal(container) {
         : asOps ? 'resched.rule.ops'
         : quote.usesPlan ? 'resched.rule.plan'
         : 'resched.rule.free');
+      $('resched-reason-wrap').style.display = asOps && !reshootClaimId ? 'block' : 'none';
+      $('resched-reason').value = '';
       $('resched-loading').style.display = '';
       $('resched-picker').style.display = 'none';
       showError('');
