@@ -6,7 +6,7 @@
 import {
   AREAS, SLOT_TIMES, MONITOR_PLAN_NAMES, monitorPriceFor, monitorBookingCounts, areasFor, HIDDEN_AREAS,
   EXTRA_OPTIONS, CHECKOUT_EXPIRES_MIN, isValidCustomerGender, needsGenderForOptions,
-  splitCustomerContact, isValidPhone,
+  splitCustomerContact, isValidPhone, EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel,
 } from '../../../js/data.js';
 import { verifyUser, restSelect, restInsert, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { bookingWindowError, checkSlot } from '../../_lib/slots.js';
@@ -37,6 +37,7 @@ export async function onRequestPost({ request, env }) {
     customer_name: customerName,
     customer_contact: customerContact,
     option_keys: optionKeys,
+    extend_count: requestedExtendCount,
     customer_gender: requestedGender,
     terms_agreed: termsAgreed,
   } = payload || {};
@@ -79,7 +80,12 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: 'このカメラマンの担当エリア外のため、ご予約できません。' }, 400);
   }
 
-  const durationMin = plan.duration_min || 30;
+  // 撮影延長（15分×個数）。延長分も枠を押さえる。
+  const extendCount = requestedExtendCount == null ? 0 : Number(requestedExtendCount);
+  if (!Number.isInteger(extendCount) || extendCount < 0 || extendCount > EXTEND_MAX_COUNT) {
+    return jsonResponse({ error: `撮影延長は0〜${EXTEND_MAX_COUNT}個でお選びください。` }, 400);
+  }
+  const durationMin = (plan.duration_min || 30) + EXTEND_UNIT_MIN * extendCount;
   // Re-check availability server-side: the slot must be opened by the
   // photographer (closed is the default) and not held by another booking.
   const slot = await checkSlot(env, { photographerId, bookingDate, startTime, durationMin });
@@ -117,8 +123,16 @@ export async function onRequestPost({ request, env }) {
 
   // Keep only known option keys, once each: the charge, the stored options and
   // the photographer payout (option payout) must all count the same list.
-  const validOptionKeys = EXTRA_OPTIONS.map((o) => o.key).filter((k) => (Array.isArray(optionKeys) ? optionKeys : []).includes(k));
-  const optionsTotal = optionsTotalFor(validOptionKeys);
+  // 撮影延長は個数（extend_count）で受け取るので、option_keys からは外す。
+  const validOptionKeys = EXTRA_OPTIONS.filter((o) => !o.perUnit).map((o) => o.key).filter((k) => (Array.isArray(optionKeys) ? optionKeys : []).includes(k));
+  const optionsTotal = optionsTotalFor(validOptionKeys, extendCount);
+  const extendDef = EXTRA_OPTIONS.find((o) => o.key === EXTEND_OPTION_KEY);
+  const storedOptions = validOptionKeys.map((key) => { const o = EXTRA_OPTIONS.find((x) => x.key === key); return { key, label: o.label, price: o.price }; });
+  if (extendCount) {
+    // 全データ納品の次に並べる（予約画面のオプションの順番に合わせる）。
+    const at = storedOptions.findIndex((o) => o.key === 'fullData') + 1;
+    storedOptions.splice(at, 0, { key: EXTEND_OPTION_KEY, qty: extendCount, label: extendLabel(extendCount), price: extendDef.price * extendCount });
+  }
   const totalPrice = planPrice + optionsTotal;
 
   const bookingRow = {
@@ -138,7 +152,7 @@ export async function onRequestPost({ request, env }) {
     customer_name: customerName,
     customer_contact: customerContact,
     // Name and price as charged, so later price changes don't rewrite this receipt.
-    options: validOptionKeys.map((key) => { const o = EXTRA_OPTIONS.find((x) => x.key === key); return { key, label: o.label, price: o.price }; }),
+    options: storedOptions,
     options_total: optionsTotal,
     total_price: totalPrice,
     status: 'pending_payment',

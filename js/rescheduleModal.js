@@ -5,7 +5,7 @@
 import { t, tf, planNameText } from './i18n.js';
 import { jaText } from './i18n/mypage.js';
 import { getTakenSlots, getOpenShifts, rescheduleBooking, createReshoot } from './repo.js';
-import { SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, rescheduleQuote, OPS_RESCHEDULE_REASONS } from './data.js';
+import { SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, rescheduleQuote, OPS_RESCHEDULE_REASONS, EXTEND_UNIT_MIN, extendCountOf } from './data.js';
 import { takenIntervalsFrom, openSetFrom, canStartAt, timeToMinutes } from './availability.js';
 import { escapeHtml } from './util.js';
 
@@ -68,7 +68,7 @@ export function mountRescheduleModal(container) {
   function startsFor(iso) {
     const slotIndexes = [];
     SLOT_TIMES.forEach((_, i) => {
-      if (canStartAt(current.taken, current.openSet, iso, i, current.booking.duration_min)) slotIndexes.push(i);
+      if (canStartAt(current.taken, current.openSet, iso, i, current.durationMin)) slotIndexes.push(i);
     });
     return slotIndexes;
   }
@@ -108,7 +108,7 @@ export function mountRescheduleModal(container) {
   function renderSelected() {
     const ready = current.dayIso && current.time;
     const day = current.days.find((d) => d.iso === current.dayIso);
-    $('resched-selected').textContent = ready ? whenText(day, current.time, current.booking.duration_min) : '';
+    $('resched-selected').textContent = ready ? whenText(day, current.time, current.durationMin) : '';
     const btn = $('resched-save');
     btn.disabled = !ready;
     btn.style.opacity = ready ? '1' : '0.5';
@@ -123,7 +123,7 @@ export function mountRescheduleModal(container) {
       ? `\n\n※この予約は、すでに${current.booking.rescheduled_count}回日程変更しています。交通機関の乱れによる無料の日程変更は1回限りです。`
       : '';
     const planNote = (current.quote.usesPlan ? '\n\n' + tr('resched.planNote') : '') + transitNote;
-    const when = whenText(day, current.time, current.booking.duration_min);
+    const when = whenText(day, current.time, current.durationMin);
     const reshoot = current.reshootClaimId;
     if (reshoot && !confirm(tr('resched.confirmReshoot', { when }))) return;
     if (!reshoot && !confirm(tr('resched.confirm', { when, planNote }))) return;
@@ -176,7 +176,9 @@ export function mountRescheduleModal(container) {
     async open(booking, onDone, { asOps = false, reshootClaimId = null } = {}) {
       const quote = asOps || reshootClaimId ? { allowed: true, usesPlan: false } : rescheduleQuote(booking);
       asOpsMode = !!asOps;
-      current = { booking, quote, asOps, reshootClaimId, days: buildBookingDays(TOTAL_BOOKING_DAYS), taken: {}, openSet: new Set(), dayIso: null, time: null, onDone };
+      // 無料再撮影はプランの時間だけ（元の予約の撮影延長は含めない。/api/guarantee/reshoot と同じ）。
+      const durationMin = (booking.duration_min || 30) - (reshootClaimId ? EXTEND_UNIT_MIN * extendCountOf(booking) : 0);
+      current = { booking, durationMin, quote, asOps, reshootClaimId, days: buildBookingDays(TOTAL_BOOKING_DAYS), taken: {}, openSet: new Set(), dayIso: null, time: null, onDone };
       $('resched-title').textContent = tr(reshootClaimId ? 'resched.titleReshoot' : 'resched.title');
       $('resched-save').textContent = tr(reshootClaimId ? 'resched.saveReshoot' : 'resched.save');
       $('resched-close').setAttribute('aria-label', tr('resched.close'));

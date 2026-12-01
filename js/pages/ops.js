@@ -10,7 +10,7 @@ import {
   getMessageCounts,
 } from '../repo.js';
 import {
-  AREAS, EXTRA_OPTIONS, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, jstDateIso, addDaysToIso,
+  AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, jstDateIso, addDaysToIso,
   payoutBasisDate, payoutMonthClosed, payoutOptionCount, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
   SLOT_TIMES, WEEKDAY_JP, meetingPointForArea,
 } from '../data.js';
@@ -593,7 +593,7 @@ const chatButtonHtml = (b, cls) => {
 };
 
 function opsBookingCardHtml(b) {
-  const optionLabels = (b.options || []).map((o) => (EXTRA_OPTIONS.find((x) => x.key === o.key) || {}).label).filter(Boolean);
+  const optionLabels = (b.options || []).map(bookedOptionLabel).filter(Boolean);
   const active = RESCHEDULABLE_STATUSES.includes(b.status) || b.status === 'pending_payment';
   const canAct = b.payout_status !== 'released';
   const actions = [];
@@ -656,7 +656,7 @@ const dayLabel = (iso) => {
 const shortPlace = (s) => String(s || '').replace(/（[^）]*）\s*$/, '');
 
 function schedItemHtml(b) {
-  const optionLabels = (b.options || []).map((o) => (EXTRA_OPTIONS.find((x) => x.key === o.key) || {}).label).filter(Boolean);
+  const optionLabels = (b.options || []).map(bookedOptionLabel).filter(Boolean);
   const meeting = meetingPointForArea(b.area, b.booking_date, b.start_time);
   const pending = b.status === 'pending_payment';
   const unacked = awaitingPhotographerAck(b);

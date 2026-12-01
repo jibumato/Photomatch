@@ -10,7 +10,7 @@ import { loadDailyWeather } from '../weather.js';
 import { mountProfileEditor } from '../profileEditor.js';
 import {
   AREAS, SLOT_TIMES, TOTAL_BOOKING_DAYS, WEEKDAY_JP, PENDING_PAYMENT_HOLD_MIN, buildBookingDays, weatherIconFor,
-  EXTRA_OPTIONS, COUNSELING_QUESTIONS, meetingPointForArea, deliveryDueDate, photographerPayoutFor, recordedOrEstimatedTaxDeduction, isPayoutOption, isValidDeliveryUrl, jstDateIso,
+  EXTRA_OPTIONS, bookedOptionLabel, COUNSELING_QUESTIONS, meetingPointForArea, deliveryDueDate, photographerPayoutFor, recordedOrEstimatedTaxDeduction, isPayoutOption, isValidDeliveryUrl, jstDateIso,
   awaitingPhotographerAck, PHOTOGRAPHER_ACK_HOURS, bookingCalendarEvent, googleCalendarUrl,
 } from '../data.js';
 import { takenIntervalsFrom, openSetFrom, cellState as slotState } from '../availability.js';
@@ -239,7 +239,7 @@ function displayStatus(b) {
 function bookingCardHtml(b, meta) {
   const statusLabel = displayStatus(b);
   const canceled = b.status === 'canceled';
-  const options = (b.options || []).map((o) => EXTRA_OPTIONS.find((x) => x.key === o.key)).filter(Boolean);
+  const options = (b.options || []).map((o) => { const def = EXTRA_OPTIONS.find((x) => x.key === o.key); return def && { ...def, label: bookedOptionLabel(o) }; }).filter(Boolean);
   const mp = meetingPointForArea(b.area, b.booking_date, b.start_time);
   const due = deliveryDueDate(b);
   const overdue = !canceled && !b.delivered_at && jstDateIso() > due.date;

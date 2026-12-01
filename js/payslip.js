@@ -13,8 +13,8 @@
 // 撮影月の翌月25日（payoutBasisDate）。撮影前は納品期限の月の翌月25日を目安として出す。
 // 送金の保留・未納品があると、後になる。
 import {
-  photographerPayoutFor, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, EXTRA_OPTIONS, payoutOptionCount, isPayoutOption, payoutBasisDate, deliveryDueDate, jstDateIso,
-  withholdingTaxFor, allocateWithholding, recordedOrEstimatedTaxDeduction, usesFixedPayout, fixedPayoutParts,
+  photographerPayoutFor, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, payoutOptionCount, isPayoutOption, payoutBasisDate, deliveryDueDate, jstDateIso,
+  withholdingTaxFor, allocateWithholding, bookedOptionLabel, recordedOrEstimatedTaxDeduction, usesFixedPayout, fixedPayoutParts,
 } from './data.js';
 
 export const ISSUER = 'PhotoMatch運営事務局';
@@ -34,7 +34,7 @@ export function payoutBreakdown(b, { unregistered = false } = {}) {
     return { planPart: 0, optionCount: 0, optionPart: 0, excludedOptions: [], comp, total: comp };
   }
   const excluded = () => (b.options || []).filter((o) => !isPayoutOption(o))
-    .map((o) => (EXTRA_OPTIONS.find((x) => x.key === o.key) || {}).label || o.label || o.key);
+    .map((o) => bookedOptionLabel(o) || o.key);
   if (usesFixedPayout(b)) {
     const f = fixedPayoutParts(b);
     const tier = unregistered ? 'unregistered' : 'registered';

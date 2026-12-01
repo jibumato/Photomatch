@@ -223,7 +223,7 @@ export const LEGAL_PAGES = {
     sections: [
       { h: '1. 掲載までの流れ', b: '運営がアカウントを発行し、メールアドレスと仮パスワードをお渡しします。ログイン後、管理画面の「プロフィール設定」で、写真・表示名・活動エリア・性別・紹介文を入力してください。運営が内容を確認し、本人確認と接客研修の完了を確かめたうえで公開します。公開時に、標準の料金プランが登録されます（料金は運営が設定します）。' },
       { h: '2. シフト（予約を受け付ける時間）', b: 'お客様が予約できるのは、管理画面のシフトで「受付中」にした30分枠だけです。初期状態はすべて休みなので、撮影できる日時を開けてください。「まとめて設定する」で、時間帯と曜日を指定して一括で開けられます。45分のプランは、連続する2枠が開いている時間だけ予約できます。お客様が予約できるのは、3日後から30日先までの日時です。しばらく予約を受けられないときは、「予約受付を一時休止する」をお使いください。' },
-      { h: '3. 予約が入ったら', b: '予約が確定すると、メールでお知らせします。管理画面の予約一覧で、日時・プラン・オプション・連絡先・集合場所と、お客様の事前カウンセリングの回答を確認できます。お客様との連絡は、サイト内のメッセージで行ってください（新着メッセージはメールでもお知らせします）。集合場所は、エリアごとに決まった場所です。' },
+      { h: '3. 予約が入ったら', b: '予約が確定すると、メールでお知らせします。管理画面の予約一覧で、日時・プラン・オプション・連絡先・集合場所と、お客様の事前カウンセリングの回答を確認できます。お客様との連絡は、サイト内のメッセージで行ってください（新着メッセージはメールでもお知らせします）。集合場所は、エリアごとに決まった場所です。「撮影延長」のオプション（15分単位・最大60分）がある予約は、その分だけ撮影時間が長くなり、予約一覧の終了時刻にも反映されます（延長分の枠も予約で埋まります）。納品枚数は変わりません。' },
       { h: '4. 撮影当日', b: '撮影は、公園や街なかなど公共の場所で行い、密室での撮影は行わないでください。お客様から遅れる連絡があった場合、15分未満の遅れであれば、そのまま撮影してください（次の予約が空いていれば、できる範囲で時間をずらして撮影時間を確保してください）。お客様が集合時間に15分以上遅れた場合は、運営にご連絡ください。事前の連絡がなかった場合や、お客様のご都合による遅れの場合は、運営が当日キャンセルとして処理します。公共交通機関の運休・遅延による遅れの場合は、運営が1回に限り無料で日程を変更します（この場合、当日キャンセルの補償はありません。変更後の撮影で通常どおり報酬をお支払いします）。ご自身が遅れそうな場合は、すぐにお客様と運営にご連絡ください。遅れた分だけ終了時間を延ばして撮影してください。' },
       { h: '5. 納品', b: '撮影日から3営業日以内（スピード納品のオプションがある場合は翌営業日。土日・祝日を除く）に、写真をGoogleドライブのフォルダにアップロードし、共有設定を「リンクを知っている全員（閲覧者）」にしたうえで、管理画面の「納品する」からそのフォルダのリンクを登録してください。お客様にメールで届き、マイページにも表示されます。期限は予約一覧に表示されます。全データ納品・スキンレタッチ（20枚まで）・スピード納品のオプションが付いた予約は、その内容で納品してください。「異性スタッフ写真セレクト」は、運営のスタッフが行います。' },
       { h: '6. 報酬', b: '撮影1件あたりの報酬（税込）は、インボイス（適格請求書発行事業者）の登録の有無に応じて、次のとおりです。スマホプラン：登録者¥3,000／未登録者¥2,700。スタンダード・スタンダードプラス・結婚相談所プラン：登録者¥4,000／未登録者¥3,600（モニター価格の予約も同じ額です）。お客様がオプションを申し込み、対応した場合は、オプション報酬として1予約につき登録者¥1,500／未登録者¥1,350を加算します。オプション報酬は、オプションの内容・数にかかわらず1予約につき1回です。ただし、「あんしん振替プラン」と「異性スタッフ写真セレクト」は、カメラマンの作業が増えないオプションのため、オプション報酬の対象外です（これらだけを追加した予約には、オプション報酬はつきません）。報酬には、撮影・写真選定・レタッチ・データ納品など、業務に付随する作業の対価を含みます。交通費・駐車場代・通信費など、業務に必要な費用はご自身の負担となり、別途お支払いしません。お客様の当日キャンセル・遅刻によるキャンセルの場合は、補償として¥2,000をお支払いします。それ以外のキャンセル、運営の判断によるキャンセル、マッチング数保証による無料再撮影は、報酬の対象外です。お支払いは納品月末締め・翌月25日に、ご登録の口座へ銀行振込します（納品した月の翌月25日。当日キャンセルの補償は撮影した月の翌月25日）。振込手数料は運営が負担します。インボイスに登録された方は、登録番号を運営にお知らせください（お知らせ後に送金する分から、登録者の報酬額になります）。不審請求の申し立てなどがあった予約は、確認が済むまでお支払いを保留します。報酬の見込みと送金の状況は、管理画面の「報酬」で確認できます。' },
@@ -656,8 +656,16 @@ export const DISCOUNT_CAMPAIGN = {
 // _lib/pricing.js and functions/_lib/notifications.js (server-side) import
 // this array directly and read those fields (pricing, and the Japanese
 // confirmation email text).
+// 撮影延長（perUnit）：15分単位で個数を選ぶ（最大 EXTEND_MAX_COUNT 個）。price は1個（15分）の料金。
+// 予約の枠も延長分だけ長く押さえる（bookings.duration_min ＝ プランの時間＋延長分）。
+// bookings.options には1件だけ { key: 'extend', qty, label, price（合計） } で入る。
+// カメラマン報酬は、ほかのオプションと同じく1件分（個数にかかわらず）。
+export const EXTEND_OPTION_KEY = 'extend';
+export const EXTEND_UNIT_MIN = 15;
+export const EXTEND_MAX_COUNT = 4;
 export const EXTRA_OPTIONS = [
   { key: 'fullData', label: '全データ納品', labelEn: 'All Photos Delivered', desc: '撮影した全カットをまとめてお渡し', descEn: 'Every shot from the session, delivered together', price: 3800 },
+  { key: 'extend', perUnit: true, label: '撮影延長', labelEn: 'Extra Shooting Time', desc: '15分単位で撮影時間を延ばせます（最大60分）。納品枚数は変わりません。撮影した全カットを受け取れる「全データ納品」との組み合わせがおすすめです。', descEn: 'Extend your shoot in 15-minute steps (up to 60 min). The number of delivered photos stays the same — we recommend pairing it with All Photos Delivered so you receive every shot.', price: 3800 },
   { key: 'retouch', label: 'スキンレタッチ（美肌補正）', labelEn: 'Skin Retouching', desc: '肌の質感・くすみを自然に補正（20枚まで。スタンダードプラスのスマホ用写真は対象外）', descEn: 'Natural-looking skin smoothing and tone correction (up to 20 photos; not the smartphone shots in Standard Plus)', price: 3800 },
   { key: 'speed', label: 'スピード納品', labelEn: 'Speed Delivery', desc: '撮影日から原則3営業日以内の通常納期を、撮影日の翌営業日（土日祝を除く）に早めるオプションです。', descEn: 'Moves the usual 3-business-day turnaround up to the next business day after your shoot (excluding weekends/holidays).', price: 3800 },
   { key: 'reschedule', label: 'あんしん振替プラン', labelEn: 'Peace-of-Mind Reschedule Plan', desc: '撮影日の2日前〜当日の急な不調・急用でも、1回まで無料で日程変更できます（3日前までは、プランなしでも無料）', descEn: 'Reschedule once for free from 2 days before up to the day itself — sudden illness or an urgent conflict. (Until 3 days before, rescheduling is free without the plan.)', price: 4800 },
@@ -690,6 +698,19 @@ export function optionsForPlan(plan) {
   });
 }
 
+// 予約の撮影延長の個数（0〜EXTEND_MAX_COUNT）。
+export function extendCountOf(b) {
+  const o = ((b && b.options) || []).find((x) => x.key === EXTEND_OPTION_KEY);
+  return o ? Math.max(1, Number(o.qty) || 1) : 0;
+}
+// 撮影延長の表示名（例「撮影延長 30分（15分×2）」）。
+export const extendLabel = (qty) => `撮影延長 ${qty * EXTEND_UNIT_MIN}分（15分×${qty}）`;
+export const extendLabelEn = (qty) => `Extra Shooting Time ${qty * EXTEND_UNIT_MIN} min (15 min × ${qty})`;
+// 予約のオプション1件の表示名（運営画面・カメラマン管理画面用）。撮影延長は時間つき。
+export function bookedOptionLabel(o) {
+  if (o && o.key === EXTEND_OPTION_KEY) return extendLabel(Math.max(1, Number(o.qty) || 1));
+  return (EXTRA_OPTIONS.find((x) => x.key === (o && o.key)) || {}).label || (o && o.label) || '';
+}
 // 予約のオプション（bookings.options）を、名前と金額つきで返す。金額は予約時に保存した
 // ものを優先する（あとで料金を変えても、過去の予約の明細は変わらない）。古い予約は
 // key だけなので、いまの EXTRA_OPTIONS の金額で補う。
@@ -703,7 +724,13 @@ export function bookingOptionItems(b) {
       // スキンレタッチは、予約したプランに合わせた対象の説明にする（予約メール・完了画面で、
       // プラン内容の欄とは別に対象を書かなくて済むようにする）。
       const scope = o.key === 'retouch' ? retouchScopeFor({ description: bookedPlanDesc(b), name: b.plan_name }) : null;
-      return { ...def, ...(scope ? { desc: scope.ja, descEn: scope.en } : {}), price: Number.isFinite(o.price) ? o.price : def.price };
+      const qty = o.key === EXTEND_OPTION_KEY ? Math.max(1, Number(o.qty) || 1) : null;
+      return {
+        ...def,
+        ...(scope ? { desc: scope.ja, descEn: scope.en } : {}),
+        ...(qty ? { label: extendLabel(qty), labelEn: extendLabelEn(qty), qty } : {}),
+        price: Number.isFinite(o.price) ? o.price : def.price * (qty || 1),
+      };
     })
     .filter(Boolean);
 }
@@ -966,9 +993,10 @@ export function planDetailItems(b) {
   const optionKeys = ((b && b.options) || []).map((o) => o.key);
   const items = [];
   const minutes = (b && b.duration_min) || (desc.match(/(\d+)分/) || [])[1];
-  if (minutes) items.push({ k: '撮影時間', v: `${minutes}分` });
+  const ext = extendCountOf(b);
+  if (minutes) items.push({ k: '撮影時間', v: `${minutes}分${ext ? `（撮影延長${ext * EXTEND_UNIT_MIN}分を含む）` : ''}` });
   const count = desc.match(/(\d+)枚納品([＋+][^・]+)?/);
-  if (count) items.push({ k: '納品枚数', v: `${count[1]}枚${count[2] ? `（${count[2].replace(/^[＋+]/, '＋')}）` : ''}${optionKeys.includes('fullData') ? '　※全データ納品オプションで、撮影した全カットもお渡しします' : ''}` });
+  if (count) items.push({ k: '納品枚数', v: `${count[1]}枚${count[2] ? `（${count[2].replace(/^[＋+]/, '＋')}）` : ''}${optionKeys.includes('fullData') ? '　※全データ納品オプションで、撮影した全カットもお渡しします' : ext ? '　※撮影延長をしても、納品枚数は変わりません' : ''}` });
   else if (desc) items.push({ k: 'プラン内容', v: desc });
   const smartphoneOnly = isSmartphoneOnlyPlan({ description: desc, name: b && b.plan_name });
   if (smartphoneOnly) items.push({ k: '撮影機材', v: 'スマートフォン' });
