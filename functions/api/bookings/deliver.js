@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }) {
     const late = new Date().toISOString().slice(0, 10) > due.date;
     const pick = (booking.options || []).some((o) => o.key === OPPOSITE_SEX_OPTION_KEY);
     const staff = { male: '女性', female: '男性' }[booking.customer_gender];
-    const pickLine = pick ? `\n\n【要対応】異性スタッフ写真セレクトあり：依頼者は${{ male: '男性', female: '女性' }[booking.customer_gender] || '性別不明'}のため、${staff || '（性別を確認して）'}スタッフが一枚を選び、運営画面「予約の管理」の「おすすめを送る」から送ってください。` : '';
+    const pickLine = pick ? `\n\n【要対応】異性スタッフ写真セレクトあり：依頼者は${{ male: '男性', female: '女性' }[booking.customer_gender] || '性別不明'}のため、${staff || '（性別を確認して）'}スタッフがおすすめの3枚（うち1枚はいちばんのおすすめとコメント）を選び、運営画面「予約の管理」の「おすすめを送る」から送ってください。` : '';
     await notifyOps(env, `納品がありました${late ? '（期限超過）' : ''}${pick ? '・異性スタッフセレクト要' : ''}`, `予約ID：${booking.id}\n撮影日：${booking.booking_date} ${booking.start_time.slice(0, 5)}〜\nカメラマン：${(photographer && photographer.name) || '-'}\n依頼者：${booking.customer_name || '-'}\n納品期限：${due.date}${due.speed ? '（スピード納品）' : ''}\nリンク：${url}${pickLine}`, origin);
   }
   return jsonResponse({ ok: true, first });

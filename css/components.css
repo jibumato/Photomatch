@@ -890,3 +890,24 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 
 /* 動きを減らす設定：ボタンの光の帯は止まって見えて不自然なので出さない */
 @media (prefers-reduced-motion: reduce) { .pm-btn-primary::after { display: none; } .pm-hero2::before, .pm-sec-glow::before { opacity: 0.6; } }
+
+/* ---- 異性スタッフ写真セレクトのカード（js/staffPick.js：マイページ・staff-pick.html・運営画面のプレビュー） ---- */
+.sp-card { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 22px; padding: 28px 26px 22px; box-shadow: var(--pm-shadow-soft, 0 8px 30px rgba(0,0,0,.06)); border: 1px solid oklch(0.92 0.02 210); font-family: var(--pm-font-body); }
+.sp-head { text-align: center; padding-bottom: 18px; border-bottom: 1px dashed oklch(0.88 0.03 210); margin-bottom: 18px; }
+.sp-eyebrow { font: 700 11px var(--pm-font-body); letter-spacing: .12em; color: oklch(0.5 0.12 210); }
+.sp-title { font: 800 24px/1.4 var(--pm-font-body); color: oklch(0.25 0.03 245); margin-top: 6px; }
+.sp-sub { font: 12px/1.7 var(--pm-font-body); color: var(--pm-text-3); margin-top: 4px; }
+.sp-best { background: linear-gradient(160deg, oklch(0.97 0.03 200), oklch(0.985 0.02 160)); border: 2px solid oklch(0.78 0.1 205); border-radius: 18px; padding: 18px 18px 16px; }
+.sp-badge { display: inline-block; background: var(--pm-brand-grad); color: #fff; font: 700 11px var(--pm-font-body); border-radius: 100px; padding: 4px 12px; letter-spacing: .04em; }
+.sp-best-file { font: 800 18px/1.4 var(--pm-font-num, var(--pm-font-body)); color: oklch(0.25 0.03 245); margin-top: 10px; word-break: break-all; }
+.sp-comment { font: 14px/1.9 var(--pm-font-body); color: oklch(0.3 0.02 240); margin-top: 10px; white-space: pre-wrap; }
+.sp-others-title { font: 700 13px var(--pm-font-body); color: oklch(0.35 0.03 235); margin: 20px 0 8px; }
+.sp-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--pm-border); border-radius: 14px; margin-bottom: 8px; }
+.sp-num { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: oklch(0.95 0.03 210); color: oklch(0.45 0.12 210); font: 800 13px/26px var(--pm-font-num, var(--pm-font-body)); text-align: center; }
+.sp-file { font: 700 14px/1.5 var(--pm-font-body); color: oklch(0.28 0.02 240); word-break: break-all; }
+.sp-note { font: 12px/1.7 var(--pm-font-body); color: var(--pm-text-3); }
+.sp-tip { font: 12px/1.8 var(--pm-font-body); color: oklch(0.4 0.03 230); background: var(--pm-bg-mint); border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
+.sp-foot { font: 10px var(--pm-font-body); color: var(--pm-text-muted); text-align: right; margin-top: 16px; letter-spacing: .04em; }
+.sp-link { color: oklch(0.42 0.14 210); text-decoration: underline; text-underline-offset: 3px; }
+@media print { .sp-link span { display: none; } }
+#spf-preview .sp-card { max-width: none; padding: 20px 18px 16px; }
