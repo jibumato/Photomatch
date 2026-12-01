@@ -183,7 +183,7 @@ export const LEGAL_PAGES = {
     introEn: 'PhotoMatch (the "Service") handles your personal information in accordance with the policy below.',
     sections: [
       { h: '1. 取得する情報', b: 'お名前、性別（「異性スタッフ写真セレクト」の担当判定に使用します）、連絡先（メール・電話番号）、予約内容、撮影データ、決済に必要な情報などを取得します。', hEn: '1. Information We Collect', bEn: 'We collect your name, gender (used to assign staff for the "Opposite-Gender Staff Pick" option), contact details (email and phone number), booking details, photo data, and information needed for payment.' },
-      { h: '2. 利用目的', b: '予約の管理・カメラマンとの調整・撮影データの納品・お問い合わせ対応・サービス改善のために利用します。', hEn: '2. Purposes of Use', bEn: 'We use this information to manage bookings, coordinate with your photographer, deliver your photos, respond to inquiries, and improve the Service.' },
+      { h: '2. 利用目的', b: '予約の管理・カメラマンとの調整・撮影データの納品・お問い合わせ対応・サービス改善のために利用します。カメラマン募集にご応募いただいた方の情報（お名前・連絡先・機材・撮影経験・作例など）は、選考とご連絡のためだけに利用します。', hEn: '2. Purposes of Use', bEn: 'We use this information to manage bookings, coordinate with your photographer, deliver your photos, respond to inquiries, and improve the Service. Information from photographer applicants (name, contact details, equipment, experience, portfolio, etc.) is used only for screening and contacting them.' },
       { h: '3. 第三者提供', b: '撮影の実施に必要な範囲で担当カメラマンに共有するほかは、法令に基づく場合を除き第三者へ提供しません。', hEn: '3. Disclosure to Third Parties', bEn: 'We share information with your assigned photographer only as far as needed to carry out the shoot. Otherwise we do not provide it to third parties, except where required by law.' },
       { h: '4. 決済情報の取り扱い', b: 'クレジットカード情報は決済代行事業者（Stripe）が安全に処理し、当サービスはカード番号を保持しません。', hEn: '4. Handling of Payment Information', bEn: 'Credit card information is processed securely by our payment provider, Stripe. We do not store your card number.' },
       { h: '5. 撮影データ', b: '納品データはお客様に帰属します。事前の許諾なく広告等に二次利用することはありません。', hEn: '5. Photo Data', bEn: 'Delivered photos belong to you. We will not reuse them in advertising or elsewhere without your prior consent.' },
@@ -1303,4 +1303,37 @@ export function googleCalendarUrl(ev, { maxLength } = {}) {
     if (url.length <= maxLength) return url;
   }
   return null;
+}
+
+// ---- カメラマン募集（recruit.html → /api/recruit/apply） ----
+// 応募内容はDBに保存せず、運営にメールで知らせるだけ。画面とサーバーで同じ上限・判定を使う。
+export const RECRUIT_AREAS = ['名古屋', '岐阜'];
+export const RECRUIT_LIMITS = {
+  name: 60, email: 254, phone: 30, gear: 400, experience: 1200, url: 500, instagram: 100, availability: 400, message: 2000,
+};
+// 入力を整えて確かめる。OK なら { app }、だめなら { error }。
+export function normalizeRecruitApplication(input) {
+  const src = input && typeof input === 'object' ? input : {};
+  const str = (k, max) => String(src[k] == null ? '' : src[k]).replace(/\r\n?/g, '\n').trim().slice(0, max);
+  const app = {
+    name: str('name', RECRUIT_LIMITS.name).replace(/\s+/g, ' '),
+    email: str('email', RECRUIT_LIMITS.email),
+    phone: str('phone', RECRUIT_LIMITS.phone),
+    areas: (Array.isArray(src.areas) ? src.areas : []).filter((a) => RECRUIT_AREAS.includes(a)),
+    gear: str('gear', RECRUIT_LIMITS.gear),
+    experience: str('experience', RECRUIT_LIMITS.experience),
+    portfolio: str('portfolio', RECRUIT_LIMITS.url),
+    instagram: str('instagram', RECRUIT_LIMITS.instagram),
+    availability: str('availability', RECRUIT_LIMITS.availability),
+    message: str('message', RECRUIT_LIMITS.message),
+  };
+  app.areas = [...new Set(app.areas)];
+  if (!app.name || !app.email || !app.phone || !app.areas.length || !app.gear || !app.experience || !app.portfolio || !app.availability) {
+    return { error: '必須の項目を入力してください。' };
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(app.email) || /[\n,;<>]/.test(app.email)) return { error: 'メールアドレスの形式を確認してください。' };
+  if (!/^[0-9０-９+\-－() ]{8,}$/.test(app.phone)) return { error: '電話番号を確認してください。' };
+  if (!/^https?:\/\/[^\s]+$/i.test(app.portfolio)) return { error: '作例のURLは http:// または https:// から入力してください。' };
+  if (!src.agree) return { error: 'プライバシーポリシーへの同意が必要です。' };
+  return { app };
 }
