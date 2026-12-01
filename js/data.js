@@ -793,17 +793,25 @@ export function addMinutes(timeStr, mins) {
 
 // カメラマンへの報酬。サーバー側（functions/_lib/payouts.js など）もここを直接参照する。
 //
-// 撮影日が PAYOUT_FIXED_FROM 以降の予約（カメラマン契約 第4条）：プランごとの定額＋オプション報酬。
+// 定額ルール（カメラマン契約 第4条）：プランごとの定額＋オプション報酬。撮影日を問わず、まだ送金していない
+// 予約と、PAYOUT_FIXED_FROM（JST）以降に送金した予約に適用する（11月以前の撮影にも適用。カメラマンと合意済み）。
 //   ・金額はインボイス（適格請求書発行事業者）の登録の有無で変わる（FIXED_PLAN_PAYOUT / FIXED_OPTION_PAYOUT）
 //   ・オプション報酬は、報酬対象のオプションが1件以上あれば、件数・内容にかかわらず1予約1回
 //   ・モニター価格の予約も同じ定額。マッチング数保証の無料再撮影（plan_price 0）は報酬なし
 //   photographerPayoutFor は「登録者の報酬額」を返し、未登録者との差額は taxDeductionFor が返す
 //   （送金時に bookings.payout_tax_deduction へ記録。送金後に登録状況が変わっても額は変わらない）。
-// それより前の撮影（旧ルール）：プラン料金 × PHOTOGRAPHER_PAYOUT_RATE ＋ 報酬対象のオプション1件につき
-//   OPTION_PAYOUT_PER_ITEM。未登録者は tax_deduction_from 以降の撮影分から消費税相当額（10/110）を差し引く。
+// PAYOUT_FIXED_FROM より前に送金済みの予約（旧ルール。実際に振り込んだ額のまま見せる）：プラン料金 ×
+//   PHOTOGRAPHER_PAYOUT_RATE ＋ 報酬対象のオプション1件につき OPTION_PAYOUT_PER_ITEM。インボイス未登録で
+//   差し引いた消費税相当額は payout_tax_deduction に記録済み。
 // カメラマンの作業が増えないオプション（NON_PAYOUT_OPTION_KEYS）は、どちらのルールでも報酬の対象外。
 export const PAYOUT_FIXED_FROM = '2026-12-01';
-export const usesFixedPayout = (b) => !!b && String(b.booking_date || '') >= PAYOUT_FIXED_FROM;
+const PAYOUT_FIXED_FROM_MS = Date.parse(`${PAYOUT_FIXED_FROM}T00:00:00+09:00`);
+export function usesFixedPayout(b) {
+  if (!b) return false;
+  if (b.payout_status !== 'released') return true;
+  const at = Date.parse(b.payout_released_at || '');
+  return Number.isFinite(at) && at >= PAYOUT_FIXED_FROM_MS;
+}
 export const FIXED_PLAN_PAYOUT = {
   smartphone: { registered: 3000, unregistered: 2700 },  // スマホプラン
   standard: { registered: 4000, unregistered: 3600 },    // スタンダード・スタンダードプラス・結婚相談所

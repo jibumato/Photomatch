@@ -61,7 +61,7 @@ export async function onRequestPost({ request, env }) {
       const [pro] = await restSelect(env, 'profiles', { id: `eq.${photographer.profile_id}`, select: 'email' });
       if (!pro || !pro.email) continue;
       // 定額ルールの撮影は、その人の報酬額（インボイス未登録なら未登録者の額）をそのまま載せる。
-      // 「消費税相当額の控除」は旧ルールの撮影の分だけ（明細 js/payslip.js と同じ見せ方）。
+      // 「消費税相当額の控除」は旧ルール（2026-12-01より前に送金済み）の分だけ（明細 js/payslip.js と同じ見せ方）。
       const fixed = (r) => usesFixedPayout(r.booking) && r.booking.status !== 'canceled';
       const shown = (r) => (fixed(r) ? r.amount - (r.taxDeduction || 0) : r.amount);
       const total = items.reduce((sum, r) => sum + shown(r), 0);

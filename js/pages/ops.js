@@ -11,7 +11,7 @@ import {
 } from '../repo.js';
 import {
   AREAS, EXTRA_OPTIONS, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, jstDateIso, addDaysToIso,
-  payoutBasisDate, payoutMonthClosed, payoutOptionCount, taxDeductionFor, usesFixedPayout, PAYOUT_FIXED_FROM, isInvoiceRegistered, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
+  payoutBasisDate, payoutMonthClosed, payoutOptionCount, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
   SLOT_TIMES, WEEKDAY_JP, meetingPointForArea,
 } from '../data.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
@@ -245,11 +245,9 @@ function listingCardHtml(p) {
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font:12px var(--pm-font-body);color:oklch(0.4 0.02 235)">
         インボイス登録番号
         <input class="pm-input invoice-number-input" data-id="${escapeHtml(p.id)}" type="text" value="${escapeHtml(p.invoice_number || '')}" placeholder="T＋13桁（未登録なら空欄）" maxlength="16" style="width:190px;padding:6px 10px">
-        旧ルール（${escapeHtml(PAYOUT_FIXED_FROM)}より前の撮影）で消費税相当額を差し引く撮影日
-        <input class="pm-input tax-deduction-from-input" data-id="${escapeHtml(p.id)}" type="date" value="${escapeHtml(p.tax_deduction_from || '')}" style="width:150px;padding:6px 10px">
         <button class="pm-btn-outline btn-invoice-save" data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name || '')}" style="font-size:12px;padding:6px 14px">保存</button>
       </div>
-      <div style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-3);margin-top:4px">${isInvoiceRegistered(p) ? 'インボイス登録済み：登録者の報酬額で支払います。' : `インボイス未登録：${escapeHtml(PAYOUT_FIXED_FROM)} 以降の撮影は、未登録者の報酬額（契約 第4条）で支払います。${p.tax_deduction_from ? `それより前の撮影は、${escapeHtml(p.tax_deduction_from)} 以降の分から消費税相当額（10/110）を差し引きます。` : ''}`}</div>
+      <div style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-3);margin-top:4px">${isInvoiceRegistered(p) ? 'インボイス登録済み：登録者の報酬額で支払います。' : 'インボイス未登録：未登録者の報酬額（契約 第4条）で支払います。'}</div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font:12px var(--pm-font-body);color:oklch(0.4 0.02 235)">
         撮影実績
         <input class="pm-input shoot-count-input" data-id="${escapeHtml(p.id)}" type="number" min="0" step="1" inputmode="numeric" value="${Number.isInteger(p.shoot_count) ? p.shoot_count : ''}" placeholder="未設定" style="width:96px;padding:6px 10px">
@@ -338,17 +336,14 @@ async function loadListings() {
     btn.addEventListener('click', async () => {
       const id = CSS.escape(btn.dataset.id);
       const number = document.querySelector(`.invoice-number-input[data-id="${id}"]`).value.trim().toUpperCase().replace(/[-\s]/g, '');
-      const from = document.querySelector(`.tax-deduction-from-input[data-id="${id}"]`).value;
       if (number && !/^T\d{13}$/.test(number)) { alert('登録番号は「T」と13桁の数字で入力してください（例：T1234567890123）。'); return; }
       const what = number
         ? `インボイス登録番号を ${number} にします（これから送金する分は、登録者の報酬額で支払います）。`
-        : `インボイス未登録にします（${PAYOUT_FIXED_FROM} 以降の撮影は、未登録者の報酬額で支払います）。${from
-          ? `\n${PAYOUT_FIXED_FROM} より前の撮影は、${from} 以降の分から消費税相当額（10/110）を差し引きます。報酬の減額にあたるため、本人と合意し、契約書に定めたうえで設定してください。`
-          : ''}`;
+        : 'インボイス未登録にします（これから送金する分は、未登録者の報酬額で支払います）。';
       if (!confirm(`${btn.dataset.name}さん：${what}\n\nよろしいですか？`)) return;
       btn.disabled = true;
       try {
-        await setPhotographerInvoice(btn.dataset.id, number, from);
+        await setPhotographerInvoice(btn.dataset.id, number);
         await loadListings();
       } catch (err) {
         alert(err.message || '保存に失敗しました。');

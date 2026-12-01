@@ -38,12 +38,11 @@ function stateCell(s) {
 
 function render(photographer, bookings) {
   const st = statementFor(bookings, month, jstDateIso(), { withholdingApplies: photographer.withholding_tax !== false, photographer });
-  // 消費税相当額の控除の列・欄は、インボイス未登録の人には常に出す（差し引きがなければ「—」／¥0）。
-  // 登録済みの人は、過去に差し引いた記録がある月だけ出す。
   // 定額ルールの撮影（未登録者の額で計算する）だけの月は、差し引きがないので出さない。
   const hasOldRule = st.rows.some((r) => !usesFixedPayout(r.booking));
-  const hasFixed = st.rows.some((r) => usesFixedPayout(r.booking) && r.booking.status !== 'canceled') || (!st.rows.length && month >= PAYOUT_FIXED_FROM.slice(0, 7));
-  const showTax = st.taxDeduction > 0 || (!isInvoiceRegistered(photographer) && hasOldRule);
+  const hasFixed = st.rows.some((r) => usesFixedPayout(r.booking) && r.booking.status !== 'canceled') || !st.rows.length;
+  // 消費税相当額の控除の列・欄は、以前のルールで実際に差し引いた分がある月だけ出す。
+  const showTax = st.taxDeduction > 0;
   const estimated = (r) => (r.state.key !== 'released' ? '<br><span style="color:var(--pm-text-muted);font-size:11px">見込み</span>' : '');
   const rows = st.rows.map((r) => {
     const b = r.booking;
@@ -85,11 +84,11 @@ function render(photographer, bookings) {
     </table></div>` : '<div class="pm-empty" style="margin:8px 0">この月に報酬の対象となる撮影はありません。</div>'}
     <div style="font:11px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin-top:16px;border-top:1px solid var(--pm-border-faint);padding-top:10px">
       ${hasFixed ? `・報酬（税込）は撮影1件につき、スマホプラン ${yen(FIXED_PLAN_PAYOUT.smartphone.registered)}（インボイス未登録の方は ${yen(FIXED_PLAN_PAYOUT.smartphone.unregistered)}）、スタンダード・スタンダードプラス・結婚相談所プラン ${yen(FIXED_PLAN_PAYOUT.standard.registered)}（同 ${yen(FIXED_PLAN_PAYOUT.standard.unregistered)}）です。オプションのある予約は、内容・数にかかわらず1予約につき ${yen(FIXED_OPTION_PAYOUT.registered)}（同 ${yen(FIXED_OPTION_PAYOUT.unregistered)}）を加算します。「あんしん振替プラン」「異性スタッフ写真セレクト」は、報酬の対象外のオプションです。お客様の当日キャンセル・遅刻キャンセルは、補償のみをお支払いします。<br>` : ''}
-      ${hasOldRule ? `・${hasFixed ? `${jpDate(PAYOUT_FIXED_FROM)}より前の撮影分の` : ''}報酬は「プラン料金の${Math.round(PHOTOGRAPHER_PAYOUT_RATE * 100)}%＋オプション1件につき${yen(OPTION_PAYOUT_PER_ITEM)}」です（モニター価格の予約は、実際のプラン料金の${Math.round(PHOTOGRAPHER_PAYOUT_RATE * 100)}%）。「あんしん振替プラン」「異性スタッフ写真セレクト」は、報酬の対象外のオプションです。お客様の当日キャンセル・遅刻キャンセルは、補償のみをお支払いします。<br>` : ''}
+      ${hasOldRule ? `・${jpDate(PAYOUT_FIXED_FROM)}より前に送金済みの分の報酬は「プラン料金の${Math.round(PHOTOGRAPHER_PAYOUT_RATE * 100)}%＋オプション1件につき${yen(OPTION_PAYOUT_PER_ITEM)}」です（モニター価格の予約は、実際のプラン料金の${Math.round(PHOTOGRAPHER_PAYOUT_RATE * 100)}%）。「あんしん振替プラン」「異性スタッフ写真セレクト」は、報酬の対象外のオプションです。お客様の当日キャンセル・遅刻キャンセルは、補償のみをお支払いします。<br>` : ''}
       ・お支払いは納品月末締め・翌月25日に、ご登録の口座へ銀行振込します（納品した月の翌月25日。当日キャンセルの補償は撮影月の翌月25日。振込手数料は運営が負担します）。「頃」の日付は目安で、送金の保留・未納品があると後になります。<br>
       ${isInvoiceRegistered(photographer)
     ? `・インボイス登録番号：${esc(photographer.invoice_number)}<br>`
-    : `${hasFixed ? '・インボイス（適格請求書発行事業者）に未登録のため、未登録者の報酬額で計算しています。登録された場合は、登録番号を運営にお知らせください（お知らせ後に送金する分から、登録者の報酬額になります）。<br>' : ''}${!hasOldRule ? '' : (photographer.tax_deduction_from ? `・インボイス（適格請求書発行事業者）に未登録のため、${jpDate(photographer.tax_deduction_from)}以降の撮影分の報酬から、消費税相当額（報酬の10/110、1円未満切り捨て）を差し引いています。当日キャンセルの補償は対象外です。源泉徴収税額は、差し引いた後の額をもとに計算しています。<br>` : '・インボイス（適格請求書発行事業者）に未登録です。消費税相当額の差し引きは、運営と合意した日以降の撮影分から始まります（現在は差し引いていません）。登録された場合は、登録番号を運営にお知らせください。<br>')}`}
+    : `${hasFixed ? '・インボイス（適格請求書発行事業者）に未登録のため、未登録者の報酬額で計算しています。登録された場合は、登録番号を運営にお知らせください（お知らせ後に送金する分から、登録者の報酬額になります）。<br>' : ''}${hasOldRule && st.taxDeduction ? '・以前のルールで送金済みの分は、インボイス未登録のため、消費税相当額（報酬の10/110）を差し引いてお支払いしました。<br>' : ''}`}
       ・報酬額は税込です。${st.withholdingApplies ? '源泉徴収税額は、所得税及び復興特別所得税（1回の振込につき100万円以下の部分は10.21%、超える部分は20.42%）です。未送金分は、まとめて1回で振り込む場合の見込みです。' : 'この方の報酬は、源泉徴収の対象外として扱っています。'}
     </div>`;
 }

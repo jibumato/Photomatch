@@ -1197,8 +1197,8 @@ alter table bookings add column if not exists payout_withholding int not null de
 -- インボイス未登録のカメラマンの報酬から、消費税相当額を差し引く（js/data.js の taxDeductionFor）。
 -- invoice_number：適格請求書発行事業者の登録番号（T＋13桁）。入っている人には差し引かない。
 -- tax_deduction_from：差し引きを始める撮影日（本人と合意し、契約書に定めた日）。空なら差し引かない。
---   2026-12-01 以降の撮影（カメラマン契約 第4条の定額ルール。js/data.js の PAYOUT_FIXED_FROM）は、
---   tax_deduction_from に関係なく、未登録なら「未登録者の報酬額」との差額を差し引く。
+--   2026-12-01 からの送金（カメラマン契約 第4条の定額ルール。js/data.js の PAYOUT_FIXED_FROM）は撮影日を問わず、
+--   tax_deduction_from に関係なく、未登録なら「未登録者の報酬額」との差額を差し引く（tax_deduction_from は使わなくなった）。
 -- どちらも運営だけが変更する（本人用の update 権限には含めない）。
 alter table photographers add column if not exists invoice_number text;
 alter table photographers add column if not exists tax_deduction_from date;

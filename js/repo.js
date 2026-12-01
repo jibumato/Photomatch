@@ -599,9 +599,9 @@ export async function setPhotographerWithholding(photographerId, withholdingTax)
   return callApi('/api/photographers/settings', { photographer_id: photographerId, withholding_tax: withholdingTax }, '保存に失敗しました。');
 }
 
-// Ops: インボイスの登録番号と、未登録の人から消費税相当額を差し引き始める撮影日（'' で解除）。
-export async function setPhotographerInvoice(photographerId, invoiceNumber, taxDeductionFrom) {
-  return callApi('/api/photographers/settings', { photographer_id: photographerId, invoice_number: invoiceNumber, tax_deduction_from: taxDeductionFrom }, '保存に失敗しました。');
+// Ops: インボイスの登録番号（'' で未登録に戻す）。報酬の額（登録者／未登録者）が変わる。
+export async function setPhotographerInvoice(photographerId, invoiceNumber) {
+  return callApi('/api/photographers/settings', { photographer_id: photographerId, invoice_number: invoiceNumber }, '保存に失敗しました。');
 }
 
 // Ops: the 撮影実績 badge (「実績250+」). null hides it.
