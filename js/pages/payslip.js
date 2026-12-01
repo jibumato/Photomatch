@@ -38,7 +38,7 @@ function stateCell(s) {
 
 function render(photographer, bookings) {
   const st = statementFor(bookings, month, jstDateIso(), { withholdingApplies: photographer.withholding_tax !== false, photographer });
-  // 定額ルールの撮影（未登録者の額で計算する）だけの月は、差し引きがないので出さない。
+  // 以前のルールで送金済みの行・定額ルールの行があるか（下の説明文の出し分け）。
   const hasOldRule = st.rows.some((r) => !usesFixedPayout(r.booking));
   const hasFixed = st.rows.some((r) => usesFixedPayout(r.booking) && r.booking.status !== 'canceled') || !st.rows.length;
   // 消費税相当額の控除の列・欄は、以前のルールで実際に差し引いた分がある月だけ出す。
