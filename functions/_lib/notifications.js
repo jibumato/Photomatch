@@ -119,11 +119,11 @@ function messages(kind, b, photographerName, origin, customerEmail) {
     return {
       customer: {
         subject: `【PhotoMatch】ご予約の日程を変更しました（${when}）`,
-        text: `${b.customer_name} 様\n\n${byOps ? '運営にて、ご予約の日程を変更いたしました。' : 'ご予約の日程変更を承りました。'}\n\n${change}\n\n当日は集合場所で直接お待ち合わせください。\n予約内容の確認・カメラマンとのメッセージはマイページからご利用いただけます。\n${origin}/mypage.html\n\n■キャンセルポリシー\n${CANCEL_POLICY}\n${FOOTER(origin)}`,
+        text: `${b.customer_name} 様\n\n${byOps ? (b.reschedule_reason_text || '運営にて、ご予約の日程を変更いたしました。') : 'ご予約の日程変更を承りました。'}\n\n${change}\n\n当日は集合場所で直接お待ち合わせください。\n予約内容の確認・カメラマンとのメッセージはマイページからご利用いただけます。\n${origin}/mypage.html\n\n■キャンセルポリシー\n${CANCEL_POLICY}\n${FOOTER(origin)}`,
       },
       photographer: {
         subject: `【PhotoMatch】予約の日程が変更されました（${when}）`,
-        text: `${photographerName} さん\n\n以下の予約の日程が、${byOps ? '運営により' : '依頼者により'}変更されました。元の枠は再び予約を受け付けられる状態になり、変更後の枠が埋まりました。\n\n依頼者：${b.customer_name} 様\n連絡先：${b.customer_contact}\n\n■変更前\n${was}\n\n■変更後\n${bookingLines(b, photographerName, { forCustomer: false })}\n\n${origin}/admin.html\n${FOOTER(origin)}`,
+        text: `${photographerName} さん\n\n以下の予約の日程が、${byOps ? `運営により${b.reschedule_reason_label ? `（理由：${b.reschedule_reason_label}）` : ''}` : '依頼者により'}変更されました。元の枠は再び予約を受け付けられる状態になり、変更後の枠が埋まりました。\n\n依頼者：${b.customer_name} 様\n連絡先：${b.customer_contact}\n\n■変更前\n${was}\n\n■変更後\n${bookingLines(b, photographerName, { forCustomer: false })}\n\n${origin}/admin.html\n${FOOTER(origin)}`,
       },
     };
   }
@@ -160,7 +160,7 @@ function opsMessage(kind, b, photographerName, origin) {
     : '';
   return {
     subject: `【PhotoMatch運営】${head}${b.refund_status === 'failed' ? '・要返金対応' : ''}（${shortDate(b.booking_date)} ${b.start_time.slice(0, 5)}〜 ${photographerName}${b.order_number ? `／${b.order_number}` : ''}）`,
-    text: `${head}がありました。${kind === 'ops_canceled' && b.cancel_note ? `\n理由：${b.cancel_note}` : ''}${(kind === 'rescheduled' || kind === 'ops_rescheduled') && b.previous_booking_date ? `\n変更前：${formatDate(b.previous_booking_date)} ${String(b.previous_start_time).slice(0, 5)}〜${b.reschedule_plan_used ? '（あんしん振替プランの無料1回を使用）' : ''}` : ''}\n\n予約ID：${b.id}\n依頼者：${b.customer_name} 様（${b.customer_contact || '-'}）${b.customer_gender ? `\n依頼者の性別：${{ male: '男性', female: '女性', other: '回答しない' }[b.customer_gender] || '-'}` : ''}\n${bookingLines(b, photographerName, { forCustomer: true })}${refund}\n\n${origin}/ops.html\n`,
+    text: `${head}がありました。${kind === 'ops_canceled' && b.cancel_note ? `\n理由：${b.cancel_note}` : ''}${kind === 'ops_rescheduled' && b.reschedule_reason_label ? `\n理由：${b.reschedule_reason_label}` : ''}${(kind === 'rescheduled' || kind === 'ops_rescheduled') && b.previous_booking_date ? `\n変更前：${formatDate(b.previous_booking_date)} ${String(b.previous_start_time).slice(0, 5)}〜${b.reschedule_plan_used ? '（あんしん振替プランの無料1回を使用）' : ''}` : ''}\n\n予約ID：${b.id}\n依頼者：${b.customer_name} 様（${b.customer_contact || '-'}）${b.customer_gender ? `\n依頼者の性別：${{ male: '男性', female: '女性', other: '回答しない' }[b.customer_gender] || '-'}` : ''}\n${bookingLines(b, photographerName, { forCustomer: true })}${refund}\n\n${origin}/ops.html\n`,
   };
 }
 
@@ -243,10 +243,14 @@ function lineBookingMessages(kind, b, origin) {
 }
 
 // kind: 'confirmed' | 'canceled' | 'no_show' | 'rescheduled' | 'ops_canceled' | 'ops_rescheduled'
-export async function notifyBooking(env, bookingId, kind, origin) {
+// extra.rescheduleReason / rescheduleReasonLabel：運営による日程変更の理由（メール本文に入れるだけで、DBには残さない）。
+export async function notifyBooking(env, bookingId, kind, origin, extra = {}) {
   try {
     let [booking] = await restSelect(env, 'bookings', { id: `eq.${bookingId}`, select: '*' });
     if (!booking) return;
+    if (extra.rescheduleReason || extra.rescheduleReasonLabel) {
+      booking = { ...booking, reschedule_reason_text: extra.rescheduleReason || '', reschedule_reason_label: extra.rescheduleReasonLabel || '' };
+    }
     if (ACK_KINDS.includes(kind)) {
       // A new date to confirm: start (or restart) the photographer's 確認 clock.
       const now = new Date().toISOString();

@@ -383,8 +383,9 @@ export async function setPayoutHold(bookingId, hold, reason) {
 
 // Moves the signed-in customer's booking to another date/time (rules and
 // slot checks are on the server). Resolves to { ok, booking_date, start_time, end_time, used_plan }.
-export async function rescheduleBooking(bookingId, bookingDate, startTime) {
-  return callApi('/api/bookings/reschedule', { booking_id: bookingId, booking_date: bookingDate, start_time: startTime }, '日程変更に失敗しました。', '時間をおいて再度お試しください。');
+// reason：運営が日程変更するときの理由（OPS_RESCHEDULE_REASONS のキー。お客様へのメールに入る）。
+export async function rescheduleBooking(bookingId, bookingDate, startTime, reason = null) {
+  return callApi('/api/bookings/reschedule', { booking_id: bookingId, booking_date: bookingDate, start_time: startTime, ...(reason ? { reason } : {}) }, '日程変更に失敗しました。', '時間をおいて再度お試しください。');
 }
 
 // Ops only: treat a booking as a same-day cancellation because the customer
