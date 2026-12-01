@@ -77,6 +77,11 @@ const ENTRIES = {
     ja: 'このご予約をキャンセルします。\n\nキャンセル料：{fee}\nご返金額：{refund}\n\n※キャンセル料はプラン料金にかかり、オプション料金は全額返金します。\n※一度キャンセルすると取り消せません。\n\nキャンセルしますか？',
     en: 'This will cancel your booking.\n\nCancellation fee: {fee}\nRefund amount: {refund}\n\n* The cancellation fee applies to the plan fee only; option fees are fully refunded.\n* A canceled booking cannot be restored.\n\nCancel this booking?',
   },
+  // 2日前以降のキャンセルで、オプション料金も返金しないとき（OPTIONS_NONREFUNDABLE_FROM 以降の予約）。
+  'mypage.cancel.confirmKept': {
+    ja: 'このご予約をキャンセルします。\n\nキャンセル料（プラン料金）：{planFee}\nオプション料金（返金なし）：{optionsKept}\nご返金額：{refund}\n\n※2日前以降のキャンセルでは、オプション料金は返金できません。\n※一度キャンセルすると取り消せません。\n\nキャンセルしますか？',
+    en: 'This will cancel your booking.\n\nCancellation fee (plan fee): {planFee}\nOption fees (not refunded): {optionsKept}\nRefund amount: {refund}\n\n* Option fees are not refunded for cancellations made 2 days before the shoot or later.\n* A canceled booking cannot be restored.\n\nCancel this booking?',
+  },
   'mypage.cancel.doneCard': { ja: 'キャンセルしました。{refund}をご利用のカードへ返金しました（明細への反映まで数日〜2週間ほどかかる場合があります）。', en: 'Your booking has been canceled. {refund} has been refunded to your card (it may take a few days to 2 weeks to appear on your statement).' },
   'mypage.cancel.donePending': { ja: 'キャンセルしました。{refund}のご返金は、運営より順次お手続きします。', en: 'Your booking has been canceled. Our team will process your {refund} refund shortly.' },
   'mypage.cancel.failed': { ja: 'キャンセル処理に失敗しました。', en: 'Could not cancel the booking.' },

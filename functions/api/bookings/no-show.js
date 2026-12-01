@@ -1,7 +1,8 @@
 // POST /api/bookings/no-show  { booking_id, note }
 // ops-only. Treats a booking as a same-day cancellation because the customer
 // arrived 15+ minutes late or didn't come (規約第5条): the plan price is kept
-// as the cancellation fee, option fees are refunded to the card, and the
+// as the cancellation fee, option fees are kept too for bookings made from
+// OPTIONS_NONREFUNDABLE_FROM (js/data.js; earlier ones get them back), and the
 // photographer gets the same-day compensation instead of the shoot payout.
 // Only possible after the shoot's start time and before its payout is sent.
 import { noShowQuote } from '../../../js/data.js';
