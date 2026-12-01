@@ -14,7 +14,7 @@
 // 送金の保留・未納品があると、後になる。
 import {
   photographerPayoutFor, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, payoutOptionCount, isPayoutOption, payoutBasisDate, deliveryDueDate, jstDateIso,
-  withholdingTaxFor, allocateWithholding, bookedOptionLabel, recordedOrEstimatedTaxDeduction, usesFixedPayout, fixedPayoutParts,
+  withholdingTaxFor, allocateWithholding, bookedOptionLabel, recordedOrEstimatedTaxDeduction, usesFixedPayout, fixedPayoutParts, onceOptionPayoutCount,
 } from './data.js';
 
 export const ISSUER = 'PhotoMatch運営事務局';
@@ -40,7 +40,9 @@ export function payoutBreakdown(b, { unregistered = false } = {}) {
     const tier = unregistered ? 'unregistered' : 'registered';
     const planPart = f ? f.plan[tier] : 0;
     const optionPart = f && f.option ? f.option[tier] : 0;
-    return { fixed: true, unregistered, planPart, optionCount: payoutOptionCount(b), optionPart, excludedOptions: excluded(), comp: 0, total: planPart + optionPart };
+    const extendCount = f && f.extend ? f.extend.count : 0;
+    const extendPart = f && f.extend ? f.extend[tier] : 0;
+    return { fixed: true, unregistered, planPart, optionCount: onceOptionPayoutCount(b), optionPart, extendCount, extendPart, excludedOptions: excluded(), comp: 0, total: planPart + optionPart + extendPart };
   }
   const planPart = Math.round((b.plan_price || 0) * PHOTOGRAPHER_PAYOUT_RATE);
   const optionCount = payoutOptionCount(b);
