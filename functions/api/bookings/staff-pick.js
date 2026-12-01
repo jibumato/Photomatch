@@ -1,9 +1,10 @@
-// POST /api/bookings/staff-pick  { booking_id, note }
+// POST /api/bookings/staff-pick  { booking_id, pick: { picks: [{ file, note }×3], best, comment } }
 // ops-only. 「異性スタッフ写真セレクト」: after delivery, a staff member of the
-// opposite gender to the customer picks the photo they'd recommend for dating
-// apps; ops sends that pick (which photo + why) here. The customer is emailed
-// and sees it on マイページ. Sending again updates it.
-import { OPPOSITE_SEX_OPTION_KEY } from '../../../js/data.js';
+// opposite gender to the customer picks 3 photos they'd recommend for dating
+// apps and writes a comment on the best one (format: normalizeStaffPick in
+// js/data.js, stored as JSON in staff_pick_note). The customer is emailed and
+// sees it as a card on マイページ / staff-pick.html. Sending again updates it.
+import { OPPOSITE_SEX_OPTION_KEY, normalizeStaffPick, staffPickStaffLabel } from '../../../js/data.js';
 import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { sendEmail } from '../../_lib/email.js';
 
@@ -19,9 +20,10 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: '不正なリクエストです。' }, 400);
   }
   const bookingId = payload && payload.booking_id;
-  const note = String((payload && payload.note) || '').trim();
   if (!bookingId) return jsonResponse({ error: 'booking_idが必要です。' }, 400);
-  if (!note || note.length > 1000) return jsonResponse({ error: 'おすすめの写真と理由を、1000文字以内で入力してください。' }, 400);
+  const normalized = normalizeStaffPick(payload && payload.pick);
+  if (normalized.error) return jsonResponse({ error: normalized.error }, 400);
+  const { pick, value } = normalized;
 
   const user = await verifyUser(request);
   if (!user) return jsonResponse({ error: 'ログインが必要です。' }, 401);
@@ -35,16 +37,18 @@ export async function onRequestPost({ request, env }) {
   if (!booking.delivered_at) return jsonResponse({ error: 'まだ納品されていません。カメラマンの納品後に送ってください。' }, 409);
 
   const first = !booking.staff_pick_at;
-  await restUpdate(env, 'bookings', { id: `eq.${bookingId}` }, { staff_pick_note: note, staff_pick_at: new Date().toISOString() });
+  await restUpdate(env, 'bookings', { id: `eq.${bookingId}` }, { staff_pick_note: value, staff_pick_at: new Date().toISOString() });
 
   const origin = new URL(request.url).origin;
+  const best = pick.picks[pick.best];
+  const others = pick.picks.filter((_, i) => i !== pick.best);
   const [customer] = await restSelect(env, 'profiles', { id: `eq.${booking.client_id}`, select: 'email' });
   if (customer && customer.email) {
     try {
       await sendEmail(env, {
         to: customer.email,
-        subject: first ? '【PhotoMatch】異性スタッフが選んだ「おすすめの一枚」をお届けします' : '【PhotoMatch】「おすすめの一枚」を更新しました',
-        text: `${booking.customer_name || 'お客'} 様\n\nオプション「異性スタッフ写真セレクト」のご利用ありがとうございます。異性のスタッフの目線で、マッチングアプリで好印象につながりそうな一枚を選びました。\n\n■おすすめの一枚\n${note}${booking.order_number ? `\n\n注文番号：${booking.order_number}` : ''}\n\n■撮影データ\n${booking.delivery_url || '（マイページをご覧ください）'}\n\nマイページでもご確認いただけます。\n${origin}/mypage.html\n\n――――――――――\nPhotoMatch\n${origin}/\nお問い合わせ：info.photomatch@gmail.com`,
+        subject: first ? '【PhotoMatch】異性スタッフが選んだ「おすすめの3枚」をお届けします' : '【PhotoMatch】「おすすめの3枚」を更新しました',
+        text: `${booking.customer_name || 'お客'} 様\n\nオプション「異性スタッフ写真セレクト」のご利用ありがとうございます。${staffPickStaffLabel(booking.customer_gender)}の目線で、マッチングアプリで好印象につながりそうな写真を3枚選びました。\n\n■いちばんのおすすめ\n★ ${best.file}${best.note ? `（${best.note}）` : ''}\n${pick.comment}\n\n■ほかのおすすめ\n${others.map((x, i) => `${i + 2}. ${x.file}${x.note ? `　${x.note}` : ''}`).join('\n')}\n\nいちばんのおすすめをプロフィールのメイン写真に、ほかの2枚をサブ写真に使うのがおすすめです。\n\n■おすすめのカード（印刷・PDF保存もできます）\n${origin}/staff-pick.html?id=${booking.id}${booking.order_number ? `\n\n注文番号：${booking.order_number}` : ''}\n\n■撮影データ\n${booking.delivery_url || '（マイページをご覧ください）'}\n\nマイページでもご確認いただけます。\n${origin}/mypage.html\n\n――――――――――\nPhotoMatch\n${origin}/\nお問い合わせ：info.photomatch@gmail.com`,
       });
     } catch (err) {
       console.error('staff-pick: email failed', err);

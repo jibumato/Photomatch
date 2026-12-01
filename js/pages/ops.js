@@ -16,6 +16,7 @@ import {
 } from '../data.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
 import { mountChatModal } from '../chat.js';
+import { mountStaffPickForm } from '../staffPickForm.js';
 import { safePhotoUrl } from '../util.js';
 
 mountLayout();
@@ -560,6 +561,7 @@ async function handleNoShow(b, btn, after) {
 
 // ---- 予約の管理 ----
 const reschedModal = mountRescheduleModal(document.getElementById('pm-ops-resched-mount'));
+const staffPickForm = mountStaffPickForm(document.getElementById('pm-ops-staffpick-mount'), { send: sendStaffPick });
 const chatModal = mountChatModal(document.getElementById('pm-chat-mount'));
 const openOpsChat = (b) => chatModal.open(b.id, 'ops', `${b.customer_name || '依頼者'} ⇄ ${b.photographer_name || 'カメラマン'}`, `${b.booking_date} ${String(b.start_time).slice(0, 5)}〜`);
 const OPS_STATUS = { pending_payment: '決済待ち', paid: '確定', confirmed: '確定', requested: '依頼中', completed: '完了', canceled: 'キャンセル済' };
@@ -611,7 +613,7 @@ function opsBookingCardHtml(b) {
     b.payout_hold ? `<b style="color:var(--pm-warn-text)">送金保留：${escapeHtml(b.payout_hold_reason || '')}</b>` : '',
     b.refund_status === 'failed' ? '<b style="color:var(--pm-warn-text)">Stripeで手動返金が必要</b>' : '',
     needsStaffPick(b) ? `<b style="color:var(--pm-warn-text)">異性スタッフ写真セレクト：未送信（${b.customer_gender === 'male' ? '女性' : b.customer_gender === 'female' ? '男性' : '異性の'}スタッフが選ぶ）</b>` : '',
-    b.staff_pick_at ? `異性スタッフのおすすめ送信済み（${b.staff_pick_at.slice(0, 10)}）` : '',
+    b.staff_pick_at ? `異性スタッフのおすすめ送信済み（${b.staff_pick_at.slice(0, 10)}）<a href="staff-pick.html?id=${encodeURIComponent(b.id)}" target="_blank" rel="noopener" style="margin-left:6px;color:oklch(0.45 0.14 210);font-weight:700">カードを見る ↗</a>` : '',
     b.delivered_at && isValidDeliveryUrl(b.delivery_url) ? `納品：<a href="${escapeHtml(b.delivery_url)}" target="_blank" rel="noopener noreferrer">Googleドライブを開く</a>` : '',
     awaitingPhotographerAck(b) ? `<b style="color:var(--pm-warn-text)">カメラマン未確認${b.ack_alerted_at ? '（期限超過・通知済み）' : ''}</b>` : '',
     b.photographer_ack_at && b.status !== 'canceled' ? 'カメラマン確認済み' : '',
@@ -852,13 +854,7 @@ async function loadBookings() {
     btn.disabled = true;
     try { await markRefunded(b.id, note); refresh(); } catch (err) { alert(err.message || '更新に失敗しました。'); btn.disabled = false; }
   });
-  each('btn-ops-pick', async (b, btn) => {
-    const note = prompt(`「異性スタッフ写真セレクト」のおすすめを、${b.customer_name || ''} 様に送ります（メールとマイページに表示されます）。\nGoogleドライブのリンク：${b.delivery_url || '-'}\n\nおすすめの写真（何枚目か・どの写真か）と、選んだ理由を入力してください。`, b.staff_pick_note || '');
-    if (note === null) return;
-    if (!note.trim()) { alert('内容を入力してください。'); return; }
-    btn.disabled = true;
-    try { await sendStaffPick(b.id, note.trim()); alert('お客様に送りました。'); refresh(); } catch (err) { alert(err.message || '送信に失敗しました。'); btn.disabled = false; }
-  });
+  each('btn-ops-pick', (b) => staffPickForm.open(b, refresh));
   each('btn-ops-unhold', async (b, btn) => {
     if (!confirm(`この予約のカメラマンへの送金の保留を解除します（理由：${b.payout_hold_reason || '-'}）。確認は済みましたか？`)) return;
     btn.disabled = true;

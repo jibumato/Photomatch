@@ -8,6 +8,7 @@ import {
   getPaidAddons,
 } from '../repo.js';
 import { mountAddonModal } from '../addonModal.js';
+import { staffPickCardHtml } from '../staffPick.js';
 import { mountChatModal } from '../chat.js';
 import { mountSheetModal } from '../sheet.js';
 import { mountReviewModal } from '../reviewModal.js';
@@ -165,7 +166,7 @@ function bookingCardHtml(b, meta, { history }) {
         ${(meta.addons || []).map((a) => `<div style="margin-top:4px"><button type="button" class="btn-receipt" data-booking-id="${b.id}" data-addon-id="${a.id}" style="background:none;border:0;padding:0;font:600 12px var(--pm-font-body);color:oklch(0.45 0.14 210);cursor:pointer;text-decoration:underline">${tf('mypage.receipt.addon', { date: String(a.paid_at || '').slice(5, 10).replace('-', '/'), amount: a.amount.toLocaleString() })}</button></div>`).join('')}
         ${!history && RESCHEDULABLE_STATUSES.includes(b.status) ? `<div style="margin-top:4px"><a href="${escapeHtml(googleCalendarUrl(bookingCalendarEvent(b, { audience: 'customer', photographerName: b.photographer_name, origin: location.origin })))}" target="_blank" rel="noopener noreferrer" style="font:600 12px var(--pm-font-body);color:oklch(0.45 0.14 210);text-decoration:underline">${t('mypage.gcal')}</a></div>` : ''}
         ${b.delivered_at && isValidDeliveryUrl(b.delivery_url) && b.status !== 'canceled' ? `<div style="margin-top:6px"><a href="${escapeHtml(b.delivery_url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;font:700 13px var(--pm-font-body);color:oklch(0.45 0.14 210)">${t('mypage.delivery.link')}</a></div>` : ''}
-        ${b.staff_pick_at && b.staff_pick_note && b.status !== 'canceled' ? `<div style="margin-top:6px;font:12px/1.7 var(--pm-font-body);color:oklch(0.35 0.02 235);background:var(--pm-bg-mint);border-radius:10px;padding:8px 12px;white-space:pre-wrap"><b>${t('mypage.staffPick')}</b>\n${escapeHtml(b.staff_pick_note)}</div>` : ''}
+        ${b.staff_pick_at && b.staff_pick_note && b.status !== 'canceled' ? staffPickCardHtml(b, { compact: true }) : ''}
         ${b.rescheduled_count > 0 && b.previous_booking_date && b.status !== 'canceled' ? `<div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:2px">${tf('mypage.rescheduledFrom', { date: b.previous_booking_date, time: timeOf(b.previous_start_time) })}</div>` : ''}
         ${b.status === 'canceled' && b.cancel_reason === 'no_show' ? `<div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:2px">${t('mypage.noShowNote')}</div>` : ''}
         ${b.status === 'canceled' && b.refund_amount > 0 ? `<div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:2px">${tf(b.refund_status === 'succeeded' ? 'mypage.refund.done' : 'mypage.refund.pending', { amount: b.refund_amount.toLocaleString() })}</div>` : ''}

@@ -462,6 +462,41 @@ export const CUSTOMER_GENDERS = [
 ];
 export const isValidCustomerGender = (g) => CUSTOMER_GENDERS.some((x) => x.key === g);
 export const OPPOSITE_SEX_OPTION_KEY = 'oppositeSexPick';
+
+// 「異性スタッフ写真セレクト」でお渡しする内容（bookings.staff_pick_note に JSON 文字列で保存）。
+// おすすめの写真3枚（Googleドライブのファイル名＋ひとこと）と、そのうち「いちばんのおすすめ」1枚
+// へのコメント。以前の自由入力のテキストは { legacy } として読む。
+//   { v: 1, picks: [{ file, note }, …3件], best: 0〜2, comment }
+export const STAFF_PICK_COUNT = 3;
+export const STAFF_PICK_LIMITS = { file: 120, note: 80, comment: 600 };
+export function parseStaffPick(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return null;
+  if (text.startsWith('{')) {
+    try {
+      const p = JSON.parse(text);
+      if (p && Array.isArray(p.picks)) return { picks: p.picks, best: Number(p.best) || 0, comment: p.comment || '' };
+    } catch (e) { /* 自由入力のテキストとして扱う */ }
+  }
+  return { legacy: text };
+}
+// 入力を確かめて整える。{ error } か { value（保存する JSON 文字列）, pick }。
+export function normalizeStaffPick(input) {
+  const picks = (Array.isArray(input && input.picks) ? input.picks : []).slice(0, STAFF_PICK_COUNT)
+    .map((x) => ({ file: String((x && x.file) || '').trim(), note: String((x && x.note) || '').trim() }));
+  if (picks.length !== STAFF_PICK_COUNT || picks.some((x) => !x.file)) return { error: `おすすめの写真を${STAFF_PICK_COUNT}枚とも入力してください（ファイル名や何枚目か）。` };
+  if (picks.some((x) => x.file.length > STAFF_PICK_LIMITS.file)) return { error: `ファイル名は${STAFF_PICK_LIMITS.file}文字以内で入力してください。` };
+  if (picks.some((x) => x.note.length > STAFF_PICK_LIMITS.note)) return { error: `写真ごとのひとことは${STAFF_PICK_LIMITS.note}文字以内で入力してください。` };
+  const best = Number(input && input.best);
+  if (!Number.isInteger(best) || best < 0 || best >= STAFF_PICK_COUNT) return { error: 'いちばんのおすすめを1枚選んでください。' };
+  const comment = String((input && input.comment) || '').trim();
+  if (!comment || comment.length > STAFF_PICK_LIMITS.comment) return { error: `いちばんのおすすめへのコメントを、${STAFF_PICK_LIMITS.comment}文字以内で入力してください。` };
+  const pick = { picks, best, comment };
+  return { pick, value: JSON.stringify({ v: 1, ...pick }) };
+}
+// 選んだスタッフ（依頼者と異性）。
+export const staffPickStaffLabel = (customerGender) => ({ male: '女性スタッフ', female: '男性スタッフ' }[customerGender] || 'スタッフ');
+export const staffPickStaffLabelEn = (customerGender) => ({ male: 'a female staff member', female: 'a male staff member' }[customerGender] || 'our staff');
 export const needsGenderForOptions = (optionKeys) => (optionKeys || []).includes(OPPOSITE_SEX_OPTION_KEY);
 
 export const MONITOR_CONDITIONS = [
@@ -672,7 +707,7 @@ export const EXTRA_OPTIONS = [
   { key: 'retouch', label: 'スキンレタッチ（美肌補正）', labelEn: 'Skin Retouching', desc: '肌の質感・くすみを自然に補正（20枚まで。スタンダードプラスのスマホ用写真は対象外）', descEn: 'Natural-looking skin smoothing and tone correction (up to 20 photos; not the smartphone shots in Standard Plus)', price: 3800 },
   { key: 'speed', label: 'スピード納品', labelEn: 'Speed Delivery', desc: '撮影日から原則3営業日以内の通常納期を、撮影日の翌営業日（土日祝を除く）に早めるオプションです。', descEn: 'Moves the usual 3-business-day turnaround up to the next business day after your shoot (excluding weekends/holidays).', price: 3800 },
   { key: 'reschedule', label: 'あんしん振替プラン', labelEn: 'Peace-of-Mind Reschedule Plan', desc: '撮影日の2日前〜当日の急な不調・急用でも、1回まで無料で日程変更できます（3日前までは、プランなしでも無料）', descEn: 'Reschedule once for free from 2 days before up to the day itself — sudden illness or an urgent conflict. (Until 3 days before, rescheduling is free without the plan.)', price: 4800 },
-  { key: 'oppositeSexPick', label: '異性スタッフ写真セレクト', labelEn: 'Opposite-Gender Staff Pick', desc: '異性のスタッフ目線でマッチングアプリ受けの良い一枚を選び、おすすめとしてご提案します', descEn: "A staff member of the opposite gender picks the shot they think will land best on dating apps, and suggests it to you.", price: 3800 },
+  { key: 'oppositeSexPick', label: '異性スタッフ写真セレクト', labelEn: 'Opposite-Gender Staff Pick', desc: '異性のスタッフ目線で、マッチングアプリで好印象につながる写真を3枚選び、いちばんのおすすめにはコメントを添えてお渡しします（納品後にお届け）', descEn: "A staff member of the opposite gender picks the 3 photos most likely to land well on dating apps, with a comment on their top pick (sent after delivery).", price: 3800 },
 ];
 
 // スマホだけで撮影するプラン（スマホプラン）か。説明の「スマホ撮影」（以前の説明）または

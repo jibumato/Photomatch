@@ -390,8 +390,9 @@ export async function markRefunded(bookingId, note) {
 }
 
 // Ops: send the 異性スタッフ写真セレクト pick to the customer.
-export async function sendStaffPick(bookingId, note) {
-  return callApi('/api/bookings/staff-pick', { booking_id: bookingId, note }, '送信に失敗しました。');
+// pick：{ picks: [{ file, note }×3], best, comment }（js/data.js の normalizeStaffPick）。
+export async function sendStaffPick(bookingId, pick) {
+  return callApi('/api/bookings/staff-pick', { booking_id: bookingId, pick }, '送信に失敗しました。');
 }
 
 export async function setPayoutHold(bookingId, hold, reason) {
