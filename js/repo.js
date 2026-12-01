@@ -244,8 +244,25 @@ export async function getPhotographerBookings(photographerId) {
 // emails to the customer and photographer are always sent.
 // Photographer (or ops): record delivery with the Google Drive folder link; the customer is emailed.
 // The Stripe receipt link for a paid booking (opens Stripe's receipt page).
-export async function getReceiptUrl(bookingId) {
-  const res = await callApi('/api/bookings/receipt', { booking_id: bookingId }, '領収書を取得できませんでした。');
+// addonId があれば、当日・撮影後に追加したオプションの支払いの領収書。
+export async function getReceiptUrl(bookingId, addonId = null) {
+  const res = await callApi('/api/bookings/receipt', { booking_id: bookingId, ...(addonId ? { addon_id: addonId } : {}) }, '領収書を取得できませんでした。');
+  return res.url;
+}
+
+// 当日・撮影後のオプション追加（booking_addons）。支払い済みの分を予約ごとに返す：{ [booking_id]: [addon, …] }。
+// テーブルがまだない（schema.sql を流す前）ときは空。
+export async function getPaidAddons(bookingIds) {
+  if (!bookingIds.length) return {};
+  const { data, error } = await supabase.from('booking_addons').select('*').in('booking_id', bookingIds).eq('status', 'paid').order('paid_at', { ascending: true });
+  if (error) { console.warn('booking_addons unavailable', error.message); return {}; }
+  const out = {};
+  (data || []).forEach((a) => { (out[a.booking_id] = out[a.booking_id] || []).push(a); });
+  return out;
+}
+// オプション追加の決済ページを作る。Stripe Checkout のURLが返る。
+export async function createAddonCheckout(bookingId, optionKeys, extendCount) {
+  const res = await callApi('/api/addons/create-session', { booking_id: bookingId, option_keys: optionKeys, extend_count: extendCount }, '決済ページの作成に失敗しました。');
   return res.url;
 }
 

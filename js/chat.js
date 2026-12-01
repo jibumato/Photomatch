@@ -5,6 +5,14 @@ import { getMessages, sendMessage, subscribeToMessages, markRead, notifyNewMessa
 // onClose: called after the modal closes (pages refresh their unread badges).
 // The chat is shared with the photographer/ops screens, which stay Japanese:
 // only the customer's side ('client') follows the visitor's language.
+// メッセージ中の、このサイト自身のURL（例：カメラマンが送る「オプション追加」のリンク）だけをリンクにする。
+// 外部のURLはリンクにしない（サイト外へ誘導する連絡は禁止のため）。text は escapeHtml 済み。
+function linkifySiteUrls(html) {
+  const origin = location.origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return html.replace(new RegExp(`${origin}/[A-Za-z0-9._~/?#=&;%-]*`, 'g'),
+    (url) => `<a href="${url}" style="color:inherit;font-weight:700;text-decoration:underline;word-break:break-all">${url}</a>`);
+}
+
 export function mountChatModal(container, { onClose } = {}) {
   container.innerHTML = `
   <div class="pm-modal-overlay" id="chat-overlay">
@@ -69,7 +77,7 @@ export function mountChatModal(container, { onClose } = {}) {
       const canRetract = !m.deleted_at && (role === 'ops' || (role === 'pro' && m.sender_role === 'pro'));
       return `<div class="pm-chat-row ${mine ? 'mine' : ''}">
         <div style="max-width:80%">
-          <div class="pm-chat-bubble${m.deleted_at ? ' retracted' : ''}">${m.deleted_at ? tr('chat.retracted') : escapeHtml(m.text)}</div>
+          <div class="pm-chat-bubble${m.deleted_at ? ' retracted' : ''}">${m.deleted_at ? tr('chat.retracted') : linkifySiteUrls(escapeHtml(m.text))}</div>
           <div class="pm-chat-meta">${who} ${dot()} ${timeLabel(m.created_at)}${canRetract ? ` ${dot()} <button type="button" class="pm-chat-retract" data-id="${m.id}">${tr('chat.retract')}</button>` : ''}</div>
         </div>
       </div>`;

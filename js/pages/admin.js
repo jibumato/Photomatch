@@ -4,6 +4,7 @@ import {
   getMyPhotographerRow, getOpenShifts, openShifts, closeShifts,
   getPhotographerBookings, getMessageCounts, getReadTimestamps,
   getBankAccount, saveBankAccount, getCounselingSheetsForBookings, deliverBooking, ackBooking, lineLink, calendarFeed,
+  sendMessage, notifyNewMessage,
 } from '../repo.js';
 import { mountChatModal } from '../chat.js';
 import { loadDailyWeather } from '../weather.js';
@@ -11,7 +12,7 @@ import { mountProfileEditor } from '../profileEditor.js';
 import {
   AREAS, SLOT_TIMES, TOTAL_BOOKING_DAYS, WEEKDAY_JP, PENDING_PAYMENT_HOLD_MIN, buildBookingDays, weatherIconFor,
   EXTRA_OPTIONS, bookedOptionLabel, COUNSELING_QUESTIONS, meetingPointForArea, deliveryDueDate, photographerPayoutFor, recordedOrEstimatedTaxDeduction, isPayoutOption, isValidDeliveryUrl, jstDateIso,
-  awaitingPhotographerAck, PHOTOGRAPHER_ACK_HOURS, bookingCalendarEvent, googleCalendarUrl,
+  awaitingPhotographerAck, PHOTOGRAPHER_ACK_HOURS, bookingCalendarEvent, googleCalendarUrl, addonWindowOpen,
 } from '../data.js';
 import { takenIntervalsFrom, openSetFrom, cellState as slotState } from '../availability.js';
 import { escapeHtml } from '../util.js';
@@ -272,6 +273,8 @@ function bookingCardHtml(b, meta) {
     </button>`);
   if (!canceled) {
     actions.push(`<button data-booking-id="${b.id}" class="btn-sheet-view" style="${btn};background:#fff;border:1.5px solid oklch(0.86 0.03 215);color:oklch(0.4 0.06 235)">カウンセリング${meta.sheetDone ? '（回答あり）' : '（未回答）'}</button>`);
+    // 撮影日から納品前まで：お客様に「オプション追加」のリンクをメッセージで送る（支払いはお客様のマイページで）。
+    if (addonWindowOpen(b)) actions.push(`<button data-booking-id="${b.id}" class="btn-addon-link" style="${btn};background:#fff;border:1.5px solid oklch(0.86 0.03 215);color:oklch(0.4 0.06 235)">オプション追加のリンクを送る</button>`);
     if (shootStarted(b)) actions.push(`<button data-booking-id="${b.id}" class="btn-deliver" style="${btn};background:#fff;border:1.5px solid oklch(0.62 0.14 210);color:oklch(0.4 0.12 215)">${b.delivered_at ? '納品リンクを変更' : '納品する'}</button>`);
     else {
       const gcal = googleCalendarUrl(bookingCalendarEvent(b, { audience: 'photographer', origin: location.origin }));
@@ -342,6 +345,23 @@ async function renderBookings() {
     }
   }));
   el.querySelectorAll('.btn-sheet-view').forEach((btn) => btn.addEventListener('click', () => openSheetView(find(btn))));
+  el.querySelectorAll('.btn-addon-link').forEach((btn) => btn.addEventListener('click', async () => {
+    const b = find(btn);
+    const url = `${location.origin}/mypage.html?addon=${encodeURIComponent(b.id)}`;
+    const text = `オプションの追加はこちらから、カードでお支払いいただけます（ログインが必要です）。\n${url}\n\n※撮影延長・スピード納品は撮影日の当日のみ、そのほかのオプションは納品前まで追加できます。`;
+    if (!confirm(`${b.customer_name || '依頼者'} 様に、メッセージで次の案内を送ります。\n\n${text}\n\n送信しますか？`)) return;
+    btn.disabled = true;
+    try {
+      await sendMessage(b.id, 'pro', text);
+      notifyNewMessage(b.id);
+      alert('送信しました。お客様がお支払いを済ませると、予約のオプションに反映され、メールでお知らせします。');
+    } catch (err) {
+      alert('送信できませんでした。時間をおいて、もう一度お試しください。');
+      console.error(err);
+    } finally {
+      btn.disabled = false;
+    }
+  }));
   el.querySelectorAll('.btn-deliver').forEach((btn) => btn.addEventListener('click', async () => {
     const b = find(btn);
     const url = prompt(`${b.customer_name || '依頼者'} 様（${b.booking_date}）の撮影データのGoogleドライブのフォルダのリンク（https://drive.google.com/… 共有：リンクを知っている全員が閲覧可）を入力してください。\nお客様にメールで届き、マイページにも表示されます。`, b.delivery_url || '');

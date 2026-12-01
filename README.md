@@ -105,6 +105,15 @@ update profiles set role = 'ops' where email = 'info.photomatch@gmail.com';
 - **送金の保留**：チャージバック（不審請求の申し立て）や、Stripe の管理画面での返金があると、Webhook が自動で保留にし、運営にメールが届く。確認後、「予約の管理」で解除する
 - 無料再撮影（¥0）は報酬の対象外
 
+### 当日・撮影後のオプション追加（`booking_addons`）
+- 撮影日の当日から納品前まで、お客様がマイページの予約の「オプションを追加」から追加分だけをカードで支払う（`/api/addons/create-session` → Stripe Checkout）。カメラマンは管理画面の「オプション追加のリンクを送る」で、そのページへのリンクをメッセージで送れる（サイト内のURLはメッセージでリンクになる）
+- 追加できるもの：全データ納品・撮影延長・スキンレタッチ・スピード納品・異性スタッフ写真セレクト（`ADDON_OPTION_KEYS`）。撮影延長とスピード納品は撮影日の当日のみ。撮影延長は次の予約までの時間だけ（サーバーでも確認）。あんしん振替プランは対象外。判定は `addonOptionsFor`
+- 支払いが済むと webhook（`checkout.session.completed`、metadata の `addon_id`）が予約に反映：`options` に `addon_id` 付きで追加し、`options_total`・`total_price` を増やす。撮影延長なら `duration_min`・`end_time` も延ばす。お客様・カメラマン（LINEも）・運営にメール。予約がキャンセル済みなら追加分を全額返金して運営に知らせる
+- 報酬・売上は予約の `options`・`total_price` から計算するので、そのまま反映される（定額ルールでは、オプションのなかった予約に追加したときだけ＋¥1,500）
+- 領収書は支払いごと：マイページに「追加オプションの領収書」が別に出る（`/api/bookings/receipt` の `addon_id`）
+- 返金（キャンセル・遅刻キャンセル）は、追加分の決済から先に、残りを予約時の決済から返す（`refundBooking`）。Stripe の管理画面での返金・チャージバックも、追加分の決済から予約をたどって送金を保留にする
+- 要：Supabase の SQL Editor で `supabase/schema.sql` の `booking_addons` の部分を実行する（未実行の間は、追加の決済ページが作れない旨のエラーになる。ほかの機能には影響しない）
+
 ### モニター価格
 - 応募があると運営にメールが届く。運営が「当選」にすると、応募者に結果のメールが届く（落選も同様）
 - 定員は先着10名（`MONITOR_CAPACITY` と `monitor_slots_left()`）。定員に達すると応募フォームが締め切られ、運営もこれ以上当選にできない

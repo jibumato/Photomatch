@@ -5,12 +5,14 @@ import { getSession, getProfile, signOut } from '../auth.js';
 import {
   getMyBookings, cancelBooking, getMessageCounts, getReadTimestamps, getCounselingSheetsForBookings,
   getGuaranteeClaimsForBookings, getReceiptUrl, applyGuaranteeClaim, submitGuaranteeClaim, getMyReviewsByBooking, createReshoot,
+  getPaidAddons,
 } from '../repo.js';
+import { mountAddonModal } from '../addonModal.js';
 import { mountChatModal } from '../chat.js';
 import { mountSheetModal } from '../sheet.js';
 import { mountReviewModal } from '../reviewModal.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
-import { cancellationQuote, rescheduleQuote, RESCHEDULE_DENIED_MESSAGE, RESCHEDULE_OPTION_KEY, jstDateIso, isValidDeliveryUrl, guaranteeClaimDeadline, PENDING_PAYMENT_HOLD_MIN, addDaysToIso, RESCHEDULABLE_STATUSES, bookingCalendarEvent, googleCalendarUrl } from '../data.js';
+import { cancellationQuote, rescheduleQuote, RESCHEDULE_DENIED_MESSAGE, RESCHEDULE_OPTION_KEY, jstDateIso, isValidDeliveryUrl, guaranteeClaimDeadline, PENDING_PAYMENT_HOLD_MIN, addDaysToIso, RESCHEDULABLE_STATUSES, bookingCalendarEvent, googleCalendarUrl, addonWindowOpen } from '../data.js';
 
 mountLayout();
 
@@ -18,6 +20,8 @@ const chatModal = mountChatModal(document.getElementById('pm-chat-mount'), { onC
 const sheetModal = mountSheetModal(document.getElementById('pm-sheet-mount'));
 const reviewModal = mountReviewModal(document.getElementById('pm-review-mount'));
 const reschedModal = mountRescheduleModal(document.getElementById('pm-resched-mount'));
+const addonModal = mountAddonModal(document.getElementById('pm-addon-mount'));
+const addonBtnHtml = (b) => `<button data-booking-id="${b.id}" class="btn-addon" style="background:var(--pm-brand-grad-soft);border:none;border-radius:100px;padding:9px 16px;font:700 12px var(--pm-font-body);color:#fff;cursor:pointer;white-space:nowrap">${t('mypage.btn.addon')}</button>`;
 
 const STATUS_STYLE = {
   paid: 'background:oklch(0.94 0.06 200);color:oklch(0.4 0.14 200)',
@@ -137,11 +141,14 @@ function bookingCardHtml(b, meta, { history }) {
       actions.push(`<button data-booking-id="${b.id}" class="btn-reschedule" style="background:#fff;border:1.5px solid oklch(0.86 0.03 215);border-radius:100px;padding:9px 16px;font:700 12px var(--pm-font-body);color:oklch(0.4 0.06 235);cursor:pointer;white-space:nowrap">${t('mypage.btn.reschedule')}</button>`);
     }
     if (cancellable) actions.push(`<button data-booking-id="${b.id}" class="btn-cancel pm-btn-danger-outline">${t('mypage.btn.cancel')}</button>`);
+    if (addonWindowOpen(b)) actions.unshift(addonBtnHtml(b));
   } else if (b.status !== 'canceled' && (!b.delivered_at || b.booking_date >= addDaysIso(todayIso(), -30) || (meta.guarantee && meta.guarantee.status === 'approved'))) {
     // After the shoot the customer can still message the photographer — about
     // delivery, or for 30 days after (and during a free reshoot).
     actions.push(chatBtnHtml(b.id, meta));
   }
+  // 撮影後・納品前（過去の予約の欄）も、オプションを追加できる。
+  if (history && addonWindowOpen(b)) actions.unshift(addonBtnHtml(b));
 
   return `
   <div class="pm-card" style="padding:18px 20px;${history ? 'background:var(--pm-bg)' : ''}">
@@ -155,6 +162,7 @@ function bookingCardHtml(b, meta, { history }) {
         ${b.order_number ? `<div style="font:11px var(--pm-font-num);color:var(--pm-text-muted);margin-top:2px">${tf('mypage.orderNumber', { n: escapeHtml(b.order_number) })}</div>` : ''}
         <div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:2px">${tf('mypage.planLine', { plan: escapeHtml(planNameText(b.plan_name)), price: priceLabel })}</div>
         ${b.total_price > 0 && b.status !== 'pending_payment' && !b.reshoot_of ? `<div style="margin-top:4px"><button type="button" class="btn-receipt" data-booking-id="${b.id}" style="background:none;border:0;padding:0;font:600 12px var(--pm-font-body);color:oklch(0.45 0.14 210);cursor:pointer;text-decoration:underline">${t('mypage.receipt.link')}</button></div>` : ''}
+        ${(meta.addons || []).map((a) => `<div style="margin-top:4px"><button type="button" class="btn-receipt" data-booking-id="${b.id}" data-addon-id="${a.id}" style="background:none;border:0;padding:0;font:600 12px var(--pm-font-body);color:oklch(0.45 0.14 210);cursor:pointer;text-decoration:underline">${tf('mypage.receipt.addon', { date: String(a.paid_at || '').slice(5, 10).replace('-', '/'), amount: a.amount.toLocaleString() })}</button></div>`).join('')}
         ${!history && RESCHEDULABLE_STATUSES.includes(b.status) ? `<div style="margin-top:4px"><a href="${escapeHtml(googleCalendarUrl(bookingCalendarEvent(b, { audience: 'customer', photographerName: b.photographer_name, origin: location.origin })))}" target="_blank" rel="noopener noreferrer" style="font:600 12px var(--pm-font-body);color:oklch(0.45 0.14 210);text-decoration:underline">${t('mypage.gcal')}</a></div>` : ''}
         ${b.delivered_at && isValidDeliveryUrl(b.delivery_url) && b.status !== 'canceled' ? `<div style="margin-top:6px"><a href="${escapeHtml(b.delivery_url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;font:700 13px var(--pm-font-body);color:oklch(0.45 0.14 210)">${t('mypage.delivery.link')}</a></div>` : ''}
         ${b.staff_pick_at && b.staff_pick_note && b.status !== 'canceled' ? `<div style="margin-top:6px;font:12px/1.7 var(--pm-font-body);color:oklch(0.35 0.02 235);background:var(--pm-bg-mint);border-radius:10px;padding:8px 12px;white-space:pre-wrap"><b>${t('mypage.staffPick')}</b>\n${escapeHtml(b.staff_pick_note)}</div>` : ''}
@@ -177,7 +185,7 @@ function wireCardEvents(root, bookingsById) {
       const win = window.open('', '_blank');
       el.disabled = true;
       try {
-        const url = await getReceiptUrl(el.dataset.bookingId);
+        const url = await getReceiptUrl(el.dataset.bookingId, el.dataset.addonId || null);
         if (win) { win.opener = null; win.location.href = url; } else { location.href = url; }
       } catch (err) {
         if (win) win.close();
@@ -186,6 +194,9 @@ function wireCardEvents(root, bookingsById) {
         el.disabled = false;
       }
     });
+  });
+  root.querySelectorAll('.btn-addon').forEach((el) => {
+    el.addEventListener('click', () => addonModal.open(bookingsById[el.dataset.bookingId]));
   });
   root.querySelectorAll('.btn-chat').forEach((el) => {
     el.addEventListener('click', () => {
@@ -294,9 +305,9 @@ async function load() {
   const history = bookings.filter((b) => b.booking_date < today);
   const ids = bookings.map((b) => b.id);
 
-  const [counts, reads, sheets, claims, reviews] = await Promise.all([
+  const [counts, reads, sheets, claims, reviews, addons] = await Promise.all([
     getMessageCounts(ids), getReadTimestamps(ids), getCounselingSheetsForBookings(ids), getGuaranteeClaimsForBookings(ids),
-    getMyReviewsByBooking(ids),
+    getMyReviewsByBooking(ids), getPaidAddons(ids),
   ]);
   reviewsByBooking = reviews;
 
@@ -305,7 +316,7 @@ async function load() {
     const lastRead = (reads[id] && reads[id].client) || '1970-01-01T00:00:00Z';
     const unread = msgs.filter((m) => m.sender_role === 'pro' && m.created_at > lastRead).length;
     const sheetDone = !!(sheets[id] && sheets[id].submitted_at);
-    return { hasUnread: unread > 0, unreadLabel: unread > 9 ? '9+' : String(unread), sheetDone, guarantee: claims[id] || null, review: reviews[id] || null };
+    return { hasUnread: unread > 0, unreadLabel: unread > 9 ? '9+' : String(unread), sheetDone, guarantee: claims[id] || null, review: reviews[id] || null, addons: addons[id] || [] };
   }
 
   const bookingsById = {};
@@ -322,6 +333,38 @@ async function load() {
     ? history.map((b) => bookingCardHtml(b, metaFor(b.id), { history: true })).join('')
     : `<div class="pm-empty">${t('mypage.emptyHistory')}</div>`;
   wireCardEvents(historyEl, bookingsById);
+  handleAddonParams(bookingsById);
+}
+
+// マイページへのリンクの ?addon=<予約ID>（オプション追加を開く）、?addon_canceled=1（決済をやめて
+// 戻った）、?addon_paid=<追加ID>（支払い完了）。最初の読み込みのときだけ扱い、URLから消す。
+let addonParamsHandled = false;
+function handleAddonParams(bookingsById) {
+  if (addonParamsHandled) return;
+  addonParamsHandled = true;
+  const params = new URLSearchParams(location.search);
+  const openId = params.get('addon');
+  const paidId = params.get('addon_paid');
+  const canceled = params.get('addon_canceled');
+  if (!openId && !paidId) return;
+  ['addon', 'addon_paid', 'addon_canceled'].forEach((k) => params.delete(k));
+  history.replaceState(null, '', `${location.pathname}${params.toString() ? `?${params}` : ''}`);
+  if (openId) {
+    const b = bookingsById[openId];
+    if (b) addonModal.open(b, { notice: canceled ? t('addon.canceled') : '' });
+    else alert(t('addon.unavailable'));
+  }
+  if (paidId) {
+    const note = document.createElement('div');
+    note.className = 'pm-note-box';
+    note.style.marginBottom = '16px';
+    note.textContent = t('mypage.addon.paid');
+    const root = document.getElementById('pm-mypage');
+    root.insertBefore(note, root.firstChild);
+    // webhook の反映を待って、少ししてから読み直す。
+    setTimeout(() => load(), 4000);
+    setTimeout(() => load(), 12000);
+  }
 }
 
 document.getElementById('logout-btn').addEventListener('click', async () => {

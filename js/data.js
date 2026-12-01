@@ -224,7 +224,7 @@ export const LEGAL_PAGES = {
       { h: '1. 掲載までの流れ', b: '運営がアカウントを発行し、メールアドレスと仮パスワードをお渡しします。ログイン後、管理画面の「プロフィール設定」で、写真・表示名・活動エリア・性別・紹介文を入力してください。運営が内容を確認し、本人確認と接客研修の完了を確かめたうえで公開します。公開時に、標準の料金プランが登録されます（料金は運営が設定します）。' },
       { h: '2. シフト（予約を受け付ける時間）', b: 'お客様が予約できるのは、管理画面のシフトで「受付中」にした30分枠だけです。初期状態はすべて休みなので、撮影できる日時を開けてください。「まとめて設定する」で、時間帯と曜日を指定して一括で開けられます。45分のプランは、連続する2枠が開いている時間だけ予約できます。お客様が予約できるのは、3日後から30日先までの日時です。しばらく予約を受けられないときは、「予約受付を一時休止する」をお使いください。' },
       { h: '3. 予約が入ったら', b: '予約が確定すると、メールでお知らせします。管理画面の予約一覧で、日時・プラン・オプション・連絡先・集合場所と、お客様の事前カウンセリングの回答を確認できます。お客様との連絡は、サイト内のメッセージで行ってください（新着メッセージはメールでもお知らせします）。集合場所は、エリアごとに決まった場所です。「撮影延長」のオプション（15分単位・最大60分）がある予約は、その分だけ撮影時間が長くなり、予約一覧の終了時刻にも反映されます（延長分の枠も予約で埋まります）。納品枚数は変わりません。' },
-      { h: '4. 撮影当日', b: '撮影は、公園や街なかなど公共の場所で行い、密室での撮影は行わないでください。お客様から遅れる連絡があった場合、15分未満の遅れであれば、そのまま撮影してください（次の予約が空いていれば、できる範囲で時間をずらして撮影時間を確保してください）。お客様が集合時間に15分以上遅れた場合は、運営にご連絡ください。事前の連絡がなかった場合や、お客様のご都合による遅れの場合は、運営が当日キャンセルとして処理します。公共交通機関の運休・遅延による遅れの場合は、運営が1回に限り無料で日程を変更します（この場合、当日キャンセルの補償はありません。変更後の撮影で通常どおり報酬をお支払いします）。ご自身が遅れそうな場合は、すぐにお客様と運営にご連絡ください。遅れた分だけ終了時間を延ばして撮影してください。' },
+      { h: '4. 撮影当日', b: '撮影は、公園や街なかなど公共の場所で行い、密室での撮影は行わないでください。お客様から遅れる連絡があった場合、15分未満の遅れであれば、そのまま撮影してください（次の予約が空いていれば、できる範囲で時間をずらして撮影時間を確保してください）。お客様が集合時間に15分以上遅れた場合は、運営にご連絡ください。事前の連絡がなかった場合や、お客様のご都合による遅れの場合は、運営が当日キャンセルとして処理します。公共交通機関の運休・遅延による遅れの場合は、運営が1回に限り無料で日程を変更します（この場合、当日キャンセルの補償はありません。変更後の撮影で通常どおり報酬をお支払いします）。ご自身が遅れそうな場合は、すぐにお客様と運営にご連絡ください。遅れた分だけ終了時間を延ばして撮影してください。当日、お客様からオプション（撮影延長・全データ納品など）を追加したいと言われた場合は、管理画面の予約の「オプション追加のリンクを送る」を押してください。お客様がマイページからカードで支払うと、予約に反映され、メールでお知らせします（反映を確認してから延長などの対応をしてください）。現金などで直接受け取ることはしないでください。' },
       { h: '5. 納品', b: '撮影日から3営業日以内（スピード納品のオプションがある場合は翌営業日。土日・祝日を除く）に、写真をGoogleドライブのフォルダにアップロードし、共有設定を「リンクを知っている全員（閲覧者）」にしたうえで、管理画面の「納品する」からそのフォルダのリンクを登録してください。お客様にメールで届き、マイページにも表示されます。期限は予約一覧に表示されます。全データ納品・スキンレタッチ（20枚まで）・スピード納品のオプションが付いた予約は、その内容で納品してください。「異性スタッフ写真セレクト」は、運営のスタッフが行います。' },
       { h: '6. 報酬', b: '撮影1件あたりの報酬（税込）は、インボイス（適格請求書発行事業者）の登録の有無に応じて、次のとおりです。スマホプラン：登録者¥3,000／未登録者¥2,700。スタンダード・スタンダードプラス・結婚相談所プラン：登録者¥4,000／未登録者¥3,600（モニター価格の予約も同じ額です）。お客様がオプションを申し込み、対応した場合は、オプション報酬として1予約につき登録者¥1,500／未登録者¥1,350を加算します。オプション報酬は、オプションの内容・数にかかわらず1予約につき1回です。ただし、「あんしん振替プラン」と「異性スタッフ写真セレクト」は、カメラマンの作業が増えないオプションのため、オプション報酬の対象外です（これらだけを追加した予約には、オプション報酬はつきません）。報酬には、撮影・写真選定・レタッチ・データ納品など、業務に付随する作業の対価を含みます。交通費・駐車場代・通信費など、業務に必要な費用はご自身の負担となり、別途お支払いしません。お客様の当日キャンセル・遅刻によるキャンセルの場合は、補償として¥2,000をお支払いします。それ以外のキャンセル、運営の判断によるキャンセル、マッチング数保証による無料再撮影は、報酬の対象外です。お支払いは納品月末締め・翌月25日に、ご登録の口座へ銀行振込します（納品した月の翌月25日。当日キャンセルの補償は撮影した月の翌月25日）。振込手数料は運営が負担します。インボイスに登録された方は、登録番号を運営にお知らせください（お知らせ後に送金する分から、登録者の報酬額になります）。不審請求の申し立てなどがあった予約は、確認が済むまでお支払いを保留します。報酬の見込みと送金の状況は、管理画面の「報酬」で確認できます。' },
       { h: '7. 日程変更・キャンセル', b: 'お客様は、撮影日の3日前まで無料で日程を変更・キャンセルできます。2日前以降の日程変更は、「あんしん振替プラン」に加入したお客様だけが1回できます。悪天候やカメラマンのご都合で撮影できないときは、運営が日程変更またはキャンセルを行います。いずれの場合も、メールでお知らせし、元の枠は再び予約を受け付けられる状態になります。ご都合で撮影できなくなったときは、できるだけ早く運営にご連絡ください。' },
@@ -264,6 +264,9 @@ export const FAQS = [
   { q: '電車の遅れなどで、集合時間に間に合わないときは？', qEn: "What if a train delay means I can't make the meeting time?",
     a: '遅れそうだと分かった時点で、集合時間の前にマイページのメッセージからご連絡ください。15分未満の遅れであれば、そのまま撮影します（撮影時間が短くなる場合があります）。公共交通機関の運休・遅延（遅延証明書や運行情報で確認できるもの）で15分以上遅れる場合は、1回に限り無料で日程を変更します。ご連絡がないまま15分以上遅れた場合や、道路の渋滞・乗り遅れなどお客様のご都合による遅れの場合は、当日キャンセル扱いとなります。',
     aEn: "As soon as you know you'll be late, message us from My Page before the meeting time. If you're less than 15 minutes late, the shoot goes ahead (it may be shorter). If public transport is suspended or delayed (confirmable by a delay certificate or service information) and you'll be 15 minutes or more late, we'll reschedule once free of charge. Being 15+ minutes late without contacting us, or being late for personal reasons such as road traffic or missing a train, is treated as a same-day cancellation." },
+  { q: '撮影当日や撮影後に、オプションを追加できますか？', qEn: 'Can I add options on the shoot day or after the shoot?',
+    a: 'はい。撮影日の当日から納品前まで、マイページのご予約の「オプションを追加」から追加し、追加した分だけカードでお支払いいただけます（撮影延長とスピード納品は、撮影日の当日のみ）。撮影延長は、この後に別の予約がない時間までです。追加分の領収書は、マイページのご予約から別にご確認いただけます。',
+    aEn: 'Yes. From the shoot day until your photos are delivered, use "Add options" on your booking in My Page and pay just for the add-ons by card (Extra Shooting Time and Speed Delivery only on the shoot day). Extra time is available only until the photographer\'s next booking. A separate receipt for the add-ons is available from your booking in My Page.' },
   { q: '当日の流れを教えてください。', qEn: 'What happens on the day of the shoot?',
     a: '集合場所で簡単なご挨拶・撮影イメージの確認をした後、撮影スタートです。撮影中はカメラマンがポーズや表情もリードします。終了後はその場で解散、レタッチ済みデータは後日メールでお届けします。',
     aEn: "Meet at the pickup point, quickly go over the look you want, then start shooting — the photographer leads your poses and expressions. You're free to go once it wraps, and retouched photos follow by email." },
@@ -698,18 +701,49 @@ export function optionsForPlan(plan) {
   });
 }
 
-// 予約の撮影延長の個数（0〜EXTEND_MAX_COUNT）。
+// 予約の撮影延長の個数（0〜EXTEND_MAX_COUNT）。当日追加した延長は別の1件として入るので合計する。
 export function extendCountOf(b) {
-  const o = ((b && b.options) || []).find((x) => x.key === EXTEND_OPTION_KEY);
-  return o ? Math.max(1, Number(o.qty) || 1) : 0;
+  return ((b && b.options) || []).filter((x) => x.key === EXTEND_OPTION_KEY)
+    .reduce((n, o) => n + Math.max(1, Number(o.qty) || 1), 0);
+}
+
+// 当日・撮影後のオプション追加（納品前まで。/api/addons/create-session と マイページ・カメラマン管理画面で共用）。
+// 撮影延長とスピード納品は、撮影日の当日だけ（撮影後に延長はできず、翌営業日の納品期限に間に合わないため）。
+// 「あんしん振替プラン」は日程変更のためのものなので、当日追加の対象外。
+export const ADDON_OPTION_KEYS = ['fullData', 'extend', 'retouch', 'speed', 'oppositeSexPick'];
+export const ADDON_SHOOT_DAY_ONLY_KEYS = ['extend', 'speed'];
+const ADDON_STATUSES = ['paid', 'confirmed', 'requested', 'completed'];
+export function addonWindowOpen(b, todayIso = jstDateIso()) {
+  return !!b && ADDON_STATUSES.includes(b.status) && !b.delivered_at && b.payout_status !== 'released'
+    && String(b.booking_date) <= todayIso;
+}
+// 追加できるオプション：[{ ...EXTRA_OPTIONS の定義, maxQty（撮影延長のみ） }]。すでに付いているものは出さない。
+export function addonOptionsFor(b, todayIso = jstDateIso()) {
+  if (!addonWindowOpen(b, todayIso)) return [];
+  const shootDay = String(b.booking_date) === todayIso;
+  const has = new Set(((b && b.options) || []).map((o) => o.key));
+  const plan = { description: bookedPlanDesc(b), name: b.plan_name };
+  return ADDON_OPTION_KEYS.flatMap((key) => {
+    const def = optionsForPlan(plan).find((o) => o.key === key);
+    if (!def) return [];
+    if (ADDON_SHOOT_DAY_ONLY_KEYS.includes(key) && !shootDay) return [];
+    if (key === EXTEND_OPTION_KEY) {
+      const maxQty = EXTEND_MAX_COUNT - extendCountOf(b);
+      return maxQty > 0 ? [{ ...def, maxQty }] : [];
+    }
+    if (has.has(key)) return [];
+    if (key === OPPOSITE_SEX_OPTION_KEY && !['male', 'female'].includes(b.customer_gender)) return [];
+    return [def];
+  });
 }
 // 撮影延長の表示名（例「撮影延長 30分（15分×2）」）。
 export const extendLabel = (qty) => `撮影延長 ${qty * EXTEND_UNIT_MIN}分（15分×${qty}）`;
 export const extendLabelEn = (qty) => `Extra Shooting Time ${qty * EXTEND_UNIT_MIN} min (15 min × ${qty})`;
 // 予約のオプション1件の表示名（運営画面・カメラマン管理画面用）。撮影延長は時間つき。
 export function bookedOptionLabel(o) {
-  if (o && o.key === EXTEND_OPTION_KEY) return extendLabel(Math.max(1, Number(o.qty) || 1));
-  return (EXTRA_OPTIONS.find((x) => x.key === (o && o.key)) || {}).label || (o && o.label) || '';
+  const base = o && o.key === EXTEND_OPTION_KEY ? extendLabel(Math.max(1, Number(o.qty) || 1))
+    : (EXTRA_OPTIONS.find((x) => x.key === (o && o.key)) || {}).label || (o && o.label) || '';
+  return base && o && o.addon_id ? `${base}（当日追加）` : base;
 }
 // 予約のオプション（bookings.options）を、名前と金額つきで返す。金額は予約時に保存した
 // ものを優先する（あとで料金を変えても、過去の予約の明細は変わらない）。古い予約は
@@ -725,10 +759,16 @@ export function bookingOptionItems(b) {
       // プラン内容の欄とは別に対象を書かなくて済むようにする）。
       const scope = o.key === 'retouch' ? retouchScopeFor({ description: bookedPlanDesc(b), name: b.plan_name }) : null;
       const qty = o.key === EXTEND_OPTION_KEY ? Math.max(1, Number(o.qty) || 1) : null;
+      const label = qty ? extendLabel(qty) : def.label;
+      const labelEn = qty ? extendLabelEn(qty) : def.labelEn;
       return {
         ...def,
         ...(scope ? { desc: scope.ja, descEn: scope.en } : {}),
-        ...(qty ? { label: extendLabel(qty), labelEn: extendLabelEn(qty), qty } : {}),
+        ...(qty ? { qty } : {}),
+        // 当日・撮影後に追加したもの（booking_addons）は、そうと分かる名前にする。
+        label: o.addon_id ? `${label}（当日追加）` : label,
+        labelEn: o.addon_id ? `${labelEn} (added later)` : labelEn,
+        ...(o.addon_id ? { addonId: o.addon_id } : {}),
         price: Number.isFinite(o.price) ? o.price : def.price * (qty || 1),
       };
     })

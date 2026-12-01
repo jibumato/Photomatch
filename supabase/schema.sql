@@ -1265,3 +1265,38 @@ $$;
 
 revoke all on function retract_message(uuid) from public, anon;
 grant execute on function retract_message(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 当日・撮影後のオプション追加（納品前まで）。1回の追加＝1回のカード決済。
+-- 支払いが済むと、Stripe の webhook が予約（bookings.options / options_total / total_price、
+-- 撮影延長なら duration_min / end_time）に反映する。領収書・返金はこの行の決済ごと。
+-- 書き込みはすべてサーバー（service_role）。ブラウザは読むだけ（お客様は自分の分、
+-- カメラマンは自分の予約の分、運営はすべて）。
+create table if not exists booking_addons (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null references bookings(id) on delete cascade,
+  client_id uuid not null references auth.users(id) on delete cascade,
+  options jsonb not null default '[]'::jsonb,   -- [{ key, label, price, qty? }]
+  extend_count int not null default 0,
+  amount int not null,
+  status text not null default 'pending_payment' check (status in ('pending_payment', 'paid', 'canceled')),
+  stripe_checkout_session_id text,
+  stripe_payment_intent_id text,
+  stripe_charge_id text,
+  refunded_amount int not null default 0,
+  stripe_refund_id text,
+  created_at timestamptz not null default now(),
+  paid_at timestamptz
+);
+create index if not exists booking_addons_booking_idx on booking_addons (booking_id);
+create index if not exists booking_addons_pi_idx on booking_addons (stripe_payment_intent_id);
+
+alter table booking_addons enable row level security;
+revoke insert, update, delete on booking_addons from anon, authenticated;
+drop policy if exists "booking_addons: read" on booking_addons;
+create policy "booking_addons: read" on booking_addons
+  for select using (
+    client_id = auth.uid()
+    or booking_id in (select b.id from bookings b join photographers p on p.id = b.photographer_id where p.profile_id = auth.uid())
+    or is_ops()
+  );
