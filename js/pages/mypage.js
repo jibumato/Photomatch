@@ -220,7 +220,9 @@ function wireCardEvents(root, bookingsById) {
       }
       const message = b.status === 'pending_payment'
         ? t('mypage.cancel.confirmUnpaid')
-        : tf('mypage.cancel.confirm', { fee: yen(quote.fee), refund: yen(quote.refund) });
+        : quote.optionsKept > 0
+          ? tf('mypage.cancel.confirmKept', { planFee: yen(quote.planFee), optionsKept: yen(quote.optionsKept), refund: yen(quote.refund) })
+          : tf('mypage.cancel.confirm', { fee: yen(quote.fee), refund: yen(quote.refund) });
       if (!confirm(message)) return;
       el.disabled = true;
       try {

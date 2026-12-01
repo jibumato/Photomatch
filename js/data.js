@@ -173,7 +173,7 @@ export const LEGAL_PAGES = {
       { k: '商品代金以外の費用', v: '交通費等が発生する場合は予約前に明示します', kEn: 'Charges Other Than the Price', vEn: 'If transportation or other costs apply, we will state them before you book' },
       { k: '支払方法', v: 'クレジットカード（Stripe）／予約時に全額をお支払いいただきます', kEn: 'Payment Method', vEn: 'Credit card (Stripe) / full payment is taken at the time of booking' },
       { k: '役務の提供時期', v: 'ご予約いただいた撮影日時に提供します', kEn: 'Service Timing', vEn: 'Provided at the shoot date and time you booked' },
-      { k: 'キャンセル', v: '撮影日の3日前まで無料／2日前 プラン料金の50%／前日・当日 プラン料金の100%（オプション料金は全額返金。返金はお支払いのカードへ）', kEn: 'Cancellation', vEn: 'Free up to 3 days before the shoot date / 2 days before: 50% of the plan price / the day before or the day of: 100% of the plan price (option fees are refunded in full; refunds go to the card used for payment)' },
+      { k: 'キャンセル', v: '撮影日の3日前まで無料／2日前 プラン料金の50%／前日・当日 プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません。返金はお支払いのカードへ）', kEn: 'Cancellation', vEn: 'Free up to 3 days before the shoot date / 2 days before: 50% of the plan price / the day before or the day of: 100% of the plan price (option fees are refunded in full up to 3 days before, but not refunded from 2 days before; refunds go to the card used for payment)' },
     ],
   },
   privacy: {
@@ -200,7 +200,7 @@ export const LEGAL_PAGES = {
       { h: '第1条（本サービスの概要）', b: '本サービスは、お客様とカメラマンとの間で撮影日時・場所を調整し、マッチングアプリ用プロフィール写真を中心とした出張撮影を提供するものです。撮影場所の使用許可等の手配は、当社またはカメラマンが行います。', hEn: 'Article 1 (Overview of the Service)', bEn: 'The Service coordinates the shoot date, time, and location between you and a photographer, and provides on-location photo shoots centered on profile photos for dating apps. Arrangements such as permission to use a shooting location are handled by us or the photographer.' },
       { h: '第2条（申込みと契約成立）', b: 'お客様は、サイト上の空き枠カレンダーから希望日時・プランを選択し、必要事項を入力のうえお申込みください。決済が完了した時点で契約が成立し、予約が確定します。', hEn: 'Article 2 (Booking and Formation of Contract)', bEn: 'Choose your preferred date, time, and plan from the availability calendar on the site, enter the required details, and submit your booking. The contract is formed, and your booking confirmed, when payment is completed.' },
       { h: '第3条（支払方法）', b: '利用料金は、予約確定時にサイト上のクレジットカード決済（Stripe）にて全額をお支払いいただきます。表示価格はすべて税込です。当日の追加料金は発生しません。', hEn: 'Article 3 (Payment)', bEn: 'The fee is paid in full by credit card (Stripe) on the site when your booking is confirmed. All displayed prices include tax. No additional charges are made on the day.' },
-      { h: '第4条（変更・キャンセル）', b: '撮影日の3日前まで：無料でキャンセル・日程変更が可能です。撮影日の2日前から撮影開始前までの日程変更は、「あんしん振替プラン」にご加入のお客様に限り、1回まで無料で可能です（未加入の場合はキャンセルとなります）。撮影日の2日前：プラン料金の50%をキャンセル料として申し受けます。撮影日の前日・当日：プラン料金の100%をキャンセル料として申し受けます。オプション料金はキャンセル料の対象外とし、全額返金します。キャンセル料を差し引いた金額は、お支払いに使われたクレジットカードへ返金します。キャンセル・日程変更はマイページから承ります（撮影開始時刻以降のキャンセル・日程変更はお問い合わせください）。', hEn: 'Article 4 (Changes and Cancellation)', bEn: 'Up to 3 days before the shoot date: you can cancel or reschedule free of charge. From 2 days before the shoot date until the shoot starts, rescheduling is free, once only, for customers who have the "Peace-of-Mind Reschedule Plan" (without the plan, it is treated as a cancellation). 2 days before the shoot date: a cancellation fee of 50% of the plan price applies. The day before or the day of the shoot: a cancellation fee of 100% of the plan price applies. Option fees are not subject to cancellation fees and are refunded in full. The amount after deducting the cancellation fee is refunded to the credit card used for payment. Cancellations and rescheduling are handled from My Page (for cancellations or rescheduling after the shoot start time, please contact us).' },
+      { h: '第4条（変更・キャンセル）', b: '撮影日の3日前まで：無料でキャンセル・日程変更が可能です。撮影日の2日前から撮影開始前までの日程変更は、「あんしん振替プラン」にご加入のお客様に限り、1回まで無料で可能です（未加入の場合はキャンセルとなります）。撮影日の2日前：プラン料金の50%をキャンセル料として申し受けます。撮影日の前日・当日：プラン料金の100%をキャンセル料として申し受けます。撮影日の3日前までのキャンセルでは、オプション料金は全額返金します。2日前以降のキャンセル（遅刻による当日キャンセルを含みます）では、オプション料金は返金しません（2026年12月2日より前にご予約いただいた分は、従来どおり、オプション料金を全額返金します）。キャンセル料を差し引いた金額は、お支払いに使われたクレジットカードへ返金します。キャンセル・日程変更はマイページから承ります（撮影開始時刻以降のキャンセル・日程変更はお問い合わせください）。', hEn: 'Article 4 (Changes and Cancellation)', bEn: 'Up to 3 days before the shoot date: you can cancel or reschedule free of charge. From 2 days before the shoot date until the shoot starts, rescheduling is free, once only, for customers who have the "Peace-of-Mind Reschedule Plan" (without the plan, it is treated as a cancellation). 2 days before the shoot date: a cancellation fee of 50% of the plan price applies. The day before or the day of the shoot: a cancellation fee of 100% of the plan price applies. For cancellations up to 3 days before the shoot date, option fees are refunded in full. For cancellations from 2 days before (including same-day cancellations due to lateness), option fees are not refunded (bookings made before December 2, 2026 are still refunded option fees in full). The amount after deducting the cancellation fee is refunded to the credit card used for payment. Cancellations and rescheduling are handled from My Page (for cancellations or rescheduling after the shoot start time, please contact us).' },
       { h: '第5条（遅刻）', b: '集合時間に15分以上遅れて指定場所にお越しいただいた場合、当日キャンセルとして扱い、前条に定めるキャンセル料（返金なし）を申し受けます。15分未満の遅刻の場合も、撮影時間の短縮など提供内容を変更させていただくことがあり、この場合も返金・代金の減額は行いません。ただし、集合時間より前に当社所定の方法（マイページのメッセージ等）でご連絡があり、公共交通機関の運休・遅延（遅延証明書や運行情報等により確認できるものに限ります）により集合時間に15分以上遅れる場合は、1回に限り無料で日程を変更します。日程の調整がつかない場合は、全額を返金します。道路の渋滞、乗り遅れその他お客様のご都合による遅れは対象外です。なお、カメラマンの遅刻により撮影時間が短くなる場合は、遅れた分だけ終了時間を延ばして対応します。延長ができない場合やカメラマンが15分以上遅れた場合は、お客様のご希望により、無料での日程変更または全額返金を行います。', hEn: 'Article 5 (Lateness)', bEn: 'If you arrive at the designated place 15 minutes or more after the meeting time, it is treated as a same-day cancellation and the cancellation fee set out in the previous article applies (no refund). Even if you are less than 15 minutes late, we may have to change what we provide, for example by shortening the shoot; in that case, no refund or fee reduction is given. However, if you contact us before the meeting time by the method we specify (such as a message on My Page) and you will be 15 minutes or more late because public transport is suspended or delayed (only where this can be confirmed, for example by a delay certificate or service information), we will reschedule your shoot once free of charge. If no new date can be arranged, we will refund the full amount. Delays due to road traffic, missing a train, or other personal reasons are not covered. If your photographer is late and the shoot would be shortened, we will extend the end time by the length of the delay; if that is not possible, or if the photographer is 15 minutes or more late, we will reschedule free of charge or give a full refund, as you prefer.' },
       { h: '第6条（データの納品）', b: '撮影データは、撮影日から通常3営業日以内に、Googleドライブの共有リンクを電子メールおよびマイページにてお送りする方法で納品します。お客様はGoogleドライブの利用規約に同意のうえご使用ください。納品後のデータ保存期間は撮影月の翌々月末日までとし、それを超える保存について当社は責任を負いません。', hEn: 'Article 6 (Delivery of Photos)', bEn: 'Photos are delivered as a Google Drive share link, sent by email and shown on My Page, usually within 3 business days after the shoot date. Please use Google Drive in accordance with its terms of service. Delivered photos are kept until the last day of the second month after the month of the shoot, and we are not responsible for storage beyond that.' },
       { h: '第7条（システム障害等の免責）', b: 'Googleドライブその他当社が利用するシステムの中断・停止等、当社の責によらない事由により本サービスの提供またはデータ納品が遅延・不能となった場合、当社はその責任を負いません。', hEn: 'Article 7 (Disclaimer for System Failures)', bEn: 'We are not liable if provision of the Service or delivery of photos is delayed or becomes impossible due to causes beyond our control, such as an interruption or outage of Google Drive or another system we use.' },
@@ -259,8 +259,8 @@ export const FAQS = [
     a: '撮影後、通常3営業日以内に、Googleドライブの共有リンクをメールとマイページでお届けします（Googleアカウントがなくてもご覧・保存いただけます）。スピード納品オプションをご利用の場合は、翌営業日（土日祝を除く）にお渡しします。',
     aEn: 'Usually within 3 business days after the shoot, as a Google Drive share link sent by email and shown on My Page (no Google account needed to view or save). With the Speed Delivery option, it arrives the next business day (excluding weekends and holidays).' },
   { top: true, q: 'キャンセルはできますか？', qEn: 'Can I cancel my booking?',
-    a: '撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は全額返金します）。マイページからお手続きいただけ、残りの金額はお支払いのカードへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。',
-    aEn: "Free up to 3 days before the shoot; 50% of the plan fee at 2 days before; 100% of the plan fee the day before or on the day (options are always fully refunded). Cancel from My Page — the rest is refunded to your card automatically. Arriving more than 15 minutes late may be treated as a same-day cancellation, which is non-refundable." },
+    a: '撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません。2026年12月2日より前のご予約は、全額返金します）。マイページからお手続きいただけ、残りの金額はお支払いのカードへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。',
+    aEn: "Free up to 3 days before the shoot; 50% of the plan fee at 2 days before; 100% of the plan fee the day before or on the day (options are refunded in full up to 3 days before, but not from 2 days before; bookings made before December 2, 2026 are refunded in full). Cancel from My Page — the rest is refunded to your card automatically. Arriving more than 15 minutes late may be treated as a same-day cancellation, which is non-refundable." },
   { q: '電車の遅れなどで、集合時間に間に合わないときは？', qEn: "What if a train delay means I can't make the meeting time?",
     a: '遅れそうだと分かった時点で、集合時間の前にマイページのメッセージからご連絡ください。15分未満の遅れであれば、そのまま撮影します（撮影時間が短くなる場合があります）。公共交通機関の運休・遅延（遅延証明書や運行情報で確認できるもの）で15分以上遅れる場合は、1回に限り無料で日程を変更します。ご連絡がないまま15分以上遅れた場合や、道路の渋滞・乗り遅れなどお客様のご都合による遅れの場合は、当日キャンセル扱いとなります。',
     aEn: "As soon as you know you'll be late, message us from My Page before the meeting time. If you're less than 15 minutes late, the shoot goes ahead (it may be shorter). If public transport is suspended or delayed (confirmable by a delay certificate or service information) and you'll be 15 minutes or more late, we'll reschedule once free of charge. Being 15+ minutes late without contacting us, or being late for personal reasons such as road traffic or missing a train, is treated as a same-day cancellation." },
@@ -913,9 +913,25 @@ function daysBetweenIso(fromIso, toIso) {
   return Math.round((Date.parse(`${toIso}T00:00:00Z`) - Date.parse(`${fromIso}T00:00:00Z`)) / DAY_MS);
 }
 
+// オプション料金の返金：3日前まで（無料キャンセルの期間）は全額返金。2日前・前日・当日のキャンセルと
+// 遅刻キャンセルでは返金しない（プラン料金のキャンセル料に加えて、オプション料金も受け取る）。
+// この扱いは、OPTIONS_NONREFUNDABLE_FROM 以降に作られた予約から（それより前の予約は、予約時の案内どおり
+// オプション料金を全額返金する）。ただし、当日・撮影後に追加したオプション（addon_id つき）は、
+// 追加するときの案内どおり、新しい扱いにする。
+export const OPTIONS_NONREFUNDABLE_FROM = Date.parse('2026-12-02T00:00:00+09:00');
+export function nonRefundableOptionsTotal(booking) {
+  const created = Date.parse((booking && booking.created_at) || '');
+  const paidOptions = (booking && booking.options) || [];
+  if (Number.isFinite(created) && created >= OPTIONS_NONREFUNDABLE_FROM) {
+    return booking.options_total != null ? booking.options_total : paidOptions.reduce((n, o) => n + (Number(o.price) || 0), 0);
+  }
+  return paidOptions.filter((o) => o.addon_id).reduce((n, o) => n + (Number(o.price) || 0), 0);
+}
+
 // お客様都合のキャンセルで、いくら返金し、いくらキャンセル料をいただくか。
-// 規約どおり 3日前まで無料／2日前 50%／前日・当日 100%。キャンセル料は
-// プラン料金にだけかけ、オプション料金は提供していないので全額返金する。
+// 規約どおり 3日前まで無料／2日前 50%／前日・当日 100%（プラン料金にかかる）。
+// 2日前以降は、上のとおりオプション料金も返金しない（optionsKept）。fee は受け取る合計
+// （プラン料金のキャンセル料＋返金しないオプション料金）、planFee はそのうちプラン分。
 // 撮影開始時刻を過ぎたらマイページからはキャンセルできない（allowed: false）。
 // サーバー（/api/bookings/cancel）とマイページの確認ダイアログで共用する。
 export function cancellationQuote(booking, now = new Date()) {
@@ -924,10 +940,14 @@ export function cancellationQuote(booking, now = new Date()) {
   const daysBefore = daysBetweenIso(jstDateIso(now), booking.booking_date);
   const rate = daysBefore >= 3 ? 0 : daysBefore === 2 ? 0.5 : 1;
   const paid = booking.status === 'pending_payment' ? 0 : booking.total_price;
-  const fee = paid ? Math.min(paid, Math.round(booking.plan_price * rate)) : 0;
+  const planFee = paid ? Math.min(paid, Math.round(booking.plan_price * rate)) : 0;
+  const optionsKept = paid && daysBefore <= 2 ? Math.min(paid - planFee, nonRefundableOptionsTotal(booking)) : 0;
+  const fee = planFee + optionsKept;
   return {
     allowed: true,
     daysBefore,
+    planFee,
+    optionsKept,
     fee,
     refund: paid - fee,
     photographerComp: paid && daysBefore <= 0 ? SAME_DAY_CANCEL_COMPENSATION : 0,
@@ -1055,14 +1075,16 @@ export const isValidDeliveryUrl = (u) => /^https:\/\/[^\s<>"']{4,490}$/.test(Str
 
 // 遅刻キャンセル（集合時間に15分以上遅れた場合。規約第5条）。運営が撮影開始後に
 // 処理し、当日キャンセルと同じ扱いにする：プラン料金の100%をいただき、
-// オプション料金は返金、カメラマンへは当日キャンセル補償。
+// オプション料金は（OPTIONS_NONREFUNDABLE_FROM 以降の予約は）返金せず、カメラマンへは当日キャンセル補償。
 export const NO_SHOW_STATUSES = ['paid', 'confirmed', 'requested'];
 export function noShowQuote(booking, now = new Date()) {
   const start = new Date(`${booking.booking_date}T${String(booking.start_time).slice(0, 5)}:00+09:00`);
   if (!NO_SHOW_STATUSES.includes(booking.status) || now < start || booking.payout_status === 'released') return { allowed: false };
   const paid = booking.total_price || 0;
-  const fee = Math.min(paid, booking.plan_price || 0);
-  return { allowed: true, fee, refund: paid - fee, photographerComp: SAME_DAY_CANCEL_COMPENSATION };
+  const planFee = Math.min(paid, booking.plan_price || 0);
+  const optionsKept = Math.min(paid - planFee, nonRefundableOptionsTotal(booking));
+  const fee = planFee + optionsKept;
+  return { allowed: true, planFee, optionsKept, fee, refund: paid - fee, photographerComp: SAME_DAY_CANCEL_COMPENSATION };
 }
 
 // 売上管理（ops-sales.html）で使う、Stripe の決済手数料の概算率（決済額に対して）。

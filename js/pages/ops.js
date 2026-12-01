@@ -541,7 +541,7 @@ async function handleNoShow(b, btn, after) {
   const yen = (n) => `¥${n.toLocaleString()}`;
   const note = prompt(
     `${b.booking_date} ${String(b.start_time).slice(0, 5)}〜 ${b.customer_name || ''} 様の予約を、遅刻（15分以上）による当日キャンセルとして処理します。\n\n`
-    + `キャンセル料：${yen(q.fee)}\nお客様への返金（オプション分）：${yen(q.refund)}\nカメラマンへの報酬：${yen(photographerPayoutFor(b))} → 補償 ${yen(q.photographerComp)}\n\n`
+    + `キャンセル料（プラン料金）：${yen(q.planFee)}${q.optionsKept ? `\nオプション料金（返金なし）：${yen(q.optionsKept)}` : ''}\nお客様への返金：${yen(q.refund)}\nカメラマンへの報酬：${yen(photographerPayoutFor(b))} → 補償 ${yen(q.photographerComp)}\n\n`
     + 'お客様・カメラマンにメールで通知されます。取り消しはできません。\nメモ（任意。遅刻の状況など）を入力してOKを押してください。',
     '',
   );

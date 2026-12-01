@@ -8,7 +8,7 @@ import { bookingIcs, icsAttachment } from './ics.js';
 import { ackUrl } from './ackToken.js';
 import { pushToPhotographer, clip } from './line.js';
 
-const CANCEL_POLICY = '撮影日の3日前まで：無料 ／ 2日前：プラン料金の50% ／ 前日・当日：プラン料金の100%（オプション料金は全額返金）';
+const CANCEL_POLICY = '撮影日の3日前まで：無料 ／ 2日前：プラン料金の50% ／ 前日・当日：プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません）';
 const CONTACT = 'info.photomatch@gmail.com';
 
 function formatDate(iso) {
