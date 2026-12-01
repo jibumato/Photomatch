@@ -7,8 +7,9 @@
 // closing the tab after paying must not leave the booking unpaid.
 import { verifyStripeSignature, stripe } from '../../_lib/stripe.js';
 import { restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
-import { notifyBooking, notifyOps } from '../../_lib/notifications.js';
-import { refundBooking } from '../../_lib/refund.js';
+import { notifyBooking, notifyOps, notifyAddon } from '../../_lib/notifications.js';
+import { refundBooking, refundAddon } from '../../_lib/refund.js';
+import { applyPaidAddon } from '../../_lib/addons.js';
 
 export async function onRequestPost({ request, env }) {
   const payload = await request.text();
@@ -29,7 +30,11 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    if (event.type === 'checkout.session.completed') {
+    if (event.type === 'checkout.session.completed' && event.data.object.metadata && event.data.object.metadata.addon_id) {
+      // 当日・撮影後のオプション追加（booking_addons）の支払い。
+      const session = event.data.object;
+      if (session.payment_status === 'paid') await handleAddonPaid(env, session, new URL(request.url).origin);
+    } else if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
       const bookingId = session.metadata && session.metadata.booking_id;
       if (bookingId && session.payment_status === 'paid') {
@@ -83,8 +88,11 @@ export async function onRequestPost({ request, env }) {
       // pending_payment staleness window in the booking_slots view.
       const session = event.data.object;
       const bookingId = session.metadata && session.metadata.booking_id;
+      const addonId = session.metadata && session.metadata.addon_id;
       if (bookingId) {
         await restUpdate(env, 'bookings', { id: `eq.${bookingId}`, status: 'eq.pending_payment' }, { status: 'canceled' });
+      } else if (addonId) {
+        await restUpdate(env, 'booking_addons', { id: `eq.${addonId}`, status: 'eq.pending_payment' }, { status: 'canceled' });
       }
     }
   } catch (err) {
@@ -136,10 +144,59 @@ async function cancelAndRefundInFull(env, booking, { paymentIntent, chargeId, re
   );
 }
 
+async function chargeIdOf(env, paymentIntentId) {
+  if (!paymentIntentId) return null;
+  const paymentIntent = await stripe.paymentIntents.retrieve(env, paymentIntentId, { expand: ['latest_charge'] });
+  return typeof paymentIntent.latest_charge === 'string'
+    ? paymentIntent.latest_charge
+    : (paymentIntent.latest_charge && paymentIntent.latest_charge.id) || null;
+}
+
+// オプション追加の支払いが済んだ：記録して、予約に反映し、関係者に知らせる。
+// 予約がキャンセル済みなどで反映できないときは、追加分を全額返金して運営に知らせる。
+async function handleAddonPaid(env, session, origin) {
+  const addonId = session.metadata.addon_id;
+  const [addon] = await restSelect(env, 'booking_addons', { id: `eq.${addonId}`, select: '*' });
+  if (!addon) { console.error('Stripe webhook: paid session for an unknown add-on', addonId); return; }
+  const paid = {
+    status: 'paid',
+    stripe_payment_intent_id: session.payment_intent || null,
+    stripe_charge_id: await chargeIdOf(env, session.payment_intent),
+    paid_at: addon.paid_at || new Date().toISOString(),
+  };
+  // 期限切れ（canceled）にした後に支払いが完了することもあるので、どちらからでも paid にする。
+  if (addon.status !== 'paid') {
+    await restUpdate(env, 'booking_addons', { id: `eq.${addon.id}`, status: `eq.${addon.status}` }, paid);
+  }
+  const current = { ...addon, ...paid };
+  const [booking] = await restSelect(env, 'bookings', { id: `eq.${addon.booking_id}`, select: '*' });
+  const result = booking ? await applyPaidAddon(env, current, booking) : { refund: true };
+  if (result.refund) {
+    let refunded = 0;
+    try { refunded = await refundAddon(env, current, current.amount, 'addon-void'); } catch (err) { console.error('addon refund failed', addon.id, err); }
+    await notifyOps(
+      env,
+      `オプション追加の決済を全額返金しました${refunded < current.amount ? '・要返金対応' : ''}`,
+      `追加ID：${addon.id}\n予約ID：${addon.booking_id}\n金額：¥${current.amount.toLocaleString()}\n理由：予約がキャンセル済みのため、追加を反映できませんでした\n返金：${refunded >= current.amount ? '自動返金済み' : '自動返金に失敗しました。Stripeの管理画面から手動で返金してください'}`,
+      origin,
+    );
+    return;
+  }
+  if (result.applied) await notifyAddon(env, result.booking, current, origin, { clash: result.clash });
+}
+
+// The booking a payment belongs to: the booking's own payment, or an add-on payment (booking_addons).
 async function bookingForPayment(env, paymentIntent) {
   if (!paymentIntent) return null;
   const [booking] = await restSelect(env, 'bookings', { stripe_payment_intent_id: `eq.${paymentIntent}`, select: '*' });
-  return booking || null;
+  if (booking) return booking;
+  let addon = null;
+  try {
+    [addon] = await restSelect(env, 'booking_addons', { stripe_payment_intent_id: `eq.${paymentIntent}`, select: '*' });
+  } catch (err) { /* booking_addons not created yet */ }
+  if (!addon) return null;
+  const [parent] = await restSelect(env, 'bookings', { id: `eq.${addon.booking_id}`, select: '*' });
+  return parent ? { ...parent, _addon: addon } : null;
 }
 
 // A refund happened — through the app (already recorded) or by hand in the
@@ -147,10 +204,23 @@ async function bookingForPayment(env, paymentIntent) {
 // total, and if money went back on a booking that is still active, hold the
 // photographer payout until ops has looked at it.
 async function handleRefunded(env, charge, origin) {
-  const booking = await bookingForPayment(env, charge.payment_intent);
-  if (!booking) return;
-  const refunded = charge.amount_refunded || 0;
-  const patch = { stripe_refunded_total: refunded };
+  const found = await bookingForPayment(env, charge.payment_intent);
+  if (!found) return;
+  const { _addon: addon, ...booking } = found;
+  // 予約の決済の返金額は bookings.stripe_refunded_total、追加分の決済は booking_addons.refunded_amount
+  // に記録し、判断には全部の合計を使う。
+  const patch = {};
+  if (addon) {
+    await restUpdate(env, 'booking_addons', { id: `eq.${addon.id}` }, { refunded_amount: charge.amount_refunded || 0 });
+  } else {
+    patch.stripe_refunded_total = charge.amount_refunded || 0;
+  }
+  let addonRefunds = 0;
+  try {
+    const rows = await restSelect(env, 'booking_addons', { booking_id: `eq.${booking.id}`, select: 'refunded_amount' });
+    addonRefunds = rows.reduce((n, r) => n + (r.refunded_amount || 0), 0);
+  } catch (err) { /* booking_addons not created yet */ }
+  const refunded = (addon ? booking.stripe_refunded_total || 0 : patch.stripe_refunded_total) + addonRefunds;
   // A refund that failed in the app and was then done by hand in Stripe.
   if (booking.status === 'canceled' && ['failed', 'pending'].includes(booking.refund_status) && refunded >= (booking.refund_amount || 0)) {
     patch.refund_status = 'succeeded';
@@ -160,7 +230,7 @@ async function handleRefunded(env, charge, origin) {
     patch.payout_hold = true;
     patch.payout_hold_reason = `Stripeで返金（¥${refunded.toLocaleString()}）があったため`;
   }
-  await restUpdate(env, 'bookings', { id: `eq.${booking.id}` }, patch);
+  if (Object.keys(patch).length) await restUpdate(env, 'bookings', { id: `eq.${booking.id}` }, patch);
   if (activeRefund) {
     await notifyOps(
       env,

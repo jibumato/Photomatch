@@ -1,4 +1,5 @@
-// POST /api/bookings/receipt  { booking_id }
+// POST /api/bookings/receipt  { booking_id, addon_id? }
+// addon_id があれば、その予約に当日・撮影後に追加したオプションの支払い（booking_addons）の領収書。
 // The customer's Stripe receipt for a paid booking: returns the link to the
 // Stripe-hosted receipt page (with a PDF download) for the card payment, so
 // マイページ can offer 「領収書」. Only the booking's own customer can get it.
@@ -27,6 +28,7 @@ export async function onRequestPost({ request, env }) {
   const [booking] = await restSelect(env, 'bookings', { id: `eq.${bookingId}`, select: 'id,client_id,total_price,status,stripe_charge_id,stripe_payment_intent_id' });
   // Same answer for "doesn't exist" and "not yours".
   if (!booking || booking.client_id !== user.id) return jsonResponse({ error: '予約が見つかりません。' }, 404);
+  if (payload.addon_id) return addonReceipt(env, booking, payload.addon_id);
   if (!booking.total_price || booking.status === 'pending_payment' || !(booking.stripe_charge_id || booking.stripe_payment_intent_id)) {
     return jsonResponse({ error: 'この予約には、領収書の対象となるお支払いがありません。' }, 404);
   }
@@ -44,6 +46,30 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ url: charge.receipt_url });
   } catch (err) {
     console.error('receipt failed', err);
+    return jsonResponse({ error: '領収書を取得できませんでした。時間をおいて、もう一度お試しください。' }, 502);
+  }
+}
+
+async function chargeReceiptUrl(env, chargeId, paymentIntentId) {
+  let id = chargeId;
+  if (!id && paymentIntentId) {
+    const intent = await stripe.paymentIntents.retrieve(env, paymentIntentId);
+    id = typeof intent.latest_charge === 'string' ? intent.latest_charge : (intent.latest_charge && intent.latest_charge.id);
+  }
+  if (!id) return null;
+  const charge = await stripe.charges.retrieve(env, id);
+  return charge.receipt_url || null;
+}
+
+async function addonReceipt(env, booking, addonId) {
+  const [addon] = await restSelect(env, 'booking_addons', { id: `eq.${addonId}`, booking_id: `eq.${booking.id}`, select: '*' }).catch(() => []);
+  if (!addon || addon.status !== 'paid') return jsonResponse({ error: 'この追加オプションのお支払いが見つかりません。' }, 404);
+  try {
+    const url = await chargeReceiptUrl(env, addon.stripe_charge_id, addon.stripe_payment_intent_id);
+    if (!url) return jsonResponse({ error: '領収書がまだ準備できていません。時間をおいてお試しください。' }, 409);
+    return jsonResponse({ url });
+  } catch (err) {
+    console.error('addon receipt failed', err);
     return jsonResponse({ error: '領収書を取得できませんでした。時間をおいて、もう一度お試しください。' }, 502);
   }
 }

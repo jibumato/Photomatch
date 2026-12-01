@@ -3,15 +3,18 @@
 // 明細の単位は「撮影月」（管理画面の「報酬」・売上管理と同じ）。
 //
 // 報酬の内訳は photographerPayoutFor（js/data.js）と同じルール：
-//   プラン料金 × 50%（モニター価格は実際のプラン料金の50%）＋ 報酬対象のオプション1件 ¥1,500
-//   （あんしん振替プラン・異性スタッフ写真セレクトは対象外）、
+//   未送金・PAYOUT_FIXED_FROM 以降に送金した分：プランごとの定額（インボイス登録者／未登録者で額が違う）
+//     ＋ 報酬対象のオプションがあれば1予約1回のオプション報酬。明細では、その人の額をそのまま出す
+//     （未登録者との差額を「差し引き」としては見せない）。
+//   それより前に送金済みの分：プラン料金 × 50%（モニター価格は実際のプラン料金の50%）＋ 報酬対象のオプション1件 ¥1,500。
+//   どちらも、あんしん振替プラン・異性スタッフ写真セレクトは対象外。
 //   キャンセルは当日キャンセル・遅刻キャンセルの補償（¥2,000）のみ。
 // 支払予定日は「納品月末締め・翌月25日払い」：納品した月の翌月25日、当日キャンセルの補償は
 // 撮影月の翌月25日（payoutBasisDate）。撮影前は納品期限の月の翌月25日を目安として出す。
 // 送金の保留・未納品があると、後になる。
 import {
-  photographerPayoutFor, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, EXTRA_OPTIONS, payoutOptionCount, isPayoutOption, payoutBasisDate, deliveryDueDate, jstDateIso,
-  withholdingTaxFor, allocateWithholding, recordedOrEstimatedTaxDeduction,
+  photographerPayoutFor, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, payoutOptionCount, isPayoutOption, payoutBasisDate, deliveryDueDate, jstDateIso,
+  withholdingTaxFor, allocateWithholding, bookedOptionLabel, recordedOrEstimatedTaxDeduction, usesFixedPayout, fixedPayoutParts,
 } from './data.js';
 
 export const ISSUER = 'PhotoMatch運営事務局';
@@ -24,17 +27,26 @@ export function nextMonth25(iso) {
   return `${y}-${String(m).padStart(2, '0')}-25`;
 }
 
-export function payoutBreakdown(b) {
+// unregistered：インボイス未登録者の額で計算するか（定額ルールだけで使う）。
+export function payoutBreakdown(b, { unregistered = false } = {}) {
   if (b.status === 'canceled') {
     const comp = b.photographer_cancel_comp || 0;
     return { planPart: 0, optionCount: 0, optionPart: 0, excludedOptions: [], comp, total: comp };
+  }
+  const excluded = () => (b.options || []).filter((o) => !isPayoutOption(o))
+    .map((o) => bookedOptionLabel(o) || o.key);
+  if (usesFixedPayout(b)) {
+    const f = fixedPayoutParts(b);
+    const tier = unregistered ? 'unregistered' : 'registered';
+    const planPart = f ? f.plan[tier] : 0;
+    const optionPart = f && f.option ? f.option[tier] : 0;
+    return { fixed: true, unregistered, planPart, optionCount: payoutOptionCount(b), optionPart, excludedOptions: excluded(), comp: 0, total: planPart + optionPart };
   }
   const planPart = Math.round((b.plan_price || 0) * PHOTOGRAPHER_PAYOUT_RATE);
   const optionCount = payoutOptionCount(b);
   const optionPart = OPTION_PAYOUT_PER_ITEM * optionCount;
   // 報酬の対象外のオプション（明細に「対象外」と出す）。
-  const excludedOptions = (b.options || []).filter((o) => !isPayoutOption(o))
-    .map((o) => (EXTRA_OPTIONS.find((x) => x.key === o.key) || {}).label || o.label || o.key);
+  const excludedOptions = excluded();
   return { planPart, optionCount, optionPart, excludedOptions, comp: 0, total: planPart + optionPart };
 }
 
@@ -53,14 +65,20 @@ export function payoutState(b, today = jstDateIso()) {
 // 源泉徴収：送金済みの行は、送金時に記録した額（payout_withholding）。未送金の行は、
 // 未送金分をまとめて1回で振り込むとした場合の見込み額を割り振る（withholdingApplies が
 // false のカメラマン〈法人など〉は0円）。
-// 消費税相当額の控除（インボイス未登録の人）：送金済みは記録した額（payout_tax_deduction）、
+// 消費税相当額の控除（旧ルールのインボイス未登録の人）：送金済みは記録した額（payout_tax_deduction）、
 // 未送金は photographer の今の設定での見込み。源泉徴収は控除後の額を基準にする。
 export function statementFor(bookings, month, today = jstDateIso(), { withholdingApplies = true, photographer = null } = {}) {
   const rows = bookings
     .filter((b) => String(b.booking_date).slice(0, 7) === month && b.status !== 'pending_payment' && photographerPayoutFor(b) > 0)
     .sort((a, b) => (a.booking_date + a.start_time < b.booking_date + b.start_time ? -1 : 1))
-    .map((b) => ({ booking: b, ...payoutBreakdown(b), state: payoutState(b, today) }));
-  rows.forEach((r) => { r.taxDeduction = recordedOrEstimatedTaxDeduction(r.booking, photographer); });
+    .map((b) => {
+      const deduction = recordedOrEstimatedTaxDeduction(b, photographer);
+      // 定額ルールは、未登録者の額そのものを報酬として出す（差し引きの列には入れない）。
+      if (usesFixedPayout(b) && b.status !== 'canceled') {
+        return { booking: b, ...payoutBreakdown(b, { unregistered: deduction > 0 }), taxDeduction: 0, state: payoutState(b, today) };
+      }
+      return { booking: b, ...payoutBreakdown(b), taxDeduction: deduction, state: payoutState(b, today) };
+    });
   const unpaidRows = rows.filter((r) => r.state.key !== 'released');
   const unpaidBase = unpaidRows.reduce((n, r) => n + r.total - r.taxDeduction, 0);
   const estimate = withholdingApplies ? withholdingTaxFor(unpaidBase) : 0;

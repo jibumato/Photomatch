@@ -10,6 +10,7 @@ import {
   AREAS, optionsForPlan, bookingOptionItems, SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, weatherIconFor,
   MONITOR_PLAN_NAMES, monitorPriceFor, areasFor, meetingPointForArea, mapUrlFor, seasonalMeetingList, shootingSpotFor,
   CUSTOMER_GENDERS, needsGenderForOptions, normalizePhone, isValidPhone, bookingCalendarEvent, googleCalendarUrl,
+  EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel, extendLabelEn,
 } from '../data.js';
 import { t, tf, L, getLang, areaText, weekdayText, planNameText, planDescText, discountLabelText, taxIncludedSuffix } from '../i18n.js';
 
@@ -38,7 +39,8 @@ const state = {
   planIndex: null,
   dayIndex: null,
   slotIndex: null,
-  options: [],
+  options: [], // 個数のないオプションの key（撮影延長は extendCount）
+  extendCount: 0, // 撮影延長（15分）の個数
   name: '',
   email: '',
   phone: '',
@@ -62,7 +64,7 @@ function saveDraft() {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({
       savedAt: Date.now(),
       photographerId, planIndex: state.planIndex, dayIndex: state.dayIndex, slotIndex: state.slotIndex,
-      options: state.options, name: state.name, email: state.email, phone: state.phone, gender: state.gender,
+      options: state.options, extendCount: state.extendCount, name: state.name, email: state.email, phone: state.phone, gender: state.gender,
       selectedArea: state.selectedArea, resumeToPayment: state.resumeToPayment,
     }));
   } catch (e) { /* storage unavailable: the flow still works, just without restore */ }
@@ -307,16 +309,32 @@ function currentSummary() {
   const plan = state.plans[state.planIndex];
   const d = state.days[state.dayIndex];
   const startTime = SLOT_TIMES[state.slotIndex];
-  const endTime = addMinutes(startTime, plan.duration_min || 30);
+  const extendCount = Math.min(state.extendCount || 0, maxExtendCount());
+  const duration = (plan.duration_min || 30) + EXTEND_UNIT_MIN * extendCount;
+  const endTime = addMinutes(startTime, duration);
   const areaLabel = (AREAS.find((a) => a.key === state.selectedArea) || AREAS[0]).label;
-  const selectedOptions = optionsForPlan(plan).filter((o) => state.options.includes(o.key));
+  const selectedOptions = optionsForPlan(plan).flatMap((o) => {
+    if (o.perUnit) return extendCount ? [{ ...o, label: extendLabel(extendCount), labelEn: extendLabelEn(extendCount), price: o.price * extendCount }] : [];
+    return state.options.includes(o.key) ? [o] : [];
+  });
   const optionsTotal = selectedOptions.reduce((sum, o) => sum + o.price, 0);
   const monitor = state.hasMonitorPrice && MONITOR_PLAN_NAMES.includes(plan.name);
   const planPrice = monitor ? monitorPriceFor(plan.price) : plan.price;
   const grandTotal = planPrice + optionsTotal;
   // 岐阜は撮影日の季節（と17時以降かどうか）で集合場所が変わる。
   const meeting = meetingPointForArea(areaLabel, d && d.iso, startTime);
-  return { plan, d, startTime, endTime, areaLabel, selectedOptions, optionsTotal, grandTotal, monitor, planPrice, meeting };
+  return { plan, d, startTime, endTime, duration, extendCount, areaLabel, selectedOptions, optionsTotal, grandTotal, monitor, planPrice, meeting };
+}
+
+// 選んだ開始時間から、撮影延長を何個まで付けられるか（後ろの枠がカメラマンの受付中で、空いている分だけ）。
+function maxExtendCount() {
+  const plan = state.plans[state.planIndex];
+  const d = state.days[state.dayIndex];
+  if (!plan || !d || state.slotIndex == null) return 0;
+  for (let n = EXTEND_MAX_COUNT; n > 0; n--) {
+    if (canStartAt(state.takenIntervals, state.openSet, d.iso, state.slotIndex, (plan.duration_min || 30) + EXTEND_UNIT_MIN * n)) return n;
+  }
+  return 0;
 }
 
 function updateContactStickyTotal() {
@@ -328,11 +346,8 @@ function updateContactStickyTotal() {
 function goContactStep() {
   showStep('contact');
   document.getElementById('contact-back-link').onclick = (e) => { e.preventDefault(); goSlotStep(); };
-  const s = currentSummary();
-  document.getElementById('contact-summary').innerHTML = tf('booking.contact.summary', {
-    name: state.photographer.name, plan: planNameText(s.plan.name), duration: s.plan.duration_min,
-    date: s.d.dateLabel, day: weekdayText(s.d.label), start: s.startTime, end: s.endTime, area: areaText(s.areaLabel),
-  });
+  state.extendCount = Math.min(state.extendCount || 0, maxExtendCount());
+  renderContactSummary();
   document.getElementById('f-name').value = state.name;
   document.getElementById('f-email').value = state.email;
   document.getElementById('f-phone').value = state.phone;
@@ -346,8 +361,43 @@ function goContactStep() {
   syncAuthFields();
 }
 
+function renderContactSummary() {
+  const s = currentSummary();
+  document.getElementById('contact-summary').innerHTML = tf('booking.contact.summary', {
+    // 延長があるときは「45分＋延長30分」のように分けて見せる。
+    name: state.photographer.name, plan: planNameText(s.plan.name),
+    duration: s.extendCount ? tf('booking.option.extendDuration', { base: s.plan.duration_min, ext: s.extendCount * EXTEND_UNIT_MIN }) : s.plan.duration_min,
+    date: s.d.dateLabel, day: weekdayText(s.d.label), start: s.startTime, end: s.endTime, area: areaText(s.areaLabel),
+  });
+}
+
+// 撮影延長：個数を −／＋ で選ぶ。選んだ開始時間の後ろが埋まっていると、付けられる個数が減る。
+function extendTileHtml(o) {
+  const max = maxExtendCount();
+  const n = Math.min(state.extendCount || 0, max);
+  const active = n > 0;
+  const stepBtn = (dir, disabled, label) => `<button type="button" class="extend-step pm-unbutton" data-dir="${dir}" aria-label="${label}" ${disabled ? 'disabled' : ''} style="width:36px;height:36px;border-radius:50%;border:1.5px solid ${disabled ? 'oklch(0.9 0.01 220)' : 'oklch(0.62 0.14 210)'};background:#fff;color:${disabled ? 'oklch(0.8 0.01 220)' : 'oklch(0.45 0.14 210)'};font:700 18px/1 var(--pm-font-num);cursor:${disabled ? 'default' : 'pointer'}">${dir < 0 ? '−' : '＋'}</button>`;
+  const note = max === 0 ? t('booking.option.extendBlocked')
+    : max < EXTEND_MAX_COUNT ? tf('booking.option.extendMax', { min: max * EXTEND_UNIT_MIN }) : '';
+  return `<div class="option-tile option-extend" data-key="${o.key}" style="width:100%;border:${active ? '2px solid oklch(0.62 0.14 210)' : '1px solid var(--pm-border)'};border-radius:12px;padding:14px 16px;background:${active ? 'var(--pm-bg-mint)' : '#fff'};box-sizing:border-box">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+      <div style="font:700 13px var(--pm-font-body);color:oklch(0.3 0.02 235)">${L(o, 'label')}</div>
+      <div style="font:700 14px var(--pm-font-num);color:oklch(0.4 0.03 220);white-space:nowrap">+¥${o.price.toLocaleString()}<span style="font:600 11px var(--pm-font-body);color:var(--pm-text-3)">${t('booking.option.extendPer')}</span></div>
+    </div>
+    <div style="font:11px/1.6 var(--pm-font-body);color:var(--pm-text-3);margin-top:2px">${L(o, 'desc')}</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+      ${stepBtn(-1, n <= 0, t('booking.option.extendDec'))}
+      <span id="extend-value" aria-live="polite" style="min-width:84px;text-align:center;white-space:nowrap;font:700 14px var(--pm-font-body);color:oklch(0.3 0.02 235)">${n ? tf('booking.option.extendValue', { min: n * EXTEND_UNIT_MIN, n }) : t('booking.option.extendNone')}</span>
+      ${stepBtn(1, n >= max, t('booking.option.extendInc'))}
+      ${n ? `<span style="margin-left:auto;white-space:nowrap;font:700 14px var(--pm-font-num);color:oklch(0.4 0.03 220)">+¥${(o.price * n).toLocaleString()}</span>` : ''}
+    </div>
+    ${note ? `<div style="font:11px/1.6 var(--pm-font-body);color:var(--pm-warn-text);margin-top:8px">${note}</div>` : ''}
+  </div>`;
+}
+
 function renderOptionTiles() {
   document.getElementById('option-tiles').innerHTML = optionsForPlan(state.plans[state.planIndex]).map((o) => {
+    if (o.perUnit) return extendTileHtml(o);
     const active = state.options.includes(o.key);
     return `<button type="button" data-key="${o.key}" class="option-tile pm-unbutton" aria-pressed="${active}" style="cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:${active ? '2px solid oklch(0.62 0.14 210)' : '1px solid var(--pm-border)'};border-radius:12px;padding:14px 16px;background:${active ? 'var(--pm-bg-mint)' : '#fff'}">
       <div style="display:flex;align-items:center;gap:12px">
@@ -360,7 +410,19 @@ function renderOptionTiles() {
       <div style="font:700 14px var(--pm-font-num);color:oklch(0.4 0.03 220);white-space:nowrap">+¥${o.price.toLocaleString()}</div>
     </button>`;
   }).join('');
-  document.querySelectorAll('.option-tile').forEach((el) => {
+  document.querySelectorAll('.extend-step').forEach((el) => {
+    el.addEventListener('click', () => {
+      const dir = Number(el.dataset.dir);
+      state.extendCount = Math.max(0, Math.min(maxExtendCount(), (state.extendCount || 0) + dir));
+      renderOptionTiles();
+      renderContactSummary();
+      updateContactStickyTotal();
+      // 押したボタンが使えなくなったら、もう一方のボタンへフォーカスを移す。
+      const same = document.querySelector(`.extend-step[data-dir="${dir}"]`);
+      (same && !same.disabled ? same : document.querySelector(`.extend-step[data-dir="${-dir}"]`))?.focus();
+    });
+  });
+  document.querySelectorAll('button.option-tile').forEach((el) => {
     el.addEventListener('click', () => {
       const key = el.dataset.key;
       state.options = state.options.includes(key) ? state.options.filter((k) => k !== key) : [...state.options, key];
@@ -550,7 +612,8 @@ document.getElementById('payment-submit').addEventListener('click', async () => 
       // number for day-of contact), so it is "email / phone". The phone is
       // required; the server rejects a booking without a valid one.
       customer_contact: `${state.email} / ${state.phone}`,
-      option_keys: state.options,
+      option_keys: state.options.filter((k) => k !== EXTEND_OPTION_KEY),
+      extend_count: s.extendCount,
       customer_gender: state.gender || undefined,
       terms_agreed: agreeBox.checked,
     }, t('booking.payment.checkoutFailed'), t('booking.payment.checkoutFailedRetry'));

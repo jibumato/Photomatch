@@ -6,6 +6,7 @@
 import { verifyUser, restSelect, restInsert, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { bookingWindowError, checkSlot } from '../../_lib/slots.js';
 import { notifyBooking } from '../../_lib/notifications.js';
+import { EXTEND_UNIT_MIN, extendCountOf } from '../../../js/data.js';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -41,7 +42,8 @@ export async function onRequestPost({ request, env }) {
 
   const windowError = bookingWindowError(date);
   if (windowError) return jsonResponse({ error: windowError }, 400);
-  const durationMin = original.duration_min || 45;
+  // 無料再撮影はプランの時間だけ（元の予約の撮影延長は含めない）。
+  const durationMin = (original.duration_min || 45) - EXTEND_UNIT_MIN * extendCountOf(original);
   const slot = await checkSlot(env, { photographerId: original.photographer_id, bookingDate: date, startTime: start, durationMin });
   if (slot.error) return jsonResponse({ error: slot.error }, 409);
 

@@ -1,7 +1,7 @@
 // Booking confirmed / canceled notifications, sent to the customer, the
 // photographer and ops at the same time. Never throws: a mail failure must
 // not break the payment webhook or the cancel request that triggered it.
-import { meetingPointForArea, mapUrlFor, WEEKDAY_JP, PHOTOGRAPHER_ACK_HOURS, bookingOptionItems, splitCustomerContact, planDetailItems, bookingCalendarEvent, googleCalendarUrl } from '../../js/data.js';
+import { meetingPointForArea, mapUrlFor, WEEKDAY_JP, PHOTOGRAPHER_ACK_HOURS, bookingOptionItems, splitCustomerContact, planDetailItems, bookingCalendarEvent, googleCalendarUrl, deliveryDueDate, extendLabel } from '../../js/data.js';
 import { restSelect, restUpdate } from './supabaseAdmin.js';
 import { sendEmail } from './email.js';
 import { bookingIcs, icsAttachment } from './ics.js';
@@ -345,5 +345,49 @@ export async function notifyAckOverdue(env, booking, origin) {
   } catch (err) {
     console.error('notifyAckOverdue failed', err);
     return false;
+  }
+}
+
+// 当日・撮影後のオプション追加（booking_addons）の支払いが済んで、予約に反映したとき。
+// お客様・カメラマン・運営に知らせる（カメラマンには LINE でも）。clash は延長した時間に
+// 別の予約が重なったとき（ふつうは起きない）。Never throws.
+export async function notifyAddon(env, booking, addon, origin, { clash = null } = {}) {
+  try {
+    const [photographer] = await restSelect(env, 'photographers', { id: `eq.${booking.photographer_id}`, select: 'name,profile_id' });
+    const profileIds = [booking.client_id, photographer && photographer.profile_id].filter(Boolean);
+    const profiles = profileIds.length ? await restSelect(env, 'profiles', { id: `in.(${profileIds.join(',')})`, select: 'id,email' }) : [];
+    const emailOf = (id) => (profiles.find((p) => p.id === id) || {}).email;
+    const photographerName = (photographer && photographer.name) || 'カメラマン';
+    const when = `${shortDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜`;
+    const lines = (addon.options || []).map((o) => `・${o.key === 'extend' ? extendLabel(o.qty || 1) : o.label}：${yen(o.price)}`).join('\n');
+    const keys = (addon.options || []).map((o) => o.key);
+    const due = deliveryDueDate(booking);
+    const effects = [
+      addon.extend_count ? `撮影時間：${booking.start_time.slice(0, 5)}〜${booking.end_time.slice(0, 5)}（${booking.duration_min}分）に延長しました。納品枚数は変わりません。` : null,
+      keys.includes('speed') ? `納品期限：${formatDate(due.date)}（スピード納品）` : null,
+      keys.includes('fullData') ? '全データ納品：撮影した全カットをお渡しします。' : null,
+    ].filter(Boolean).join('\n');
+    const order = booking.order_number ? `注文番号：${booking.order_number}\n` : '';
+    const customer = {
+      subject: `【PhotoMatch】オプションを追加しました（${when}）`,
+      text: `${booking.customer_name} 様\n\nご予約に、以下のオプションを追加しました。お支払いも完了しています。\n\n${order}撮影日時：${formatDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜${booking.end_time.slice(0, 5)}\nカメラマン：${photographerName}\n\n■追加したオプション\n${lines}\n今回のお支払い：${yen(addon.amount)}（税込）\nご予約の合計：${yen(booking.total_price)}（税込）${effects ? `\n\n${effects}` : ''}\n\n今回のお支払いの領収書は、マイページのご予約の「領収書」からご確認いただけます。\n${origin}/mypage.html\n${FOOTER(origin)}`,
+    };
+    const pro = {
+      subject: `【PhotoMatch】オプションが追加されました（${when}）`,
+      text: `${photographerName} さん\n\n以下の予約に、依頼者がオプションを追加しました（お支払い済み）。\n\n${order}依頼者：${booking.customer_name} 様\n撮影日時：${formatDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜${booking.end_time.slice(0, 5)}\n\n■追加されたオプション\n${lines.replace(/：¥[\d,]+/g, '')}${effects ? `\n\n${effects}` : ''}\n\n${origin}/admin.html\n${FOOTER(origin)}`,
+    };
+    const ops = {
+      subject: `【PhotoMatch運営】オプションの追加（${when} ${photographerName}${booking.order_number ? `／${booking.order_number}` : ''}）${clash ? '・要確認' : ''}`,
+      text: `オプションの追加がありました。\n\n${order}依頼者：${booking.customer_name} 様\n撮影日時：${formatDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜${booking.end_time.slice(0, 5)}\n\n${lines}\n今回のお支払い：${yen(addon.amount)}\nご予約の合計：${yen(booking.total_price)}${booking.delivered_at ? '\n\n※この予約はすでに納品済みです。カメラマンに追加分の対応を確認してください。' : ''}${clash ? `\n\n【要確認】延長した時間が、別の予約（${String(clash.start_time).slice(0, 5)}〜${String(clash.end_time).slice(0, 5)}）と重なっています。` : ''}\n${FOOTER(origin)}`,
+    };
+    const sends = [];
+    if (emailOf(booking.client_id)) sends.push(sendEmail(env, { to: emailOf(booking.client_id), ...customer }));
+    if (photographer && photographer.profile_id && emailOf(photographer.profile_id)) sends.push(sendEmail(env, { to: emailOf(photographer.profile_id), ...pro }));
+    sends.push(sendEmail(env, { to: env.OPS_EMAIL || CONTACT, ...ops }));
+    sends.push(pushToPhotographer(env, booking.photographer_id, [{ type: 'text', text: clip(`【オプション追加】\n${order}${when} ${booking.customer_name} 様\n${lines.replace(/：¥[\d,]+/g, '')}${effects ? `\n${effects}` : ''}\n\n${origin}/admin.html`, 4900) }]));
+    const results = await Promise.allSettled(sends);
+    results.filter((r) => r.status === 'rejected').forEach((r) => console.error('notifyAddon send failed', r.reason));
+  } catch (err) {
+    console.error('notifyAddon failed', err);
   }
 }

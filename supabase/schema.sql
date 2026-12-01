@@ -1197,13 +1197,15 @@ alter table bookings add column if not exists payout_withholding int not null de
 -- インボイス未登録のカメラマンの報酬から、消費税相当額を差し引く（js/data.js の taxDeductionFor）。
 -- invoice_number：適格請求書発行事業者の登録番号（T＋13桁）。入っている人には差し引かない。
 -- tax_deduction_from：差し引きを始める撮影日（本人と合意し、契約書に定めた日）。空なら差し引かない。
+--   2026-12-01 からの送金（カメラマン契約 第4条の定額ルール。js/data.js の PAYOUT_FIXED_FROM）は撮影日を問わず、
+--   tax_deduction_from に関係なく、未登録なら「未登録者の報酬額」との差額を差し引く（tax_deduction_from は使わなくなった）。
 -- どちらも運営だけが変更する（本人用の update 権限には含めない）。
 alter table photographers add column if not exists invoice_number text;
 alter table photographers add column if not exists tax_deduction_from date;
 alter table photographers drop constraint if exists photographers_invoice_number_format;
 alter table photographers add constraint photographers_invoice_number_format
   check (invoice_number is null or invoice_number ~ '^T[0-9]{13}$') not valid;
--- 送金を記録したときに差し引いた消費税相当額。振込額＝報酬 − この額 − 源泉徴収額。
+-- 送金を記録したときに差し引いた額（旧ルールは消費税相当額、定額ルールは未登録者の額との差）。振込額＝報酬 − この額 − 源泉徴収額。
 alter table bookings add column if not exists payout_tax_deduction int not null default 0;
 
 -- 予約時に、利用規約・プライバシーポリシー・キャンセルポリシーへの同意にチェックした日時
@@ -1263,3 +1265,38 @@ $$;
 
 revoke all on function retract_message(uuid) from public, anon;
 grant execute on function retract_message(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 当日・撮影後のオプション追加（納品前まで）。1回の追加＝1回のカード決済。
+-- 支払いが済むと、Stripe の webhook が予約（bookings.options / options_total / total_price、
+-- 撮影延長なら duration_min / end_time）に反映する。領収書・返金はこの行の決済ごと。
+-- 書き込みはすべてサーバー（service_role）。ブラウザは読むだけ（お客様は自分の分、
+-- カメラマンは自分の予約の分、運営はすべて）。
+create table if not exists booking_addons (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null references bookings(id) on delete cascade,
+  client_id uuid not null references auth.users(id) on delete cascade,
+  options jsonb not null default '[]'::jsonb,   -- [{ key, label, price, qty? }]
+  extend_count int not null default 0,
+  amount int not null,
+  status text not null default 'pending_payment' check (status in ('pending_payment', 'paid', 'canceled')),
+  stripe_checkout_session_id text,
+  stripe_payment_intent_id text,
+  stripe_charge_id text,
+  refunded_amount int not null default 0,
+  stripe_refund_id text,
+  created_at timestamptz not null default now(),
+  paid_at timestamptz
+);
+create index if not exists booking_addons_booking_idx on booking_addons (booking_id);
+create index if not exists booking_addons_pi_idx on booking_addons (stripe_payment_intent_id);
+
+alter table booking_addons enable row level security;
+revoke insert, update, delete on booking_addons from anon, authenticated;
+drop policy if exists "booking_addons: read" on booking_addons;
+create policy "booking_addons: read" on booking_addons
+  for select using (
+    client_id = auth.uid()
+    or booking_id in (select b.id from bookings b join photographers p on p.id = b.photographer_id where p.profile_id = auth.uid())
+    or is_ops()
+  );
