@@ -112,11 +112,11 @@ document.getElementById('pm-steps').innerHTML = HOW_IT_WORKS.map((s) => `
     <div style="font:12px/1.7 var(--pm-font-body);color:oklch(0.42 0.1 215);background:var(--pm-bg-mint);border-radius:10px;padding:10px 12px">${L(s, 'note')}</div>
   </div>`).join('');
 
-// 1枚あたりの価格（いちばん安いプラン）を、ヒーロー・料金のボタン・画面下のバーに出す。
+// いちばん安いプランの料金を、ヒーローと画面下のバーに出す（1枚あたりの価格は出さない）。
 {
   const per = minPerPhotoPrice().toLocaleString();
-  document.getElementById('pm-hero-per-photo').textContent = tf('top.hero.perPhoto', { price: per });
-  document.getElementById('pm-cta-note-pricing').textContent = tf('top.ctaNote.pricing', { price: per });
+  document.getElementById('pm-hero-per-photo').textContent = tf('top.hero.perPhoto', { price: minPlanPrice().toLocaleString() });
+  document.getElementById('pm-cta-note-pricing').textContent = t('top.ctaNote.pricing');
   document.getElementById('pm-sticky-price').innerHTML = `
     <span class="pm-sticky-cta-total-label" style="color:var(--pm-warn-text);font-weight:700">${t('top.sticky.off')}</span>
     <span class="pm-sticky-cta-total-value">¥${minPlanPrice().toLocaleString()}<small style="font:700 11px var(--pm-font-body)">〜</small></span>
