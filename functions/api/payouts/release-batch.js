@@ -5,7 +5,7 @@
 import { verifyUser, getProfile, restSelect } from '../../_lib/supabaseAdmin.js';
 import { releaseOne, recordWithholding } from '../../_lib/payouts.js';
 import { sendEmail } from '../../_lib/email.js';
-import { usesFixedPayout } from '../../../js/data.js';
+import { usesFixedPayout, cancelCompLabel } from '../../../js/data.js';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -70,7 +70,7 @@ export async function onRequestPost({ request, env }) {
       const taxLines = (oldDeduction ? `\n消費税相当額の控除（インボイス未登録）：−¥${oldDeduction.toLocaleString()}` : '')
         + (t.withholding ? `\n源泉徴収税額（所得税及び復興特別所得税）：−¥${t.withholding.toLocaleString()}` : '')
         + (oldDeduction || t.withholding ? `\nお振込額：¥${t.net.toLocaleString()}` : '');
-      const lines = items.map((r) => `・${r.booking.booking_date} ${r.booking.status === 'canceled' ? '当日キャンセル補償' : r.booking.plan_name}　¥${shown(r).toLocaleString()}`).join('\n');
+      const lines = items.map((r) => `・${r.booking.booking_date} ${r.booking.status === 'canceled' ? cancelCompLabel(r.booking) : r.booking.plan_name}　¥${shown(r).toLocaleString()}`).join('\n');
       await sendEmail(env, {
         to: pro.email,
         subject: `【PhotoMatch】報酬をお振り込みしました（¥${t.net.toLocaleString()}）`,

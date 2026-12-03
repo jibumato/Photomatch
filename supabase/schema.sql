@@ -848,7 +848,7 @@ alter table bookings add column if not exists payout_note text; -- opsが銀行�
 -- お客様都合のキャンセル（/api/bookings/cancel）。キャンセル料・返金額の計算は
 -- js/data.js の cancellationQuote()：3日前まで無料／2日前 プラン料金の50%／
 -- 前日・当日 プラン料金の100%（オプション料金は全額返金）。返金は Stripe で自動。
--- photographer_cancel_comp は当日キャンセルのときだけカメラマンへ払う補償（¥2,000）で、
+-- photographer_cancel_comp はお客様都合のキャンセルでカメラマンへ払う補償（前日¥1,000・当日¥2,000）で、
 -- 通常の報酬と同じく payout_status で送金を管理する。
 -- 納品（/api/bookings/deliver）。カメラマンが撮影後にGoogleドライブのフォルダの共有リンク（https）を登録すると、
 -- お客様にメールで届き、マイページにも表示される。送金は納品済みの予約だけ確定できる。
