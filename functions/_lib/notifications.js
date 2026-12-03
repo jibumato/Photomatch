@@ -1,7 +1,7 @@
 // Booking confirmed / canceled notifications, sent to the customer, the
 // photographer and ops at the same time. Never throws: a mail failure must
 // not break the payment webhook or the cancel request that triggered it.
-import { meetingPointForArea, mapUrlFor, WEEKDAY_JP, PHOTOGRAPHER_ACK_HOURS, bookingOptionItems, splitCustomerContact, planDetailItems, bookingCalendarEvent, googleCalendarUrl, deliveryDueDate, extendLabel } from '../../js/data.js';
+import { meetingPointForArea, mapUrlFor, WEEKDAY_JP, PHOTOGRAPHER_ACK_HOURS, bookingOptionItems, splitCustomerContact, planDetailItems, bookingCalendarEvent, googleCalendarUrl, deliveryDueDate, extendLabel, cancelCompLabel } from '../../js/data.js';
 import { restSelect, restUpdate } from './supabaseAdmin.js';
 import { sendEmail } from './email.js';
 import { bookingIcs, icsAttachment } from './ics.js';
@@ -146,7 +146,7 @@ function messages(kind, b, photographerName, origin, customerEmail) {
     },
     photographer: {
       subject: `【PhotoMatch】予約がキャンセルされました（${when}）`,
-      text: `${photographerName} さん\n\n以下の予約が依頼者によりキャンセルされました。この枠は再び予約を受け付けられる状態になっています。\n\n■キャンセルされた予約\n依頼者：${b.customer_name} 様\n${bookingLines(b, photographerName, { forCustomer: false })}${b.photographer_cancel_comp ? `\n\n当日のキャンセルのため、補償として${yen(b.photographer_cancel_comp)}をお支払いします（通常の報酬と同じく、月末締め・翌月25日払い）。` : ''}\n\n${origin}/admin.html\n${FOOTER(origin)}`,
+      text: `${photographerName} さん\n\n以下の予約が依頼者によりキャンセルされました。この枠は再び予約を受け付けられる状態になっています。\n\n■キャンセルされた予約\n依頼者：${b.customer_name} 様\n${bookingLines(b, photographerName, { forCustomer: false })}${b.photographer_cancel_comp ? `\n\n${cancelCompLabel(b).startsWith('前日') ? '前日' : '当日'}のキャンセルのため、補償として${yen(b.photographer_cancel_comp)}をお支払いします（通常の報酬と同じく、月末締め・翌月25日払い）。` : ''}\n\n${origin}/admin.html\n${FOOTER(origin)}`,
     },
   };
 }
@@ -156,7 +156,7 @@ function messages(kind, b, photographerName, origin, customerEmail) {
 function opsMessage(kind, b, photographerName, origin) {
   const head = { confirmed: '新しい予約', canceled: '予約キャンセル', no_show: '遅刻キャンセルの処理', rescheduled: '予約の日程変更', ops_canceled: '運営によるキャンセル', ops_rescheduled: '運営による日程変更' }[kind];
   const refund = (kind === 'canceled' || kind === 'no_show' || kind === 'ops_canceled') && b.total_price
-    ? `\n\nキャンセル料：${yen(b.cancel_fee)}\n返金額：${yen(b.refund_amount)}（${REFUND_STATUS_LABEL[b.refund_status] || b.refund_status || '-'}）${b.photographer_cancel_comp ? `\nカメラマンへの当日キャンセル補償：${yen(b.photographer_cancel_comp)}` : ''}`
+    ? `\n\nキャンセル料：${yen(b.cancel_fee)}\n返金額：${yen(b.refund_amount)}（${REFUND_STATUS_LABEL[b.refund_status] || b.refund_status || '-'}）${b.photographer_cancel_comp ? `\nカメラマンへの${cancelCompLabel(b)}：${yen(b.photographer_cancel_comp)}` : ''}`
     : '';
   return {
     subject: `【PhotoMatch運営】${head}${b.refund_status === 'failed' ? '・要返金対応' : ''}（${shortDate(b.booking_date)} ${b.start_time.slice(0, 5)}〜 ${photographerName}${b.order_number ? `／${b.order_number}` : ''}）`,

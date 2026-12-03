@@ -11,7 +11,7 @@ import {
 } from '../repo.js';
 import {
   AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, jstDateIso, addDaysToIso,
-  payoutBasisDate, payoutMonthClosed, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
+  payoutBasisDate, payoutMonthClosed, cancelCompLabel, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
   SLOT_TIMES, WEEKDAY_JP, meetingPointForArea,
 } from '../data.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
@@ -421,7 +421,7 @@ function payoutGroupHtml(group, { ready }) {
     const onceOptions = onceOptionPayoutCount(b);
     const ext = extendCountOf(b);
     const what = b.status === 'canceled'
-      ? '当日キャンセル補償'
+      ? cancelCompLabel(b)
       : `${escapeHtml(b.plan_name || '')}${optionCount ? `＋オプション${optionCount}件${usesFixedPayout(b) ? (payoutOptions ? `（${[onceOptions ? 'オプション報酬1回' : '', ext ? `延長${ext * EXTEND_UNIT_MIN}分` : ''].filter(Boolean).join('＋')}）` : '（報酬対象外）') : (payoutOptions !== optionCount ? `（報酬対象${payoutOptions}件）` : '')}` : ''}`;
     // Lateness can only be judged once the shoot has started; until its
     // payout is sent, ops can still turn it into a same-day cancellation.
@@ -486,7 +486,7 @@ async function loadPayouts() {
   const today = jstDateIso();
   const ready = [];
   const waiting = [];
-  // 納品月末締め・翌月25日払い：前月までに納品した撮影（当日キャンセル補償は前月までの撮影日）が
+  // 納品月末締め・翌月25日払い：前月までに納品した撮影（キャンセル補償は前月までの撮影予定日）が
   // 今月25日の振込の対象。未納品は payoutMonthClosed が false。
   bookings.forEach((b) => (payoutMonthClosed(b, today) && !b.payout_hold ? ready : waiting).push(b));
 
