@@ -360,6 +360,8 @@ export async function notifyAddon(env, booking, addon, origin, { clash = null } 
     const photographerName = (photographer && photographer.name) || 'カメラマン';
     const when = `${shortDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜`;
     const lines = (addon.options || []).map((o) => `・${o.key === 'extend' ? extendLabel(o.qty || 1) : o.label}：${yen(o.price)}`).join('\n');
+    // 件名にも、追加したオプションの名前を入れる（メールの一覧・通知でひと目で分かるように）。
+    const names = (addon.options || []).map((o) => (o.key === 'extend' ? extendLabel(o.qty || 1) : o.label)).join('・');
     const keys = (addon.options || []).map((o) => o.key);
     const due = deliveryDueDate(booking);
     const effects = [
@@ -369,15 +371,15 @@ export async function notifyAddon(env, booking, addon, origin, { clash = null } 
     ].filter(Boolean).join('\n');
     const order = booking.order_number ? `注文番号：${booking.order_number}\n` : '';
     const customer = {
-      subject: `【PhotoMatch】オプションを追加しました（${when}）`,
+      subject: `【PhotoMatch】オプションを追加しました：${names}（${when}）`,
       text: `${booking.customer_name} 様\n\nご予約に、以下のオプションを追加しました。お支払いも完了しています。\n\n${order}撮影日時：${formatDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜${booking.end_time.slice(0, 5)}\nカメラマン：${photographerName}\n\n■追加したオプション\n${lines}\n今回のお支払い：${yen(addon.amount)}（税込）\nご予約の合計：${yen(booking.total_price)}（税込）${effects ? `\n\n${effects}` : ''}\n\n今回のお支払いの領収書は、マイページのご予約の「領収書」からご確認いただけます。\n${origin}/mypage.html\n${FOOTER(origin)}`,
     };
     const pro = {
-      subject: `【PhotoMatch】オプションが追加されました（${when}）`,
+      subject: `【PhotoMatch】オプションが追加されました：${names}（${when}）`,
       text: `${photographerName} さん\n\n以下の予約に、依頼者がオプションを追加しました（お支払い済み）。\n\n${order}依頼者：${booking.customer_name} 様\n撮影日時：${formatDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜${booking.end_time.slice(0, 5)}\n\n■追加されたオプション\n${lines.replace(/：¥[\d,]+/g, '')}${effects ? `\n\n${effects}` : ''}\n\n${origin}/admin.html\n${FOOTER(origin)}`,
     };
     const ops = {
-      subject: `【PhotoMatch運営】オプションの追加（${when} ${photographerName}${booking.order_number ? `／${booking.order_number}` : ''}）${clash ? '・要確認' : ''}`,
+      subject: `【PhotoMatch運営】オプションの追加：${names}（${when} ${photographerName}${booking.order_number ? `／${booking.order_number}` : ''}）${clash ? '・要確認' : ''}`,
       text: `オプションの追加がありました。\n\n${order}依頼者：${booking.customer_name} 様\n撮影日時：${formatDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜${booking.end_time.slice(0, 5)}\n\n${lines}\n今回のお支払い：${yen(addon.amount)}\nご予約の合計：${yen(booking.total_price)}${booking.delivered_at ? '\n\n※この予約はすでに納品済みです。カメラマンに追加分の対応を確認してください。' : ''}${clash ? `\n\n【要確認】延長した時間が、別の予約（${String(clash.start_time).slice(0, 5)}〜${String(clash.end_time).slice(0, 5)}）と重なっています。` : ''}\n${FOOTER(origin)}`,
     };
     const sends = [];
