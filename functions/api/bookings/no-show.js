@@ -7,7 +7,7 @@
 // Only possible after the shoot's start time and before its payout is sent.
 import { noShowQuote } from '../../../js/data.js';
 import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
-import { refundBooking } from '../../_lib/refund.js';
+import { refundBooking, priorRefunded } from '../../_lib/refund.js';
 import { notifyBooking } from '../../_lib/notifications.js';
 
 function jsonResponse(body, status = 200) {
@@ -44,6 +44,9 @@ export async function onRequestPost({ request, env }) {
 
   // Conditional on the status/payout we just read, so a concurrent payout
   // release or a double click can't both go through.
+  // Stripe の管理画面などで先に返金した分は、キャンセルの返金から差し引く（返しすぎを防ぐ）。
+  const prior = await priorRefunded(env, booking);
+  const refund = Math.max(0, quote.refund - prior);
   const updated = await restUpdate(
     env,
     'bookings',
@@ -53,15 +56,15 @@ export async function onRequestPost({ request, env }) {
       cancel_reason: 'no_show',
       canceled_at: new Date().toISOString(),
       cancel_fee: quote.fee,
-      refund_amount: quote.refund,
-      refund_status: quote.refund > 0 ? 'pending' : 'none',
+      refund_amount: refund,
+      refund_status: refund > 0 ? 'pending' : 'none',
       photographer_cancel_comp: quote.photographerComp,
       payout_note: note,
     },
   );
   if (!updated.length) return jsonResponse({ error: 'この予約は更新できませんでした。画面を再読み込みしてください。' }, 409);
 
-  const refundStatus = await refundBooking(env, booking, quote.refund);
+  const refundStatus = await refundBooking(env, booking, refund);
   await notifyBooking(env, bookingId, 'no_show', new URL(request.url).origin);
-  return jsonResponse({ ok: true, fee: quote.fee, refund: quote.refund, refund_status: refundStatus, compensation: quote.photographerComp });
+  return jsonResponse({ ok: true, fee: quote.fee, refund, refund_status: refundStatus, compensation: quote.photographerComp });
 }

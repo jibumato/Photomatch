@@ -9,7 +9,7 @@
 import { cancellationQuote } from '../../../js/data.js';
 import { verifyUser, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { stripe } from '../../_lib/stripe.js';
-import { refundBooking } from '../../_lib/refund.js';
+import { refundBooking, priorRefunded } from '../../_lib/refund.js';
 import { notifyBooking } from '../../_lib/notifications.js';
 
 const CANCELABLE = ['pending_payment', 'paid', 'requested', 'confirmed'];
@@ -44,6 +44,9 @@ export async function onRequestPost({ request, env }) {
   // Conditional on the status we just read, so a concurrent cancel or
   // webhook can't be double-processed. The refund amounts are recorded
   // before Stripe is called, so a refund that fails midway is still visible.
+  // Stripe の管理画面などで先に返金した分は、キャンセルの返金から差し引く（返しすぎを防ぐ）。
+  const prior = await priorRefunded(env, booking);
+  const refund = Math.max(0, quote.refund - prior);
   const updated = await restUpdate(
     env,
     'bookings',
@@ -53,8 +56,8 @@ export async function onRequestPost({ request, env }) {
       canceled_at: new Date().toISOString(),
       cancel_reason: 'customer',
       cancel_fee: quote.fee,
-      refund_amount: quote.refund,
-      refund_status: quote.refund > 0 ? 'pending' : 'none',
+      refund_amount: refund,
+      refund_status: refund > 0 ? 'pending' : 'none',
       photographer_cancel_comp: quote.photographerComp,
     },
   );
@@ -66,12 +69,12 @@ export async function onRequestPost({ request, env }) {
     await stripe.checkoutSessions.expire(env, booking.stripe_checkout_session_id).catch(() => {});
   }
 
-  const refundStatus = await refundBooking(env, booking, quote.refund);
+  const refundStatus = await refundBooking(env, booking, refund);
 
   // An unpaid (pending_payment) booking was never confirmed to anyone, so
   // there's nothing to tell the photographer about.
   if (booking.status !== 'pending_payment') {
     await notifyBooking(env, bookingId, 'canceled', new URL(request.url).origin);
   }
-  return jsonResponse({ ok: true, fee: quote.fee, refund: quote.refund, refund_status: refundStatus });
+  return jsonResponse({ ok: true, fee: quote.fee, refund, refund_status: refundStatus });
 }

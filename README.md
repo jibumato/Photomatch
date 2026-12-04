@@ -120,7 +120,7 @@ update profiles set role = 'ops' where email = 'info.photomatch@gmail.com';
 - カメラマンの確認：追加分（`options` の `addon_id` つき。反映時刻 `paid_at`）は、管理画面の予約カードに緑の「追加オプション・お支払い済み（日時）」で出る。「オプション追加のリンクを送る」を押すと、その予約を5秒ごとに最長30分確かめ（`watchAddon`）、反映されたらカードを更新してお知らせを出す
 - 報酬・売上は予約の `options`・`total_price` から計算するので、そのまま反映される（定額ルールでは、オプションのなかった予約に追加したときだけ＋¥1,500。撮影延長は15分ごとに＋¥1,500）
 - 領収書は支払いごと：マイページに「追加オプションの領収書」が別に出る（`/api/bookings/receipt` の `addon_id`）
-- 返金（キャンセル・遅刻キャンセル）は、追加分の決済から先に、残りを予約時の決済から返す（`refundBooking`）。Stripe の管理画面での返金・チャージバックも、追加分の決済から予約をたどって送金を保留にする
+- 返金（キャンセル・遅刻キャンセル）は、追加分の決済から先に、残りを予約時の決済から返す（`refundBooking`）。キャンセル前に Stripe の管理画面などで返金した分（`bookings.stripe_refunded_total`＋`booking_addons.refunded_amount`。`alreadyRefundedTotal`）は、どのキャンセルでも返金額から差し引く（運営のキャンセルは、返金できる上限も同じだけ下がる）。Stripe の管理画面での返金・チャージバックも、追加分の決済から予約をたどって送金を保留にする
 - 要：Supabase の SQL Editor で `supabase/schema.sql` の `booking_addons` の部分を実行する（未実行の間は、追加の決済ページが作れない旨のエラーになる。ほかの機能には影響しない）
 
 ### モニター価格

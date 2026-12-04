@@ -1129,6 +1129,14 @@ export const isValidDeliveryUrl = (u) => /^https:\/\/[^\s<>"']{4,490}$/.test(Str
 // 処理し、当日キャンセルと同じ扱いにする：プラン料金の100%をいただき、
 // オプション料金は（OPTIONS_NONREFUNDABLE_FROM 以降の予約は）返金せず、カメラマンへは当日キャンセル補償。
 export const NO_SHOW_STATUSES = ['paid', 'confirmed', 'requested'];
+
+// キャンセルより前に、Stripe の管理画面などで返金済みの額（予約の決済の分＋追加オプションの決済の分）。
+// キャンセルで返金するときは、ここまでに返した分を差し引く（返しすぎを防ぐ）。
+// addons：その予約の booking_addons（status・refunded_amount）。運営画面は予約の行に埋め込んで読む。
+export function alreadyRefundedTotal(booking, addons = (booking && booking.booking_addons) || []) {
+  const addonRefunds = (addons || []).filter((a) => a.status === 'paid').reduce((n, a) => n + (a.refunded_amount || 0), 0);
+  return ((booking && booking.stripe_refunded_total) || 0) + addonRefunds;
+}
 export function noShowQuote(booking, now = new Date()) {
   const start = new Date(`${booking.booking_date}T${String(booking.start_time).slice(0, 5)}:00+09:00`);
   if (!NO_SHOW_STATUSES.includes(booking.status) || now < start || booking.payout_status === 'released') return { allowed: false };

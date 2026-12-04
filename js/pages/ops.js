@@ -10,7 +10,7 @@ import {
   getMessageCounts,
 } from '../repo.js';
 import {
-  AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, jstDateIso, addDaysToIso,
+  AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, alreadyRefundedTotal, jstDateIso, addDaysToIso,
   payoutBasisDate, payoutMonthClosed, cancelCompLabel, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
   SLOT_TIMES, WEEKDAY_JP, meetingPointForArea,
 } from '../data.js';
@@ -544,7 +544,7 @@ async function handleNoShow(b, btn, after) {
   const yen = (n) => `¥${n.toLocaleString()}`;
   const note = prompt(
     `${b.booking_date} ${String(b.start_time).slice(0, 5)}〜 ${b.customer_name || ''} 様の予約を、遅刻（15分以上）による当日キャンセルとして処理します。\n\n`
-    + `キャンセル料（プラン料金）：${yen(q.planFee)}${q.optionsKept ? `\nオプション料金（返金なし）：${yen(q.optionsKept)}` : ''}\nお客様への返金：${yen(q.refund)}\nカメラマンへの報酬：${yen(photographerPayoutFor(b))} → 補償 ${yen(q.photographerComp)}\n\n`
+    + `キャンセル料（プラン料金）：${yen(q.planFee)}${q.optionsKept ? `\nオプション料金（返金なし）：${yen(q.optionsKept)}` : ''}\nお客様への返金：${yen(Math.max(0, q.refund - alreadyRefundedTotal(b)))}${alreadyRefundedTotal(b) ? `（Stripeで返金済みの ${yen(alreadyRefundedTotal(b))} を除く）` : ''}\nカメラマンへの報酬：${yen(photographerPayoutFor(b))} → 補償 ${yen(q.photographerComp)}\n\n`
     + 'お客様・カメラマンにメールで通知されます。取り消しはできません。\nメモ（任意。遅刻の状況など）を入力してOKを押してください。',
     '',
   );
@@ -596,6 +596,9 @@ const chatButtonHtml = (b, cls) => {
   return `<button type="button" data-id="${b.id}" class="${cls}${st.count ? ' has-chat' : ''}" title="${escapeHtml(st.last || 'まだやり取りはありません')}">${st.label}${st.last ? `<small>${escapeHtml(st.last)}</small>` : ''}</button>`;
 };
 
+// キャンセルで返金できる額：支払い済みの合計から、Stripe の管理画面などで返金済みの分を除いた額。
+const refundableOf = (b) => (b.status === 'pending_payment' ? 0 : Math.max(0, (b.total_price || 0) - alreadyRefundedTotal(b)));
+
 function opsBookingCardHtml(b) {
   const optionLabels = (b.options || []).map(bookedOptionLabel).filter(Boolean);
   const active = RESCHEDULABLE_STATUSES.includes(b.status) || b.status === 'pending_payment';
@@ -637,7 +640,7 @@ function opsBookingCardHtml(b) {
     <div class="ops-cancel-form" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--pm-border-faint)">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;font:12px var(--pm-font-body)">
         <label>理由<br><select class="pm-select cancel-reason" style="width:auto">${Object.entries(OPS_CANCEL_REASONS).map(([k, v]) => `<option value="${k}">${v.replace(/により.*$/, '').replace('ため', '')}</option>`).join('')}</select></label>
-        <label>返金額（円）<br><input class="pm-input cancel-refund" type="number" min="0" max="${b.status === 'pending_payment' ? 0 : b.total_price}" value="${b.status === 'pending_payment' ? 0 : b.total_price}" style="width:120px"></label>
+        <label>返金額（円）${refundableOf(b) < (b.total_price || 0) && b.status !== 'pending_payment' ? `<span style="color:var(--pm-warn-text)">　返金済み ${yen(alreadyRefundedTotal(b))} を除く</span>` : ''}<br><input class="pm-input cancel-refund" type="number" min="0" max="${refundableOf(b)}" value="${refundableOf(b)}" style="width:120px"></label>
         <label style="flex:1;min-width:160px">メモ（任意・お客様へのメールに入ります）<br><input class="pm-input cancel-note" type="text" maxlength="200"></label>
         <button class="pm-btn-danger-outline btn-ops-cancel-run" data-id="${b.id}">キャンセルを実行</button>
       </div>
@@ -839,7 +842,7 @@ async function loadBookings() {
     const reason = row.querySelector('.cancel-reason').value;
     const refund = Number(row.querySelector('.cancel-refund').value);
     const note = row.querySelector('.cancel-note').value.trim();
-    if (!confirm(`${b.booking_date} ${String(b.start_time).slice(0, 5)}〜 ${b.customer_name || ''} 様の予約をキャンセルします。\n\n理由：${OPS_CANCEL_REASONS[reason]}\nお客様への返金：${yen(refund)}（支払い ${yen(b.status === 'pending_payment' ? 0 : b.total_price)}）\nカメラマンへの報酬：なし\n\nお客様・カメラマンにメールで通知されます。取り消しはできません。よろしいですか？`)) return;
+    if (!confirm(`${b.booking_date} ${String(b.start_time).slice(0, 5)}〜 ${b.customer_name || ''} 様の予約をキャンセルします。\n\n理由：${OPS_CANCEL_REASONS[reason]}\nお客様への返金：${yen(refund)}（支払い ${yen(b.status === 'pending_payment' ? 0 : b.total_price)}${alreadyRefundedTotal(b) && b.status !== 'pending_payment' ? `・返金済み ${yen(alreadyRefundedTotal(b))}` : ''}）\nカメラマンへの報酬：なし\n\nお客様・カメラマンにメールで通知されます。取り消しはできません。よろしいですか？`)) return;
     btn.disabled = true;
     try {
       const result = await opsCancelBooking(b.id, refund, reason, note);

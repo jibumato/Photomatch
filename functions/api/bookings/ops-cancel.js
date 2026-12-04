@@ -6,7 +6,7 @@
 // emailed. Not possible once the photographer's payout has been sent.
 import { OPS_CANCEL_REASONS } from '../../../js/data.js';
 import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
-import { refundBooking } from '../../_lib/refund.js';
+import { refundBooking, priorRefunded } from '../../_lib/refund.js';
 import { notifyBooking } from '../../_lib/notifications.js';
 
 const CANCELABLE = ['pending_payment', 'paid', 'confirmed', 'requested'];
@@ -37,10 +37,12 @@ export async function onRequestPost({ request, env }) {
   if (!CANCELABLE.includes(booking.status)) return jsonResponse({ error: 'この予約はキャンセルできません（すでにキャンセル済みなど）。' }, 409);
   if (booking.payout_status === 'released') return jsonResponse({ error: 'カメラマンへの送金が済んでいるため、ここからはキャンセルできません。' }, 409);
 
-  const paid = booking.status === 'pending_payment' ? 0 : booking.total_price;
+  // Stripe の管理画面などで先に返金した分は、返金できる額から除く（返しすぎを防ぐ）。
+  const prior = booking.status === 'pending_payment' ? 0 : await priorRefunded(env, booking);
+  const paid = booking.status === 'pending_payment' ? 0 : Math.max(0, booking.total_price - prior);
   const refund = payload.refund_amount == null ? paid : Number(payload.refund_amount);
   if (!Number.isInteger(refund) || refund < 0 || refund > paid) {
-    return jsonResponse({ error: `返金額は0〜${paid.toLocaleString()}円の整数で指定してください。` }, 400);
+    return jsonResponse({ error: `返金額は0〜${paid.toLocaleString()}円の整数で指定してください${prior ? `（Stripeで返金済みの${prior.toLocaleString()}円を除いた額）` : ''}。` }, 400);
   }
 
   const updated = await restUpdate(
