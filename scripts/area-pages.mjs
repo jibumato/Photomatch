@@ -160,7 +160,7 @@ ${spots.map(spotCard).join('\n')}
 
   <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">料金プラン</h2>
-    <p class="pm-section-sub" style="margin-bottom:24px">表示価格はすべて税込です。当日の追加料金はかかりません。</p>
+    <p class="pm-section-sub" style="margin-bottom:24px">表示価格はすべて税込です。</p>
     ${DISCOUNT_CAMPAIGN ? `<div class="pm-campaign" style="max-width:560px;margin:0 auto 20px">
       ${DISCOUNT_CAMPAIGN.label ? `<span class="pm-campaign-label">${esc(DISCOUNT_CAMPAIGN.label)}</span>` : ''}
       <div class="pm-campaign-title">${esc(DISCOUNT_CAMPAIGN.title).replace(/([\d,]+)/, '<b>$1</b>')}</div>
@@ -180,7 +180,7 @@ ${PRICING_PLANS.map((p) => `      <a href="search.html?area=${encodeURIComponent
       </a>`).join('\n')}
     </div>
     <div style="text-align:center;margin-top:24px">
-      <div class="pm-cta-stack"><span class="pm-cta-bubble">当日の追加料金なし</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
+      <div class="pm-cta-stack"><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
     </div>
   </section>
 

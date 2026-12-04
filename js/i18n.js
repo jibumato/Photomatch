@@ -335,7 +335,6 @@ const DICT = {
   'top.ctaNote.hero': { ja: '45分で撮影完了・3営業日以内に納品', en: 'Done in 45 min · photos within 3 business days' },
   'top.ctaNote.solution': { ja: '当日は手ぶらでOK・集合場所で待ち合わせ', en: 'Nothing to bring · meet at the spot' },
   'top.ctaNote.results': { ja: 'マッチング数保証つき', en: 'Backed by our match guarantee' },
-  'top.ctaNote.pricing': { ja: '当日の追加料金なし', en: 'No extra fees on the day' },
   'top.ctaNote.final': { ja: '空き枠の確認は登録不要', en: 'No sign-up to check availability' },
   'top.pricing.perPhoto': { ja: '1枚あたり', en: 'per photo' },
   'top.pricing.recommend': { ja: 'こんな方におすすめ', en: 'Great if' },
