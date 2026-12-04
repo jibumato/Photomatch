@@ -3,6 +3,7 @@
 // Stripe dashboard, record it so the customer's マイページ stops showing
 // "運営より手続き中" and the ops "要対応" list clears.
 import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
+import { jstDateIso } from '../../../js/data.js';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -30,7 +31,7 @@ export async function onRequestPost({ request, env }) {
 
   await restUpdate(env, 'bookings', { id: `eq.${bookingId}`, refund_status: `eq.${booking.refund_status}` }, {
     refund_status: 'succeeded',
-    cancel_note: [booking.cancel_note, `手動で返金済み（${new Date().toISOString().slice(0, 10)}${note ? ` ${note}` : ''}）`].filter(Boolean).join(' / '),
+    cancel_note: [booking.cancel_note, `手動で返金済み（${jstDateIso()}${note ? ` ${note}` : ''}）`].filter(Boolean).join(' / '),
   });
   return jsonResponse({ ok: true });
 }
