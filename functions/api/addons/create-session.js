@@ -86,7 +86,8 @@ export async function onRequestPost({ request, env }) {
       metadata: { addon_id: addon.id, addon_booking_id: booking.id, order_number: booking.order_number || '' },
       payment_intent_data: {
         metadata: { addon_id: addon.id, addon_booking_id: booking.id, order_number: booking.order_number || '' },
-        ...(booking.order_number ? { description: `PhotoMatch 注文番号 ${booking.order_number}（追加オプション）` } : {}),
+        // Stripe の領収書メール・管理画面にも、追加したオプションの名前が出るように。
+        description: `PhotoMatch${booking.order_number ? ` 注文番号 ${booking.order_number}` : ''} 追加オプション：${names}`.slice(0, 1000),
       },
       success_url: `${origin}/mypage.html?addon_paid=${addon.id}`,
       cancel_url: `${origin}/mypage.html?addon=${booking.id}&addon_canceled=1`,
