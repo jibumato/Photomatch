@@ -3,7 +3,7 @@
 // Google Drive folder link. The customer gets the link by email and on マイページ. Sending it
 // again with a new link updates it (and tells the customer). Payouts are only
 // confirmed for delivered bookings (functions/api/payouts/release.js).
-import { isValidDeliveryUrl, deliveryDueDate, OPPOSITE_SEX_OPTION_KEY } from '../../../js/data.js';
+import { isValidDeliveryUrl, deliveryDueDate, OPPOSITE_SEX_OPTION_KEY, jstDateIso } from '../../../js/data.js';
 import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { sendEmail } from '../../_lib/email.js';
 import { notifyOps } from '../../_lib/notifications.js';
@@ -62,7 +62,8 @@ export async function onRequestPost({ request, env }) {
   }
   if (first) {
     const due = deliveryDueDate(booking);
-    const late = new Date().toISOString().slice(0, 10) > due.date;
+    // 期限は日本時間の日付で比べる（UTC だと 0〜9時の納品が前日扱いになり、期限超過を見逃す）。
+    const late = jstDateIso() > due.date;
     const pick = (booking.options || []).some((o) => o.key === OPPOSITE_SEX_OPTION_KEY);
     const staff = { male: '女性', female: '男性' }[booking.customer_gender];
     const pickLine = pick ? `\n\n【要対応】異性スタッフ写真セレクトあり：依頼者は${{ male: '男性', female: '女性' }[booking.customer_gender] || '性別不明'}のため、${staff || '（性別を確認して）'}スタッフがおすすめの3枚（うち1枚はいちばんのおすすめとコメント）を選び、運営画面「予約の管理」の「おすすめを送る」から送ってください。` : '';
