@@ -181,7 +181,8 @@ const areaPaths = buildAreaPages(ROOT, SITE);
 const STATIC_PAGES = [
   { path: '', priority: '1.0', changefreq: 'weekly' },
   { path: 'search.html', priority: '0.9', changefreq: 'weekly' },
-  { path: 'monitor.html', priority: '0.5', changefreq: 'monthly' },
+  // monitor.html は募集を非表示にしている間は載せない（noindex。README「モニター価格」）。
+  { path: 'recruit.html', priority: '0.4', changefreq: 'monthly' },
   { path: 'column.html', priority: '0.8', changefreq: 'weekly' },
   { path: 'meeting-points.html', priority: '0.7', changefreq: 'monthly' },
   { path: 'terms.html', priority: '0.3', changefreq: 'yearly' },

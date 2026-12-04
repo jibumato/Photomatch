@@ -123,6 +123,7 @@ update profiles set role = 'ops' where email = 'info.photomatch@gmail.com';
 - 要：Supabase の SQL Editor で `supabase/schema.sql` の `booking_addons` の部分を実行する（未実行の間は、追加の決済ページが作れない旨のエラーになる。ほかの機能には影響しない）
 
 ### モニター価格
+- モニター価格は固定額（スタンダード¥4,400・スマホ¥3,400。`MONITOR_PRICES`）。オープン記念の割引終了（2026-12）でプラン料金が上がっても、当選者に案内した額のまま
 - **募集ページ（`monitor.html`）は非表示中**（2026-12）：トップの案内・フッターのリンク・`sitemap.xml` から外し、`noindex` にしている。URLを直接開けば今までどおり表示され、応募済みの人は結果を確認できる。当選者の半額の適用（予約時）もそのまま。再開するときは、この3か所を戻して `noindex` を外す
 - 応募があると運営にメールが届く。運営が「当選」にすると、応募者に結果のメールが届く（落選も同様）
 - 定員は先着10名（`MONITOR_CAPACITY` と `monitor_slots_left()`）。定員に達すると応募フォームが締め切られ、運営もこれ以上当選にできない

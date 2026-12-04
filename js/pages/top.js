@@ -118,13 +118,13 @@ document.getElementById('pm-steps').innerHTML = HOW_IT_WORKS.map((s) => `
   document.getElementById('pm-hero-per-photo').textContent = tf('top.hero.perPhoto', { price: minPlanPrice().toLocaleString() });
   document.getElementById('pm-cta-note-pricing').textContent = t('top.ctaNote.pricing');
   document.getElementById('pm-sticky-price').innerHTML = `
-    <span class="pm-sticky-cta-total-label" style="color:var(--pm-warn-text);font-weight:700">${t('top.sticky.off')}</span>
+    ${DISCOUNT_CAMPAIGN ? `<span class="pm-sticky-cta-total-label" style="color:var(--pm-warn-text);font-weight:700">${t('top.sticky.off')}</span>` : ''}
     <span class="pm-sticky-cta-total-value">¥${minPlanPrice().toLocaleString()}<small style="font:700 11px var(--pm-font-body)">〜</small></span>
     <span class="pm-sticky-cta-total-label">${tf('top.sticky.sub', { price: per })}</span>`;
 }
 
-// 割引と、その理由（ラベル・期間は DISCOUNT_CAMPAIGN に入れたときだけ出す）。
-{
+// 割引と、その理由（キャンペーン中＝DISCOUNT_CAMPAIGN があるときだけ。ラベル・期間は入れたときだけ出す）。
+if (DISCOUNT_CAMPAIGN) {
   const c = DISCOUNT_CAMPAIGN;
   const title = escapeHtml(L(c, 'title')).replace(/([\d,]+)/, '<b>$1</b>');
   const html = `<div class="pm-campaign">

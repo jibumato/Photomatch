@@ -122,12 +122,12 @@ export const COLUMN_EN = {
         b: 'Studio matchmaking photos tend to be pricey once hair and makeup and a photo mount are included. The finish is careful, but the monotone backdrop can lack that "dating-app feel."',
       },
       {
-        h: 'On-Location Shoots Start Around ¥6,800',
+        h: 'On-Location Shoots Start Around ¥7,800',
         b: 'On-location shoots, where the photographer comes to you out on the street, are reasonable because there is no studio fee. With natural-light shooting outdoors, you get photos with the ideal feel for dating apps.',
       },
       {
         h: 'Choose by Purpose: The Way to Avoid Mistakes',
-        b: 'The right answer is to choose by purpose: a studio for omiai (arranged-meeting) photos, an on-location shoot for dating apps. PhotoMatch specializes in photos for apps, covering Nagoya and Gifu at ¥6,800 and up for 45 minutes.',
+        b: 'The right answer is to choose by purpose: a studio for omiai (arranged-meeting) photos, an on-location shoot for dating apps. PhotoMatch specializes in photos for apps, covering Nagoya and Gifu at ¥7,800 and up for 45 minutes.',
       },
     ],
   },
@@ -139,7 +139,7 @@ export const COLUMN_EN = {
       { h: 'Spring: Around Kawaramachi Hiroba', b: 'This area brings together the old streets of Kawaramachi, the Japan-China Friendship Garden and Gifu Park. Lattice-fronted townhouses and garden greenery make for calm, soft photos, and spring adds fresh leaves and flowers for a seasonal feel. About 15 minutes by bus from Gifu Station (¥250).' },
       { h: 'Summer: Around Gifu City Hall & Media Cosmos', b: 'Plenty of shade, plus terraces and cafés to cool off on hot days. Heat and glare can make your face tense in summer, but here you can take breaks in the shade and keep a fresh expression. Natural light filtered through greenery flatters the skin. About 15 minutes by bus from Gifu Station (¥250).' },
       { h: 'Autumn: Shimizu Ryokuchi / Winter: Around Gifu Station', b: 'Shimizu Ryokuchi is a green strip along a stream, about 5 minutes on foot from Gifu Station — trees and water set a calm autumn mood. In winter or when the weather looks iffy, head to the station area: indoor shots at the ACTIVE G shopping complex, illuminated night views, cafés and city streets, whatever the weather.' },
-      { h: 'A Seasonal Meeting Point, a 45-Minute Shoot', b: 'In the Gifu area, PhotoMatch meets at the spot above for the season of your shoot date (Kawaramachi Hiroba in spring, Media Cosmos in summer, Shimizu Ryokuchi in autumn, Gifu Station South Exit in winter; shoots from 5:00 pm meet at Gifu Station South Exit). It takes 45 minutes, prices start at ¥6,800 (tax incl.), and photos are usually delivered within 3 business days.', link: 'More about shooting in Gifu' },
+      { h: 'A Seasonal Meeting Point, a 45-Minute Shoot', b: 'In the Gifu area, PhotoMatch meets at the spot above for the season of your shoot date (Kawaramachi Hiroba in spring, Media Cosmos in summer, Shimizu Ryokuchi in autumn, Gifu Station South Exit in winter; shoots from 5:00 pm meet at Gifu Station South Exit). It takes 45 minutes, prices start at ¥7,800 (tax incl.), and photos are usually delivered within 3 business days.', link: 'More about shooting in Gifu' },
     ],
   },
   'nagoya-spots': {
