@@ -211,6 +211,10 @@ function missingForApproval(p) {
 
 const PILL = 'padding:3px 10px;border-radius:100px;font:700 11px var(--pm-font-body);white-space:nowrap';
 
+// カメラマンを見分けるためのID（photographers.id の先頭8文字。同じ名前のカメラマンがいても区別できる）。
+// 全体のIDは「IDをコピー」でコピーできる（SQL や問い合わせで使う）。
+const shortPhotographerId = (id) => String(id || '').slice(0, 8);
+
 function listingCardHtml(p) {
   const live = p.is_visible !== false;
   const missing = missingForApproval(p);
@@ -235,6 +239,11 @@ function listingCardHtml(p) {
     <div style="flex:1;min-width:220px">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
         <span style="font:700 15px var(--pm-font-body)">${escapeHtml(p.name || '（未設定）')}</span>${pills}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font:12px var(--pm-font-body);color:var(--pm-text-3)">
+        <span>ID <b style="font:700 13px var(--pm-font-num);letter-spacing:0.04em;color:oklch(0.32 0.04 235);background:oklch(0.95 0.02 220);border-radius:6px;padding:2px 8px" title="${escapeHtml(p.id)}">${escapeHtml(shortPhotographerId(p.id))}</b></span>
+        <button type="button" class="pm-btn-outline btn-copy-photographer-id" data-id="${escapeHtml(p.id)}" style="font-size:11px;padding:3px 10px">IDをコピー</button>
+        ${p.created_at ? `<span>登録 ${escapeHtml(String(p.created_at).slice(0, 10))}</span>` : ''}
       </div>
       <div style="font:12px var(--pm-font-body);color:var(--pm-text-3)">${escapeHtml(p.area || '未設定')} ・ ${gender} ・ 料金プラン ${p.planCount}件${p.instagram ? ` ・ Instagram @${escapeHtml(p.instagram)}` : ''}</div>
       ${p.price_comment ? `<div style="font:12px/1.7 var(--pm-font-body);color:oklch(0.4 0.02 235);margin-top:6px">ひとこと：${escapeHtml(p.price_comment)}</div>` : ''}
@@ -274,6 +283,17 @@ async function loadListings() {
   pendingEl.innerHTML = pending.length ? pending.map(listingCardHtml).join('') : '<div class="pm-empty">公開待ちのカメラマンはいません。</div>';
   const liveEl = document.getElementById('pm-listing-live');
   liveEl.innerHTML = live.length ? live.map(listingCardHtml).join('') : '<div class="pm-empty">公開中のカメラマンはいません。</div>';
+
+  document.querySelectorAll('.btn-copy-photographer-id').forEach((btn) => btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.id);
+      const label = btn.textContent;
+      btn.textContent = 'コピーしました';
+      setTimeout(() => { btn.textContent = label; }, 1500);
+    } catch (err) {
+      prompt('カメラマンのID（全体）です。コピーしてお使いください。', btn.dataset.id);
+    }
+  }));
 
   const bind = (selector, visible, confirmText) => {
     document.querySelectorAll(selector).forEach((btn) => {
