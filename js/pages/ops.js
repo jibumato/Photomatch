@@ -11,7 +11,7 @@ import {
 } from '../repo.js';
 import {
   AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, alreadyRefundedTotal, EMAIL_KIND_LABELS, jstDateIso, addDaysToIso,
-  payoutBasisDate, payoutMonthClosed, cancelCompLabel, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
+  payoutBasisDate, payoutMonthClosed, cancelCompLabel, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, INVOICE_DEDUCTION_ENABLED, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
   SLOT_TIMES, WEEKDAY_JP, meetingPointForArea,
 } from '../data.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
@@ -257,7 +257,7 @@ function listingCardHtml(p) {
         <input class="pm-input invoice-number-input" data-id="${escapeHtml(p.id)}" type="text" value="${escapeHtml(p.invoice_number || '')}" placeholder="T＋13桁（未登録なら空欄）" maxlength="16" style="width:190px;padding:6px 10px">
         <button class="pm-btn-outline btn-invoice-save" data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name || '')}" style="font-size:12px;padding:6px 14px">保存</button>
       </div>
-      <div style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-3);margin-top:4px">${isInvoiceRegistered(p) ? 'インボイス登録済み：登録者の報酬額で支払います。' : 'インボイス未登録：未登録者の報酬額（契約 第4条）で支払います。'}</div>
+      <div style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-3);margin-top:4px">${!INVOICE_DEDUCTION_ENABLED ? `インボイス${isInvoiceRegistered(p) ? '登録済み' : '未登録'}：報酬は登録の有無にかかわらず同額です（未登録者からの差し引きは停止中）。` : isInvoiceRegistered(p) ? 'インボイス登録済み：登録者の報酬額で支払います。' : 'インボイス未登録：未登録者の報酬額（契約 第4条）で支払います。'}</div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;font:12px var(--pm-font-body);color:oklch(0.4 0.02 235)">
         撮影実績
         <input class="pm-input shoot-count-input" data-id="${escapeHtml(p.id)}" type="number" min="0" step="1" inputmode="numeric" value="${Number.isInteger(p.shoot_count) ? p.shoot_count : ''}" placeholder="未設定" style="width:96px;padding:6px 10px">
