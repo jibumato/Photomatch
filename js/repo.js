@@ -479,6 +479,19 @@ export async function getMessageCounts(bookingIds) {
   return map;
 }
 
+// Ops: the email send records (email_log) for these bookings, oldest first, grouped by booking.
+export async function getEmailLogs(bookingIds) {
+  if (!bookingIds.length) return {};
+  const { data, error } = await supabase.from('email_log')
+    .select('booking_id, kind, recipient_role, status, error, created_at')
+    .in('booking_id', bookingIds)
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  const map = {};
+  for (const row of data) (map[row.booking_id] = map[row.booking_id] || []).push(row);
+  return map;
+}
+
 // ---- guarantee claims (マッチング数保証・再撮影補償) ----
 
 export async function applyGuaranteeClaim(bookingId, eligibleAtIso) {

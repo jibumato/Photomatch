@@ -46,6 +46,7 @@ export async function onRequestPost({ request, env }) {
   if (customer && customer.email) {
     try {
       await sendEmail(env, {
+        log: { booking_id: booking.id, kind: 'staff_pick', role: 'customer' },
         to: customer.email,
         subject: first ? '【PhotoMatch】異性スタッフが選んだ「おすすめの3枚」をお届けします' : '【PhotoMatch】「おすすめの3枚」を更新しました',
         text: `${booking.customer_name || 'お客'} 様\n\nオプション「異性スタッフ写真セレクト」のご利用ありがとうございます。${staffPickStaffLabel(booking.customer_gender)}の目線で、マッチングアプリで好印象につながりそうな写真を3枚選びました。\n\n■いちばんのおすすめ\n★ ${best.file}${best.note ? `（${best.note}）` : ''}${best.url ? `\n${best.url}` : ''}\n${pick.comment}\n\n■ほかのおすすめ\n${others.map((x, i) => `${i + 2}. ${x.file}${x.note ? `　${x.note}` : ''}${x.url ? `\n   ${x.url}` : ''}`).join('\n')}\n\nいちばんのおすすめをプロフィールのメイン写真に、ほかの2枚をサブ写真に使うのがおすすめです。\n\n■おすすめのカード（印刷・PDF保存もできます）\n${origin}/staff-pick.html?id=${booking.id}${booking.order_number ? `\n\n注文番号：${booking.order_number}` : ''}\n\n■撮影データ\n${booking.delivery_url || '（マイページをご覧ください）'}\n\nマイページでもご確認いただけます。\n${origin}/mypage.html\n\n――――――――――\nPhotoMatch\n${origin}/\nお問い合わせ：info.photomatch@gmail.com`,

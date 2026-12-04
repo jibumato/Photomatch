@@ -6,11 +6,11 @@ import {
   getPayoutCandidates, releasePayouts, getMonitorSlotsLeft, getBankAccountsForPhotographers,
   createPhotographerAccount, resetPhotographerPassword, markNoShow, getPhotographersForReview, setPhotographerVisibility, setPhotographerShootCount, setPhotographerInvoice, setPhotographerWithholding,
   getReviewsForModeration, setReviewHidden,
-  getBookingsForOps, searchBookingsForOps, getBookingsNeedingAttention, opsCancelBooking, markRefunded, setPayoutHold, sendStaffPick,
+  getBookingsForOps, searchBookingsForOps, getEmailLogs, getBookingsNeedingAttention, opsCancelBooking, markRefunded, setPayoutHold, sendStaffPick,
   getMessageCounts,
 } from '../repo.js';
 import {
-  AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, alreadyRefundedTotal, jstDateIso, addDaysToIso,
+  AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, alreadyRefundedTotal, EMAIL_KIND_LABELS, jstDateIso, addDaysToIso,
   payoutBasisDate, payoutMonthClosed, cancelCompLabel, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
   SLOT_TIMES, WEEKDAY_JP, meetingPointForArea,
 } from '../data.js';
@@ -616,6 +616,24 @@ const chatButtonHtml = (b, cls) => {
   return `<button type="button" data-id="${b.id}" class="${cls}${st.count ? ' has-chat' : ''}" title="${escapeHtml(st.last || 'まだやり取りはありません')}">${st.label}${st.last ? `<small>${escapeHtml(st.last)}</small>` : ''}</button>`;
 };
 
+// お客様へのメールの送信記録（email_log。loadBookings() が予約ごとに入れる）。
+// 予約カードに「メール：予約確定 ✓ 12/1 10:02 ・ 納品 ✕ 送信失敗」のように出す。メッセージの通知は件数だけ。
+let emailLogs = {};
+function emailLogHtml(b) {
+  const rows = (emailLogs[b.id] || []).filter((r) => r.recipient_role === 'customer');
+  if (!rows.length) return '';
+  const msgs = rows.filter((r) => r.kind === 'message');
+  const items = rows.filter((r) => r.kind !== 'message').map((r) => {
+    const label = escapeHtml(EMAIL_KIND_LABELS[r.kind] || r.kind);
+    if (r.status === 'failed') return `<b style="color:var(--pm-warn-text)" title="${escapeHtml(r.error || '')}">${label} ✕ 送信失敗（${shortDateTime(r.created_at)}）</b>`;
+    if (r.status === 'skipped') return `<span style="color:var(--pm-warn-text)">${label} − 未送信（メール未設定）</span>`;
+    return `${label} ✓ ${shortDateTime(r.created_at)}`;
+  });
+  const failedMsgs = msgs.filter((r) => r.status === 'failed').length;
+  if (msgs.length) items.push(`メッセージの通知 ${msgs.length}件${failedMsgs ? `<b style="color:var(--pm-warn-text)">（うち失敗 ${failedMsgs}件）</b>` : ''}`);
+  return `<div>お客様へのメール：${items.join(' ・ ')}</div>`;
+}
+
 // キャンセルで返金できる額：支払い済みの合計から、Stripe の管理画面などで返金済みの分を除いた額。
 const refundableOf = (b) => (b.status === 'pending_payment' ? 0 : Math.max(0, (b.total_price || 0) - alreadyRefundedTotal(b)));
 
@@ -653,6 +671,7 @@ function opsBookingCardHtml(b) {
           <span style="${PILL};margin-left:6px;background:oklch(0.94 0.04 210);color:oklch(0.4 0.1 220)">${OPS_STATUS[b.status] || escapeHtml(b.status)}</span></div>
         <div>依頼者：${escapeHtml(b.customer_name || '-')}（${escapeHtml(b.customer_contact || '-')}）${b.customer_gender ? ` ・ ${GENDER_LABEL[b.customer_gender] || ''}` : ''}</div>
         <div>${escapeHtml(b.plan_name || '')}${b.monitor_application_id ? '（モニター価格）' : ''}${optionLabels.length ? ` ＋ ${optionLabels.map(escapeHtml).join('、')}` : ''} ・ 合計 ${yen(b.total_price)} ・ ${escapeHtml(b.area || '')}</div>
+        ${emailLogHtml(b)}
         ${reasons.length ? `<div>${reasons.join(' ／ ')}</div>` : ''}
       </div>
       ${actions.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start">${actions.join('')}</div>` : ''}
@@ -816,10 +835,6 @@ async function loadBookings() {
     getBookingsForOps(addDaysToIso(today, -45)), getBookingsNeedingAttention(),
     bookingSearch ? searchBookingsForOps(bookingSearch) : Promise.resolve(null),
   ]);
-  const searchEl = document.getElementById('pm-bookings-search');
-  searchEl.innerHTML = found === null ? ''
-    : found.length ? `<div style="font:12px var(--pm-font-body);color:var(--pm-text-3)">「${escapeHtml(bookingSearch)}」の検索結果：${found.length}件${found.length >= 30 ? '（新しい順に30件まで）' : ''}</div>${found.map(opsBookingCardHtml).join('')}`
-      : `<div class="pm-empty">「${escapeHtml(bookingSearch)}」に当てはまる予約はありません。</div>`;
   const visible = list.filter((b) => !(b.status === 'pending_payment' && Date.now() - new Date(b.created_at).getTime() > 60 * 60 * 1000));
   // 要対応 also lists delivered shoots still waiting for their 異性スタッフ pick.
   const attention = [...needing, ...visible.filter((b) => needsStaffPick(b) && !needing.some((n) => n.id === b.id))];
@@ -829,7 +844,16 @@ async function loadBookings() {
   const all = [...attention, ...visible, ...(found || [])];
   const byId = Object.fromEntries(all.map((b) => [b.id, b]));
   // チャットの件数（読めなくても一覧は出す）。
-  chatStats = await getMessageCounts(Object.keys(byId)).catch((err) => { console.warn('chat counts unavailable', err); return {}; });
+  [chatStats, emailLogs] = await Promise.all([
+    getMessageCounts(Object.keys(byId)).catch((err) => { console.warn('chat counts unavailable', err); return {}; }),
+    // メールの送信記録（supabase/schema.sql の email_log をまだ実行していなければ空のまま）。
+    getEmailLogs(Object.keys(byId)).catch((err) => { console.warn('email log unavailable', err); return {}; }),
+  ]);
+  // 検索結果も、チャット件数・メールの記録を読んだ後に出す。
+  const searchEl = document.getElementById('pm-bookings-search');
+  searchEl.innerHTML = found === null ? ''
+    : found.length ? `<div style="font:12px var(--pm-font-body);color:var(--pm-text-3)">「${escapeHtml(bookingSearch)}」の検索結果：${found.length}件${found.length >= 30 ? '（新しい順に30件まで）' : ''}</div>${found.map(opsBookingCardHtml).join('')}`
+      : `<div class="pm-empty">「${escapeHtml(bookingSearch)}」に当てはまる予約はありません。</div>`;
   const fill = (id, rows, empty) => {
     document.getElementById(id).innerHTML = rows.length ? rows.map(opsBookingCardHtml).join('') : `<div class="pm-empty">${empty}</div>`;
   };
