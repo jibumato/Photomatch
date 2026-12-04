@@ -116,7 +116,6 @@ document.getElementById('pm-steps').innerHTML = HOW_IT_WORKS.map((s) => `
 {
   const per = minPerPhotoPrice().toLocaleString();
   document.getElementById('pm-hero-per-photo').textContent = tf('top.hero.perPhoto', { price: minPlanPrice().toLocaleString() });
-  document.getElementById('pm-cta-note-pricing').textContent = t('top.ctaNote.pricing');
   document.getElementById('pm-sticky-price').innerHTML = `
     ${DISCOUNT_CAMPAIGN ? `<span class="pm-sticky-cta-total-label" style="color:var(--pm-warn-text);font-weight:700">${t('top.sticky.off')}</span>` : ''}
     <span class="pm-sticky-cta-total-value">¥${minPlanPrice().toLocaleString()}<small style="font:700 11px var(--pm-font-body)">〜</small></span>
