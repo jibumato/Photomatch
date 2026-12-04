@@ -17,7 +17,9 @@ import { t, tf, L, getLang, areaText, weekdayText, planNameText, planDescText, d
 mountLayout();
 
 const params = new URLSearchParams(location.search);
-const photographerId = params.get('id') || 'p1';
+// カメラマンの指定がないときは、カメラマン一覧へ（以前はサンプルのカメラマン p1 を出していた）。
+const photographerId = params.get('id');
+if (!photographerId) { location.replace('search.html'); throw new Error('no photographer id'); }
 const planParam = params.get('plan');
 const DRAFT_KEY = 'pm_booking_draft';
 
