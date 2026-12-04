@@ -6,7 +6,9 @@ import { escapeHtml, safePhotoUrl, hasRating } from '../util.js';
 mountLayout();
 
 const params = new URLSearchParams(location.search);
-const id = params.get('id') || 'p1';
+// カメラマンの指定がないときは、カメラマン一覧へ（以前はサンプルのカメラマン p1 を出していた）。
+const id = params.get('id');
+if (!id) { location.replace('search.html'); throw new Error('no photographer id'); }
 
 function starsLabel(stars) { return '★★★★★☆☆☆☆☆'.slice(5 - stars, 10 - stars); }
 
