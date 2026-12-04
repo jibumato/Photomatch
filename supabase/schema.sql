@@ -582,10 +582,10 @@ insert into plans (photographer_id, name, price, original_price, discount_label,
 select p.id, v.name, v.price, v.original_price, v.discount_label, v.description, v.duration_min, v.sort_order
 from photographers p
 cross join (values
-  ('スマホプラン', 6800, 7800, '1,000円OFF', '45分・スマホ20枚納品', 45, 0),
-  ('スタンダード', 8800, 9800, '1,000円OFF', '45分・一眼20枚納品', 45, 1),
-  ('スタンダードプラス', 10800, 11800, '1,000円OFF', '45分・一眼20枚納品＋スマホ用5枚', 45, 2),
-  ('結婚相談所', 8800, 9800, '1,000円OFF', '45分・一眼10枚納品', 45, 3)
+  ('スマホプラン', 7800, null::int, null::text, '45分・スマホ20枚納品', 45, 0),
+  ('スタンダード', 9800, null, null, '45分・一眼20枚納品', 45, 1),
+  ('スタンダードプラス', 11800, null, null, '45分・一眼20枚納品＋スマホ用5枚', 45, 2),
+  ('結婚相談所', 9800, null, null, '45分・一眼10枚納品', 45, 3)
 ) as v(name, price, original_price, discount_label, description, duration_min, sort_order)
 where p.id in ('p1','p2','p3','p4','p5','p6')
   -- plans has no unique key besides id, so on conflict can't dedupe; check
@@ -595,15 +595,16 @@ where p.id in ('p1','p2','p3','p4','p5','p6')
   );
 
 -- 上の insert は既存の行には触れないため、価格改定を既存インストールにも当てる。
-update plans set price = 6800, original_price = 7800, discount_label = '1,000円OFF', duration_min = 45
+update plans set duration_min = 45
   where name = 'スマホプラン' and photographer_id in ('p1','p2','p3','p4','p5','p6');
 -- 納品枚数を10枚→20枚に変更したため、既存インストールの description も揃える。
 update plans set description = '45分・20枚納品・スマホ撮影'
   where name = 'スマホプラン' and photographer_id in ('p1','p2','p3','p4','p5','p6');
-update plans set price = 8800, original_price = 9800, discount_label = '1,000円OFF'
-  where name in ('スタンダード', '結婚相談所') and photographer_id in ('p1','p2','p3','p4','p5','p6');
-update plans set price = 10800, original_price = 11800, discount_label = '1,000円OFF'
-  where name = 'スタンダードプラス' and photographer_id in ('p1','p2','p3','p4','p5','p6');
+
+-- オープン記念の割引（全プラン1,000円OFF）を終了（2026-12）。割引中の行は、割引前の価格（original_price）に戻す。
+-- 全カメラマンの行が対象（運営の承認時に標準プランを登録したカメラマンも含む）。何度実行しても同じ結果になる。
+update plans set price = original_price, original_price = null, discount_label = null
+  where discount_label = '1,000円OFF' and original_price is not null;
 
 -- 以前はここに、ダミーの口コミ8件と、ダミーの評価・レビュー数を種まきしていた。
 -- 実在のお客様のものではないため廃止した（口コミ・評価は実際のレビューが集まるまで

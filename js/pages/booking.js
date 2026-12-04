@@ -319,7 +319,7 @@ function currentSummary() {
   });
   const optionsTotal = selectedOptions.reduce((sum, o) => sum + o.price, 0);
   const monitor = state.hasMonitorPrice && MONITOR_PLAN_NAMES.includes(plan.name);
-  const planPrice = monitor ? monitorPriceFor(plan.price) : plan.price;
+  const planPrice = monitor ? monitorPriceFor(plan.price, plan.name) : plan.price;
   const grandTotal = planPrice + optionsTotal;
   // 岐阜は撮影日の季節（と17時以降かどうか）で集合場所が変わる。
   const meeting = meetingPointForArea(areaLabel, d && d.iso, startTime);

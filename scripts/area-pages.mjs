@@ -161,12 +161,12 @@ ${spots.map(spotCard).join('\n')}
   <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">料金プラン</h2>
     <p class="pm-section-sub" style="margin-bottom:24px">表示価格はすべて税込です。当日の追加料金はかかりません。</p>
-    <div class="pm-campaign" style="max-width:560px;margin:0 auto 20px">
+    ${DISCOUNT_CAMPAIGN ? `<div class="pm-campaign" style="max-width:560px;margin:0 auto 20px">
       ${DISCOUNT_CAMPAIGN.label ? `<span class="pm-campaign-label">${esc(DISCOUNT_CAMPAIGN.label)}</span>` : ''}
       <div class="pm-campaign-title">${esc(DISCOUNT_CAMPAIGN.title).replace(/([\d,]+)/, '<b>$1</b>')}</div>
       <div class="pm-campaign-reason">${esc(DISCOUNT_CAMPAIGN.reason)}</div>
       ${DISCOUNT_CAMPAIGN.until ? `<div class="pm-campaign-until">${esc(DISCOUNT_CAMPAIGN.until)}</div>` : ''}
-    </div>
+    </div>` : ''}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
 ${PRICING_PLANS.map((p) => `      <a href="search.html?area=${encodeURIComponent(area.label)}&amp;plan=${encodeURIComponent(p.name)}" class="pm-card pm-plan-card${p.featured ? ' is-featured' : ''}" style="display:block;padding:20px;text-decoration:none;color:inherit">
         <h3 style="font:700 15px var(--pm-font-body);margin:0 0 6px">${esc(p.name)}</h3>
@@ -180,7 +180,7 @@ ${PRICING_PLANS.map((p) => `      <a href="search.html?area=${encodeURIComponent
       </a>`).join('\n')}
     </div>
     <div style="text-align:center;margin-top:24px">
-      <div class="pm-cta-stack"><span class="pm-cta-bubble">1枚あたり¥${minPerPhotoPrice().toLocaleString()}〜・当日の追加料金なし</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
+      <div class="pm-cta-stack"><span class="pm-cta-bubble">当日の追加料金なし</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
     </div>
   </section>
 

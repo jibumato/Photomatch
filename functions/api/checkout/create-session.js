@@ -106,7 +106,7 @@ export async function onRequestPost({ request, env }) {
         monitor_application_id: `eq.${app.id}`, select: 'status,created_at',
       });
       if (!used.some((b) => monitorBookingCounts(b))) {
-        planPrice = monitorPriceFor(plan.price);
+        planPrice = monitorPriceFor(plan.price, plan.name);
         monitorApplicationId = app.id;
       }
     }

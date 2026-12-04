@@ -169,7 +169,7 @@ export const LEGAL_PAGES = {
       { k: '所在地', v: '愛知県名古屋市港区（請求があれば遅滞なく開示します）', kEn: 'Address', vEn: 'Minato-ku, Nagoya, Aichi (full address disclosed without delay upon request)' },
       { k: '連絡先', v: 'info.photomatch@gmail.com', kEn: 'Contact', vEn: 'info.photomatch@gmail.com' },
       { k: '電話番号', v: '請求があった場合、遅滞なく開示します（お問い合わせはメールにて承ります）', kEn: 'Phone Number', vEn: 'Disclosed without delay upon request (we handle inquiries by email)' },
-      { k: '販売価格', v: '各プランページに税込で表示します（スマホプラン¥6,800〜）', kEn: 'Prices', vEn: 'Shown on each plan page, tax included (Smartphone Plan from ¥6,800)' },
+      { k: '販売価格', v: '各プランページに税込で表示します（スマホプラン¥7,800〜）', kEn: 'Prices', vEn: 'Shown on each plan page, tax included (Smartphone Plan from ¥7,800)' },
       { k: '商品代金以外の費用', v: '交通費等が発生する場合は予約前に明示します', kEn: 'Charges Other Than the Price', vEn: 'If transportation or other costs apply, we will state them before you book' },
       { k: '支払方法', v: 'クレジットカード（Stripe）／予約時に全額をお支払いいただきます', kEn: 'Payment Method', vEn: 'Credit card (Stripe) / full payment is taken at the time of booking' },
       { k: '役務の提供時期', v: 'ご予約いただいた撮影日時に提供します', kEn: 'Service Timing', vEn: 'Provided at the shoot date and time you booked' },
@@ -400,8 +400,8 @@ export const SEASONAL_LOCATIONS = [
 export const AREA_PAGES = [
   {
     key: 'nagoya', name: '名古屋', city: '名古屋市', eyebrow: 'NAGOYA', columnTag: '名古屋ローカル', eveningPlace: '栄エリア',
-    title: '名古屋のマッチングアプリ写真撮影｜プロが45分で出張撮影 ¥6,800〜 | PhotoMatch',
-    description: '名古屋で、マッチングアプリ用プロフィール写真の出張撮影を予約できます。集合は季節のスポット（秋は名城公園、冬は栄・オアシス21前）。審査済みのプロカメラマンが45分で自然な一枚を撮影。¥6,800〜（税込）、通常3営業日以内に納品。',
+    title: '名古屋のマッチングアプリ写真撮影｜プロが45分で出張撮影 ¥7,800〜 | PhotoMatch',
+    description: '名古屋で、マッチングアプリ用プロフィール写真の出張撮影を予約できます。集合は季節のスポット（秋は名城公園、冬は栄・オアシス21前）。審査済みのプロカメラマンが45分で自然な一枚を撮影。¥7,800〜（税込）、通常3営業日以内に納品。',
     h1: '名古屋でマッチングアプリの写真撮影',
     lead: '季節ごとの集合場所（秋は名城公園のスターバックス、冬は栄のオアシス21前）に集合して、45分で撮影。名古屋の街並みや公園を背景に、審査済みのプロカメラマンが、アプリ映えする自然な一枚を撮影します。表情やポーズはカメラマンがリードするので、撮られ慣れていない方も安心です。',
     spotsLead: '庄内緑地公園・ガーデンふ頭・名城公園・栄。季節ごとに、いちばん映えるスポットで撮影できます。',
@@ -409,8 +409,8 @@ export const AREA_PAGES = [
   },
   {
     key: 'gifu', name: '岐阜', city: '岐阜市', eyebrow: 'GIFU', columnTag: '岐阜ローカル', eveningPlace: '岐阜駅周辺',
-    title: '岐阜のマッチングアプリ写真撮影｜プロが45分で出張撮影 ¥6,800〜 | PhotoMatch',
-    description: '岐阜で、マッチングアプリ用プロフィール写真の出張撮影を予約できます。川原町・清水緑地など季節のスポットに集合して、審査済みのプロカメラマンが45分で撮影。¥6,800〜（税込）。',
+    title: '岐阜のマッチングアプリ写真撮影｜プロが45分で出張撮影 ¥7,800〜 | PhotoMatch',
+    description: '岐阜で、マッチングアプリ用プロフィール写真の出張撮影を予約できます。川原町・清水緑地など季節のスポットに集合して、審査済みのプロカメラマンが45分で撮影。¥7,800〜（税込）。',
     h1: '岐阜でマッチングアプリの写真撮影',
     lead: '季節ごとのスポットに集合して、45分で撮影。川原町の古い町並みや駅近くの緑地を背景に、審査済みのプロカメラマンが、アプリ映えする自然な一枚を撮影します。表情やポーズはカメラマンがリードするので、撮られ慣れていない方も安心です。',
     spotsLead: '川原町・メディアコスモス・清水緑地・岐阜駅周辺。季節ごとに、いちばん映えるスポットで撮影できます。',
@@ -596,7 +596,7 @@ export const COLUMN_ARTICLES = [
       { h: '春：川原町広場周辺', b: '川原町の古い町並み、日中友好庭園、岐阜公園などが集まるエリアです。格子戸の町家や庭園の緑を背景にすると、落ち着きのある、やわらかな雰囲気の一枚になります。春は新緑や花が加わり、季節感のある写真が撮れます。岐阜駅からバスで約15分（250円）です。' },
       { h: '夏：岐阜市役所・メディアコスモス周辺', b: '木陰が多く、暑い日でも涼めるテラスやカフェがあるエリアです。夏の撮影は汗や日差しで表情が硬くなりがちですが、日陰でこまめに休みながら撮れるので、爽やかな表情を保てます。緑の中の自然光は肌をきれいに見せてくれます。岐阜駅からバスで約15分（250円）です。' },
       { h: '秋：清水緑地／冬：岐阜駅周辺', b: '清水緑地は岐阜駅から徒歩約5分、川沿いに続く緑地です。木々と水辺を背景に、秋らしい落ち着いた写真が撮れます。冬や天気が心配な日は岐阜駅周辺へ。複合商業施設「ACTIVE G」での屋内撮影、夜はイルミネーションの夜景、カフェや街並みでの撮影もでき、天候に左右されません。' },
-      { h: '集合場所も季節ごと、撮影は45分', b: 'PhotoMatchの岐阜エリアは、撮影日の季節に合わせた上記のスポットに集合して撮影します（集合は、春は川原町広場、夏はメディアコスモス、秋は清水緑地、冬は岐阜駅南口。17時以降の撮影は岐阜駅南口）。撮影は45分、料金は¥6,800〜（税込）、写真は通常3営業日以内にお届けします。', link: { href: 'gifu.html', text: '岐阜エリアの撮影について詳しく見る' } },
+      { h: '集合場所も季節ごと、撮影は45分', b: 'PhotoMatchの岐阜エリアは、撮影日の季節に合わせた上記のスポットに集合して撮影します（集合は、春は川原町広場、夏はメディアコスモス、秋は清水緑地、冬は岐阜駅南口。17時以降の撮影は岐阜駅南口）。撮影は45分、料金は¥7,800〜（税込）、写真は通常3営業日以内にお届けします。', link: { href: 'gifu.html', text: '岐阜エリアの撮影について詳しく見る' } },
     ],
   },
   {
@@ -653,8 +653,8 @@ export const COLUMN_ARTICLES = [
     lead: 'プロフィール写真をプロに頼むといくらかかるのか。スタジオ・出張撮影それぞれの相場と、名古屋で賢く費用を抑える方法を解説します。',
     sections: [
       { h: 'スタジオ撮影の相場は¥20,000〜30,000', b: 'スタジオの婚活写真はヘアメイクや台紙込みで高額になりがち。仕上がりは丁寧ですが、背景が単調で“アプリらしさ”に欠けることもあります。' },
-      { h: '出張ロケ撮影なら¥6,800〜が目安', b: 'カメラマンが街なかまで来てくれる出張撮影は、スタジオ料金がかからない分リーズナブル。自然光のロケ撮影で、マッチングアプリに最適な雰囲気の写真が残せます。' },
-      { h: '“使う目的”で選ぶのが失敗しないコツ', b: 'お見合い写真ならスタジオ、マッチングアプリならロケ撮影、と目的で選ぶのが正解。PhotoMatchはアプリ用に特化し、45分・¥6,800〜で名古屋・岐阜に対応しています。' },
+      { h: '出張ロケ撮影なら¥7,800〜が目安', b: 'カメラマンが街なかまで来てくれる出張撮影は、スタジオ料金がかからない分リーズナブル。自然光のロケ撮影で、マッチングアプリに最適な雰囲気の写真が残せます。' },
+      { h: '“使う目的”で選ぶのが失敗しないコツ', b: 'お見合い写真ならスタジオ、マッチングアプリならロケ撮影、と目的で選ぶのが正解。PhotoMatchはアプリ用に特化し、45分・¥7,800〜で名古屋・岐阜に対応しています。' },
     ],
   },
 ];
@@ -665,16 +665,16 @@ export const COLUMN_ARTICLES = [
 // the `plans` rows in supabase/schema.sql. planNameText()/planDescText() in
 // js/i18n.js translate the same wording where it's echoed back from the DB.
 export const PRICING_PLANS = [
-  { name: 'スマホプラン', nameEn: 'Smartphone Plan', price: '6,800', originalPrice: '7,800', discountLabel: '1,000円OFF', desc: '45分・スマホ20枚納品', descEn: '45 min · 20 smartphone photos delivered', photos: 20,
+  { name: 'スマホプラン', nameEn: 'Smartphone Plan', price: '7,800', desc: '45分・スマホ20枚納品', descEn: '45 min · 20 smartphone photos delivered', photos: 20,
     recommend: ['まずは気軽にプロの撮影を試したい', 'スマホらしい自然な写り（盛りすぎない感じ）が好み'],
     recommendEn: ['You want to try a pro shoot without a big commitment', 'You like the natural look of smartphone photos'] },
-  { name: 'スタンダード', nameEn: 'Standard', price: '8,800', originalPrice: '9,800', discountLabel: '1,000円OFF', desc: '45分・一眼20枚納品', descEn: '45 min · 20 photos delivered · shot on a pro camera', photos: 20, featured: true,
+  { name: 'スタンダード', nameEn: 'Standard', price: '9,800', desc: '45分・一眼20枚納品', descEn: '45 min · 20 photos delivered · shot on a pro camera', photos: 20, featured: true,
     recommend: ['アプリのメイン写真を本気で変えたい', '背景がきれいにぼける、一眼ならではの写真がほしい'],
     recommendEn: ['You want to seriously upgrade your main profile photo', 'You want the soft, blurred background only a pro camera gives'] },
-  { name: 'スタンダードプラス', nameEn: 'Standard Plus', price: '10,800', originalPrice: '11,800', discountLabel: '1,000円OFF', desc: '45分・一眼20枚納品＋スマホ用5枚', descEn: '45 min · 20 photos delivered · shot on a pro camera + 5 smartphone crops', photos: 20,
+  { name: 'スタンダードプラス', nameEn: 'Standard Plus', price: '11,800', desc: '45分・一眼20枚納品＋スマホ用5枚', descEn: '45 min · 20 photos delivered · shot on a pro camera + 5 smartphone crops', photos: 20,
     recommend: ['メイン写真もサブ写真も、まとめて揃えたい', 'スマホ用の写真（5枚）も一緒にほしい'],
     recommendEn: ['You want your main and sub photos all in one go', 'You also want the 5 smartphone-ready photos'] },
-  { name: '結婚相談所', nameEn: 'Matchmaking Agency', price: '8,800', originalPrice: '9,800', discountLabel: '1,000円OFF', desc: '45分・一眼10枚納品', descEn: '45 min · 10 photos delivered · shot on a pro camera', photos: 10,
+  { name: '結婚相談所', nameEn: 'Matchmaking Agency', price: '9,800', desc: '45分・一眼10枚納品', descEn: '45 min · 10 photos delivered · shot on a pro camera', photos: 10,
     recommend: ['結婚相談所に出すプロフィール写真が必要', 'きちんとした、誠実な印象の写真にしたい'],
     recommendEn: ['You need a profile photo for a matchmaking agency', 'You want a neat, sincere impression'] },
 ];
@@ -684,15 +684,10 @@ export const perPhotoPrice = (plan) => Math.round(Number(String(plan.price).repl
 export const minPlanPrice = () => Math.min(...PRICING_PLANS.map((p) => Number(p.price.replace(/,/g, ''))));
 export const minPerPhotoPrice = () => Math.min(...PRICING_PLANS.map(perPhotoPrice));
 
-// 割引（1,000円OFF）の見せ方。label（例「オープン記念」）と until（例「12月31日のご予約まで」）は、
-// 決まったら入れる（空のあいだは表示しない）。reason は割引の理由として、トップと料金に出す。
-export const DISCOUNT_CAMPAIGN = {
-  title: '全プラン 1,000円OFF', titleEn: '¥1,000 off every plan',
-  label: 'オープン記念', labelEn: 'Opening offer',
-  reason: 'より多くの方に、プロが撮る“選ばれる一枚”を体験していただくため',
-  reasonEn: 'So that more people can experience a pro photo that gets picked.',
-  until: '', untilEn: '',
-};
+// 割引キャンペーンの見せ方（トップ・エリアページの料金欄）。キャンペーン中だけ
+// { title, titleEn, label, labelEn, reason, reasonEn, until, untilEn } を入れ、プランに originalPrice・discountLabel を付ける。
+// オープン記念の1,000円OFFは 2026-12 に終了（null のあいだは何も表示しない）。
+export const DISCOUNT_CAMPAIGN = null;
 
 // labelEn/descEn are additive display-only translations for the English
 // toggle — .label/.desc/.price themselves must stay untouched: functions/
@@ -950,7 +945,10 @@ export function cancelCompLabel(b) {
 
 // モニター価格（当選者1回限り・半額）の対象プラン。
 export const MONITOR_PLAN_NAMES = ['スタンダード', 'スマホプラン'];
-export const monitorPriceFor = (planPrice) => Math.round(planPrice / 2);
+// モニター価格は、募集したときの金額（オープン価格の半額）のまま固定する。オープン価格の割引が終わって
+// プラン料金が上がっても、当選者に案内した額（スタンダード¥4,400・スマホ¥3,400）で予約できるように。
+export const MONITOR_PRICES = { 'スタンダード': 4400, 'スマホプラン': 3400 };
+export const monitorPriceFor = (planPrice, planName) => MONITOR_PRICES[planName] ?? Math.round(planPrice / 2);
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
