@@ -4,7 +4,7 @@ import {
   getMyPhotographerRow, getOpenShifts, openShifts, closeShifts,
   getPhotographerBookings, getMessageCounts, getReadTimestamps,
   getBankAccount, saveBankAccount, getCounselingSheetsForBookings, deliverBooking, ackBooking, lineLink, calendarFeed,
-  sendMessage, notifyNewMessage,
+  sendMessage, notifyNewMessage, getBooking,
 } from '../repo.js';
 import { mountChatModal } from '../chat.js';
 import { loadDailyWeather } from '../weather.js';
@@ -237,19 +237,82 @@ function displayStatus(b) {
   return STATUS_LABEL[b.status] || b.status;
 }
 
+// 撮影日以降に追加して支払われたオプション。支払いごとに「支払い済み 14:05」を付けて、ひと目で分かるようにする。
+function addedOptionsHtml(added) {
+  const groups = [];
+  added.forEach((o) => {
+    const g = groups.find((x) => x.id === o.addon_id);
+    if (g) g.items.push(o); else groups.push({ id: o.addon_id, paidAt: o.paid_at, items: [o] });
+  });
+  return groups.map((g) => {
+    const at = g.paidAt ? new Date(g.paidAt).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    const names = g.items.map((o) => `${escapeHtml(o.label.replace('（当日追加）', ''))}${isPayoutOption(o) ? '' : '（報酬対象外）'}`).join('、');
+    return `<div style="margin-top:4px;padding:8px 12px;border-radius:10px;background:oklch(0.95 0.06 150);color:oklch(0.3 0.09 155);font:700 12px/1.7 var(--pm-font-body)">✓ 追加オプション・お支払い済み${at ? `（${at}）` : ''}<div style="font-weight:600">${names}</div></div>`;
+  }).join('');
+}
+
+// 「オプション追加のリンクを送る」のあと、支払いが反映されるまで予約を数秒おきに確かめる（最長30分）。
+// 反映されたら予約カードを更新して、カメラマンに知らせる。予約ID -> { known: Set(addon_id), until }
+const addonWatch = {};
+const ADDON_WATCH_MS = 30 * 60 * 1000;
+const ADDON_POLL_MS = 5000;
+let addonPoll = null;
+const addonIdsOf = (b) => new Set((b.options || []).filter((o) => o.addon_id).map((o) => o.addon_id));
+
+function watchAddon(b) {
+  addonWatch[b.id] = { known: addonIdsOf(b), until: Date.now() + ADDON_WATCH_MS };
+  if (!addonPoll) addonPoll = setInterval(checkAddonWatch, ADDON_POLL_MS);
+}
+
+let addonChecking = false;
+async function checkAddonWatch() {
+  if (addonChecking) return;
+  const ids = Object.keys(addonWatch);
+  if (!ids.length) { clearInterval(addonPoll); addonPoll = null; return; }
+  addonChecking = true;
+  try {
+    let changed = false;
+    const paidNotes = [];
+    for (const id of ids) {
+      const w = addonWatch[id];
+      let fresh;
+      try { fresh = await getBooking(id); } catch (err) { continue; }
+      const newly = (fresh.options || []).filter((o) => o.addon_id && !w.known.has(o.addon_id));
+      if (newly.length || fresh.status === 'canceled' || Date.now() > w.until) {
+        delete addonWatch[id];
+        changed = true;
+      }
+      const i = state.bookings.findIndex((x) => x.id === id);
+      if (i >= 0) state.bookings[i] = fresh;
+      if (newly.length) paidNotes.push(`${fresh.customer_name || '依頼者'} 様：${newly.map((o) => bookedOptionLabel(o)).join('、')}`);
+    }
+    if (changed) await renderBookings();
+    if (paidNotes.length) alert(`お支払いが確認できました。\n\n${paidNotes.join('\n')}\n\n予約カードに「追加オプション・お支払い済み」と表示されています。`);
+  } finally {
+    addonChecking = false;
+  }
+}
+// 画面に戻ってきたら（スマホでほかのアプリを見ていた後など）、すぐに確かめる。
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Object.keys(addonWatch).length) checkAddonWatch(); });
+
 function bookingCardHtml(b, meta) {
   const statusLabel = displayStatus(b);
   const canceled = b.status === 'canceled';
-  const options = (b.options || []).map((o) => { const def = EXTRA_OPTIONS.find((x) => x.key === o.key); return def && { ...def, label: bookedOptionLabel(o) }; }).filter(Boolean);
+  const optionOf = (o) => { const def = EXTRA_OPTIONS.find((x) => x.key === o.key); return def && { ...def, label: bookedOptionLabel(o), addon_id: o.addon_id, paid_at: o.paid_at }; };
+  // 予約時のオプションと、撮影日以降に追加して支払われたオプション（addon_id つき）を分けて見せる。
+  const options = (b.options || []).filter((o) => !o.addon_id).map(optionOf).filter(Boolean);
+  const added = (b.options || []).filter((o) => o.addon_id).map(optionOf).filter(Boolean);
   const mp = meetingPointForArea(b.area, b.booking_date, b.start_time);
   const due = deliveryDueDate(b);
   const overdue = !canceled && !b.delivered_at && jstDateIso() > due.date;
   const lines = [
     `${b.booking_date}（${b.start_time.slice(0, 5)}〜${b.end_time.slice(0, 5)}）${b.order_number ? `<span style="font:11px var(--pm-font-num);color:var(--pm-text-muted);margin-left:8px">注文番号 ${escapeHtml(b.order_number)}</span>` : ''}`,
-    `${escapeHtml(b.plan_name || '')}${b.monitor_application_id ? '（モニター価格）' : ''}${options.length ? `　オプション：${options.map((o) => `${escapeHtml(o.label)}${isPayoutOption(o) ? '' : '<span style="color:var(--pm-text-muted)">（報酬対象外）</span>'}`).join('、')}` : '　オプションなし'}`,
+    `${escapeHtml(b.plan_name || '')}${b.monitor_application_id ? '（モニター価格）' : ''}${options.length ? `　オプション：${options.map((o) => `${escapeHtml(o.label)}${isPayoutOption(o) ? '' : '<span style="color:var(--pm-text-muted)">（報酬対象外）</span>'}`).join('、')}` : added.length ? '' : '　オプションなし'}`,
     `${escapeHtml(b.area || '')}${mp ? `　集合：${escapeHtml(mp.detail)}` : ''}`,
     `連絡先：${escapeHtml(b.customer_contact || '-')}`,
   ];
+  if (added.length) lines.splice(2, 0, addedOptionsHtml(added));
+  if (!canceled && addonWatch[b.id]) lines.splice(2, 0, '<span style="display:inline-block;margin-top:2px;padding:6px 10px;border-radius:10px;background:oklch(0.96 0.05 80);color:oklch(0.42 0.1 60);font-weight:700">お支払い待ち… お客様が支払うと、ここに自動で表示されます（この画面を開いたままにしてください）</span>');
   if (b.rescheduled_count) lines.push(`日程変更あり（変更前：${b.previous_booking_date} ${String(b.previous_start_time || '').slice(0, 5)}〜）`);
   if (canceled) {
     lines.push(`${CANCEL_REASON_TEXT[b.cancel_reason] || 'キャンセル'}${b.photographer_cancel_comp ? `　補償 ${yen(b.photographer_cancel_comp)}` : ''}`);
@@ -354,7 +417,9 @@ async function renderBookings() {
     try {
       await sendMessage(b.id, 'pro', text);
       notifyNewMessage(b.id);
-      alert('送信しました。お客様がお支払いを済ませると、予約のオプションに反映され、メールでお知らせします。');
+      watchAddon(b);
+      await renderBookings();
+      alert('送信しました。お客様がお支払いを済ませると、この画面に自動で「お支払い済み」と表示されます（画面を開いたままにしてください）。メールでもお知らせします。');
     } catch (err) {
       alert('送信できませんでした。時間をおいて、もう一度お試しください。');
       console.error(err);

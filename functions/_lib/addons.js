@@ -31,7 +31,9 @@ export async function applyPaidAddon(env, addon, booking) {
     const [b] = attempt === 0 ? [booking] : await restSelect(env, 'bookings', { id: `eq.${booking.id}`, select: '*' });
     if (!b || b.status === 'canceled') return { refund: true, booking: b };
     if ((b.options || []).some((o) => o.addon_id === addon.id)) return { booking: b }; // 反映済み
-    const added = (addon.options || []).map((o) => ({ ...o, addon_id: addon.id }));
+    // paid_at：カメラマンの管理画面に「支払い済み 14:05」と出すため（反映した時刻＝支払いが確認できた時刻）。
+    const paidAt = new Date().toISOString();
+    const added = (addon.options || []).map((o) => ({ ...o, addon_id: addon.id, paid_at: paidAt }));
     const patch = {
       options: [...(b.options || []), ...added],
       options_total: (b.options_total || 0) + addon.amount,
