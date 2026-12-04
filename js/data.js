@@ -1128,6 +1128,14 @@ export const isValidDeliveryUrl = (u) => /^https:\/\/[^\s<>"']{4,490}$/.test(Str
 // 遅刻キャンセル（集合時間に15分以上遅れた場合。規約第5条）。運営が撮影開始後に
 // 処理し、当日キャンセルと同じ扱いにする：プラン料金の100%をいただき、
 // オプション料金は（OPTIONS_NONREFUNDABLE_FROM 以降の予約は）返金せず、カメラマンへは当日キャンセル補償。
+// メールの送信記録（email_log.kind）の表示名。運営画面の予約カードで使う。
+export const EMAIL_KIND_LABELS = {
+  confirmed: '予約確定', rescheduled: '日程変更', ops_rescheduled: '日程変更（運営）', canceled: 'キャンセル',
+  ops_canceled: 'キャンセル（運営）', no_show: '遅刻キャンセル', addon: 'オプション追加', delivered: '納品',
+  delivery_updated: '納品リンクの更新', staff_pick: 'おすすめの3枚', message: 'メッセージの通知',
+  guarantee_approved: '保証の承認', guarantee_rejected: '保証の審査結果', ack_reminder: '予約確認のお願い',
+};
+
 export const NO_SHOW_STATUSES = ['paid', 'confirmed', 'requested'];
 
 // キャンセルより前に、Stripe の管理画面などで返金済みの額（予約の決済の分＋追加オプションの決済の分）。

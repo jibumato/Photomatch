@@ -64,6 +64,7 @@ export async function onRequestPost({ request, env }) {
   }
   try {
     await sendEmail(env, {
+      log: { booking_id: bookingId, kind: 'message', role: recipientRole === 'client' ? 'customer' : 'photographer' },
       to: recipient.email,
       subject: `【PhotoMatch】${from}からメッセージが届きました`,
       text: `${from}から、${booking.booking_date} ${booking.start_time.slice(0, 5)}〜の予約についてメッセージが届きました。${booking.order_number ? `（注文番号：${booking.order_number}）` : ''}\n\n――\n${snippet}\n――\n\n返信は、こちらからどうぞ。\n${origin}/${page}\n\n※このお知らせは、同じ予約について10分に1通までお送りします。\n\n――――――――――\nPhotoMatch\n${origin}/`,

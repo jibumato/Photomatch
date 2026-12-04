@@ -1301,3 +1301,26 @@ create policy "booking_addons: read" on booking_addons
     or booking_id in (select b.id from bookings b join photographers p on p.id = b.photographer_id where p.profile_id = auth.uid())
     or is_ops()
   );
+
+-- ---------------------------------------------------------------------------
+-- メールの送信記録（予約に関するお客様・カメラマンへのメール）。運営画面の予約カードに
+-- 「予約確定 ✓ 12/1 10:02」「納品 ✕ 送信失敗」のように出す。お客様へのメールが送れなかったときは、
+-- 運営にもメールで知らせる（functions/_lib/email.js）。書き込みはサーバー（service_role）だけ、
+-- 読めるのは運営だけ。宛先のメールアドレスは残さない（予約から分かるため）。
+create table if not exists email_log (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid references bookings(id) on delete cascade,
+  kind text not null,                 -- confirmed / canceled / delivered / addon / message など
+  recipient_role text not null check (recipient_role in ('customer', 'photographer')),
+  status text not null check (status in ('sent', 'failed', 'skipped')),
+  subject text,
+  error text,
+  provider_id text,                   -- Resend のメールID（Resend の管理画面で探すとき用）
+  created_at timestamptz not null default now()
+);
+create index if not exists email_log_booking_idx on email_log (booking_id, created_at);
+
+alter table email_log enable row level security;
+revoke insert, update, delete on email_log from anon, authenticated;
+drop policy if exists "email_log: ops read" on email_log;
+create policy "email_log: ops read" on email_log for select using (is_ops());

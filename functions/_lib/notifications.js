@@ -285,8 +285,8 @@ export async function notifyBooking(env, bookingId, kind, origin, extra = {}) {
       console.warn(`notifyBooking: photographer ${booking.photographer_id} has no linked account email; not notified`);
     }
     const sends = [];
-    if (customerEmail) sends.push(sendEmail(env, { to: customerEmail, ...msg.customer, attachments: attach.customer }));
-    if (photographerEmail) sends.push(sendEmail(env, { to: photographerEmail, ...msg.photographer, attachments: attach.photographer }));
+    if (customerEmail) sends.push(sendEmail(env, { to: customerEmail, ...msg.customer, attachments: attach.customer, log: { booking_id: booking.id, kind, role: 'customer' } }));
+    if (photographerEmail) sends.push(sendEmail(env, { to: photographerEmail, ...msg.photographer, attachments: attach.photographer, log: { booking_id: booking.id, kind, role: 'photographer' } }));
     sends.push(sendEmail(env, { to: env.OPS_EMAIL || CONTACT, ...opsMessage(kind, booking, photographerName, origin) }));
     const lineMessages = lineBookingMessages(kind, booking, origin);
     if (lineMessages) sends.push(pushToPhotographer(env, booking.photographer_id, lineMessages));
@@ -331,6 +331,7 @@ export async function notifyAckOverdue(env, booking, origin) {
     ]));
     if (profile && profile.email) {
       sends.push(sendEmail(env, {
+        log: { booking_id: booking.id, kind: 'ack_reminder', role: 'photographer' },
         to: profile.email,
         subject: `【PhotoMatch】予約の確認をお願いします（${shortDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜）`,
         text: `${photographerName} さん\n\n以下の予約が、まだ確認されていません。内容を確認して、下のリンクから「確認しました」を押してください。\n\n依頼者：${booking.customer_name} 様\n日時：${when}\n${bookingLines(booking, photographerName, { forCustomer: false })}\n\n${link}\n${FOOTER(origin)}`,
@@ -383,8 +384,8 @@ export async function notifyAddon(env, booking, addon, origin, { clash = null } 
       text: `オプションの追加がありました。\n\n${order}依頼者：${booking.customer_name} 様\n撮影日時：${formatDate(booking.booking_date)} ${booking.start_time.slice(0, 5)}〜${booking.end_time.slice(0, 5)}\n\n${lines}\n今回のお支払い：${yen(addon.amount)}\nご予約の合計：${yen(booking.total_price)}${booking.delivered_at ? '\n\n※この予約はすでに納品済みです。カメラマンに追加分の対応を確認してください。' : ''}${clash ? `\n\n【要確認】延長した時間が、別の予約（${String(clash.start_time).slice(0, 5)}〜${String(clash.end_time).slice(0, 5)}）と重なっています。` : ''}\n${FOOTER(origin)}`,
     };
     const sends = [];
-    if (emailOf(booking.client_id)) sends.push(sendEmail(env, { to: emailOf(booking.client_id), ...customer }));
-    if (photographer && photographer.profile_id && emailOf(photographer.profile_id)) sends.push(sendEmail(env, { to: emailOf(photographer.profile_id), ...pro }));
+    if (emailOf(booking.client_id)) sends.push(sendEmail(env, { to: emailOf(booking.client_id), ...customer, log: { booking_id: booking.id, kind: 'addon', role: 'customer' } }));
+    if (photographer && photographer.profile_id && emailOf(photographer.profile_id)) sends.push(sendEmail(env, { to: emailOf(photographer.profile_id), ...pro, log: { booking_id: booking.id, kind: 'addon', role: 'photographer' } }));
     sends.push(sendEmail(env, { to: env.OPS_EMAIL || CONTACT, ...ops }));
     sends.push(pushToPhotographer(env, booking.photographer_id, [{ type: 'text', text: clip(`【オプション追加】\n${order}${when} ${booking.customer_name} 様\n${lines.replace(/：¥[\d,]+/g, '')}${effects ? `\n${effects}` : ''}\n\n${origin}/admin.html`, 4900) }]));
     const results = await Promise.allSettled(sends);

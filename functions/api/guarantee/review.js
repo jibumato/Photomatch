@@ -43,9 +43,9 @@ export async function onRequestPost({ request, env }) {
     const shoot = booking ? `${booking.order_number ? `注文番号：${booking.order_number}\n` : ''}${booking.booking_date} ${booking.start_time.slice(0, 5)}〜（${booking.plan_name}）` : '-';
     const noteBlock = note ? `\n\n運営より：\n${note}` : '';
     if (customer && customer.email) {
-      await sendEmail(env, status === 'approved'
+      await sendEmail(env, { log: { booking_id: claim.booking_id, kind: `guarantee_${status}`, role: 'customer' }, ...(status === 'approved'
         ? { to: customer.email, subject: '【PhotoMatch】マッチング数保証：無料再撮影を承認しました', text: `${(booking && booking.customer_name) || 'お客'} 様\n\nマッチング数保証の申請を承認しました。同じカメラマン・同じプランで、無料で再撮影いたします。${noteBlock}\n\n■対象の撮影\n${shoot}\n\nマイページの「再撮影の日程を選ぶ」から、ご都合のよい日時をお選びください（お支払いは不要です）。\n${origin}/mypage.html\n${FOOTER(origin)}` }
-        : { to: customer.email, subject: '【PhotoMatch】マッチング数保証の審査結果のお知らせ', text: `${(booking && booking.customer_name) || 'お客'} 様\n\nマッチング数保証の申請について審査いたしましたが、誠に恐れ入りますが、今回は対象外となりました。${noteBlock}\n\n■対象の撮影\n${shoot}\n\nご不明な点は、このメールにご返信ください。\n${FOOTER(origin)}` });
+        : { to: customer.email, subject: '【PhotoMatch】マッチング数保証の審査結果のお知らせ', text: `${(booking && booking.customer_name) || 'お客'} 様\n\nマッチング数保証の申請について審査いたしましたが、誠に恐れ入りますが、今回は対象外となりました。${noteBlock}\n\n■対象の撮影\n${shoot}\n\nご不明な点は、このメールにご返信ください。\n${FOOTER(origin)}` }) });
     }
     if (status === 'approved' && photographer && photographer.profile_id) {
       const [pro] = await restSelect(env, 'profiles', { id: `eq.${photographer.profile_id}`, select: 'email' });
