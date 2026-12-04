@@ -9,6 +9,7 @@
 // (they are option money only), then from the booking's own payment.
 import { stripe } from './stripe.js';
 import { restSelect, restUpdate } from './supabaseAdmin.js';
+import { alreadyRefundedTotal } from '../../js/data.js';
 
 async function paidAddonsOf(env, bookingId) {
   try {
@@ -17,6 +18,12 @@ async function paidAddonsOf(env, bookingId) {
     // booking_addons not created yet (supabase/schema.sql not run): no add-ons.
     return [];
   }
+}
+
+// How much of this booking's payments was already refunded before the cancel
+// (e.g. a partial refund made in the Stripe dashboard). Cancel refunds subtract it.
+export async function priorRefunded(env, booking) {
+  return alreadyRefundedTotal(booking, await paidAddonsOf(env, booking.id));
 }
 
 // Refunds up to `amount` of one add-on payment. Returns the amount refunded (0 on failure).

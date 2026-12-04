@@ -304,7 +304,7 @@ export async function searchBookingsForOps(query) {
   if (!q) return [];
   const { data, error } = await supabase
     .from('bookings')
-    .select('*, photographers(name)')
+    .select('*, photographers(name), booking_addons(status,refunded_amount)')
     .or(['order_number', 'customer_name', 'customer_contact'].map((c) => `${c}.ilike.%${q}%`).join(','))
     .order('booking_date', { ascending: false })
     .limit(30);
@@ -361,7 +361,7 @@ export async function getBookingsForSales(fromIso, toIso) {
 export async function getBookingsForOps(fromIso) {
   const { data, error } = await supabase
     .from('bookings')
-    .select('*, photographers(name)')
+    .select('*, photographers(name), booking_addons(status,refunded_amount)')
     .gte('booking_date', fromIso)
     .order('booking_date', { ascending: true })
     .order('start_time', { ascending: true });
@@ -374,7 +374,7 @@ export async function getBookingsForOps(fromIso) {
 export async function getBookingsNeedingAttention() {
   const { data, error } = await supabase
     .from('bookings')
-    .select('*, photographers(name)')
+    .select('*, photographers(name), booking_addons(status,refunded_amount)')
     .or('refund_status.eq.failed,payout_hold.eq.true')
     .order('booking_date', { ascending: true });
   if (error) throw error;
