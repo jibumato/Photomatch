@@ -295,6 +295,8 @@ async function load() {
   if (!session) { location.href = 'login.html?next=' + encodeURIComponent(location.href); return; }
 
   let [profile, bookings] = await Promise.all([getProfile(), getMyBookings()]);
+  // 異性セレクトのスタッフ（セレクト専用アカウント）は、ヘッダーの「マイページ」からスタッフの画面へ。
+  if (profile && profile.role === 'staff') { location.href = 'staff.html'; return; }
   reshootsById = Object.fromEntries(bookings.filter((x) => x.reshoot_of).map((x) => [x.id, x]));
   document.getElementById('pm-loading').style.display = 'none';
   document.getElementById('pm-mypage').style.display = 'block';

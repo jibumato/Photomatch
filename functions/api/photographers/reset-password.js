@@ -1,6 +1,6 @@
 // POST /api/photographers/reset-password  { email }
 // ops-only. Issues a fresh temp password for an existing *photographer*
-// account, for when the original was mistyped / lost or the emailed reset
+// (or 異性セレクトのスタッフ) account, for when the original was mistyped / lost or the emailed reset
 // link couldn't be used. Only photographer accounts can be reset here — ops
 // and customer passwords are never touched by this endpoint.
 import { verifyUser, getProfile, restSelect, adminSetPassword } from '../../_lib/supabaseAdmin.js';
@@ -34,8 +34,8 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: 'アカウントの検索に失敗しました。' }, 502);
   }
   if (!target) return jsonResponse({ error: 'このメールアドレスのアカウントが見つかりません。' }, 404);
-  if (target.role !== 'photographer') {
-    return jsonResponse({ error: 'カメラマン以外のアカウントは、ここから再発行できません。' }, 403);
+  if (target.role !== 'photographer' && target.role !== 'staff') {
+    return jsonResponse({ error: 'カメラマン・セレクト担当スタッフ以外のアカウントは、ここから再発行できません。' }, 403);
   }
 
   const password = generatePassword();

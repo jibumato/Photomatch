@@ -1322,3 +1322,57 @@ alter table email_log enable row level security;
 revoke insert, update, delete on email_log from anon, authenticated;
 drop policy if exists "email_log: ops read" on email_log;
 create policy "email_log: ops read" on email_log for select using (is_ops());
+
+-- ---------------------------------------------------------------------------
+-- 異性スタッフ写真セレクトの担当スタッフ（セレクト専用のアカウント）と、その報酬。
+-- 運営画面「異性セレクトのスタッフ」でアカウントを作る（/api/staff/create）。スタッフは
+-- pro-login.html からログインして staff.html で、自分と異性のお客様の納品済み写真から
+-- おすすめ3枚を選んで送る。初めて送ったとき、報酬（js/data.js の STAFF_PICK_REWARD）が
+-- 報酬の受取先のカメラマン（payee_photographer_id）に付き、そのカメラマンの月次の報酬と一緒に
+-- 振り込む（送った日の月末締め・翌月25日払い。運営画面「カメラマンへの送金」・報酬明細に出る）。
+-- 書き込みはサーバー（service_role）だけ。
+alter table profiles drop constraint if exists profiles_role_check;
+alter table profiles add constraint profiles_role_check check (role in ('client', 'photographer', 'ops', 'staff'));
+
+create table if not exists staff_pickers (
+  profile_id uuid primary key references profiles(id) on delete cascade,
+  name text not null,
+  gender text not null check (gender in ('male', 'female')),
+  payee_photographer_id text references photographers(id) on delete set null,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+alter table staff_pickers enable row level security;
+revoke insert, update, delete on staff_pickers from anon, authenticated;
+drop policy if exists "staff_pickers: read" on staff_pickers;
+create policy "staff_pickers: read" on staff_pickers
+  for select using (profile_id = auth.uid() or is_ops());
+
+-- おすすめを送った人（スタッフのアカウント。運営が送った分は空）。
+alter table bookings add column if not exists staff_pick_by uuid references profiles(id) on delete set null;
+
+create table if not exists staff_pick_rewards (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null unique references bookings(id) on delete cascade,
+  order_number text,                    -- 明細に出す注文番号（受取先のカメラマンは他人の予約を読めないため写しておく）
+  staff_profile_id uuid references profiles(id) on delete set null,
+  payee_photographer_id text not null references photographers(id),
+  amount int not null,
+  picked_at timestamptz not null default now(),
+  payout_status text not null default 'pending' check (payout_status in ('pending', 'released')),
+  payout_released_at timestamptz,
+  payout_withholding int not null default 0,
+  payout_note text,
+  created_at timestamptz not null default now()
+);
+create index if not exists staff_pick_rewards_payee_idx on staff_pick_rewards (payee_photographer_id, picked_at);
+
+alter table staff_pick_rewards enable row level security;
+revoke insert, update, delete on staff_pick_rewards from anon, authenticated;
+drop policy if exists "staff_pick_rewards: read" on staff_pick_rewards;
+create policy "staff_pick_rewards: read" on staff_pick_rewards
+  for select using (
+    staff_profile_id = auth.uid()
+    or payee_photographer_id in (select p.id from photographers p where p.profile_id = auth.uid())
+    or is_ops()
+  );

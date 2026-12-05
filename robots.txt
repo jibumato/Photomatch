@@ -12,6 +12,7 @@ Disallow: /admin
 Disallow: /ops
 Disallow: /reset-password
 Disallow: /payslip
+Disallow: /staff
 Disallow: /email-confirmed
 
 # コラムの旧URL。記事ごとの個別ページ（/column-<id>）へ転送するだけのページ。

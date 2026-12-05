@@ -12,9 +12,13 @@
 // 支払予定日は「納品月末締め・翌月25日払い」：納品した月の翌月25日、キャンセルの補償は
 // 撮影月の翌月25日（payoutBasisDate）。撮影前は納品期限の月の翌月25日を目安として出す。
 // 送金の保留・未納品があると、後になる。
+// 異性スタッフ写真セレクトの報酬（staff_pick_rewards。担当スタッフの受取先がこのカメラマンの分）も
+// 同じ明細に載せる。月は「送った日」（日本時間）、支払は送った月の翌月25日。行は { reward } を持ち、
+// booking は持たない。
 import {
   photographerPayoutFor, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, payoutOptionCount, isPayoutOption, payoutBasisDate, deliveryDueDate, jstDateIso,
   withholdingTaxFor, allocateWithholding, bookedOptionLabel, recordedOrEstimatedTaxDeduction, usesFixedPayout, fixedPayoutParts, onceOptionPayoutCount,
+  staffRewardBasisDate,
 } from './data.js';
 
 export const ISSUER = 'PhotoMatch運営事務局';
@@ -62,17 +66,24 @@ export function payoutState(b, today = jstDateIso()) {
   return { key: 'scheduled', label: '支払予定', date: nextMonth25(payoutBasisDate(b)) };
 }
 
-// その月（撮影月）に報酬・補償が出る予約の明細。決済待ち・報酬0円（無料の再撮影、
+// 異性スタッフ写真セレクトの報酬の行の状態（保留・未納品はない）。
+export function rewardState(r) {
+  if (r.payout_status === 'released') return { key: 'released', label: '送金済み', date: r.payout_released_at ? jstDateIso(new Date(r.payout_released_at)) : null };
+  return { key: 'scheduled', label: '支払予定', date: nextMonth25(staffRewardBasisDate(r)) };
+}
+
+const rowSortKey = (r) => (r.reward ? `${staffRewardBasisDate(r.reward)}~${r.reward.picked_at}` : `${r.booking.booking_date}${r.booking.start_time}`);
+
+// その月（撮影月）に報酬・補償が出る予約の明細（＋その月に送ったセレクト報酬 rewards）。決済待ち・報酬0円（無料の再撮影、
 // 補償のないキャンセル）は載せない。
 // 源泉徴収：送金済みの行は、送金時に記録した額（payout_withholding）。未送金の行は、
 // 未送金分をまとめて1回で振り込むとした場合の見込み額を割り振る（withholdingApplies が
 // false のカメラマン〈法人など〉は0円）。
 // 消費税相当額の控除（旧ルールのインボイス未登録の人）：送金済みは記録した額（payout_tax_deduction）、
 // 未送金は photographer の今の設定での見込み。源泉徴収は控除後の額を基準にする。
-export function statementFor(bookings, month, today = jstDateIso(), { withholdingApplies = true, photographer = null } = {}) {
-  const rows = bookings
+export function statementFor(bookings, month, today = jstDateIso(), { withholdingApplies = true, photographer = null, rewards = [] } = {}) {
+  const bookingRows = bookings
     .filter((b) => String(b.booking_date).slice(0, 7) === month && b.status !== 'pending_payment' && photographerPayoutFor(b) > 0)
-    .sort((a, b) => (a.booking_date + a.start_time < b.booking_date + b.start_time ? -1 : 1))
     .map((b) => {
       const deduction = recordedOrEstimatedTaxDeduction(b, photographer);
       // 定額ルールは、未登録者の額そのものを報酬として出す（差し引きの列には入れない）。
@@ -81,12 +92,16 @@ export function statementFor(bookings, month, today = jstDateIso(), { withholdin
       }
       return { booking: b, ...payoutBreakdown(b), taxDeduction: deduction, state: payoutState(b, today) };
     });
+  const rewardRows = (rewards || [])
+    .filter((r) => staffRewardBasisDate(r).slice(0, 7) === month && r.amount > 0)
+    .map((r) => ({ reward: r, booking: null, total: r.amount, taxDeduction: 0, state: rewardState(r) }));
+  const rows = [...bookingRows, ...rewardRows].sort((a, b) => (rowSortKey(a) < rowSortKey(b) ? -1 : 1));
   const unpaidRows = rows.filter((r) => r.state.key !== 'released');
   const unpaidBase = unpaidRows.reduce((n, r) => n + r.total - r.taxDeduction, 0);
   const estimate = withholdingApplies ? withholdingTaxFor(unpaidBase) : 0;
   const shares = allocateWithholding(unpaidRows.map((r) => r.total - r.taxDeduction), estimate);
   unpaidRows.forEach((r, i) => { r.withholding = shares[i]; r.withholdingEstimated = true; });
-  rows.forEach((r) => { if (r.state.key === 'released') r.withholding = r.booking.payout_withholding || 0; });
+  rows.forEach((r) => { if (r.state.key === 'released') r.withholding = (r.reward || r.booking).payout_withholding || 0; });
   const sum = (pred) => rows.filter(pred).reduce((n, r) => n + r.total, 0);
   const withholding = rows.reduce((n, r) => n + r.withholding, 0);
   const taxDeduction = rows.reduce((n, r) => n + r.taxDeduction, 0);
@@ -101,7 +116,8 @@ export function statementFor(bookings, month, today = jstDateIso(), { withholdin
     released: sum((r) => r.state.key === 'released'),
     unpaid: sum((r) => r.state.key !== 'released'),
     held: sum((r) => r.state.key === 'held'),
-    count: rows.filter((r) => r.booking.status !== 'canceled').length,
-    compCount: rows.filter((r) => r.booking.status === 'canceled').length,
+    count: rows.filter((r) => r.booking && r.booking.status !== 'canceled').length,
+    compCount: rows.filter((r) => r.booking && r.booking.status === 'canceled').length,
+    rewardCount: rows.filter((r) => r.reward).length,
   };
 }

@@ -3,7 +3,7 @@
 // Google Drive folder link. The customer gets the link by email and on マイページ. Sending it
 // again with a new link updates it (and tells the customer). Payouts are only
 // confirmed for delivered bookings (functions/api/payouts/release.js).
-import { isValidDeliveryUrl, deliveryDueDate, OPPOSITE_SEX_OPTION_KEY, jstDateIso } from '../../../js/data.js';
+import { isValidDeliveryUrl, deliveryDueDate, OPPOSITE_SEX_OPTION_KEY, jstDateIso, staffCanPick } from '../../../js/data.js';
 import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { sendEmail } from '../../_lib/email.js';
 import { notifyOps } from '../../_lib/notifications.js';
@@ -67,8 +67,29 @@ export async function onRequestPost({ request, env }) {
     const late = jstDateIso() > due.date;
     const pick = (booking.options || []).some((o) => o.key === OPPOSITE_SEX_OPTION_KEY);
     const staff = { male: '女性', female: '男性' }[booking.customer_gender];
-    const pickLine = pick ? `\n\n【要対応】異性スタッフ写真セレクトあり：依頼者は${{ male: '男性', female: '女性' }[booking.customer_gender] || '性別不明'}のため、${staff || '（性別を確認して）'}スタッフがおすすめの3枚（うち1枚はいちばんのおすすめとコメント）を選び、運営画面「予約の管理」の「おすすめを送る」から送ってください。` : '';
+    const pickLine = pick ? `\n\n【要対応】異性スタッフ写真セレクトあり：依頼者は${{ male: '男性', female: '女性' }[booking.customer_gender] || '性別不明'}のため、${staff || '（性別を確認して）'}スタッフがおすすめの3枚（うち1枚はいちばんのおすすめとコメント）を選んで送ってください（セレクト担当スタッフにもメールで知らせています。スタッフの画面 staff.html から送るか、運営画面「予約の管理」の「おすすめを送る」から送れます）。` : '';
+    if (pick) await notifyStaffPickers(env, booking, origin);
     await notifyOps(env, `納品がありました${late ? '（期限超過）' : ''}${pick ? '・異性スタッフセレクト要' : ''}`, `予約ID：${booking.id}\n撮影日：${booking.booking_date} ${booking.start_time.slice(0, 5)}〜\nカメラマン：${(photographer && photographer.name) || '-'}\n依頼者：${booking.customer_name || '-'}\n納品期限：${due.date}${due.speed ? '（スピード納品）' : ''}\nリンク：${url}${pickLine}`, origin);
   }
   return jsonResponse({ ok: true, first });
+}
+
+// 「異性スタッフ写真セレクト」付きの納品：お客様と異性の、有効なセレクト担当スタッフに知らせる。
+// お客様の連絡先は書かない（スタッフは staff.html で写真フォルダを開いて選ぶ）。
+async function notifyStaffPickers(env, booking, origin) {
+  try {
+    const pickers = (await restSelect(env, 'staff_pickers', { active: 'eq.true', select: 'profile_id,name,gender' }))
+      .filter((s) => staffCanPick(s.gender, booking.customer_gender));
+    for (const s of pickers) {
+      const [pro] = await restSelect(env, 'profiles', { id: `eq.${s.profile_id}`, select: 'email' });
+      if (!pro || !pro.email) continue;
+      await sendEmail(env, {
+        to: pro.email,
+        subject: '【PhotoMatch】異性スタッフ写真セレクトの依頼が届きました',
+        text: `${s.name} さん\n\n「異性スタッフ写真セレクト」付きの撮影の写真が納品されました。スタッフ画面から写真フォルダを開き、おすすめの3枚を選んで、なるべく早めに送ってください。\n\n${booking.order_number ? `注文番号：${booking.order_number}\n` : ''}撮影日：${booking.booking_date}\n\n${origin}/staff.html\n\n※ほかのスタッフが先に送った場合は、一覧から消えます。\n\n――――――――――\nPhotoMatch\nお問い合わせ：info.photomatch@gmail.com`,
+      });
+    }
+  } catch (err) {
+    console.error('deliver: staff picker notice failed (has the staff part of schema.sql been run?)', err);
+  }
 }

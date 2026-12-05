@@ -1,6 +1,6 @@
 import { mountLayout } from '../layout.js';
 import { requireRole, signOut } from '../auth.js';
-import { getBookingsForSales, getExpenses, addExpense, deleteExpense } from '../repo.js';
+import { getBookingsForSales, getExpenses, addExpense, deleteExpense, getStaffRewardsSince } from '../repo.js';
 import { jstDateIso, EXPENSE_CATEGORIES } from '../data.js';
 import { summarize, byMonth, byPhotographer, recentMonths, monthOf, bookingFinancials, isCounted, bookingsCsv, summarizeExpenses, expenseMonthOf, expensesCsv, payoutsReleasedIn } from '../sales.js';
 
@@ -50,7 +50,7 @@ function renderSummary() {
   document.getElementById('sales-breakdown').innerHTML = `<div style="display:flex;gap:18px 28px;flex-wrap:wrap;font:13px var(--pm-font-body)">
     ${item('プラン売上', yen(s.planRevenue))}${item('オプション売上', yen(s.optionRevenue))}${item('キャンセル料収入', yen(s.cancelRevenue))}
     ${item('お客様からの入金', yen(s.paid))}${item('返金', yen(s.refunded))}
-    ${item('カメラマン報酬', yen(s.payout))}${item('報酬の送金', payoutNote)}</div>
+    ${item('カメラマン報酬', `${yen(s.payout)}${s.staffReward ? `<div style="font:11px var(--pm-font-body);color:var(--pm-text-muted)">うち異性セレクト報酬 ${yen(s.staffReward)}</div>` : ''}`)}${item('報酬の送金', payoutNote)}</div>
     ${(() => {
       const r = payoutsReleasedIn(state.all.filter(inScope), state.month);
       if (!r.count) return '';
@@ -234,7 +234,10 @@ document.getElementById('logout-btn').addEventListener('click', async () => {
   const profile = await requireRole('ops', 'ops-login.html');
   if (!profile) return;
   try {
-    state.all = await getBookingsForSales(rangeFrom, rangeTo);
+    const [all, rewards] = await Promise.all([getBookingsForSales(rangeFrom, rangeTo), getStaffRewardsSince(`${rangeFrom}T00:00:00+09:00`)]);
+    // 異性スタッフ写真セレクトの報酬は、そのセレクトをした予約の原価に入れる（js/sales.js）。
+    const rewardByBooking = Object.fromEntries(rewards.map((r) => [r.booking_id, r]));
+    state.all = all.map((b) => (rewardByBooking[b.id] ? { ...b, staff_pick_reward: rewardByBooking[b.id] } : b));
     try {
       state.expenses = await getExpenses(rangeFrom, rangeTo);
     } catch (err) {

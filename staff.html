@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>異性スタッフ写真セレクト（スタッフ） | PhotoMatch</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/photomatch-icon-transparent.png">
+<link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
+<link rel="stylesheet" href="css/base.css?v=4a95132642">
+<link rel="stylesheet" href="css/components.css?v=b140797b89">
+
+<!-- asset-versions:start (scripts/stamp-assets.mjs) -->
+<script type="importmap">
+{
+  "imports": {
+    "/js/addonModal.js": "/js/addonModal.js?v=0a63f685b7",
+    "/js/analytics.js": "/js/analytics.js?v=f5360ffbda",
+    "/js/auth.js": "/js/auth.js?v=ef1a5ba293",
+    "/js/availability.js": "/js/availability.js?v=6c98651534",
+    "/js/chat.js": "/js/chat.js?v=1b2cf4476d",
+    "/js/config.js": "/js/config.js?v=e841133368",
+    "/js/data.js": "/js/data.js?v=ecaac003f3",
+    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=2794cb0220",
+    "/js/i18n/columns.js": "/js/i18n/columns.js?v=1f5c287428",
+    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=245d81ed85",
+    "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=d939651089",
+    "/js/i18n.js": "/js/i18n.js?v=b6759f4fc1",
+    "/js/layout.js": "/js/layout.js?v=61f3a28270",
+    "/js/motion.js": "/js/motion.js?v=f0bd547016",
+    "/js/pages/admin.js": "/js/pages/admin.js?v=5fffddb5bd",
+    "/js/pages/area.js": "/js/pages/area.js?v=624ce26b18",
+    "/js/pages/booking.js": "/js/pages/booking.js?v=e46e955e90",
+    "/js/pages/column-article.js": "/js/pages/column-article.js?v=fe51a4373c",
+    "/js/pages/column.js": "/js/pages/column.js?v=a1da790ad6",
+    "/js/pages/email-confirmed.js": "/js/pages/email-confirmed.js?v=2b519bae27",
+    "/js/pages/login.js": "/js/pages/login.js?v=27b43e27ba",
+    "/js/pages/meeting-points.js": "/js/pages/meeting-points.js?v=a20acc3878",
+    "/js/pages/monitor.js": "/js/pages/monitor.js?v=9bb5e5dfba",
+    "/js/pages/mypage.js": "/js/pages/mypage.js?v=ca7bec02e9",
+    "/js/pages/ops-login.js": "/js/pages/ops-login.js?v=91fbd27662",
+    "/js/pages/ops-sales.js": "/js/pages/ops-sales.js?v=263bf39824",
+    "/js/pages/ops.js": "/js/pages/ops.js?v=84a8d9a8cd",
+    "/js/pages/payslip.js": "/js/pages/payslip.js?v=d7460912b4",
+    "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=f9ff966890",
+    "/js/pages/profile.js": "/js/pages/profile.js?v=d725dc3a4b",
+    "/js/pages/recruit.js": "/js/pages/recruit.js?v=c7fcebe2b6",
+    "/js/pages/reset-password.js": "/js/pages/reset-password.js?v=40375debb3",
+    "/js/pages/search.js": "/js/pages/search.js?v=300b3b3d44",
+    "/js/pages/staff-pick.js": "/js/pages/staff-pick.js?v=41794cf4c2",
+    "/js/pages/staff.js": "/js/pages/staff.js?v=b3db417d7b",
+    "/js/pages/stylist.js": "/js/pages/stylist.js?v=70685679a5",
+    "/js/pages/terms.js": "/js/pages/terms.js?v=88ad4c0312",
+    "/js/pages/top.js": "/js/pages/top.js?v=cc3ed66a32",
+    "/js/payslip.js": "/js/payslip.js?v=7b618722fc",
+    "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
+    "/js/repo.js": "/js/repo.js?v=09b0b3a3a5",
+    "/js/rescheduleModal.js": "/js/rescheduleModal.js?v=5614fa8587",
+    "/js/reviewModal.js": "/js/reviewModal.js?v=f1b4e1d948",
+    "/js/sales.js": "/js/sales.js?v=44c8b732b9",
+    "/js/sheet.js": "/js/sheet.js?v=db853ce739",
+    "/js/staffPick.js": "/js/staffPick.js?v=621b93aaa7",
+    "/js/staffPickForm.js": "/js/staffPickForm.js?v=c7b33c7e0f",
+    "/js/supabaseClient.js": "/js/supabaseClient.js?v=6e8b41def3",
+    "/js/util.js": "/js/util.js?v=7532352c60",
+    "/js/weather.js": "/js/weather.js?v=308937ac5b"
+  }
+}
+</script>
+<!-- asset-versions:end -->
+</head>
+<body>
+
+<header class="pm-header" id="pm-header"></header>
+
+<main>
+  <section style="max-width:800px;margin:0 auto;padding:32px 20px 80px">
+    <div id="pm-loading" class="pm-loading">読み込み中…</div>
+    <div id="st-error" class="pm-empty" style="display:none"></div>
+
+    <div id="st-wrap" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:18px">
+        <div>
+          <span style="background:var(--pm-pro-navy);color:#fff;font:700 11px var(--pm-font-body);padding:4px 12px;border-radius:100px;display:inline-block;margin-bottom:10px">セレクト担当スタッフ</span>
+          <h1 style="font:700 24px var(--pm-font-body);margin:0">異性スタッフ写真セレクト</h1>
+          <div id="st-name" style="font:13px var(--pm-font-body);color:var(--pm-text-3);margin-top:4px"></div>
+        </div>
+        <button class="pm-btn-outline" id="logout-btn">ログアウト</button>
+      </div>
+
+      <div class="pm-card" style="padding:16px 20px;margin-bottom:22px;font:13px/1.9 var(--pm-font-body);color:oklch(0.35 0.02 235)">
+        <b>やること</b>：下の予約の「写真フォルダを開く」で納品された写真を見て、<span id="st-target"></span>の目線で、マッチングアプリで好印象につながりそうな写真を3枚選びます。「おすすめを選ぶ」でファイル名（例：07.jpg）・ひとこと（任意）・いちばんのおすすめへのコメントを入れて送ると、お客様にメールが届き、マイページにカードが表示されます。<br>
+        <span style="color:var(--pm-text-3)">・お客様の写真は、セレクトのためだけに見てください（保存・転送・SNSへの投稿はしないでください）。<br>・ほかのスタッフが先に送った予約は、一覧から消えます。送った後に間違いに気づいたら「送り直す」で直せます（お客様に更新のメールが届きます）。</span>
+      </div>
+
+      <div id="st-reward" style="margin-bottom:22px"></div>
+
+      <h2 style="font:700 16px var(--pm-font-body);margin:0 0 12px">おすすめを選ぶ予約</h2>
+      <div id="st-todo" style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px"></div>
+
+      <h2 style="font:700 16px var(--pm-font-body);margin:0 0 12px">送り済み</h2>
+      <div id="st-done" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </section>
+</main>
+<div id="st-pick-mount"></div>
+<footer class="pm-footer" id="pm-footer"></footer>
+<script type="module" src="js/pages/staff.js?v=b3db417d7b"></script>
+</body>
+</html>

@@ -43,8 +43,24 @@ export async function releaseOne(env, bookingId, note) {
   return { ok: true, amount, taxDeduction, booking };
 }
 
-// 1回の振込（同じカメラマンの、同時に記録した予約）について源泉徴収額を計算し、予約ごとに
-// 割り振って bookings.payout_withholding に記録する。items: releaseOne の成功結果の配列。
+// 異性スタッフ写真セレクトの報酬（staff_pick_rewards）1件を送金済みにする。受取先のカメラマンの
+// 予約の報酬と一緒に振り込む。Resolves to { ok: true, amount, taxDeduction: 0, reward, photographerId } or { error, status }.
+export async function releaseReward(env, rewardId, note) {
+  const [reward] = await restSelect(env, 'staff_pick_rewards', { id: `eq.${rewardId}`, select: '*' });
+  if (!reward) return { error: 'セレクト報酬が見つかりません。', status: 404 };
+  if (reward.payout_status === 'released') return { error: 'このセレクト報酬はすでに送金済みです。', status: 400 };
+  const [bank] = await restSelect(env, 'photographer_bank_accounts', { photographer_id: `eq.${reward.payee_photographer_id}`, select: 'id' });
+  if (!bank) return { error: 'カメラマンの振込先口座がまだ登録されていません。', status: 400 };
+  const updated = await restUpdate(env, 'staff_pick_rewards', { id: `eq.${rewardId}`, payout_status: 'eq.pending' }, {
+    payout_status: 'released', payout_released_at: new Date().toISOString(), payout_note: note,
+  });
+  if (!updated.length) return { error: 'このセレクト報酬は送金済みです。画面を読み込み直してください。', status: 409 };
+  return { ok: true, amount: reward.amount, taxDeduction: 0, reward, photographerId: reward.payee_photographer_id };
+}
+
+// 1回の振込（同じカメラマンの、同時に記録した予約・セレクト報酬）について源泉徴収額を計算し、
+// 1件ずつ割り振って bookings.payout_withholding（セレクト報酬は staff_pick_rewards.payout_withholding）
+// に記録する。items: releaseOne / releaseReward の成功結果の配列。
 // 源泉徴収は、インボイス未登録分を差し引いた後の報酬額を基準にする。
 // 返り値 { gross, taxDeduction, withholding, net }（net＝実際に振り込む額）。
 export async function recordWithholding(env, photographerId, items) {
@@ -56,7 +72,8 @@ export async function recordWithholding(env, photographerId, items) {
   const withholding = applies ? withholdingTaxFor(base) : 0;
   const shares = allocateWithholding(items.map((r) => r.amount - (r.taxDeduction || 0)), withholding);
   for (let i = 0; i < items.length; i++) {
-    await restUpdate(env, 'bookings', { id: `eq.${items[i].booking.id}` }, { payout_withholding: shares[i] });
+    if (items[i].reward) await restUpdate(env, 'staff_pick_rewards', { id: `eq.${items[i].reward.id}` }, { payout_withholding: shares[i] });
+    else await restUpdate(env, 'bookings', { id: `eq.${items[i].booking.id}` }, { payout_withholding: shares[i] });
     items[i].withholding = shares[i];
   }
   return { gross, taxDeduction, withholding, net: base - withholding };

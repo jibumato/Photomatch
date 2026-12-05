@@ -2,7 +2,7 @@ import { mountLayout } from '../layout.js';
 import { requireRole, signOut } from '../auth.js';
 import {
   getMyPhotographerRow, getOpenShifts, openShifts, closeShifts,
-  getPhotographerBookings, getMessageCounts, getReadTimestamps,
+  getPhotographerBookings, getMessageCounts, getReadTimestamps, getStaffRewardsForPhotographer,
   getBankAccount, saveBankAccount, getCounselingSheetsForBookings, deliverBooking, ackBooking, lineLink, calendarFeed,
   sendMessage, notifyNewMessage, getBooking,
 } from '../repo.js';
@@ -11,7 +11,7 @@ import { loadDailyWeather } from '../weather.js';
 import { mountProfileEditor } from '../profileEditor.js';
 import {
   AREAS, SLOT_TIMES, TOTAL_BOOKING_DAYS, WEEKDAY_JP, PENDING_PAYMENT_HOLD_MIN, buildBookingDays, weatherIconFor,
-  EXTRA_OPTIONS, bookedOptionLabel, COUNSELING_QUESTIONS, meetingPointForArea, deliveryDueDate, photographerPayoutFor, recordedOrEstimatedTaxDeduction, isPayoutOption, isValidDeliveryUrl, jstDateIso,
+  EXTRA_OPTIONS, bookedOptionLabel, COUNSELING_QUESTIONS, meetingPointForArea, deliveryDueDate, photographerPayoutFor, recordedOrEstimatedTaxDeduction, isPayoutOption, staffRewardBasisDate, isValidDeliveryUrl, jstDateIso,
   awaitingPhotographerAck, PHOTOGRAPHER_ACK_HOURS, bookingCalendarEvent, googleCalendarUrl, addonWindowOpen,
 } from '../data.js';
 import { takenIntervalsFrom, openSetFrom, cellState as slotState } from '../availability.js';
@@ -35,6 +35,7 @@ const state = {
   takenIntervals: {}, // iso -> [[startMin,endMin], ...]
   openSet: new Set(), // `${iso}|${time}` slots the photographer has opened (closed by default)
   bookings: [],
+  staffRewards: [], // 異性スタッフ写真セレクトの報酬（このカメラマンが受取先のもの）
   area: AREAS[0],
   weather: null, // per-day { code, pop } aligned with `days`, or null if unavailable
 };
@@ -488,7 +489,7 @@ function openSheetView(b) {
 function renderEarnings() {
   const el = document.getElementById('pm-earnings');
   const rows = state.bookings.filter((b) => photographerPayoutFor(b) > 0 && b.status !== 'pending_payment' && (b.status === 'canceled' || shootStarted(b)));
-  if (!rows.length) { el.innerHTML = '<div class="pm-empty">まだ報酬の対象になる撮影はありません。</div>'; return; }
+  if (!rows.length && !state.staffRewards.length) { el.innerHTML = '<div class="pm-empty">まだ報酬の対象になる撮影はありません。</div>'; return; }
   const months = {};
   rows.forEach((b) => {
     const m = b.booking_date.slice(0, 7);
@@ -499,11 +500,18 @@ function renderEarnings() {
     if (b.payout_status === 'released') g.released += amount;
     if (b.status !== 'canceled' && !b.delivered_at) g.undelivered += 1;
   });
+  // 異性スタッフ写真セレクトの報酬は、送った日の月に入れる（件数には数えない。明細と同じ）。
+  state.staffRewards.forEach((r) => {
+    const m = staffRewardBasisDate(r).slice(0, 7);
+    const g = (months[m] = months[m] || { total: 0, released: 0, count: 0, undelivered: 0 });
+    g.total += r.amount; g.selects = (g.selects || 0) + 1;
+    if (r.payout_status === 'released') g.released += r.amount;
+  });
   el.innerHTML = `<div class="pm-card" style="padding:6px 0;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font:13px var(--pm-font-body)">
     <thead><tr style="color:var(--pm-text-3);font-size:12px;text-align:left"><th style="padding:10px 16px">撮影月</th><th>件数</th><th>報酬の見込み</th><th>送金済み</th><th>未納品</th><th style="padding-right:16px"></th></tr></thead>
     <tbody>${Object.keys(months).sort().reverse().map((m) => {
       const g = months[m];
-      return `<tr style="border-top:1px solid var(--pm-border-faint)"><td style="padding:10px 16px">${m.replace('-', '年')}月</td><td>${g.count}件</td><td>${yen(g.total)}</td><td>${yen(g.released)}</td><td style="${g.undelivered ? 'color:var(--pm-warn-text);font-weight:700' : ''}">${g.undelivered}件</td><td style="padding-right:16px;white-space:nowrap"><a href="payslip.html?month=${m}" style="color:oklch(0.45 0.14 210);font-weight:700">明細</a></td></tr>`;
+      return `<tr style="border-top:1px solid var(--pm-border-faint)"><td style="padding:10px 16px">${m.replace('-', '年')}月</td><td>${g.count}件${g.selects ? `<br><span style="font-size:11px;color:var(--pm-text-3)">＋セレクト${g.selects}件</span>` : ''}</td><td>${yen(g.total)}</td><td>${yen(g.released)}</td><td style="${g.undelivered ? 'color:var(--pm-warn-text);font-weight:700' : ''}">${g.undelivered}件</td><td style="padding-right:16px;white-space:nowrap"><a href="payslip.html?month=${m}" style="color:oklch(0.45 0.14 210);font-weight:700">明細</a></td></tr>`;
     }).join('')}</tbody></table></div>`;
 }
 
@@ -517,7 +525,7 @@ function bankAccountFormHtml(account) {
   const a = account || {};
   return `
     <div style="font:700 15px var(--pm-font-body);margin-bottom:6px">報酬の振込先を登録する</div>
-    <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px">お客様からのお支払いは一旦PhotoMatchでお預かりし、納品月末締め・翌月25日払い（納品した月の翌月25日）で運営より銀行振込にてお支払いします。報酬（税込）は撮影1件につき、スマホプラン¥3,000、スタンダード・スタンダードプラス・結婚相談所プラン¥4,000で、オプションのある予約は1予約につき¥1,500を加算します（「あんしん振替プラン」「異性スタッフ写真セレクト」は対象外）。撮影延長は別に、延長15分ごとに¥1,500を加算します。インボイス（適格請求書発行事業者）に未登録の方は、それぞれ¥2,700・¥3,600・¥1,350・15分ごと¥1,350です。お客様都合のキャンセルの場合は、補償として前日¥1,000・当日¥2,000（税込）をお支払いします。振込手数料は運営が負担します。</p>
+    <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px">お客様からのお支払いは一旦PhotoMatchでお預かりし、納品月末締め・翌月25日払い（納品した月の翌月25日）で運営より銀行振込にてお支払いします。報酬（税込）は撮影1件につき、スマホプラン¥3,000、スタンダード・スタンダードプラス・結婚相談所プラン¥4,000で、オプションのある予約は1予約につき¥1,500を加算します（「あんしん振替プラン」「異性スタッフ写真セレクト」は対象外）。撮影延長は別に、延長15分ごとに¥1,500を加算します（インボイス登録の有無にかかわらず同額です）。お客様都合のキャンセルの場合は、補償として前日¥1,000・当日¥2,000（税込）をお支払いします。振込手数料は運営が負担します。</p>
     <div style="display:flex;flex-direction:column;gap:14px;max-width:400px">
       <div class="pm-field">
         <label>金融機関名</label>
@@ -747,8 +755,9 @@ async function init() {
   renderLineSection();
   renderCalendarSection();
 
-  const [bookings] = await Promise.all([getPhotographerBookings(state.photographerId), loadShifts(), loadWeather()]);
+  const [bookings, staffRewards] = await Promise.all([getPhotographerBookings(state.photographerId), getStaffRewardsForPhotographer(state.photographerId), loadShifts(), loadWeather()]);
   state.bookings = bookings;
+  state.staffRewards = staffRewards;
   computeTakenIntervals();
   renderGrid();
   await renderBookings();
