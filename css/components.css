@@ -913,3 +913,16 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .sp-link { color: oklch(0.42 0.14 210); text-decoration: underline; text-underline-offset: 3px; }
 @media print { .sp-link span { display: none; } }
 #spf-preview .sp-card { max-width: none; padding: 20px 18px 16px; }
+/* 写真のサムネイル（js/staffPick.js。Googleドライブの画像。読み込めないと枠ごと消える） */
+.sp-thumb { display: block; overflow: hidden; background: oklch(0.94 0.02 210); }
+.sp-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sp-thumb-best { width: min(100%, 340px); aspect-ratio: 4 / 5; margin: 12px auto 4px; border-radius: 16px; box-shadow: 0 8px 22px oklch(0.55 0.1 215 / 0.18); }
+.sp-thumb-row { flex: 0 0 auto; width: 76px; height: 95px; border-radius: 10px; }
+.sp-row .sp-thumb-row + .sp-num { display: none; }
+.sp-mini { display: flex; gap: 8px; margin-top: 8px; }
+.sp-mini-item { position: relative; }
+.sp-thumb-mini { width: 64px; height: 80px; border-radius: 10px; }
+.sp-mini-item.is-best .sp-thumb-mini { width: 76px; height: 95px; outline: 2px solid oklch(0.7 0.12 205); outline-offset: 1px; }
+.sp-mini-star { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--pm-brand-grad); color: #fff; font: 700 11px/20px var(--pm-font-body); text-align: center; }
+.sp-mini-item:not(:has(.sp-thumb)) { display: none; }
+@media print { .sp-thumb { box-shadow: none; } }
