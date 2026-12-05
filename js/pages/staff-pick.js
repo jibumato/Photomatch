@@ -6,7 +6,7 @@ import { mountLayout } from '../layout.js';
 import { getSession, getProfile } from '../auth.js';
 import { getBooking } from '../repo.js';
 import { parseStaffPick } from '../data.js';
-import { staffPickCardHtml } from '../staffPick.js';
+import { staffPickCardHtml, enhanceStaffPickCard } from '../staffPick.js';
 
 mountLayout();
 
@@ -30,7 +30,9 @@ function fail(text) {
   document.getElementById('sp-print').textContent = t('sp.print');
   document.getElementById('sp-print').addEventListener('click', () => window.print());
   document.getElementById('sp-hint').textContent = t('sp.printHint');
-  document.getElementById('sp-doc').innerHTML = staffPickCardHtml(booking);
+  const doc = document.getElementById('sp-doc');
+  doc.innerHTML = staffPickCardHtml(booking);
   document.getElementById('pm-loading').style.display = 'none';
   document.getElementById('sp-wrap').style.display = 'block';
+  enhanceStaffPickCard(doc, booking);
 })();
