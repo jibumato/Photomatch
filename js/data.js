@@ -467,10 +467,23 @@ export const OPPOSITE_SEX_OPTION_KEY = 'oppositeSexPick';
 // おすすめの写真3枚（Googleドライブのファイル名＋ひとこと）と、そのうち「いちばんのおすすめ」1枚
 // へのコメント。以前の自由入力のテキストは { legacy } として読む。
 //   { v: 1, picks: [{ file, note, url }, …3件], best: 0〜2, comment }
-// url は任意：その写真の Googleドライブのリンク（カードのファイル名をタップすると、その写真が開く）。
+// url：その写真の Googleドライブのリンク（2026-12 から必須。カードに写真のサムネイルを出し、タップするとその写真が開く。
+// それより前に送った分は url が無いことがあり、そのときはファイル名だけで出す）。
 export const STAFF_PICK_COUNT = 3;
 export const STAFF_PICK_LIMITS = { file: 120, note: 80, comment: 600, url: 500 };
 export const isStaffPickPhotoUrl = (u) => /^https:\/\/(drive|docs)\.google\.com\/[^\s<>"']+$/.test(String(u || '')) && String(u).length <= STAFF_PICK_LIMITS.url;
+// Googleドライブの写真のリンク（…/file/d/<ID>/view、…?id=<ID>）からファイルIDを取り出す。フォルダのリンクは '' 。
+export function driveFileId(url) {
+  if (!isStaffPickPhotoUrl(url)) return '';
+  const m = String(url).match(/\/file\/d\/([\w-]{10,})/) || (!/\/folders\//.test(url) && String(url).match(/[?&]id=([\w-]{10,})/));
+  return m ? m[1] : '';
+}
+// カードに出すサムネイルの画像URL（Googleドライブのサムネイル。フォルダが「リンクを知っている全員」に共有されていれば見える）。
+// Google が正式に公開している仕組みではないので、読み込めないときはカード側でファイル名だけの表示に戻す。
+export function staffPickThumbUrl(url, width = 800) {
+  const id = driveFileId(url);
+  return id ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${width}` : '';
+}
 export function parseStaffPick(raw) {
   const text = String(raw || '').trim();
   if (!text) return null;
@@ -489,9 +502,10 @@ export function normalizeStaffPick(input) {
   if (picks.length !== STAFF_PICK_COUNT || picks.some((x) => !x.file)) return { error: `おすすめの写真を${STAFF_PICK_COUNT}枚とも入力してください（ファイル名や何枚目か）。` };
   if (picks.some((x) => x.file.length > STAFF_PICK_LIMITS.file)) return { error: `ファイル名は${STAFF_PICK_LIMITS.file}文字以内で入力してください。` };
   if (picks.some((x) => x.note.length > STAFF_PICK_LIMITS.note)) return { error: `写真ごとのひとことは${STAFF_PICK_LIMITS.note}文字以内で入力してください。` };
-  const badUrl = picks.findIndex((x) => x.url && !isStaffPickPhotoUrl(x.url));
-  if (badUrl >= 0) return { error: `${badUrl + 1}枚目の写真のリンクは、Googleドライブのリンク（https://drive.google.com/…）を貼ってください（空欄でも送れます）。` };
-  picks.forEach((x) => { if (!x.url) delete x.url; });
+  const noUrl = picks.findIndex((x) => !x.url);
+  if (noUrl >= 0) return { error: `${noUrl + 1}枚目の写真のリンクを貼ってください（Googleドライブで写真を右クリック →「共有」→「リンクをコピー」）。カードに写真が表示されます。` };
+  const badUrl = picks.findIndex((x) => !driveFileId(x.url));
+  if (badUrl >= 0) return { error: `${badUrl + 1}枚目の写真のリンクは、Googleドライブの写真1枚のリンク（https://drive.google.com/file/d/…）を貼ってください（フォルダのリンクではありません）。` };
   const best = Number(input && input.best);
   if (!Number.isInteger(best) || best < 0 || best >= STAFF_PICK_COUNT) return { error: 'いちばんのおすすめを1枚選んでください。' };
   const comment = String((input && input.comment) || '').trim();
