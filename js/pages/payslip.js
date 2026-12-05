@@ -4,8 +4,8 @@
 //   payslip.html?month=2026-10&photographer=p1    運営（売上管理から）
 import { mountLayout } from '../layout.js';
 import { getProfile } from '../auth.js';
-import { getMyPhotographerRow, getPhotographer, getPhotographerBookings } from '../repo.js';
-import { jstDateIso, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, isInvoiceRegistered, usesFixedPayout, INVOICE_DEDUCTION_ENABLED, PAYOUT_FIXED_FROM, FIXED_PLAN_PAYOUT, FIXED_OPTION_PAYOUT, EXTEND_PAYOUT_PER_UNIT, EXTEND_UNIT_MIN, cancelCompLabel, SAME_DAY_CANCEL_COMPENSATION, DAY_BEFORE_CANCEL_COMPENSATION } from '../data.js';
+import { getMyPhotographerRow, getPhotographer, getPhotographerBookings, getStaffRewardsForPhotographer } from '../repo.js';
+import { jstDateIso, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, isInvoiceRegistered, usesFixedPayout, INVOICE_DEDUCTION_ENABLED, PAYOUT_FIXED_FROM, FIXED_PLAN_PAYOUT, FIXED_OPTION_PAYOUT, EXTEND_PAYOUT_PER_UNIT, EXTEND_UNIT_MIN, cancelCompLabel, SAME_DAY_CANCEL_COMPENSATION, DAY_BEFORE_CANCEL_COMPENSATION, STAFF_PICK_REWARD } from '../data.js';
 import { statementFor, ISSUER } from '../payslip.js';
 import { recentMonths } from '../sales.js';
 
@@ -36,15 +36,20 @@ function stateCell(s) {
   return `${esc(s.label)}${s.date ? `<br><span style="color:var(--pm-text-muted)">${md(s.date)}頃</span>` : ''}`;
 }
 
-function render(photographer, bookings) {
-  const st = statementFor(bookings, month, jstDateIso(), { withholdingApplies: photographer.withholding_tax !== false, photographer });
+function render(photographer, bookings, rewards) {
+  const st = statementFor(bookings, month, jstDateIso(), { withholdingApplies: photographer.withholding_tax !== false, photographer, rewards });
   // 以前のルールで送金済みの行・定額ルールの行があるか（下の説明文の出し分け）。
-  const hasOldRule = st.rows.some((r) => !usesFixedPayout(r.booking));
-  const hasFixed = st.rows.some((r) => usesFixedPayout(r.booking) && r.booking.status !== 'canceled') || !st.rows.length;
+  const hasOldRule = st.rows.some((r) => r.booking && !usesFixedPayout(r.booking));
+  const hasFixed = st.rows.some((r) => r.booking && usesFixedPayout(r.booking) && r.booking.status !== 'canceled') || !st.rows.length;
   // 消費税相当額の控除の列・欄は、以前のルールで実際に差し引いた分がある月だけ出す。
   const showTax = st.taxDeduction > 0;
   const estimated = (r) => (r.state.key !== 'released' ? '<br><span style="color:var(--pm-text-muted);font-size:11px">見込み</span>' : '');
   const rows = st.rows.map((r) => {
+    if (r.reward) {
+      const w = r.reward;
+      return `<tr><td style="white-space:nowrap">${md(jstDateIso(new Date(w.picked_at)))}</td><td style="white-space:nowrap">${esc(w.order_number || '—')}</td>
+      <td>—</td><td>異性スタッフ写真セレクト報酬<br><span style="color:var(--pm-text-muted)">おすすめ3枚の選定（${md(jstDateIso(new Date(w.picked_at)))}に送信）</span></td><td class="num"><b>${yen(r.total)}</b></td>${showTax ? '<td class="num">—</td>' : ''}<td class="num">${r.withholding ? `−${yen(r.withholding)}${r.withholdingEstimated ? '<br><span style="color:var(--pm-text-muted);font-size:11px">見込み</span>' : ''}` : '—'}</td><td style="white-space:nowrap">${stateCell(r.state)}</td></tr>`;
+    }
     const b = r.booking;
     const detail = b.status === 'canceled'
       ? cancelCompLabel(b)
@@ -59,7 +64,7 @@ function render(photographer, bookings) {
     <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:18px">
       <div>
         <div style="font:800 22px var(--pm-font-body);letter-spacing:0.08em">報酬明細書</div>
-        <div style="font:13px var(--pm-font-body);color:var(--pm-text-3);margin-top:4px">対象：${monthLabel(month)}撮影分</div>
+        <div style="font:13px var(--pm-font-body);color:var(--pm-text-3);margin-top:4px">対象：${monthLabel(month)}撮影分${st.rewardCount ? '（異性スタッフ写真セレクトは、送った日の月）' : ''}</div>
       </div>
       <div style="text-align:right;font:12px/1.8 var(--pm-font-body);color:oklch(0.35 0.02 235)">
         発行日：${jpDate(jstDateIso())}<br>発行元：${ISSUER}
@@ -72,7 +77,7 @@ function render(photographer, bookings) {
       ${box('源泉徴収税額', st.withholding || st.withholdingApplies ? `−${yen(st.withholding)}` : '対象外')}
       ${box('差引支払額', yen(st.net))}
       ${box('うち未送金', yen(st.unpaid), st.unpaid ? 'var(--pm-warn-text)' : '')}
-      ${box('件数', `${st.count}件${st.compCount ? `＋補償${st.compCount}件` : ''}`)}
+      ${box('件数', `${st.count}件${st.compCount ? `＋補償${st.compCount}件` : ''}${st.rewardCount ? `＋セレクト${st.rewardCount}件` : ''}`)}
     </div>
     ${st.rows.length ? `<div style="overflow-x:auto"><table class="ps-table">
       <thead><tr><th>撮影日</th><th>注文番号</th><th>お客様</th><th>内容・計算</th><th class="num">報酬</th>${showTax ? '<th class="num">消費税相当額</th>' : ''}<th class="num">源泉徴収</th><th>状態</th></tr></thead>
@@ -86,6 +91,7 @@ function render(photographer, bookings) {
       ${hasFixed ? `・報酬（税込）は撮影1件につき、スマホプラン ${yen(FIXED_PLAN_PAYOUT.smartphone.registered)}${INVOICE_DEDUCTION_ENABLED ? `（インボイス未登録の方は ${yen(FIXED_PLAN_PAYOUT.smartphone.unregistered)}）` : ''}、スタンダード・スタンダードプラス・結婚相談所プラン ${yen(FIXED_PLAN_PAYOUT.standard.registered)}${INVOICE_DEDUCTION_ENABLED ? `（同 ${yen(FIXED_PLAN_PAYOUT.standard.unregistered)}）` : ''}です。オプションのある予約は、内容・数にかかわらず1予約につき ${yen(FIXED_OPTION_PAYOUT.registered)}${INVOICE_DEDUCTION_ENABLED ? `（同 ${yen(FIXED_OPTION_PAYOUT.unregistered)}）` : ''}を加算します。撮影延長は別に、延長${EXTEND_UNIT_MIN}分ごとに ${yen(EXTEND_PAYOUT_PER_UNIT.registered)}${INVOICE_DEDUCTION_ENABLED ? `（同 ${yen(EXTEND_PAYOUT_PER_UNIT.unregistered)}）` : ''}を加算します。${INVOICE_DEDUCTION_ENABLED ? '' : 'インボイス登録の有無にかかわらず同額です。'}「あんしん振替プラン」「異性スタッフ写真セレクト」は、報酬の対象外のオプションです。お客様都合のキャンセルは、補償のみをお支払いします（前日 ${yen(DAY_BEFORE_CANCEL_COMPENSATION)}、当日・遅刻キャンセル ${yen(SAME_DAY_CANCEL_COMPENSATION)}）。<br>` : ''}
       ${hasOldRule ? `・${jpDate(PAYOUT_FIXED_FROM)}より前に送金済みの分の報酬は「プラン料金の${Math.round(PHOTOGRAPHER_PAYOUT_RATE * 100)}%＋オプション1件につき${yen(OPTION_PAYOUT_PER_ITEM)}」です（モニター価格の予約は、実際のプラン料金の${Math.round(PHOTOGRAPHER_PAYOUT_RATE * 100)}%）。「あんしん振替プラン」「異性スタッフ写真セレクト」は、報酬の対象外のオプションです。お客様都合のキャンセルは、補償のみをお支払いします（前日 ${yen(DAY_BEFORE_CANCEL_COMPENSATION)}、当日・遅刻キャンセル ${yen(SAME_DAY_CANCEL_COMPENSATION)}）。<br>` : ''}
       ・お支払いは納品月末締め・翌月25日に、ご登録の口座へ銀行振込します（納品した月の翌月25日。キャンセルの補償は撮影予定日の月の翌月25日。振込手数料は運営が負担します）。「頃」の日付は目安で、送金の保留・未納品があると後になります。<br>
+      ${st.rewardCount ? `・異性スタッフ写真セレクト報酬は、おすすめを送った日の月に載せ、その月の翌月25日に撮影の報酬と一緒に振り込みます（1件 ${yen(STAFF_PICK_REWARD)}）。<br>` : ''}
       ${isInvoiceRegistered(photographer)
     ? `・インボイス登録番号：${esc(photographer.invoice_number)}<br>`
     : `${hasFixed && INVOICE_DEDUCTION_ENABLED ? '・インボイス（適格請求書発行事業者）に未登録のため、未登録者の報酬額で計算しています。登録された場合は、登録番号を運営にお知らせください（お知らせ後に送金する分から、登録者の報酬額になります）。<br>' : ''}${hasOldRule && st.taxDeduction ? '・以前のルールで送金済みの分は、インボイス未登録のため、消費税相当額（報酬の10/110）を差し引いてお支払いしました。<br>' : ''}`}
@@ -112,8 +118,9 @@ function render(photographer, bookings) {
   if (!photographer) { fail('カメラマンの情報が見つかりません。'); return; }
 
   let bookings;
+  let rewards = [];
   try {
-    bookings = await getPhotographerBookings(photographer.id);
+    [bookings, rewards] = await Promise.all([getPhotographerBookings(photographer.id), getStaffRewardsForPhotographer(photographer.id)]);
   } catch (err) {
     console.error(err);
     fail('データの取得に失敗しました。');
@@ -127,11 +134,11 @@ function render(photographer, bookings) {
     month = monthEl.value;
     params.set('month', month);
     history.replaceState(null, '', `${location.pathname}?${params.toString()}`);
-    render(photographer, bookings);
+    render(photographer, bookings, rewards);
   });
   document.getElementById('ps-print').addEventListener('click', () => window.print());
 
   document.getElementById('pm-loading').style.display = 'none';
   document.getElementById('ps-wrap').style.display = 'block';
-  render(photographer, bookings);
+  render(photographer, bookings, rewards);
 })();

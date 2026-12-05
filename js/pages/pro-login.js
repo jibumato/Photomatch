@@ -12,6 +12,9 @@ const next = safeNext(params.get('next'), '');
   const profile = await getProfile();
   if (profile && profile.role === 'photographer') {
     location.href = next || 'admin.html';
+  } else if (profile && profile.role === 'staff') {
+    // 異性セレクトのスタッフ（セレクト専用アカウント）はスタッフの画面へ。
+    location.href = 'staff.html';
   }
 })();
 
@@ -78,6 +81,8 @@ submitBtn.addEventListener('click', async () => {
       }
     } else {
       await signIn({ email, password });
+      const profile = await getProfile().catch(() => null);
+      if (profile && profile.role === 'staff') { location.href = 'staff.html'; return; }
     }
     location.href = next || 'admin.html';
   } catch (err) {

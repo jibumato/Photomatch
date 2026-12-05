@@ -3,7 +3,7 @@ import { requireRole, signOut, getSession } from '../auth.js';
 import {
   getGuaranteeClaimsForReview, reviewGuaranteeClaim,
   getMonitorApplicationsForReview, reviewMonitorApplication,
-  getPayoutCandidates, releasePayouts, getMonitorSlotsLeft, getBankAccountsForPhotographers,
+  getPayoutCandidates, releasePayouts, getPendingStaffRewards, getStaffPickers, createStaffAccount, updateStaffPicker, getMonitorSlotsLeft, getBankAccountsForPhotographers,
   createPhotographerAccount, resetPhotographerPassword, markNoShow, getPhotographersForReview, setPhotographerVisibility, setPhotographerShootCount, setPhotographerInvoice, setPhotographerWithholding,
   getReviewsForModeration, setReviewHidden,
   getBookingsForOps, searchBookingsForOps, getEmailLogs, getBookingsNeedingAttention, opsCancelBooking, markRefunded, setPayoutHold, sendStaffPick,
@@ -12,7 +12,7 @@ import {
 import {
   AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, alreadyRefundedTotal, EMAIL_KIND_LABELS, jstDateIso, addDaysToIso,
   payoutBasisDate, payoutMonthClosed, cancelCompLabel, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, INVOICE_DEDUCTION_ENABLED, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
-  SLOT_TIMES, WEEKDAY_JP, meetingPointForArea,
+  SLOT_TIMES, WEEKDAY_JP, meetingPointForArea, staffRewardMonthClosed, STAFF_PICK_REWARD, STAFF_GENDER_LABELS,
 } from '../data.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
 import { mountChatModal } from '../chat.js';
@@ -449,14 +449,15 @@ function payoutGroupHtml(group, { ready }) {
       ? ` <button data-booking-id="${b.id}" class="btn-no-show" style="background:none;border:none;padding:0 0 0 6px;font:700 11px var(--pm-font-body);color:var(--pm-warn-text);text-decoration:underline;cursor:pointer">遅刻キャンセルにする</button>`
       : '';
     return `<div style="font:12px var(--pm-font-body);color:var(--pm-text-3)">・${b.booking_date} ${String(b.start_time || '').slice(0, 5)}　${what}　依頼者：${escapeHtml(b.customer_name || '-')}　¥${amount.toLocaleString()}${taxDeductionFor(b, b.photographers) ? `（${usesFixedPayout(b) ? 'インボイス未登録の報酬額' : '消費税相当額'} −¥${taxDeductionFor(b, b.photographers).toLocaleString()}）` : ''}${b.payout_hold ? `　<b style="color:var(--pm-warn-text)">送金保留中（${escapeHtml(b.payout_hold_reason || '')}）</b>` : ''}${b.status !== 'canceled' && !b.delivered_at ? '　<b style="color:var(--pm-warn-text)">未納品</b>' : ''}${!ready && !b.payout_hold && payoutBasisDate(b) && !payoutMonthClosed(b) ? '　<span style="color:var(--pm-text-muted)">今月締め（翌月25日払い）</span>' : ''}${noShow}</div>`;
-  }).join('');
+  }).join('') + (group.rewards || []).map((r) => `<div style="font:12px var(--pm-font-body);color:var(--pm-text-3)">・${jstDateIso(new Date(r.picked_at))}　異性スタッフ写真セレクト報酬${r.order_number ? `（${escapeHtml(r.order_number)}）` : ''}　¥${r.amount.toLocaleString()}${!ready && !staffRewardMonthClosed(r) ? '　<span style="color:var(--pm-text-muted)">今月締め（翌月25日払い）</span>' : ''}</div>`).join('');
+  const count = group.items.length + (group.rewards || []).length;
   return `
   <div class="pm-card" style="padding:18px 20px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px">
       <div style="min-width:0">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
           <span style="font:700 15px var(--pm-font-body)">${escapeHtml(group.photographerName)}</span>
-          <span style="font:700 14px var(--pm-font-num);color:oklch(0.4 0.14 200)">報酬 ¥${group.total.toLocaleString()}（${group.items.length}件）</span>
+          <span style="font:700 14px var(--pm-font-num);color:oklch(0.4 0.14 200)">報酬 ¥${group.total.toLocaleString()}（${count}件）</span>
           <span style="font:12px var(--pm-font-body);color:var(--pm-text-3)">${group.taxDeduction ? `インボイス未登録分 −¥${group.taxDeduction.toLocaleString()} ・ ` : ''}${group.withholding ? `源泉徴収 −¥${group.withholding.toLocaleString()}` : '源泉徴収なし（対象外）'} → <b style="color:oklch(0.3 0.02 235)">振込額 ¥${group.net.toLocaleString()}</b></span>
         </div>
       </div>
@@ -465,27 +466,37 @@ function payoutGroupHtml(group, { ready }) {
     <div style="margin-bottom:10px">${bookingLines}</div>
     ${ready ? `
     <div style="display:flex;gap:8px">
-      <button data-photographer-id="${group.photographerId}" data-booking-ids="${group.items.map((b) => b.id).join(',')}" data-total="${group.total}" data-tax-deduction="${group.taxDeduction}" data-withholding="${group.withholding}" data-net="${group.net}" class="btn-payout-release" ${group.bankAccount ? '' : 'disabled'} style="background:var(--pm-brand-grad-soft);border:none;border-radius:100px;padding:9px 18px;font:700 12px var(--pm-font-body);color:#fff;cursor:pointer">まとめて振込済みにする</button>
+      <button data-photographer-id="${group.photographerId}" data-booking-ids="${group.items.map((b) => b.id).join(',')}" data-reward-ids="${(group.rewards || []).map((r) => r.id).join(',')}" data-total="${group.total}" data-tax-deduction="${group.taxDeduction}" data-withholding="${group.withholding}" data-net="${group.net}" class="btn-payout-release" ${group.bankAccount ? '' : 'disabled'} style="background:var(--pm-brand-grad-soft);border:none;border-radius:100px;padding:9px 18px;font:700 12px var(--pm-font-body);color:#fff;cursor:pointer">まとめて振込済みにする</button>
     </div>` : ''}
   </div>`;
 }
 
-function groupByPhotographer(bookings, bankAccounts) {
+// rewards：異性スタッフ写真セレクトの報酬（受取先のカメラマンの振込に合算する）。
+function groupByPhotographer(bookings, bankAccounts, rewards = []) {
   const map = new Map();
-  bookings.forEach((b) => {
-    const key = b.photographer_id;
+  const groupFor = (key, photographer) => {
     if (!map.has(key)) {
       map.set(key, {
         photographerId: key,
-        photographerName: b.photographers?.name || key,
-        withholdingApplies: b.photographers?.withholding_tax !== false,
+        photographerName: photographer?.name || key,
+        withholdingApplies: photographer?.withholding_tax !== false,
         bankAccount: bankAccounts[key] || null,
         items: [],
+        rewards: [],
         total: 0,
         taxDeduction: 0,
       });
     }
-    const group = map.get(key);
+    return map.get(key);
+  };
+  rewards.forEach((r) => {
+    const group = groupFor(r.payee_photographer_id, r.photographers);
+    group.rewards.push(r);
+    group.total += r.amount;
+  });
+  bookings.forEach((b) => {
+    const key = b.photographer_id;
+    const group = groupFor(key, b.photographers);
     group.items.push(b);
     group.total += photographerPayoutFor(b);
     // インボイス未登録の人は、未登録者の報酬額との差額（旧ルールは消費税相当額）を差し引く（functions/_lib/payouts.js と同じ計算）。
@@ -509,11 +520,15 @@ async function loadPayouts() {
   // 納品月末締め・翌月25日払い：前月までに納品した撮影（キャンセル補償は前月までの撮影予定日）が
   // 今月25日の振込の対象。未納品は payoutMonthClosed が false。
   bookings.forEach((b) => (payoutMonthClosed(b, today) && !b.payout_hold ? ready : waiting).push(b));
+  // 異性スタッフ写真セレクトの報酬：送った日の月末締め・翌月25日払い。
+  const rewards = await getPendingStaffRewards();
+  const readyRewards = rewards.filter((r) => staffRewardMonthClosed(r, today));
+  const waitingRewards = rewards.filter((r) => !staffRewardMonthClosed(r, today));
 
-  const photographerIds = [...new Set([...ready, ...waiting].map((b) => b.photographer_id))];
+  const photographerIds = [...new Set([...ready, ...waiting].map((b) => b.photographer_id).concat(rewards.map((r) => r.payee_photographer_id)))];
   const bankAccounts = await getBankAccountsForPhotographers(photographerIds);
-  const readyGroups = groupByPhotographer(ready, bankAccounts);
-  const waitingGroups = groupByPhotographer(waiting, bankAccounts);
+  const readyGroups = groupByPhotographer(ready, bankAccounts, readyRewards);
+  const waitingGroups = groupByPhotographer(waiting, bankAccounts, waitingRewards);
 
   const readyEl = document.getElementById('pm-payout-ready');
   readyEl.innerHTML = readyGroups.length
@@ -532,7 +547,8 @@ async function loadPayouts() {
 
   readyEl.querySelectorAll('.btn-payout-release').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const ids = btn.dataset.bookingIds.split(',');
+      const ids = btn.dataset.bookingIds.split(',').filter(Boolean);
+      const rewardIds = (btn.dataset.rewardIds || '').split(',').filter(Boolean);
       const total = Number(btn.dataset.total).toLocaleString();
       const taxDeduction = Number(btn.dataset.taxDeduction);
       const withholding = Number(btn.dataset.withholding);
@@ -540,10 +556,10 @@ async function loadPayouts() {
       const taxLine = (taxDeduction ? `\nインボイス未登録分：−¥${taxDeduction.toLocaleString()}` : '')
         + (withholding ? `\n源泉徴収：−¥${withholding.toLocaleString()}（翌月10日までに税務署へ納付）` : '\n源泉徴収：なし（対象外）')
         + `\n振込額：¥${net}`;
-      if (!confirm(`${ids.length}件・報酬¥${total}を銀行振込済みとして記録します（実際の振込は別途行ってください）。${taxLine}\n\nよろしいですか？`)) return;
+      if (!confirm(`${ids.length + rewardIds.length}件・報酬¥${total}を銀行振込済みとして記録します（実際の振込は別途行ってください）。${taxLine}\n\nよろしいですか？`)) return;
       btn.disabled = true;
       try {
-        const res = await releasePayouts(ids, '月次バッチ（月末締め・翌月25日払い）');
+        const res = await releasePayouts(ids, '月次バッチ（月末締め・翌月25日払い）', rewardIds);
         const failed = res.results.filter((r) => !r.ok);
         if (failed.length) alert(`${res.released}件を記録しました。${failed.length}件は記録できませんでした：\n${failed.map((f) => `・${f.error}`).join('\n')}`);
         else alert(`${res.released}件を振込済みとして記録し、カメラマンにメールでお知らせしました。`);
@@ -656,7 +672,7 @@ function opsBookingCardHtml(b) {
     b.payout_hold ? `<b style="color:var(--pm-warn-text)">送金保留：${escapeHtml(b.payout_hold_reason || '')}</b>` : '',
     b.refund_status === 'failed' ? '<b style="color:var(--pm-warn-text)">Stripeで手動返金が必要</b>' : '',
     needsStaffPick(b) ? `<b style="color:var(--pm-warn-text)">異性スタッフ写真セレクト：未送信（${b.customer_gender === 'male' ? '女性' : b.customer_gender === 'female' ? '男性' : '異性の'}スタッフが選ぶ）</b>` : '',
-    b.staff_pick_at ? `異性スタッフのおすすめ送信済み（${b.staff_pick_at.slice(0, 10)}）<a href="staff-pick.html?id=${encodeURIComponent(b.id)}" target="_blank" rel="noopener" style="margin-left:6px;color:oklch(0.45 0.14 210);font-weight:700">カードを見る ↗</a>` : '',
+    b.staff_pick_at ? `異性スタッフのおすすめ送信済み（${b.staff_pick_at.slice(0, 10)}${b.staff_pick_by && staffNames[b.staff_pick_by] ? `・${escapeHtml(staffNames[b.staff_pick_by])}` : ''}）<a href="staff-pick.html?id=${encodeURIComponent(b.id)}" target="_blank" rel="noopener" style="margin-left:6px;color:oklch(0.45 0.14 210);font-weight:700">カードを見る ↗</a>` : '',
     b.delivered_at && isValidDeliveryUrl(b.delivery_url) ? `納品：<a href="${escapeHtml(b.delivery_url)}" target="_blank" rel="noopener noreferrer">Googleドライブを開く</a>` : '',
     awaitingPhotographerAck(b) ? `<b style="color:var(--pm-warn-text)">カメラマン未確認${b.ack_alerted_at ? '（期限超過・通知済み）' : ''}</b>` : '',
     b.photographer_ack_at && b.status !== 'canceled' ? 'カメラマン確認済み' : '',
@@ -930,6 +946,8 @@ async function load() {
   const section = async (name, fn) => {
     try { await fn(); } catch (err) { console.error(`${name} failed`, err); }
   };
+  // スタッフ名を予約カード（「〇〇が送信済み」）に出すので、予約より先に読む。
+  await section('異性セレクトのスタッフ', loadStaff);
   await section('予約の管理', loadBookings);
   await section('掲載管理', loadListings);
   await section('口コミ', loadReviews);
@@ -1011,6 +1029,72 @@ document.getElementById('photographer-create-btn').addEventListener('click', asy
     loadListings().catch((err) => console.error(err));
     nameEl.value = '';
     emailEl.value = '';
+  } catch (err) {
+    errorEl.textContent = err.message || 'アカウント作成に失敗しました。';
+    errorEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ---- 異性セレクトのスタッフ（セレクト専用アカウント） ----
+let staffNames = {}; // profile_id -> 名前（予約カードの「送信済み」に出す）
+
+async function loadStaff() {
+  document.getElementById('pm-staff-reward').textContent = `¥${STAFF_PICK_REWARD.toLocaleString()}`;
+  const listEl = document.getElementById('pm-staff-list');
+  const [staff, photographers] = await Promise.all([getStaffPickers(), getPhotographersForReview().catch(() => [])]);
+  const payeeOptions = (selected) => `<option value="">報酬なし</option>${photographers.map((p) => `<option value="${escapeHtml(p.id)}"${p.id === selected ? ' selected' : ''}>${escapeHtml(p.name)}（ID ${escapeHtml(shortPhotographerId(p.id))}）</option>`).join('')}`;
+  document.getElementById('f-staff-payee').innerHTML = payeeOptions('');
+  if (!staff) {
+    listEl.innerHTML = '<div class="pm-error-text">スタッフのデータを読めませんでした。supabase/schema.sql の「異性スタッフ写真セレクトの担当スタッフ」の部分を SQL Editor で実行してください。</div>';
+    return;
+  }
+  staffNames = Object.fromEntries(staff.map((x) => [x.profile_id, x.name]));
+  listEl.innerHTML = staff.length ? staff.map((x) => `
+    <div style="display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;border:1px solid var(--pm-border);border-radius:12px;padding:10px 14px;${x.active ? '' : 'opacity:0.6'}">
+      <div style="min-width:140px"><b style="font:700 14px var(--pm-font-body)">${escapeHtml(x.name)}</b>
+        <div style="font:11px var(--pm-font-body);color:var(--pm-text-3)">${escapeHtml(STAFF_GENDER_LABELS[x.gender] || '')}スタッフ・${x.gender === 'female' ? '男性' : '女性'}のお客様を担当${x.active ? '' : '・<b style="color:var(--pm-warn-text)">停止中</b>'}</div></div>
+      <label style="display:flex;align-items:center;gap:6px;font:12px var(--pm-font-body);color:var(--pm-text-3)">報酬の受取先
+        <select class="pm-input staff-payee" data-id="${x.profile_id}" style="padding:6px 8px;font-size:12px;width:auto">${payeeOptions(x.payee_photographer_id)}</select></label>
+      <button class="pm-btn-outline staff-active" data-id="${x.profile_id}" data-active="${x.active ? '1' : ''}" style="font-size:12px;padding:6px 12px">${x.active ? '停止する' : '再開する'}</button>
+    </div>`).join('') : '<div class="pm-empty" style="margin:0">まだスタッフはいません。下のフォームから作ってください。</div>';
+  listEl.querySelectorAll('.staff-payee').forEach((sel) => sel.addEventListener('change', async () => {
+    sel.disabled = true;
+    try { await updateStaffPicker(sel.dataset.id, { payee_photographer_id: sel.value || null }); } catch (err) { alert(err.message); } finally { sel.disabled = false; loadStaff(); }
+  }));
+  listEl.querySelectorAll('.staff-active').forEach((btn) => btn.addEventListener('click', async () => {
+    const active = !btn.dataset.active;
+    if (!active && !confirm('このスタッフを停止します。停止中は、ログインしても予約が見えず、おすすめも送れません。よろしいですか？')) return;
+    btn.disabled = true;
+    try { await updateStaffPicker(btn.dataset.id, { active }); } catch (err) { alert(err.message); } finally { loadStaff(); }
+  }));
+}
+
+document.getElementById('staff-create-btn').addEventListener('click', async () => {
+  const btn = document.getElementById('staff-create-btn');
+  const errorEl = document.getElementById('staff-create-error');
+  const resultEl = document.getElementById('staff-create-result');
+  const name = document.getElementById('f-staff-name').value.trim();
+  const email = document.getElementById('f-staff-email').value.trim();
+  const gender = document.getElementById('f-staff-gender').value;
+  const payeePhotographerId = document.getElementById('f-staff-payee').value;
+  errorEl.style.display = 'none';
+  resultEl.style.display = 'none';
+  if (!name || !email || !gender) {
+    errorEl.textContent = '名前・メールアドレス・性別を入力してください。';
+    errorEl.style.display = 'block';
+    return;
+  }
+  if (!payeePhotographerId && !confirm('報酬の受取先が「報酬なし」です。このスタッフがおすすめを送っても報酬は付きません。よろしいですか？')) return;
+  btn.disabled = true;
+  try {
+    const data = await createStaffAccount({ name, email, gender, payeePhotographerId });
+    document.getElementById('staff-create-creds').innerHTML = `メール：${escapeHtml(data.email)}<br>仮パスワード：${escapeHtml(data.password)}<br>ログイン：${escapeHtml(new URL('pro-login.html', location.href).href)}`;
+    resultEl.style.display = 'block';
+    ['f-staff-name', 'f-staff-email'].forEach((id) => { document.getElementById(id).value = ''; });
+    document.getElementById('f-staff-gender').value = '';
+    loadStaff().catch((err) => console.error(err));
   } catch (err) {
     errorEl.textContent = err.message || 'アカウント作成に失敗しました。';
     errorEl.style.display = 'block';

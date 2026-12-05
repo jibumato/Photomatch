@@ -8,6 +8,8 @@
 //            プラン料金の50％＋報酬対象のオプション1件¥1,500。キャンセルは補償〈前日¥1,000・当日¥2,000〉のみ）。インボイス未登録の人は
 //            未登録者の額との差額（旧ルールは消費税相当額）を除く
 //            （送金済みは記録した額、未送金は今の設定での見込み。b.photographers が必要）
+//            ＋異性スタッフ写真セレクトの報酬（b.staff_pick_reward：staff_pick_rewards の行。受け取るのは
+//            担当スタッフの受取先のカメラマンだが、原価はそのセレクトをした予約〈撮影月〉に計上する）
 //   粗利   = 売上 − 原価
 //   手数料 = Stripe の決済手数料の概算（受け取った額 × STRIPE_FEE_RATE。返金しても戻らない）
 //   利益   = 粗利 − 手数料（概算）
@@ -34,11 +36,13 @@ export function bookingFinancials(b) {
   const paid = wasPaid(b) ? b.total_price : 0;
   const refunded = paid ? Math.min(paid, b.refund_amount || 0) : 0;
   const net = paid - refunded;
-  const payout = isCounted(b) ? photographerPayoutFor(b) - recordedOrEstimatedTaxDeduction(b, b.photographers) : 0;
+  const shootPayout = isCounted(b) ? photographerPayoutFor(b) - recordedOrEstimatedTaxDeduction(b, b.photographers) : 0;
+  const staffReward = isCounted(b) && b.staff_pick_reward ? b.staff_pick_reward.amount || 0 : 0;
+  const payout = shootPayout + staffReward;
   const fee = Math.round(paid * STRIPE_FEE_RATE);
   const canceled = b.status === 'canceled';
   return {
-    paid, refunded, net, payout, fee,
+    paid, refunded, net, payout, shootPayout, staffReward, fee,
     gross: net - payout,
     profit: net - payout - fee,
     // 内訳：キャンセル料収入（キャンセルで返金しなかった分）／通常の売上
@@ -57,7 +61,7 @@ export const monthOf = (b) => String(b.booking_date).slice(0, 7);
 const ZERO = () => ({
   bookings: 0, canceledBookings: 0, paid: 0, refunded: 0, net: 0, payout: 0, gross: 0, fee: 0, profit: 0,
   serviceRevenue: 0, cancelRevenue: 0, planRevenue: 0, optionRevenue: 0,
-  payoutPending: 0, payoutReleased: 0, refundFailedCount: 0,
+  payoutPending: 0, payoutReleased: 0, refundFailedCount: 0, staffReward: 0,
 });
 
 export function summarize(list) {
@@ -68,7 +72,9 @@ export function summarize(list) {
     t.bookings += f.canceled ? 0 : 1;
     t.canceledBookings += f.canceled ? 1 : 0;
     for (const k of ['paid', 'refunded', 'net', 'payout', 'gross', 'fee', 'profit', 'serviceRevenue', 'cancelRevenue', 'planRevenue', 'optionRevenue']) t[k] += f[k];
-    if (f.payout > 0) t[b.payout_status === 'released' ? 'payoutReleased' : 'payoutPending'] += f.payout;
+    if (f.shootPayout > 0) t[b.payout_status === 'released' ? 'payoutReleased' : 'payoutPending'] += f.shootPayout;
+    if (f.staffReward > 0) t[b.staff_pick_reward.payout_status === 'released' ? 'payoutReleased' : 'payoutPending'] += f.staffReward;
+    t.staffReward += f.staffReward;
     if (f.refundFailed) t.refundFailedCount += 1;
   }
   t.averageOrder = t.bookings ? Math.round(t.serviceRevenue / t.bookings) : 0;
@@ -158,6 +164,15 @@ export function payoutsReleasedIn(list, month) {
     if (jstDateIso(new Date(b.payout_released_at)).slice(0, 7) !== month) continue;
     paid += photographerPayoutFor(b) - (b.payout_tax_deduction || 0);
     withholding += b.payout_withholding || 0;
+    count += 1;
+  }
+  // 異性スタッフ写真セレクトの報酬（送金を記録した月で集計）。
+  for (const b of list) {
+    const r = b.staff_pick_reward;
+    if (!r || r.payout_status !== 'released' || !r.payout_released_at) continue;
+    if (jstDateIso(new Date(r.payout_released_at)).slice(0, 7) !== month) continue;
+    paid += r.amount || 0;
+    withholding += r.payout_withholding || 0;
     count += 1;
   }
   return { paid, withholding, transferred: paid - withholding, count };

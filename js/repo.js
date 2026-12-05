@@ -602,8 +602,52 @@ export async function releasePayout(bookingId, note) {
 
 // Ops: 「まとめて振込済みにする」 — records several payouts and emails each
 // photographer one summary. Resolves to { results: [{ booking_id, ok, error }], released }.
-export async function releasePayouts(bookingIds, note) {
-  return callApi('/api/payouts/release-batch', { booking_ids: bookingIds, note }, '更新に失敗しました。');
+export async function releasePayouts(bookingIds, note, rewardIds = []) {
+  return callApi('/api/payouts/release-batch', { booking_ids: bookingIds, reward_ids: rewardIds, note }, '更新に失敗しました。');
+}
+
+// ---- 異性スタッフ写真セレクトの担当スタッフ（セレクト専用アカウント）と報酬 ----
+// schema.sql の該当部分を実行する前は、テーブルが無いので null / [] を返す（画面は動くように）。
+
+// ops: スタッフの一覧。未準備なら null。
+export async function getStaffPickers() {
+  const { data, error } = await supabase.from('staff_pickers').select('*').order('created_at', { ascending: true });
+  if (error) { console.warn('staff_pickers', error); return null; }
+  return data;
+}
+
+export async function createStaffAccount({ name, email, gender, payeePhotographerId }) {
+  return callApi('/api/staff/create', { name, email, gender, payee_photographer_id: payeePhotographerId || null }, 'アカウント作成に失敗しました。');
+}
+
+export async function updateStaffPicker(profileId, patch) {
+  return callApi('/api/staff/update', { profile_id: profileId, ...patch }, '更新に失敗しました。');
+}
+
+// ops: 未送金のセレクト報酬（カメラマンへの送金の一覧に合算する）。
+export async function getPendingStaffRewards() {
+  const { data, error } = await supabase.from('staff_pick_rewards').select('*, photographers(*)').eq('payout_status', 'pending').order('picked_at', { ascending: true });
+  if (error) { console.warn('staff_pick_rewards', error); return []; }
+  return data;
+}
+
+// カメラマン本人・運営：そのカメラマンが受け取るセレクト報酬（報酬明細・管理画面の報酬）。
+export async function getStaffRewardsForPhotographer(photographerId) {
+  const { data, error } = await supabase.from('staff_pick_rewards').select('*').eq('payee_photographer_id', photographerId).order('picked_at', { ascending: true });
+  if (error) { console.warn('staff_pick_rewards', error); return []; }
+  return data;
+}
+
+// ops：fromIso 以降に送ったセレクト報酬（売上管理の原価。予約に紐づけて、その撮影月の原価にする）。
+export async function getStaffRewardsSince(fromIso) {
+  const { data, error } = await supabase.from('staff_pick_rewards').select('*').gte('picked_at', fromIso);
+  if (error) { console.warn('staff_pick_rewards', error); return []; }
+  return data;
+}
+
+// スタッフ：自分が選べる予約と、自分の報酬（/api/staff/bookings）。
+export async function getStaffPickWork() {
+  return callApi('/api/staff/bookings', {}, '読み込みに失敗しました。');
 }
 
 // ops: every photographer (listed or not) with how many plans each has, for

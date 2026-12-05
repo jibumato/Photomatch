@@ -1,12 +1,16 @@
 // POST /api/bookings/staff-pick  { booking_id, pick: { picks: [{ file, note }×3], best, comment } }
-// ops-only. 「異性スタッフ写真セレクト」: after delivery, a staff member of the
+// 運営、またはセレクト専用のスタッフ（staff.html）が送る。「異性スタッフ写真セレクト」: after delivery, a staff member of the
 // opposite gender to the customer picks 3 photos they'd recommend for dating
 // apps and writes a comment on the best one (format: normalizeStaffPick in
 // js/data.js, stored as JSON in staff_pick_note). The customer is emailed and
 // sees it as a card on マイページ / staff-pick.html. Sending again updates it.
-import { OPPOSITE_SEX_OPTION_KEY, normalizeStaffPick, staffPickStaffLabel } from '../../../js/data.js';
-import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
+// スタッフは、自分と異性のお客様の予約で、まだ誰も送っていないもの（または自分が送ったもの）だけ
+// 送れる。スタッフが初めて送ったときは、報酬（STAFF_PICK_REWARD）を staff_pick_rewards に記録し、
+// 受取先のカメラマンの月次の報酬と一緒に振り込む（運営画面「カメラマンへの送金」）。
+import { OPPOSITE_SEX_OPTION_KEY, normalizeStaffPick, staffPickStaffLabel, staffCanPick, STAFF_PICK_REWARD } from '../../../js/data.js';
+import { verifyUser, getProfile, restSelect, restUpdate, restInsert } from '../../_lib/supabaseAdmin.js';
 import { sendEmail } from '../../_lib/email.js';
+import { getActiveStaff } from '../../_lib/staff.js';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -28,7 +32,8 @@ export async function onRequestPost({ request, env }) {
   const user = await verifyUser(request);
   if (!user) return jsonResponse({ error: 'ログインが必要です。' }, 401);
   const profile = await getProfile(env, user.id);
-  if (!profile || profile.role !== 'ops') return jsonResponse({ error: '運営権限がありません。' }, 403);
+  const staff = profile && profile.role === 'staff' ? await getActiveStaff(env, user.id) : null;
+  if (!profile || (profile.role !== 'ops' && !staff)) return jsonResponse({ error: '運営権限がありません。' }, 403);
 
   const [booking] = await restSelect(env, 'bookings', { id: `eq.${bookingId}`, select: '*' });
   if (!booking) return jsonResponse({ error: '予約が見つかりません。' }, 404);
@@ -36,8 +41,29 @@ export async function onRequestPost({ request, env }) {
   if (booking.status === 'canceled') return jsonResponse({ error: 'キャンセルされた予約です。' }, 409);
   if (!booking.delivered_at) return jsonResponse({ error: 'まだ納品されていません。カメラマンの納品後に送ってください。' }, 409);
 
+  if (staff) {
+    if (!staffCanPick(staff.gender, booking.customer_gender)) return jsonResponse({ error: 'お客様と異性のスタッフだけが選べます。' }, 403);
+    if (booking.staff_pick_at && booking.staff_pick_by !== user.id) return jsonResponse({ error: 'この予約のおすすめは、ほかのスタッフ（または運営）が送り済みです。' }, 409);
+  }
+
   const first = !booking.staff_pick_at;
-  await restUpdate(env, 'bookings', { id: `eq.${bookingId}` }, { staff_pick_note: value, staff_pick_at: new Date().toISOString() });
+  const pickedAt = new Date().toISOString();
+  // スタッフが初めて送るときは「まだ誰も送っていない」ことを条件に書き込む（2人が同時に送っても1人だけ）。
+  const match = staff && first ? { id: `eq.${bookingId}`, staff_pick_at: 'is.null' } : { id: `eq.${bookingId}` };
+  const updated = await restUpdate(env, 'bookings', match, { staff_pick_note: value, staff_pick_at: pickedAt, ...(staff ? { staff_pick_by: user.id } : {}) });
+  if (!updated.length) return jsonResponse({ error: 'この予約のおすすめは、ほかのスタッフ（または運営）が送り済みです。' }, 409);
+
+  // 報酬はスタッフが初めて送ったときだけ（送り直しでは増えない。booking_id は unique なので二重にもならない）。
+  if (staff && first && staff.payee_photographer_id) {
+    try {
+      await restInsert(env, 'staff_pick_rewards', {
+        booking_id: booking.id, order_number: booking.order_number || null, staff_profile_id: user.id,
+        payee_photographer_id: staff.payee_photographer_id, amount: STAFF_PICK_REWARD, picked_at: pickedAt,
+      });
+    } catch (err) {
+      console.error('staff-pick: reward insert failed', err);
+    }
+  }
 
   const origin = new URL(request.url).origin;
   const best = pick.picks[pick.best];
