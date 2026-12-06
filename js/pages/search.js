@@ -1,8 +1,9 @@
 import { mountLayout } from '../layout.js';
 import { listPhotographers } from '../repo.js';
 import { AREAS, HIDDEN_AREAS, PRICING_PLANS } from '../data.js';
-import { getLang, t, tf, areaText, localizedField, reviewsCountLabel, planNameText } from '../i18n.js';
-import { escapeHtml, safePhotoUrl, hasRating } from '../util.js';
+import { getLang, t, areaText, planNameText } from '../i18n.js';
+import { escapeHtml } from '../util.js';
+import { photographerCardHtml } from '../photographerHtml.js';
 
 mountLayout();
 
@@ -11,55 +12,10 @@ mountLayout();
 const planParam = PRICING_PLANS.some((pl) => pl.name === new URLSearchParams(location.search).get('plan'))
   ? new URLSearchParams(location.search).get('plan') : null;
 
-const STRIPE_BG = 'repeating-linear-gradient(135deg, oklch(0.9 0.05 200) 0px, oklch(0.9 0.05 200) 12px, oklch(0.96 0.03 210) 12px, oklch(0.96 0.03 210) 24px)';
-
 const state = { all: [], area: '', femaleOnly: false, englishOnly: false, sort: 'recommended' };
 
-// 撮影実績（photographers.shoot_count、運営だけが設定）。「実績250+」のように表示する。
-function shootsBadge(p) {
-  const n = Number(p.shoot_count);
-  if (!Number.isFinite(n) || n <= 0) return '';
-  return `<span class="pm-badge" style="background:oklch(0.95 0.05 80);color:oklch(0.42 0.1 70)">${tf('badge.shoots', { n })}</span>`;
-}
-
-function cardHtml(p) {
-  const photoUrl = safePhotoUrl(p.photo_url);
-  const photoStyle = photoUrl
-    ? `aspect-ratio:4/3;background-image:url(${photoUrl});background-size:cover;background-position:center`
-    : `aspect-ratio:4/3;background:${STRIPE_BG};display:flex;align-items:center;justify-content:center;text-align:center;padding:10px`;
-  return `
-  <a href="profile.html?id=${encodeURIComponent(p.id)}${planParam ? `&plan=${encodeURIComponent(planParam)}` : ''}" class="pm-card" style="display:block;overflow:hidden;text-decoration:none;color:inherit">
-    <div style="${photoStyle}">
-      ${photoUrl ? '' : `<span style="font:11px ui-monospace,monospace;color:oklch(0.4 0.08 210)">PHOTO — ${escapeHtml(p.name)}</span>`}
-    </div>
-    <div style="padding:16px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <span style="font:700 15px var(--pm-font-body)">${escapeHtml(p.name)}</span>
-        <div style="display:flex;gap:6px;flex-shrink:0">
-          ${p.speaks_english ? `<span class="pm-badge" style="background:oklch(0.94 0.05 245);color:oklch(0.42 0.14 250)">${t('search.badge.english')}</span>` : ''}
-          ${p.verified_at ? `<span class="pm-badge">${t('search.badge.verified')}</span>` : ''}
-          ${shootsBadge(p)}
-        </div>
-      </div>
-      <div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-bottom:8px">${escapeHtml(areaText(p.area) || '')}</div>
-      ${hasRating(p) ? `<div style="display:flex;align-items:center;gap:6px;font:13px var(--pm-font-body);color:oklch(0.4 0.02 235);margin-bottom:8px">
-        <span style="color:var(--pm-star)">★</span>${p.rating}<span style="color:var(--pm-text-muted)">${reviewsCountLabel(p.reviews_count)}</span>
-      </div>` : ''}
-      <div style="border-top:1px solid var(--pm-border-faint);padding-top:10px">
-        <div style="font:13px/1.6 var(--pm-font-body);color:oklch(0.4 0.03 220)">${escapeHtml(cardBlurb(p))}</div>
-      </div>
-    </div>
-  </a>`;
-}
-
-// The card shows the photographer's ひとこと; when they left it blank, fall
-// back to the start of their 紹介文 so the card never ends up empty.
-function cardBlurb(p) {
-  const comment = localizedField(p, 'price_comment', 'price_comment_en');
-  if (comment) return comment;
-  const bio = String(localizedField(p, 'bio', 'bio_en') || '').replace(/\s+/g, ' ').trim();
-  return bio.length > 60 ? `${bio.slice(0, 60)}…` : bio;
-}
+// カードの HTML は js/photographerHtml.js（サーバーの functions/search.js でも同じものを使う）。
+const cardHtml = (p) => photographerCardHtml(p, planParam);
 
 // Areas come from the listings themselves rather than the AREAS constant, so a
 // photographer in an area the constant doesn't list (e.g. 尾張エリア) still gets
