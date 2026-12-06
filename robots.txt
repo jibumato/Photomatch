@@ -19,3 +19,4 @@ Disallow: /email-confirmed
 Disallow: /article
 
 Sitemap: https://photo-match.jp/sitemap.xml
+Sitemap: https://photo-match.jp/sitemap-photographers.xml
