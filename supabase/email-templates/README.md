@@ -10,7 +10,9 @@ Pro プランから Free プランに下げるとテンプレートが初期設�
 | テンプレート | 件名 | 本文 |
 |---|---|---|
 | Confirm signup（新規登録の確認） | 【PhotoMatch】メールアドレスの確認をお願いします | `confirm-signup.html` |
+| Reset Password（パスワード再設定） | 【PhotoMatch】パスワードの再設定 | `reset-password.html` |
 
 - 本文のリンクの有効期限は「24時間」と書いてある。Supabase の「Email OTP Expiration」の設定（秒。86400＝24時間）とそろえておく。
-- ほかのテンプレート（Reset Password など）は、変更していなければ初期設定のまま。変更したら、この表に足す。
+- Reset Password は、2026-12-07 に初期設定の英語から日本語にした（このファイルが、貼っている内容）。
+- ほかのテンプレート（Change Email Address・Magic Link など）は、変更していなければ初期設定のまま。変更したら、この表に足す。
 - ピタフレ（別プロジェクト）のテンプレートは、このリポジトリの対象外。
