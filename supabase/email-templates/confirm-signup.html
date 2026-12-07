@@ -1,0 +1,28 @@
+<div style="max-width:520px;margin:0 auto;font-family:'Hiragino Sans','Noto Sans JP',sans-serif;color:#2a2f36;line-height:1.8">
+  <p style="font-size:15px;margin:0 0 16px">{{ if .Data.name }}{{ .Data.name }} 様{{ end }}</p>
+
+  <p style="font-size:14px;margin:0 0 16px">
+    PhotoMatchにご登録いただきありがとうございます。<br>
+    下のボタンを押して、メールアドレスの確認を完了してください。
+  </p>
+
+  <p style="margin:28px 0;text-align:center">
+    <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#1fa3b8;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 32px;border-radius:100px">メールアドレスを確認する</a>
+  </p>
+
+  <p style="font-size:12px;color:#6b7280;margin:0 0 8px">
+    ボタンが押せない場合は、次のURLをブラウザに貼り付けてください。<br>
+    <a href="{{ .ConfirmationURL }}" style="color:#1fa3b8;word-break:break-all">{{ .ConfirmationURL }}</a>
+  </p>
+
+  <p style="font-size:12px;color:#6b7280;margin:0 0 24px">
+    このリンクの有効期限は24時間です。期限が切れた場合は、お手数ですがもう一度ご登録ください。<br>
+    このメールに心当たりがない場合は、そのまま破棄してください。
+  </p>
+
+  <hr style="border:none;border-top:1px solid #e5e7eb;margin:0 0 12px">
+  <p style="font-size:11px;color:#9ca3af;margin:0">
+    PhotoMatch（フォトマッチ）｜名古屋発、マッチングアプリ写真専門サービス<br>
+    https://photo-match.jp
+  </p>
+</div>
