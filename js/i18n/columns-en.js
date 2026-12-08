@@ -236,7 +236,7 @@ export const COLUMN_EN = {
     ],
   },
   'message-continue': {
-    links: { 2: "Read how to choose sub photos that spark conversation" },
+    links: { 1: "Read how to write a self-introduction that keeps conversations going", 2: "Read how to choose sub photos that spark conversation" },
     imageAlt: "Illustration: a man on a sofa looks at a chat on his phone; topic icons such as coffee, a camera, mountains, a dog and ramen spread out from the other person's profile photo",
     title: 'You Match, but the Messages Die Out: Building a Profile and Photos That Keep Conversations Going',
     lead: '"I get matches, but the messages stop after a few exchanges" is a common problem. Often the cause is not just what you write, but your profile itself.',
@@ -284,6 +284,7 @@ export const COLUMN_EN = {
     ],
   },
   'age-30-40': {
+    links: { 1: "Read how to groom your hair, eyebrows and skin before a shoot" },
     imageAlt: "Illustration: a man in his late 30s in a navy knit over a white shirt smiles calmly on a tree-lined street, with sub photos of cooking and reading in a caf\u00e9",
     title: 'Dating-App Photos in Your 30s and 40s: Showing a Clean, Calm Look That Suits Your Age',
     lead: 'In your 30s and 40s, what people look for in your photos is less "youth" and more "does this person seem trustworthy?" Here is how to bring out, in photos, the appeal that comes with age.',
@@ -305,6 +306,31 @@ export const COLUMN_EN = {
       { h: 'Keep the Cold from Stiffening Your Face', b: 'Cold makes faces stiff and noses and cheeks red. Wait somewhere warm until just before the shoot, and warm up with hand warmers or a hot drink. Days are short in winter, so daytime is best for natural light. From 5:00 pm, you can get an evening shot with city lights in the background.' },
       { h: 'Winter Locations in Nagoya and Gifu', b: 'PhotoMatch winter shoots take place around Sakae Station in Nagoya and around Gifu Station in Gifu. Both are close to the station, so there is little walking even on cold days. You can shoot a stylish cityscape by day and city lights by night.', link: 'See photo spots for each season' },
       { h: 'Winter Is the Time for a Warm, Inviting Photo', b: 'Shoots take 45 minutes, so you do not need to stay outside for long even in the cold season. Because you chat with the photographer as you go, your natural smile comes through. Why not refresh your profile photos before the New Year or Valentine\'s Day?', link: 'See available slots' },
+    ],
+  },
+  'self-intro': {
+    links: { 4: "Read how to build a profile that keeps messages going" },
+    title: 'Writing Your Dating-App Self-Introduction: How to Pair It with Your Photos to Keep Conversations Going (with an Example)',
+    lead: 'After your photos catch someone\'s interest, your self-introduction is what they read next. Not sure what to write, or yours always ends up too short? Here is how to write a self-introduction that pairs with your photos and makes people want to message you, with an example.',
+    sections: [
+      { h: 'Your Self-Introduction Continues Your Photos', b: 'Your photos create the first impression and your writing shows your personality. Your self-introduction is where people who liked your photos go next to check. When the feel of your photos and the content of your text connect, people feel reassured that you seem trustworthy.' },
+      { h: 'Four Basic Parts', b: '1) A greeting and why you started using the app (kept positive), 2) your work and how you spend your days off, 3) your hobbies and favorite things, 4) the kind of person you hope to meet, plus a closing line. Writing in this order keeps it naturally organized. Around 200 to 400 Japanese characters is a good length: too short and your personality does not come across, too long and people may not read to the end.' },
+      { h: 'Example Using These Four Parts', b: '"Hello, and thank you for visiting my profile. I work in sales in Nagoya. On my days off I like visiting cafés and taking walks in nearby parks as the seasons change. Lately I have also gotten into cooking, and on weekends I make curry from scratch with spices. I would love to meet someone I can laugh with and be myself around. I hope we can start by chatting casually over messages." Work, days off, hobbies and the person you hope to meet all fit in naturally.' },
+      { h: 'Things to Avoid', b: 'Negative phrases like "I only joined because I have no chance to meet anyone," or a long list of strict conditions like "no time-wasters," put readers on guard. A one-line or blank introduction also fails to show that you are serious. The trick is to write in positive terms, such as "I like people who..."' },
+      { h: 'Use Photos and Text to Create a Reason to Talk', b: 'Mention the hobbies and places in your sub photos in your self-introduction too. For example, if you have a café photo, just adding "I love visiting cafés" makes it easy for someone to message, "Do you have a favorite café?" When your photos and text work together, conversations start naturally.' },
+      { h: 'Photos That Match Your Self-Introduction, in One Shoot', b: 'With PhotoMatch, the counseling sheet after booking lets you share the look you want and what you enjoy in advance. Matching the hobbies and weekend vibe in your self-introduction, you get both main and sub photos in 45 minutes at seasonal locations in Nagoya and Gifu.', link: 'See available slots' },
+    ],
+  },
+  grooming: {
+    links: { 2: "Read about the shoot day and natural smiles", 3: "Read which colors and fits look best in photos" },
+    title: 'Grooming Before Your Shoot: How Much Hair, Eyebrows and Skin Change Your Profile Photos',
+    lead: 'If a pro is taking your photos, a little preparation makes the results even better. Here are grooming tips for the day before and the day of your shoot, covering hair, eyebrows, skin and hands.',
+    sections: [
+      { h: 'Hair: Get a Cut a Week Before the Shoot', b: 'Freshly cut hair tends to look unnatural in photos. A cut about a week before the shoot gives it time to settle. On the day, use just a little styling product for a natural texture. Keeping your bangs out of your eyes makes your expression come through clearly.' },
+      { h: 'Eyebrows: Tidying Them Changes Your Look', b: 'Eyebrows shape the impression your face gives. Simply removing stray hairs and evening out the length makes your face look neat and clean. If you fill them in, use a color that blends with your hair. The key is not to over-groom them too thin.' },
+      { h: 'Skin: Moisturize and Sleep Well the Day Before', b: 'Get a good night\'s sleep, and avoid salty food and alcohol the night before to prevent puffiness. Moisturizing after washing your face makes your skin look softer in photos. Shave carefully on the morning of the shoot to avoid razor irritation. If shine bothers you, bring blotting paper.', link: 'Read about the shoot day and natural smiles' },
+      { h: 'Hands and Clothes: Small Details That Show', b: 'In shots where your hand is near your face or holding a cup, your hands show clearly. Keep your nails short and clean. Wrinkles, pilling and dirty shoes also stand out in full-body shots. Ironing and de-pilling the day before gives you peace of mind.', link: 'Read which colors and fits look best in photos' },
+      { h: 'It Does Not Have to Be Perfect: Share Any Concerns in Advance', b: 'What matters is looking clean, not a carefully constructed look. With PhotoMatch, the counseling sheet after booking lets you share anything you are self-conscious about and the look you want in advance. Shoots take 45 minutes at seasonal locations in Nagoya and Gifu. Prepare a little, and capture yourself at your best.', link: 'See available slots' },
     ],
   },
   'omiai-with': {
