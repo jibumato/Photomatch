@@ -17,6 +17,7 @@ import {
   seasonalMeetingList, SLOT_TIMES, EVENING_START_TIME, perPhotoPrice, minPerPhotoPrice, DISCOUNT_CAMPAIGN, TESTIMONIALS,
   SAFETY_POINTS, SUPPORTED_APPS,
 } from '../js/data.js';
+import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -147,10 +148,12 @@ function render(page, SITE) {
   const searchUrl = `search.html?area=${encodeURIComponent(area.label)}`;
   const others = AREA_PAGES.filter((p) => p.key !== page.key);
   const faqs = areaFaqs(page);
-  // 関連コラム：そのエリアのコラムを先に、残りは一覧の順で3本。
-  const columns = [...COLUMN_ARTICLES]
-    .sort((a, b) => (b.tag === page.columnTag) - (a.tag === page.columnTag) || a.priority - b.priority)
-    .slice(0, 3);
+  // 関連コラム：エリアごとに選んだ記事（columnIds）。なければそのエリアのコラムを先に、残りは一覧の順で4本。
+  const columns = page.columnIds?.length
+    ? columnsByIds(page.columnIds)
+    : [...COLUMN_ARTICLES]
+      .sort((a, b) => (b.tag === page.columnTag) - (a.tag === page.columnTag) || a.priority - b.priority)
+      .slice(0, 4);
   const minPrice = Math.min(...PRICING_PLANS.map((p) => Number(p.price.replace(/,/g, ''))));
 
   const jsonLd = [
@@ -316,13 +319,10 @@ ${faqs.map((f) => `      <details class="pm-card pm-faq-item" style="border-radi
   </section>
 
   <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
-    <h2 class="pm-section-title">関連コラム</h2>
-    <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
-${columns.map((a) => `      <a href="column-${a.id}.html" class="pm-card" style="display:block;padding:16px 18px;text-decoration:none;color:inherit">
-        <span style="font:700 11px var(--pm-font-body);color:oklch(0.48 0.1 210);background:oklch(0.95 0.03 205);padding:3px 10px;border-radius:100px">${esc(a.tag)}</span>
-        <h3 style="font:700 15px/1.6 var(--pm-font-body);margin:8px 0 0">${esc(a.title)}</h3>
-      </a>`).join('\n')}
+    <h2 class="pm-section-title">${esc(page.name)}での撮影に役立つコラム</h2>
+    <div class="pm-colgrid" style="margin-top:20px">${columnCardsHtml(columns)}
     </div>
+    <p style="font:13px var(--pm-font-body);margin:14px 0 0;text-align:center"><a href="column.html" style="color:oklch(0.45 0.14 210);text-decoration:underline">コラムをすべて見る</a></p>
   </section>
 
   <section style="max-width:900px;margin:56px auto 0;padding:0 clamp(20px,5vw,32px) 24px">

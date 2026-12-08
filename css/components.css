@@ -1050,3 +1050,32 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
   .sp-photo { animation: none; }
   .sp-photo img { transition: opacity .2s ease; filter: none; transform: none; }
 }
+
+/* ---- コラムのリンクカード（js/columnCards.js）----
+   スマホ：画像左・文字右の横並び。広い画面（.pm-colgrid の中）：画像上の縦並びで2〜4列。 */
+.pm-colgrid { display: flex; flex-direction: column; gap: 12px; }
+.pm-colcard { display: flex; align-items: center; gap: 14px; padding: 10px; text-decoration: none; color: inherit; overflow: hidden; }
+.pm-colcard-img { flex-shrink: 0; width: 92px; height: 92px; object-fit: cover; border-radius: 12px; display: block; background: var(--pm-bg-mint); }
+.pm-colcard-body { min-width: 0; padding-right: 4px; }
+.pm-colcard-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font: 11px var(--pm-font-body); color: var(--pm-text-muted); }
+.pm-colcard-tag { font: 700 11px var(--pm-font-body); color: oklch(0.48 0.1 210); background: oklch(0.95 0.03 205); padding: 3px 10px; border-radius: 100px; }
+.pm-colcard-title { font: 700 14px/1.6 var(--pm-font-body); color: oklch(0.24 0.02 240); }
+.pm-colcard-lead { display: none; }
+.pm-colcard:hover { border-color: oklch(0.7 0.12 210); }
+@media (min-width: 720px) {
+  .pm-colgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+  .pm-colgrid .pm-colcard { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .pm-colgrid .pm-colcard-img { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 0; }
+  .pm-colgrid .pm-colcard-body { padding: 14px 16px 16px; }
+  .pm-colgrid .pm-colcard-title { font-size: 15px; }
+}
+/* コラム一覧：リード文つきの大きめの横並び */
+.pm-colcard.has-lead { align-items: flex-start; padding: 14px; gap: 16px; }
+.pm-colcard.has-lead .pm-colcard-img { width: 104px; height: 104px; }
+.pm-colcard.has-lead .pm-colcard-title { font-size: 16px; margin-bottom: 6px; }
+@media (min-width: 720px) {
+  .pm-colcard.has-lead { padding: 18px; gap: 22px; align-items: center; }
+  .pm-colcard.has-lead .pm-colcard-img { width: 168px; height: 168px; }
+  .pm-colcard.has-lead .pm-colcard-title { font-size: 17px; }
+  .pm-colcard.has-lead .pm-colcard-lead { display: block; font: 13px/1.9 var(--pm-font-body); color: var(--pm-text-3); margin: 0; }
+}
