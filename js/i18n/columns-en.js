@@ -337,6 +337,7 @@ export const COLUMN_EN = {
     ],
   },
   'photo-refresh': {
+    imageAlt: "Illustration: a man on a sofa swaps his profile photo on his phone, from an old winter photo marked with an \u00d7 to a bright new smiling photo among fresh green leaves marked with a heart, with an arrow and a calendar icon",
     title: 'When to Change Your Dating-App Photos: Three Signs It Is Time for a Refresh',
     lead: '"I got likes when I started, but lately the response has dropped off." If that sounds familiar, it may be time to review your profile photos. Here are the signs it is time for new photos, and how to swap them efficiently.',
     sections: [
@@ -348,6 +349,7 @@ export const COLUMN_EN = {
     ],
   },
   tapple: {
+    imageAlt: "Illustration: a large smiling profile photo of a man fills a phone screen, with full-body, caf\u00e9 and hiking sub photos stacked behind; a finger is about to swipe, and hobby icons (coffee, camera, mountain) float nearby",
     title: 'Choosing Photos for Tapple: One Shot That Speaks at a Glance on a Swipe App, and Sub Photos That Show Your Hobbies',
     lead: 'Tapple is a swipe-style app where you look at photos and decide, one person at a time, "maybe" or "not for me." Decisions happen in an instant, so photos carry a lot of weight. Here is what makes photos get chosen on Tapple.',
     sections: [
