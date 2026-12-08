@@ -272,6 +272,7 @@ export const COLUMN_EN = {
     ],
   },
   'howto-women': {
+    imageAlt: "Illustration: a woman in a pale lavender blouse smiles brightly, with sub photos of a full-body shot, a caf\u00e9 and the seaside, photographed by a female photographer as hearts gather",
     title: 'For Women: How to Take Dating-App Photos That Get More Likes, Without Overdoing It',
     lead: '"I get likes, but I rarely match with people who suit me." This is a common worry for women. Who chooses you depends a lot on your photos. Here is how to take photos that make sincere people think, "I would like to meet her."',
     sections: [
@@ -283,6 +284,7 @@ export const COLUMN_EN = {
     ],
   },
   'age-30-40': {
+    imageAlt: "Illustration: a man in his late 30s in a navy knit over a white shirt smiles calmly on a tree-lined street, with sub photos of cooking and reading in a caf\u00e9",
     title: 'Dating-App Photos in Your 30s and 40s: Showing a Clean, Calm Look That Suits Your Age',
     lead: 'In your 30s and 40s, what people look for in your photos is less "youth" and more "does this person seem trustworthy?" Here is how to bring out, in photos, the appeal that comes with age.',
     sections: [
@@ -294,6 +296,7 @@ export const COLUMN_EN = {
     ],
   },
   'winter-photo': {
+    imageAlt: "Illustration: on a winter evening at a station plaza with warm lights, a man in a beige coat, white knit and scarf smiles holding a hot drink while being photographed",
     title: 'Winter Profile Photos: Tips for Looking Great in Coats and Knitwear, Plus Winter Spots in Nagoya and Gifu',
     lead: 'Winter has a reputation for heavy-looking clothes and dark photos, but it is actually a season when knitwear and coats bring a warm feel. Here are tips for winter profile photos that make a good impression.',
     sections: [
