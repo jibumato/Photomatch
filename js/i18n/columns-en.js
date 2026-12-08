@@ -163,6 +163,7 @@ export const COLUMN_EN = {
     ],
   },
   'main-sub': {
+    imageAlt: "Illustration: photo cards on a wooden table, with a large smiling main photo in the center and four sub photos (full-body, cooking, caf\u00e9, strolling) connected by dotted lines",
     title: 'Main Photo vs. Sub Photos on Dating Apps: How Many, and Which Ones?',
     lead: 'You may put effort into your main photo but pick your sub photos almost at random. Each has its own role. Here is how many photos to post and how to combine them.',
     sections: [
