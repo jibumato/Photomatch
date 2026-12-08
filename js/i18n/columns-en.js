@@ -201,6 +201,7 @@ export const COLUMN_EN = {
     ],
   },
   'first-date-outfit': {
+    imageAlt: 'Illustration: before a first date, a man by a mirror holds up a navy knit sweater and a white shirt, deciding what to wear, with beige chinos and white sneakers on the bed',
     title: 'What to Wear on a First Dating-App Date: Clean-Cut Outfits and Their Surprising Link to Your Photos',
     lead: '"I do not know what to wear on a first date" is a very common worry. Here are the basics of an outfit that makes a good impression, and why it helps to match your profile photos.',
     sections: [
