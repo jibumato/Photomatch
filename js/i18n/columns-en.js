@@ -225,7 +225,7 @@ export const COLUMN_EN = {
     ],
   },
   'first-date-outfit': {
-    links: { 0: "Read which colors and fits look best in photos" },
+    links: { 0: "Read which colors and fits look best in photos", 1: "See the best areas in Nagoya for a first date" },
     imageAlt: 'Illustration: before a first date, a man by a mirror holds up a navy knit sweater and a white shirt, deciding what to wear, with beige chinos and white sneakers on the bed',
     title: 'What to Wear on a First Dating-App Date: Clean-Cut Outfits and Their Surprising Link to Your Photos',
     lead: '"I do not know what to wear on a first date" is a very common worry. Here are the basics of an outfit that makes a good impression, and why it helps to match your profile photos.',
@@ -358,6 +358,20 @@ export const COLUMN_EN = {
       { h: 'Order the Rest So Your Personality Comes Through as People Swipe', b: 'Put a full-body shot second, a hobby or outing shot third, and a natural expression, such as at a café, fourth. Arranging them in a planned order lets your personality come across as people flip through. Keep photos with friends to a minimum, since they make it harder to tell which one is you.' },
       { h: 'Match Your Hobby Photos to Your Profile', b: 'When the hobbies in your profile match what your photos show, it is easy for people to think, "I will start with that topic." If you love cafés, include a café shot; if you love the outdoors, include a shot in a park or nature.', link: 'Read how to write a self-introduction that connects to your photos' },
       { h: 'A Photo That Stops the Swipe, with a Pro in 45 Minutes', b: 'With PhotoMatch, you can shoot your main photo and hobby-focused sub photos together at seasonal locations in Nagoya and Gifu. Because you chat with the photographer as you go, your photos keep bright, cheerful, natural expressions.', link: 'See available slots' },
+    ],
+  },
+  'nagoya-date': {
+    imageAlt: "Illustration: on a first date, a man and a woman walk side by side with coffee along a tree-lined park promenade in Sakae, with the TV tower and a glass-roofed structure behind them and caf\u00e9, tree and map-pin icons floating nearby",
+    links: { 0: "Read how to turn a first date into a second", 1: "See photo spots and meeting points in Nagoya", 3: "See Nagoya photo spots for each season" },
+    title: 'The Best Areas in Nagoya for a First Date: Choosing a Place to Meet Someone from a Dating App, from Sakae and Osu to Meijo Park',
+    lead: 'The day you first meet someone from a dating app, it is hard to decide where to meet and where to spend your time. Here are the areas in Nagoya that suit a first date, by atmosphere and how you want to spend it.',
+    sections: [
+      { h: 'A First Date Works Best as a Café Plus Somewhere to Walk', b: 'About one to two hours over tea at a café is a good length for a first date. If the conversation flows, take a short walk nearby. Choose an area where that flow comes naturally. Picking somewhere close to a station, easy for both of you to reach, matters too.', link: 'Read how to turn a first date into a second' },
+      { h: 'Sakae: The Safe Choice, Easy to Meet Up, with Parks Nearby', b: 'Centered on Sakae subway station, this is the heart of Nagoya, full of cafés and shopping. Meeting points are easy to find, and on rainy days you can get around via the underground malls. After a café, a walk around Hisaya-odori Park or Oasis 21 is a classic. The city lights are lovely at night, so it also suits evening meetups.', link: 'See photo spots and meeting points in Nagoya' },
+      { h: 'Osu: A Lively Area Full of Conversation Starters', b: 'Around Osu Kannon temple spreads a shopping arcade that is fun for snacking as you stroll. Vintage clothing stores, little shops and food from many countries line the streets, so topics come up just by walking. The relaxed atmosphere makes it a good first-date pick for people who get nervous.' },
+      { h: 'Meijo Park: For a Slow Talk Surrounded by Green', b: 'This large park lies just north of Nagoya Castle. Walking among the trees, you can talk at a relaxed pace. It is perfect for a slow stroll after tea at a café. The scenery changes with the seasons, so coming back in a different season for a second date is fun too.', link: 'See Nagoya photo spots for each season' },
+      { h: 'Kakuozan and Nagoya Station: Choose by Mood or Convenience', b: 'If you like a calm atmosphere, try Kakuozan, where small cafés and shops line the approach to Nittaiji temple. If your date is coming from far away, or it is raining, the Nagoya Station area is convenient: you can spend time indoors close to the station without worrying about the weather.' },
+      { h: 'Get Your Profile Photos Ready Before You Meet', b: 'The reassurance of a first date starts with "they look just like their photos." If you use photos that naturally show the current you, there is no gap when you meet and you can focus on the conversation. With PhotoMatch, you get main and sub photos in 45 minutes at seasonal locations in Nagoya.', link: 'See available slots' },
     ],
   },
   'omiai-with': {
