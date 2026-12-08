@@ -44,6 +44,7 @@ export const COLUMN_EN = {
     ],
   },
   'no-match': {
+    imageAlt: "Illustration: a man puzzles over his phone on a park bench; a dark selfie, a distant shot and a group photo get an \u00d7, a smiling close-up gets a heart, and a five-point checklist floats above",
     title: 'Not Getting Matches on Dating Apps? Your Photos May Be the Cause: 5 Things to Check',
     lead: '"I log in every day and still get no matches": in most cases, the real cause is the photos. Here are five checkpoints you can fix starting today.',
     sections: [
@@ -62,6 +63,7 @@ export const COLUMN_EN = {
     ],
   },
   selfie: {
+    imageAlt: "Illustration: on the left, a stiff selfie taken from below in a dim room; on the right, the same man laughing naturally in a sunny park as someone else photographs him",
     title: 'Why Are Selfies at a Disadvantage? Why Photos Taken by Others Raise Your Match Rate',
     lead: 'People often say "no selfies," but few can explain why. This article explains why photos taken by someone else have the advantage, from both a psychological and a visual angle.',
     sections: [
@@ -80,6 +82,7 @@ export const COLUMN_EN = {
     ],
   },
   outfit: {
+    imageAlt: "Illustration: a flat-lay of a white shirt, navy knit sweater, beige chinos, white sneakers, a watch and a leather bag, with white, navy and beige swatches ticked off",
     title: 'What to Wear in Dating-App Photos: Colors and Choices That Look Clean-Cut',
     lead: 'Clothing changes the impression of a photo a great deal. Here are the colors and silhouettes that make a good impression on a dating-app profile, and the items to avoid.',
     sections: [
@@ -98,6 +101,7 @@ export const COLUMN_EN = {
     ],
   },
   pairs: {
+    imageAlt: "Illustration: a woman in a caf\u00e9 scrolls a grid of profile photos on her phone; one smiling photo glows and catches her eye, with a stopwatch icon for the split-second first impression",
     title: 'Choosing a Main Photo for Pairs Without Mistakes: What Gets You More Likes',
     lead: 'From Pairs, one of the largest dating apps in Japan, to With and Omiai, the main photo matters just as much on every app. Here are the conditions for a main photo that gets more likes.',
     sections: [
@@ -116,6 +120,7 @@ export const COLUMN_EN = {
     ],
   },
   price: {
+    imageAlt: "Illustration: a man compares a studio shoot (many coins) with an outdoor shoot (fewer coins, with a check mark) and picks the outdoor one",
     title: 'How Much Do Matchmaking and Profile Photos Cost? Tips for Keeping Costs Down in Nagoya',
     lead: 'How much does it cost to have a pro take your profile photos? This article explains typical prices for studio and on-location shoots, and how to keep costs down smartly in Nagoya.',
     sections: [
@@ -169,6 +174,7 @@ export const COLUMN_EN = {
     ],
   },
   'camera-shy': {
+    imageAlt: "Illustration: a shy woman laughs with her hand over her mouth while a friendly photographer chats with her, the tension melting away",
     title: 'Not Comfortable in Front of the Camera? What Happens on the Day, and Tips for a Natural Smile',
     lead: '"I hate having my photo taken." "My smile looks forced." If that sounds like you, a pro shoot is especially worth it. Here is how the day goes and how to look natural on camera.',
     sections: [
@@ -251,6 +257,7 @@ export const COLUMN_EN = {
     ],
   },
   'omiai-with': {
+    imageAlt: "Illustration: a sincere main photo of a man in a light-blue shirt beside sub photos of cooking, reading in a caf\u00e9 and hiking, with a handshake icon and a heart icon joined by a dotted line",
     title: 'Profile Photos for Omiai and with: Showing Sincerity and Personality',
     lead: 'The basics of a good photo are the same on every app, but what users look for differs a little from app to app. Here is how to choose photos that fit Omiai and with.',
     sections: [
