@@ -122,6 +122,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://photo-match.jp/column-photo-gap</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://photo-match.jp/column-first-date-outfit</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://photo-match.jp/column-message-continue</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://photo-match.jp/column-second-date</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://photo-match.jp/column-price</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
