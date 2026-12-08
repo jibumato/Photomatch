@@ -189,6 +189,57 @@ export const COLUMN_EN = {
       { h: 'Using Several Apps? Shoot Two Styles', b: 'If you use more than one app, it helps to shoot two styles: smart (a jacket or collared shirt) and casual (a knit or T-shirt). Use the smart one as your main photo on marriage-minded or screened apps, and the casual one on swipe or values-based apps. A PhotoMatch shoot takes 45 minutes, and if you bring one change of clothes you can get both. You can choose the apps you use on the counseling sheet after booking, so let us know in advance. If you can\'t decide which photo to use as your main one, the Opposite-Gender Staff Pick option has a staff member of the opposite gender choose your three most appealing photos.', link: 'See available slots' },
     ],
   },
+  'photo-gap': {
+    title: 'Worried You Look Different from Your Photos? How to Choose Dating-App Photos with No Gap',
+    lead: '"What if they think I look different from my photos?" "Should I use my most flattering shot?" These are common dating-app worries. Here is how to think about photos so your first date is not a letdown.',
+    sections: [
+      { h: 'The Gap Comes from Over-Edited Photos', b: 'Photos with heavily edited skin or face shape, photos from years ago, or a profile built on one "miracle shot" tend to cause that "Huh?" moment when you meet. You may still match, but it can stop things from moving to a second date.' },
+      { h: 'Aim for "the usual you, on your best day"', b: 'The goal is not to look better than you are, but to make your real strengths come across. A photo taken in good light, with a natural smile and clean-cut clothes, reassures people when they meet you: "They are just like their photos."' },
+      { h: 'Add Real Information with Sub Photos', b: 'Alongside your main photo, adding a full-body shot, a profile view or a natural expression gives a clearer sense of your build and vibe, so the gap when you meet is smaller. One main photo plus two to four sub photos is a good guide.' },
+      { h: 'How You Are Photographed Matters More than Editing', b: 'Light, background and expression change how the same person comes across. PhotoMatch shoots use natural light and expressions that come out during conversation, not heavy editing. In 45 minutes in Nagoya or Gifu, you get your main and sub photos in one go. Go to your date looking just like your photos.', link: 'See available slots' },
+    ],
+  },
+  'first-date-outfit': {
+    title: 'What to Wear on a First Dating-App Date: Clean-Cut Outfits and Their Surprising Link to Your Photos',
+    lead: '"I do not know what to wear on a first date" is a very common worry. Here are the basics of an outfit that makes a good impression, and why it helps to match your profile photos.',
+    sections: [
+      { h: 'Start with Cleanliness and Fit', b: 'Before style comes a clean look: clothes without wrinkles or pilling, clean shoes, and tidy hair and nails. Choose clothes that fit your body, centered on light solid colors like white, navy and beige, which tend to go down well with everyone.' },
+      { h: 'Match the Place', b: 'A first date is typically one to two hours over tea at a café. Smart casual (a collared shirt or knit with neat trousers) fits in at a café or on a walk around town. Avoid outfits that look like you tried too hard, or ones so relaxed they look like loungewear.' },
+      { h: 'Go with the Same Vibe as Your Profile Photos', b: 'Surprisingly important is matching the impression of your profile photos. If your outfit is far from your photos, the other person is more likely to feel you look different. Wear clothes in the same style as your photos and they will feel reassured, and the conversation starts more smoothly.' },
+      { h: 'Get Photographed in Your Date Outfit', b: 'For a PhotoMatch shoot, we recommend wearing smart clothes you could wear on a first date. Bring one or two changes of clothes and you can get shots with different looks, too. If you are unsure what to wear, you can ask on the counseling sheet after booking.', link: 'See available slots' },
+    ],
+  },
+  'message-continue': {
+    title: 'You Match, but the Messages Die Out: Building a Profile and Photos That Keep Conversations Going',
+    lead: '"I get matches, but the messages stop after a few exchanges" is a common problem. Often the cause is not just what you write, but your profile itself.',
+    sections: [
+      { h: 'No Topics, No Conversation', b: 'When messages do not continue, it is usually because neither side knows what to talk about. If your profile gives the other person nothing to ask about, things end after the greetings and introductions.' },
+      { h: 'Start Your First Message from Their Profile', b: 'Instead of just "Nice to meet you," mention their hobbies or photos and add one easy-to-answer question; you will get more replies. Do not bombard them with questions; share a little about yourself too, and keep the conversation going back and forth.' },
+      { h: 'Sub Photos Are Conversation Starters', b: 'Photos that show your hobbies, favorite places or how you spend your days off make it easy for people to ask, "Where is this?" or "What are you doing here?" Photos do not just show how you look; they also create a reason to talk.' },
+      { h: 'A Profile People Want to Message Starts with Your Photos', b: 'At a PhotoMatch shoot, we capture shots with different expressions and moods at seasonal spots in Nagoya and Gifu. Get a profile in one shoot where your main photo catches the eye and your sub photos get the conversation going.', link: 'See available slots' },
+    ],
+  },
+  'second-date': {
+    title: 'Your First Date Does Not Lead to a Second? What to Review to Move Forward on Dating Apps',
+    lead: '"I get to a first date, but never a second" is another common worry. Look not only at the date itself, but also at the impression you make before you meet.',
+    sections: [
+      { h: 'Keep the First Date Short and Leave Them Wanting More', b: 'One to two hours at a café is a good guide for a first date. Too long and you both get tired and the impression blurs. Wrapping up while you still want to talk a little more makes it easier to set the next date. Send a thank-you message the same day.' },
+      { h: 'Listen More than You Talk', b: 'Avoid talking only about yourself: show interest, ask questions and respond as you listen. When you find something in common, you can naturally suggest the next plan: "Shall we go there next time?"' },
+      { h: 'A Gap from Your Photos Can Cost You the Second Date', b: 'If you look very different from your photos when you meet, that alone can make it harder to move forward. Using photos where the current you comes across naturally, instead of heavily edited or old ones, protects your first impression on the date.' },
+      { h: 'Shape Your Impression Before You Meet', b: 'Your profile photo is a second first impression, before you even meet. At PhotoMatch, a professional photographer brings out your natural expressions in a 45-minute shoot in Nagoya or Gifu. Show up looking like your photos, and your first date has a solid foundation for a second.', link: 'See available slots' },
+    ],
+  },
+  'pro-natural': {
+    title: 'Do Professional Photos Put People Off? A Photographer\'s Guide to Dating-App Photos That Do Not Look Overdone',
+    lead: '"I do not have a single photo of myself." "Asking a friend to take dating-app photos is embarrassing." "But professional photos might look too polished and put people off." These are common worries when starting a dating app. Here are the answers from the photographer\'s side.',
+    sections: [
+      { h: 'What Puts People Off Is Not "Professional" but "Unnatural"', b: 'What people notice is not who took the photo, but whether it looks natural. A plain studio backdrop, a stiff front-facing pose, retouching that changes skin or face shape: shots like these look like publicity photos, stand out in the app and can seem overdone. A photo taken in a natural place with a natural expression makes a good impression, even when a pro took it.' },
+      { h: 'What Makes a Pro Photo Look Natural', b: 'The aim is a photo that looks like a friend took it, but with the light and composition quietly right. Shoot in everyday places such as a café front, a street or a park, in natural light, wearing clean-cut everyday clothes. Rather than posed smiles, capture expressions that come out during conversation. Put these together and you get a photo that looks good without looking like you tried too hard.' },
+      { h: 'No Photos at All? A Pro Shoot Is the Shortcut', b: 'Having zero photos is fine. Selfies distort faces easily, results vary when friends take them, and asking for retake after retake feels awkward. A pro shoot gives you a main photo and sub photos with different looks in one go. The less used to being photographed you are, the more you gain from having your position and gaze guided.' },
+      { h: 'No Need to Feel Embarrassed About Asking', b: 'Booking a professional for dating-app photos is no longer unusual. The shoot is one-on-one with the photographer, so there is none of the awkwardness of asking someone you know. On the street, it simply looks like someone taking snapshots. For first-timers and people who dislike being photographed, the photographer talks you through each step on the day.', link: 'Read about the shoot day and natural smiles' },
+      { h: 'PhotoMatch Shoots Are Designed Not to Look Overdone', b: 'PhotoMatch shoots take place in everyday settings such as streets and parks in Nagoya and Gifu, using natural light. Vetted photographers chat with you as they shoot, so your photos keep your own expressions rather than forced smiles. In 45 minutes, you get photos for both your main and sub slots. Even if you have no photos at all, feel free to start here.', link: 'See available slots' },
+    ],
+  },
   'omiai-with': {
     title: 'Profile Photos for Omiai and with: Showing Sincerity and Personality',
     lead: 'The basics of a good photo are the same on every app, but what users look for differs a little from app to app. Here is how to choose photos that fit Omiai and with.',
