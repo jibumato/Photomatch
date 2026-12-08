@@ -6,6 +6,7 @@
 // falls back to the Japanese text.
 export const COLUMN_EN = {
   nagoya: {
+    imageAlt: "Illustration: with Nagoya Castle in the background, a man smiles naturally in dappled sunlight as a photographer takes his picture, leaving selfies behind",
     title: 'Getting Dating-App Photos Taken in Nagoya? Time to Retire the Selfie',
     lead: 'Sakae, Osu, Nagoya Castle: Nagoya has photogenic spots within walking distance of each other, which makes it a surprisingly good city for profile shoots. Here is how to get photos for your dating-app profile in Nagoya, compared on cost and time.',
     sections: [
