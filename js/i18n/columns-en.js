@@ -25,6 +25,7 @@ export const COLUMN_EN = {
     ],
   },
   'howto-men': {
+    imageAlt: "Illustration: a man in a white shirt smiles naturally, surrounded by three photo cards (a smiling close-up, a full-body shot and a caf\u00e9 shot) with hearts piling up as likes",
     title: 'How to Take Photos That Get Men Noticed on Dating Apps [Save This]',
     lead: 'The same person can get several times more likes depending on the photo. This guide explains how men can take profile photos that get chosen on dating apps, split into main and sub photos.',
     sections: [
