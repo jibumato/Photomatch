@@ -361,6 +361,7 @@ export const COLUMN_EN = {
     ],
   },
   'nagoya-date': {
+    imageAlt: "Illustration: on a first date, a man and a woman walk side by side with coffee along a tree-lined park promenade in Sakae, with the TV tower and a glass-roofed structure behind them and caf\u00e9, tree and map-pin icons floating nearby",
     links: { 0: "Read how to turn a first date into a second", 1: "See photo spots and meeting points in Nagoya", 3: "See Nagoya photo spots for each season" },
     title: 'The Best Areas in Nagoya for a First Date: Choosing a Place to Meet Someone from a Dating App, from Sakae and Osu to Meijo Park',
     lead: 'The day you first meet someone from a dating app, it is hard to decide where to meet and where to spend your time. Here are the areas in Nagoya that suit a first date, by atmosphere and how you want to spend it.',

@@ -894,6 +894,7 @@ export const COLUMN_ARTICLES = [
     id: 'nagoya-date', priority: 3.2, keyword: '名古屋 初デート エリア', tag: '名古屋ローカル', readMin: 5,
     title: '名古屋の初デートにおすすめのエリア｜栄・大須・名城公園など、マッチングアプリで会う日の場所選び',
     lead: 'マッチングアプリで知り合った人と、はじめて会う日。どこで待ち合わせて、どこで過ごせばいいか迷いますよね。名古屋で初デートに向いているエリアを、雰囲気や過ごし方別に紹介します。',
+    image: { src: 'assets/column-nagoya-date.jpg', og: 'assets/column-nagoya-date-og.jpg', w: 1000, h: 1000, alt: 'テレビ塔とガラス屋根の建物が見える栄の公園の並木道を、コーヒーを手に笑顔で並んで歩く男女。カフェ・木・地図のピンのアイコンが浮かぶ初デートのイラスト' },
     related: ['second-date', 'first-date-outfit', 'nagoya'],
     sections: [
       { h: '初デートは「カフェ＋少し歩ける場所」が基本', b: '初デートは、1〜2時間ほどカフェでお茶をするくらいがちょうどいい長さです。話が弾んだら、近くを少し散歩する。そんな流れが作れるエリアを選ぶと、無理なく過ごせます。お互いが行きやすいよう、駅から近い場所を選ぶのも大切です。', link: { href: 'column-second-date.html', text: '初デートを2回目につなげるコツを読む' } },
