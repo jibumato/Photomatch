@@ -4,6 +4,7 @@ import './i18n/mypage.js';
 import { t, tf } from './i18n.js';
 import { saveReview, deleteReview } from './repo.js';
 import { escapeHtml } from './util.js';
+import { GOOGLE_REVIEW_URL } from './data.js';
 
 // Stored (in Japanese, in either language) when the reviewer leaves the name
 // blank; shown in the visitor's language via the 'review.anonymous' key.
@@ -81,8 +82,11 @@ export function mountReviewModal(container) {
         stars,
         comment: $('review-comment').value.trim(),
       });
+      const isNew = !current.existing;
       close();
       if (current.onSaved) current.onSaved();
+      // 新しく投稿した人には、評価にかかわらず Google の口コミもお願いする（GOOGLE_REVIEW_URL を入れたときだけ）。
+      if (isNew && GOOGLE_REVIEW_URL && confirm(t('review.googleAsk'))) window.open(GOOGLE_REVIEW_URL, '_blank', 'noopener');
     } catch (err) {
       console.error(err);
       showError(/duplicate|unique/i.test(err.message || '')

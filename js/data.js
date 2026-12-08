@@ -14,6 +14,11 @@ export const AREAS = [
 // HIDDEN_AREAS のエリアを担当エリアにしているカメラマンは、検索一覧に出さない。
 export const HIDDEN_AREAS = ['一宮エリア'];
 
+// Googleビジネスプロフィールの「口コミを書く」リンク（GBP の管理画面の「口コミを依頼」で出る g.page/r/… の URL）。
+// 空のあいだは出さない。入れると、納品メールと、サイトで口コミを投稿した直後の案内に出る。
+// 星の数などで出し分けない（評価のよい人だけに頼むのは Google のポリシー違反になるため）。
+export const GOOGLE_REVIEW_URL = '';
+
 // 予約で選べる撮影エリア。カメラマンの担当エリア（photographers.area）だけに絞る。
 // 担当エリアが AREAS にない（未設定など）ときは、予約できなくならないよう全エリアを返す。
 export function areasFor(photographerArea) {
@@ -37,6 +42,7 @@ export const STATS = [
 //   badge?, badgeEn? }  ← badge はアフター写真の右下に貼るステッカー（例：「いいねUP！👍」）
 // name・starsLabel は、お客様からいただいたものがある場合だけ入れる（作らない）。
 // before/after の写真は、お客様に掲載の許可をいただいたものだけを使う。
+// area?: 'nagoya' | 'gifu' … 撮影したエリアが分かっている声だけに付ける（エリア別ページで先に出す）。
 export const TESTIMONIALS = [
   {
     before: { src: 'assets/voice-01-before.jpg', alt: '撮影前：ご自身で撮った自撮り写真', altEn: 'Before: a selfie taken by the customer' },
@@ -53,6 +59,7 @@ export const TESTIMONIALS = [
     commentEn: "Before the shoot I couldn't get a single date and was about to give up. Afterwards my matches went up 20x, and I found a girlfriend!",
     badge: 'マッチ数20倍！👍',
     badgeEn: '20x more matches! 👍',
+    area: 'nagoya', // 栄（中部電力 MIRAI TOWER の前）で撮影
     // トップのファーストビューで見せる順（小さいほど先。書いていないものは最後）。
     heroRank: 2,
     // 結果（マッチ数）に触れる声なので、個人の感想である旨を添える。
