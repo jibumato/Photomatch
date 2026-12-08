@@ -212,6 +212,7 @@ export const COLUMN_EN = {
     ],
   },
   'message-continue': {
+    imageAlt: "Illustration: a man on a sofa looks at a chat on his phone; topic icons such as coffee, a camera, mountains, a dog and ramen spread out from the other person's profile photo",
     title: 'You Match, but the Messages Die Out: Building a Profile and Photos That Keep Conversations Going',
     lead: '"I get matches, but the messages stop after a few exchanges" is a common problem. Often the cause is not just what you write, but your profile itself.',
     sections: [
@@ -222,6 +223,7 @@ export const COLUMN_EN = {
     ],
   },
   'second-date': {
+    imageAlt: "Illustration: after a first date, a man and a woman walk side by side out of a café; he points to the next place to go and she smiles and nods",
     title: 'Your First Date Does Not Lead to a Second? What to Review to Move Forward on Dating Apps',
     lead: '"I get to a first date, but never a second" is another common worry. Look not only at the date itself, but also at the impression you make before you meet.',
     sections: [
