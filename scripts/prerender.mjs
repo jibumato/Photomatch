@@ -13,7 +13,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import '../js/i18n/static-pages.js';
-import { PRICING_PLANS, SEASONAL_LOCATIONS, MEETING_POINTS, seasonalMeetingList, mapUrlFor, GOOGLE_BUSINESS_URL } from '../js/data.js';
+import { PRICING_PLANS, SEASONAL_LOCATIONS, MEETING_POINTS, seasonalMeetingList, mapUrlFor, GOOGLE_BUSINESS_URL, TOP_COLUMN_IDS } from '../js/data.js';
+import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
 import {
   statsHtml, heroProofHtml, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, stickyPriceHtml, campaignHtml,
   pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, faqHtml, topFaqs, restFaqs,
@@ -99,6 +100,7 @@ export function prerenderPages(root, site) {
     'pm-faqs': topFaqs().map(faqHtml).join(''),
     'pm-faqs-more-list': restFaqs().map(faqHtml).join(''),
     'pm-sticky-price': stickyPriceHtml(),
+    'pm-top-columns': columnCardsHtml(columnsByIds(TOP_COLUMN_IDS)),
   };
   const campaign = campaignHtml();
   if (campaign) Object.assign(fills, { 'pm-campaign-hero': campaign.hero, 'pm-campaign-pricing': campaign.pricing });

@@ -1,5 +1,5 @@
 import { mountLayout } from '../layout.js';
-import { SEASONS, SEASONAL_LOCATIONS, seasonForMonth, jstDateIso } from '../data.js';
+import { SEASONS, SEASONAL_LOCATIONS, seasonForMonth, jstDateIso, TOP_COLUMN_IDS } from '../data.js';
 import { getLang, L, t, tf } from '../i18n.js';
 import { observeReveal, slideTabIndicator } from '../motion.js';
 import {
@@ -74,6 +74,14 @@ document.getElementById('pm-hero-proof').innerHTML = heroProofHtml();
 document.getElementById('pm-pains').innerHTML = painsHtml();
 
 document.getElementById('pm-apps').innerHTML = appsHtml();
+
+// コラム：日本語は書き出し済みの HTML をそのまま使う。英語のときだけ英訳つきで描き直す
+// （英訳データは大きいので、英語表示のときだけ読み込む）。
+if (getLang() === 'en') {
+  import('../columnCards.js').then(({ columnsByIds, columnCardsHtml }) => {
+    document.getElementById('pm-top-columns').innerHTML = columnCardsHtml(columnsByIds(TOP_COLUMN_IDS));
+  });
+}
 
 // 3ステップのタイムライン（線が伸びて番号が順番に出る）。下のカードと同じ内容なので読み上げからは外している。
 document.getElementById('pm-flow').innerHTML = flowHtml();

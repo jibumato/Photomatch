@@ -15,6 +15,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMN_ARTICLES, FAQS } from '../js/data.js';
+import { columnsByIds, columnCardsHtml, columnCardHtml } from '../js/columnCards.js';
+import { fillContainer } from '../functions/_lib/htmlFill.js';
 import { buildAreaPages } from './area-pages.mjs';
 import { prerenderPages } from './prerender.mjs';
 
@@ -41,26 +43,20 @@ const pageFor = (id) => `column-${id}.html`;
 export const canonicalUrl = (path) => `${SITE}/${String(path).replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`;
 
 function relatedHtml(current) {
-  // 同じタグの記事を先に、残りは一覧と同じ順（priority）で3本。
-  const others = COLUMN_ARTICLES.filter((a) => a.id !== current.id)
-    .sort((a, b) => (b.tag === current.tag) - (a.tag === current.tag) || a.priority - b.priority)
-    .slice(0, 3);
+  // 記事ごとに選んだ関連記事（related）。なければ同じタグの記事を先に、残りは一覧の順で3本。
+  const others = current.related?.length
+    ? columnsByIds(current.related)
+    : COLUMN_ARTICLES.filter((a) => a.id !== current.id)
+      .sort((a, b) => (b.tag === current.tag) - (a.tag === current.tag) || a.priority - b.priority)
+      .slice(0, 3);
   return `
   <section class="pm-wrap-narrow" style="padding:0 clamp(20px,5vw,32px)">
-    <h2 data-i18n="column.related" style="font:700 17px var(--pm-font-body);margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--pm-border-soft)">ほかのコラム</h2>
-    <div style="display:flex;flex-direction:column;gap:12px">
-${others.map((a) => `      <a href="${pageFor(a.id)}" data-col-card="${a.id}" class="pm-card" style="display:block;padding:16px 18px;text-decoration:none;color:inherit">
-        <div style="display:flex;align-items:center;gap:9px;margin-bottom:7px">
-          <span data-col-tag style="font:700 11px var(--pm-font-body);color:oklch(0.48 0.1 210);background:oklch(0.95 0.03 205);padding:3px 10px;border-radius:100px">${esc(a.tag)}</span>
-          <span data-col-readmin="${a.readMin}" style="font:11px var(--pm-font-body);color:var(--pm-text-muted)">読了 約${a.readMin}分</span>
-        </div>
-        <div data-col-title style="font:700 15px/1.6 var(--pm-font-body)">${esc(a.title)}</div>
-      </a>`).join('\n')}
+    <h2 data-i18n="column.related" style="font:700 17px var(--pm-font-body);margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--pm-border-soft)">あわせて読みたい</h2>
+    <div class="pm-colgrid">${columnCardsHtml(others)}
     </div>
   </section>`;
 }
 
-// 記事の挿し絵（任意）。正方形・縦長の画像はPCで大きくなりすぎないよう幅を抑える。
 function heroHtml(article) {
   const img = article.image;
   if (!img) return '';
@@ -180,6 +176,13 @@ for (const article of COLUMN_ARTICLES) {
   count++;
 }
 console.log(`${count} 記事を生成しました。`);
+
+// コラム一覧（column.html）の中身も静的に書き出す（JavaScript を実行しないクローラーにも記事へのリンクが見えるように）。
+{
+  const listPath = join(ROOT, 'column.html');
+  const sorted = [...COLUMN_ARTICLES].sort((a, b) => a.priority - b.priority);
+  writeFileSync(listPath, fillContainer(readFileSync(listPath, 'utf8'), 'pm-column-list', sorted.map((a) => columnCardHtml(a, { withLead: true })).join('')));
+}
 
 // エリア別ページ（nagoya.html / gifu.html）
 const areaPaths = buildAreaPages(ROOT, SITE);

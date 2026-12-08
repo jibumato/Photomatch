@@ -6,6 +6,7 @@
 // falls back to the Japanese text.
 export const COLUMN_EN = {
   nagoya: {
+    links: { 1: "See the best seasonal photo spots in Nagoya", 2: "See shoots, prices and meeting points in Nagoya" },
     imageAlt: "Illustration: with Nagoya Castle in the background, a man smiles naturally in dappled sunlight as a photographer takes his picture, leaving selfies behind",
     title: 'Getting Dating-App Photos Taken in Nagoya? Time to Retire the Selfie',
     lead: 'Sakae, Osu, Nagoya Castle: Nagoya has photogenic spots within walking distance of each other, which makes it a surprisingly good city for profile shoots. Here is how to get photos for your dating-app profile in Nagoya, compared on cost and time.',
@@ -25,6 +26,7 @@ export const COLUMN_EN = {
     ],
   },
   'howto-men': {
+    links: { 1: "Read how to combine main and sub photos", 2: "See photogenic spots in Nagoya" },
     imageAlt: "Illustration: a man in a white shirt smiles naturally, surrounded by three photo cards (a smiling close-up, a full-body shot and a caf\u00e9 shot) with hearts piling up as likes",
     title: 'How to Take Photos That Get Men Noticed on Dating Apps [Save This]',
     lead: 'The same person can get several times more likes depending on the photo. This guide explains how men can take profile photos that get chosen on dating apps, split into main and sub photos.',
@@ -44,6 +46,7 @@ export const COLUMN_EN = {
     ],
   },
   'no-match': {
+    links: { 0: "Read why selfies work against you", 1: "Read how many photos to post and how to combine them", 2: "Read how to choose clean-cut outfits" },
     imageAlt: "Illustration: a man puzzles over his phone on a park bench; a dark selfie, a distant shot and a group photo get an \u00d7, a smiling close-up gets a heart, and a five-point checklist floats above",
     title: 'Not Getting Matches on Dating Apps? Your Photos May Be the Cause: 5 Things to Check',
     lead: '"I log in every day and still get no matches": in most cases, the real cause is the photos. Here are five checkpoints you can fix starting today.',
@@ -63,6 +66,7 @@ export const COLUMN_EN = {
     ],
   },
   selfie: {
+    links: { 2: "Read how pro photos avoid looking overdone" },
     imageAlt: "Illustration: on the left, a stiff selfie taken from below in a dim room; on the right, the same man laughing naturally in a sunny park as someone else photographs him",
     title: 'Why Are Selfies at a Disadvantage? Why Photos Taken by Others Raise Your Match Rate',
     lead: 'People often say "no selfies," but few can explain why. This article explains why photos taken by someone else have the advantage, from both a psychological and a visual angle.',
@@ -82,6 +86,7 @@ export const COLUMN_EN = {
     ],
   },
   outfit: {
+    links: { 2: "Read about first-date outfits and your photos" },
     imageAlt: "Illustration: a flat-lay of a white shirt, navy knit sweater, beige chinos, white sneakers, a watch and a leather bag, with white, navy and beige swatches ticked off",
     title: 'What to Wear in Dating-App Photos: Colors and Choices That Look Clean-Cut',
     lead: 'Clothing changes the impression of a photo a great deal. Here are the colors and silhouettes that make a good impression on a dating-app profile, and the items to avoid.',
@@ -101,6 +106,7 @@ export const COLUMN_EN = {
     ],
   },
   pairs: {
+    links: { 0: "Read which photos suit each type of app", 2: "Read how to choose sub photos and how many" },
     imageAlt: "Illustration: a woman in a caf\u00e9 scrolls a grid of profile photos on her phone; one smiling photo glows and catches her eye, with a stopwatch icon for the split-second first impression",
     title: 'Choosing a Main Photo for Pairs Without Mistakes: What Gets You More Likes',
     lead: 'From Pairs, one of the largest dating apps in Japan, to With and Omiai, the main photo matters just as much on every app. Here are the conditions for a main photo that gets more likes.',
@@ -120,6 +126,7 @@ export const COLUMN_EN = {
     ],
   },
   price: {
+    links: { 1: "See prices and the shoot flow in Nagoya", 2: "Read why a pro shoot need not look overdone" },
     imageAlt: "Illustration: a man compares a studio shoot (many coins) with an outdoor shoot (fewer coins, with a check mark) and picks the outdoor one",
     title: 'How Much Do Matchmaking and Profile Photos Cost? Tips for Keeping Costs Down in Nagoya',
     lead: 'How much does it cost to have a pro take your profile photos? This article explains typical prices for studio and on-location shoots, and how to keep costs down smartly in Nagoya.',
@@ -151,6 +158,7 @@ export const COLUMN_EN = {
     ],
   },
   'nagoya-spots': {
+    links: { 0: "Read how to get photos in Nagoya, and the costs" },
     imageAlt: "Illustration: four seasonal shoots in Nagoya: spring cherry blossoms, summer waterfront, autumn ginkgo trees by the castle, and winter lights around the TV tower",
     title: 'Photogenic Spots in Nagoya: Where to Take Profile Photos, Season by Season',
     lead: 'The background you choose changes how your dating-app profile photo comes across. Here are spots in Nagoya that suit profile photos, organized by season.',
@@ -163,6 +171,7 @@ export const COLUMN_EN = {
     ],
   },
   'main-sub': {
+    links: { 3: "Read the five checks for photos that do not match" },
     imageAlt: "Illustration: photo cards on a wooden table, with a large smiling main photo in the center and four sub photos (full-body, cooking, caf\u00e9, strolling) connected by dotted lines",
     title: 'Main Photo vs. Sub Photos on Dating Apps: How Many, and Which Ones?',
     lead: 'You may put effort into your main photo but pick your sub photos almost at random. Each has its own role. Here is how many photos to post and how to combine them.',
@@ -175,6 +184,7 @@ export const COLUMN_EN = {
     ],
   },
   'camera-shy': {
+    links: { 0: "Read: do professional photos put people off?" },
     imageAlt: "Illustration: a shy woman laughs with her hand over her mouth while a friendly photographer chats with her, the tension melting away",
     title: 'Not Comfortable in Front of the Camera? What Happens on the Day, and Tips for a Natural Smile',
     lead: '"I hate having my photo taken." "My smile looks forced." If that sounds like you, a pro shoot is especially worth it. Here is how the day goes and how to look natural on camera.',
@@ -202,6 +212,7 @@ export const COLUMN_EN = {
     ],
   },
   'photo-gap': {
+    links: { 2: "Read how to combine main and sub photos" },
     imageAlt: 'Illustration: at a café, a woman smiles in relief as a man arrives looking just like the smiling profile photo on her phone',
     title: 'Worried You Look Different from Your Photos? How to Choose Dating-App Photos with No Gap',
     lead: '"What if they think I look different from my photos?" "Should I use my most flattering shot?" These are common dating-app worries. Here is how to think about photos so your first date is not a letdown.',
@@ -213,6 +224,7 @@ export const COLUMN_EN = {
     ],
   },
   'first-date-outfit': {
+    links: { 0: "Read which colors and fits look best in photos" },
     imageAlt: 'Illustration: before a first date, a man by a mirror holds up a navy knit sweater and a white shirt, deciding what to wear, with beige chinos and white sneakers on the bed',
     title: 'What to Wear on a First Dating-App Date: Clean-Cut Outfits and Their Surprising Link to Your Photos',
     lead: '"I do not know what to wear on a first date" is a very common worry. Here are the basics of an outfit that makes a good impression, and why it helps to match your profile photos.',
@@ -224,6 +236,7 @@ export const COLUMN_EN = {
     ],
   },
   'message-continue': {
+    links: { 2: "Read how to choose sub photos that spark conversation" },
     imageAlt: "Illustration: a man on a sofa looks at a chat on his phone; topic icons such as coffee, a camera, mountains, a dog and ramen spread out from the other person's profile photo",
     title: 'You Match, but the Messages Die Out: Building a Profile and Photos That Keep Conversations Going',
     lead: '"I get matches, but the messages stop after a few exchanges" is a common problem. Often the cause is not just what you write, but your profile itself.',
@@ -235,6 +248,7 @@ export const COLUMN_EN = {
     ],
   },
   'second-date': {
+    links: { 2: "Read how to choose photos with no gap from the real you" },
     imageAlt: "Illustration: after a first date, a man and a woman walk side by side out of a café; he points to the next place to go and she smiles and nods",
     title: 'Your First Date Does Not Lead to a Second? What to Review to Move Forward on Dating Apps',
     lead: '"I get to a first date, but never a second" is another common worry. Look not only at the date itself, but also at the impression you make before you meet.',
@@ -258,6 +272,7 @@ export const COLUMN_EN = {
     ],
   },
   'omiai-with': {
+    links: { 0: "Read the trends by type of app" },
     imageAlt: "Illustration: a sincere main photo of a man in a light-blue shirt beside sub photos of cooking, reading in a caf\u00e9 and hiking, with a handshake icon and a heart icon joined by a dotted line",
     title: 'Profile Photos for Omiai and with: Showing Sincerity and Personality',
     lead: 'The basics of a good photo are the same on every app, but what users look for differs a little from app to app. Here is how to choose photos that fit Omiai and with.',
