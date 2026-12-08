@@ -309,6 +309,7 @@ export const COLUMN_EN = {
     ],
   },
   'self-intro': {
+    imageAlt: "Illustration: a woman in a caf\u00e9 smiles as she writes her self-introduction on her phone, with hobby icons (coffee, cooking, a park) and speech bubbles floating above and her caf\u00e9 photo on the screen",
     links: { 4: "Read how to build a profile that keeps messages going" },
     title: 'Writing Your Dating-App Self-Introduction: How to Pair It with Your Photos to Keep Conversations Going (with an Example)',
     lead: 'After your photos catch someone\'s interest, your self-introduction is what they read next. Not sure what to write, or yours always ends up too short? Here is how to write a self-introduction that pairs with your photos and makes people want to message you, with an example.',
@@ -322,6 +323,7 @@ export const COLUMN_EN = {
     ],
   },
   grooming: {
+    imageAlt: "Illustration: a man styles his hair in front of a bathroom mirror in the morning, with hair wax, an eyebrow comb, skincare and a razor on the counter and a pressed shirt hanging nearby",
     links: { 2: "Read about the shoot day and natural smiles", 3: "Read which colors and fits look best in photos" },
     title: 'Grooming Before Your Shoot: How Much Hair, Eyebrows and Skin Change Your Profile Photos',
     lead: 'If a pro is taking your photos, a little preparation makes the results even better. Here are grooming tips for the day before and the day of your shoot, covering hair, eyebrows, skin and hands.',
