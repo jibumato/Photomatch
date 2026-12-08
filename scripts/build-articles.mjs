@@ -60,6 +60,17 @@ ${others.map((a) => `      <a href="${pageFor(a.id)}" data-col-card="${a.id}" cl
   </section>`;
 }
 
+// 記事の挿し絵（任意）。正方形・縦長の画像はPCで大きくなりすぎないよう幅を抑える。
+function heroHtml(article) {
+  const img = article.image;
+  if (!img) return '';
+  const maxW = img.w / img.h < 1.2 ? '560px' : '100%';
+  return `    <figure style="margin:0 auto 28px;max-width:${maxW}">
+      <img data-col-image src="${img.src}" alt="${esc(img.alt)}" width="${img.w}" height="${img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px">
+    </figure>
+`;
+}
+
 function render(article) {
   const url = canonicalUrl(pageFor(article.id));
   const desc = summarize(article.lead);
@@ -77,7 +88,7 @@ function render(article) {
       logo: { '@type': 'ImageObject', url: `${SITE}/assets/photomatch-logo-full-transparent.png` },
     },
     articleSection: article.tag,
-    image: `${SITE}/assets/og-image.jpg`,
+    image: `${SITE}/${article.image?.og || article.image?.src || 'assets/og-image.jpg'}`,
   };
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -104,9 +115,9 @@ function render(article) {
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="PhotoMatch">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="${SITE}/assets/og-image.jpg">
+<meta property="og:image" content="${SITE}/${article.image?.og || 'assets/og-image.jpg'}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:height" content="630">${article.image?.og ? `\n<meta property="og:image:alt" content="${esc(article.image.alt)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/photomatch-icon-transparent.png">
 <link rel="stylesheet" href="css/tokens.css">
@@ -134,7 +145,7 @@ ${JSON.stringify(breadcrumbLd, null, 2)}
       <span data-col-readmin="${article.readMin}" style="font:12px var(--pm-font-body);color:var(--pm-text-muted)">読了 約${article.readMin}分</span>
     </div>
     <h1 data-col-title style="font:700 clamp(24px,5vw,32px)/1.5 var(--pm-font-body);margin:0 0 20px">${esc(article.title)}</h1>
-    <div data-col-lead style="font:15px/1.9 var(--pm-font-body);color:oklch(0.32 0.02 235);background:oklch(0.97 0.015 210);border-left:3px solid oklch(0.7 0.12 210);border-radius:0 12px 12px 0;padding:18px 20px;margin-bottom:36px">${esc(article.lead)}</div>
+${heroHtml(article)}    <div data-col-lead style="font:15px/1.9 var(--pm-font-body);color:oklch(0.32 0.02 235);background:oklch(0.97 0.015 210);border-left:3px solid oklch(0.7 0.12 210);border-radius:0 12px 12px 0;padding:18px 20px;margin-bottom:36px">${esc(article.lead)}</div>
 ${article.sections.map((s, i) => `    <div style="margin-bottom:36px">
       <h2 data-col-h="${i}" style="font:700 19px var(--pm-font-body);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--pm-border-soft)">${esc(s.h)}</h2>
       <p data-col-b="${i}" style="font:14px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0">${esc(s.b)}</p>${s.link ? `

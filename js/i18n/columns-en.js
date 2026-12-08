@@ -190,6 +190,7 @@ export const COLUMN_EN = {
     ],
   },
   'photo-gap': {
+    imageAlt: 'Illustration: at a café, a woman smiles in relief as a man arrives looking just like the smiling profile photo on her phone',
     title: 'Worried You Look Different from Your Photos? How to Choose Dating-App Photos with No Gap',
     lead: '"What if they think I look different from my photos?" "Should I use my most flattering shot?" These are common dating-app worries. Here is how to think about photos so your first date is not a letdown.',
     sections: [
@@ -200,6 +201,7 @@ export const COLUMN_EN = {
     ],
   },
   'first-date-outfit': {
+    imageAlt: 'Illustration: before a first date, a man by a mirror holds up a navy knit sweater and a white shirt, deciding what to wear, with beige chinos and white sneakers on the bed',
     title: 'What to Wear on a First Dating-App Date: Clean-Cut Outfits and Their Surprising Link to Your Photos',
     lead: '"I do not know what to wear on a first date" is a very common worry. Here are the basics of an outfit that makes a good impression, and why it helps to match your profile photos.',
     sections: [
@@ -210,6 +212,7 @@ export const COLUMN_EN = {
     ],
   },
   'message-continue': {
+    imageAlt: "Illustration: a man on a sofa looks at a chat on his phone; topic icons such as coffee, a camera, mountains, a dog and ramen spread out from the other person's profile photo",
     title: 'You Match, but the Messages Die Out: Building a Profile and Photos That Keep Conversations Going',
     lead: '"I get matches, but the messages stop after a few exchanges" is a common problem. Often the cause is not just what you write, but your profile itself.',
     sections: [
@@ -220,6 +223,7 @@ export const COLUMN_EN = {
     ],
   },
   'second-date': {
+    imageAlt: "Illustration: after a first date, a man and a woman walk side by side out of a café; he points to the next place to go and she smiles and nods",
     title: 'Your First Date Does Not Lead to a Second? What to Review to Move Forward on Dating Apps',
     lead: '"I get to a first date, but never a second" is another common worry. Look not only at the date itself, but also at the impression you make before you meet.',
     sections: [
@@ -230,6 +234,7 @@ export const COLUMN_EN = {
     ],
   },
   'pro-natural': {
+    imageAlt: "Illustration: a man walks along a tree-lined sidewalk, laughing with a female photographer holding a camera, a natural on-the-street shoot rather than a studio",
     title: 'Do Professional Photos Put People Off? A Photographer\'s Guide to Dating-App Photos That Do Not Look Overdone',
     lead: '"I do not have a single photo of myself." "Asking a friend to take dating-app photos is embarrassing." "But professional photos might look too polished and put people off." These are common worries when starting a dating app. Here are the answers from the photographer\'s side.',
     sections: [
