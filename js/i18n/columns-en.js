@@ -133,6 +133,7 @@ export const COLUMN_EN = {
     ],
   },
   gifu: {
+    imageAlt: "Illustration: a woman is photographed against the old townhouses of Kawaramachi and the Nagara River in Gifu, with Mt. Kinka and Gifu Castle in the distance",
     title: 'Getting Dating-App Photos Taken in Gifu? Seasonal Spots from Kawaramachi to Shimizu Ryokuchi',
     lead: 'For profile photos in Gifu, the appeal is its calm locations — the old streets of Kawaramachi, green spaces near the station — that feel different from Nagoya. Here are our seasonal picks and how a shoot works.',
     sections: [
