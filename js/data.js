@@ -17,7 +17,9 @@ export const HIDDEN_AREAS = ['一宮エリア'];
 // Googleビジネスプロフィールの「口コミを書く」リンク（GBP の管理画面の「口コミを依頼」で出る g.page/r/… の URL）。
 // 空のあいだは出さない。入れると、納品メールと、サイトで口コミを投稿した直後の案内に出る。
 // 星の数などで出し分けない（評価のよい人だけに頼むのは Google のポリシー違反になるため）。
-export const GOOGLE_REVIEW_URL = '';
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CbXv7zdznENsECE/review';
+// Googleビジネスプロフィール（Googleマップの PhotoMatch のページ）。フッターのリンクと、構造化データの sameAs に使う。
+export const GOOGLE_BUSINESS_URL = 'https://g.page/r/CbXv7zdznENsECE';
 
 // 予約で選べる撮影エリア。カメラマンの担当エリア（photographers.area）だけに絞る。
 // 担当エリアが AREAS にない（未設定など）ときは、予約できなくならないよう全エリアを返す。

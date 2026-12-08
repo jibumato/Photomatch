@@ -61,6 +61,8 @@ const DICT = {
   'footer.areaGifu': { ja: '岐阜で撮影', en: 'Shoot in Gifu' },
   'footer.meeting': { ja: '集合場所', en: 'Meeting Points' },
   'footer.contact': { ja: 'お問い合わせ', en: 'Contact' },
+  'footer.google': { ja: 'Googleマップ・口コミ', en: 'Google Maps & reviews' },
+  'footer.googleAria': { ja: 'GoogleマップのPhotoMatchのページを開く（新しいタブ）', en: 'Open PhotoMatch on Google Maps (new tab)' },
   'footer.contactNote': { ja: 'InstagramのDMで受け付けています', en: 'Send us a DM on Instagram' },
   'footer.instagramAria': { ja: 'PhotoMatch運営のInstagram（@photomatch_form）を開く（新しいタブ）', en: 'Open PhotoMatch on Instagram (@photomatch_form, new tab)' },
   'footer.company': { ja: '運営会社', en: 'Company' },

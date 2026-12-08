@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import '../js/i18n/static-pages.js';
-import { PRICING_PLANS, SEASONAL_LOCATIONS, MEETING_POINTS, seasonalMeetingList, mapUrlFor } from '../js/data.js';
+import { PRICING_PLANS, SEASONAL_LOCATIONS, MEETING_POINTS, seasonalMeetingList, mapUrlFor, GOOGLE_BUSINESS_URL } from '../js/data.js';
 import {
   statsHtml, heroProofHtml, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, stickyPriceHtml, campaignHtml,
   pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, faqHtml, topFaqs, restFaqs,
@@ -49,7 +49,7 @@ export function localBusinessLd(site) {
     image: `${site}/assets/og-image.jpg`,
     logo: `${site}/assets/photomatch-logo-full-transparent.png`,
     email: 'info.photomatch@gmail.com',
-    sameAs: [INSTAGRAM_URL],
+    sameAs: [INSTAGRAM_URL, GOOGLE_BUSINESS_URL].filter(Boolean),
     priceRange: `¥${Math.min(...prices).toLocaleString()}〜¥${Math.max(...prices).toLocaleString()}`,
     areaServed: [
       { '@type': 'City', name: '名古屋市' },
