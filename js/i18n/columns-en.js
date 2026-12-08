@@ -180,6 +180,7 @@ export const COLUMN_EN = {
     ],
   },
   'app-types': {
+    imageAlt: "Illustration: five smartphones show the same man in different profile photos (shirt, white tee, close-up, caf\u00e9, jacket), showing that each type of app suits a different photo",
     title: 'Dating Apps by Type: What Each Kind of App Favors, and the Profile Photos That Fit',
     lead: 'The same photo can do well on one app and poorly on another, because users come with different goals and browse profiles in different ways. We sort dating apps into five types and explain the tendencies of each and the photos that suit them.',
     sections: [
