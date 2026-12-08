@@ -197,6 +197,7 @@ export const COLUMN_EN = {
     ],
   },
   'app-types': {
+    links: { 3: "Read more about choosing photos for Tapple" },
     imageAlt: "Illustration: five smartphones show the same man in different profile photos (shirt, white tee, close-up, caf\u00e9, jacket), showing that each type of app suits a different photo",
     title: 'Dating Apps by Type: What Each Kind of App Favors, and the Profile Photos That Fit',
     lead: 'The same photo can do well on one app and poorly on another, because users come with different goals and browse profiles in different ways. We sort dating apps into five types and explain the tendencies of each and the photos that suit them.',
@@ -333,6 +334,28 @@ export const COLUMN_EN = {
       { h: 'Skin: Moisturize and Sleep Well the Day Before', b: 'Get a good night\'s sleep, and avoid salty food and alcohol the night before to prevent puffiness. Moisturizing after washing your face makes your skin look softer in photos. Shave carefully on the morning of the shoot to avoid razor irritation. If shine bothers you, bring blotting paper.', link: 'Read about the shoot day and natural smiles' },
       { h: 'Hands and Clothes: Small Details That Show', b: 'In shots where your hand is near your face or holding a cup, your hands show clearly. Keep your nails short and clean. Wrinkles, pilling and dirty shoes also stand out in full-body shots. Ironing and de-pilling the day before gives you peace of mind.', link: 'Read which colors and fits look best in photos' },
       { h: 'It Does Not Have to Be Perfect: Share Any Concerns in Advance', b: 'What matters is looking clean, not a carefully constructed look. With PhotoMatch, the counseling sheet after booking lets you share anything you are self-conscious about and the look you want in advance. Shoots take 45 minutes at seasonal locations in Nagoya and Gifu. Prepare a little, and capture yourself at your best.', link: 'See available slots' },
+    ],
+  },
+  'photo-refresh': {
+    title: 'When to Change Your Dating-App Photos: Three Signs It Is Time for a Refresh',
+    lead: '"I got likes when I started, but lately the response has dropped off." If that sounds familiar, it may be time to review your profile photos. Here are the signs it is time for new photos, and how to swap them efficiently.',
+    sections: [
+      { h: 'Three Signs It Is Time to Review Your Photos', b: '1) Your likes and matches have clearly dropped since you started. 2) It has been more than a year since your current photos were taken. 3) Your look has changed since then: hairstyle, build, glasses and so on. If even one applies, changing your photos may bring the response back.' },
+      { h: 'Out-of-Season Photos Look Dated', b: 'A heavy coat in midsummer, short sleeves in midwinter: photos that do not match the season make people wonder when they were taken. Swapping in photos taken in that season\'s clothes about every six months makes your whole profile come across as the current you.', link: 'See photo spots for each season' },
+      { h: 'No Need to Change Everything: Start with Your Main Photo', b: 'The biggest effect comes from replacing your main photo. Changing just the main photo transforms your profile\'s first impression. For sub photos, swapping out one or two old or out-of-season ones is enough.', link: 'Read the roles of main and sub photos' },
+      { h: 'Check Your Current Photos First', b: 'Is it a selfie? Is your face clearly visible? Do you have only one photo? Does it look clean? Is there a full-body shot? Knowing where your current photos fall short before you prepare new ones makes a reshoot far more effective.', link: 'Read the five checks for photos that do not match' },
+      { h: 'If You Reshoot, Do Main and Sub Photos Together', b: 'With PhotoMatch, you can reshoot your main and sub photos together in 45 minutes at seasonal locations in Nagoya and Gifu. Because you are photographed in clothes and settings that suit the season, your whole profile is refreshed as the current you.', link: 'See available slots' },
+    ],
+  },
+  tapple: {
+    title: 'Choosing Photos for Tapple: One Shot That Speaks at a Glance on a Swipe App, and Sub Photos That Show Your Hobbies',
+    lead: 'Tapple is a swipe-style app where you look at photos and decide, one person at a time, "maybe" or "not for me." Decisions happen in an instant, so photos carry a lot of weight. Here is what makes photos get chosen on Tapple.',
+    sections: [
+      { h: 'On Tapple, You Are Chosen by Your Photos and Hobbies', b: 'On swipe apps, people decide as soon as they see your photos. They read your profile text only after your photos catch their interest. Tapple is also known for connections that start from shared hobbies, so photos that show how you spend your days off are especially strong.', link: 'Read which photos suit each type of app' },
+      { h: 'Main Photo: Face Fairly Large, Bright, Clean Background', b: 'Choose a shot where your face and expression are clear at a glance, even when it fills the phone screen. Ideally your face is fairly large in the frame, in bright natural light, against an uncluttered background. Photos taken from far away or in dim rooms do not register in a split-second swipe.' },
+      { h: 'Order the Rest So Your Personality Comes Through as People Swipe', b: 'Put a full-body shot second, a hobby or outing shot third, and a natural expression, such as at a café, fourth. Arranging them in a planned order lets your personality come across as people flip through. Keep photos with friends to a minimum, since they make it harder to tell which one is you.' },
+      { h: 'Match Your Hobby Photos to Your Profile', b: 'When the hobbies in your profile match what your photos show, it is easy for people to think, "I will start with that topic." If you love cafés, include a café shot; if you love the outdoors, include a shot in a park or nature.', link: 'Read how to write a self-introduction that connects to your photos' },
+      { h: 'A Photo That Stops the Swipe, with a Pro in 45 Minutes', b: 'With PhotoMatch, you can shoot your main photo and hobby-focused sub photos together at seasonal locations in Nagoya and Gifu. Because you chat with the photographer as you go, your photos keep bright, cheerful, natural expressions.', link: 'See available slots' },
     ],
   },
   'omiai-with': {
