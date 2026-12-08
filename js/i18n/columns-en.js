@@ -234,6 +234,7 @@ export const COLUMN_EN = {
     ],
   },
   'pro-natural': {
+    imageAlt: "Illustration: a man walks along a tree-lined sidewalk, laughing with a female photographer holding a camera, a natural on-the-street shoot rather than a studio",
     title: 'Do Professional Photos Put People Off? A Photographer\'s Guide to Dating-App Photos That Do Not Look Overdone',
     lead: '"I do not have a single photo of myself." "Asking a friend to take dating-app photos is embarrassing." "But professional photos might look too polished and put people off." These are common worries when starting a dating app. Here are the answers from the photographer\'s side.',
     sections: [
