@@ -271,6 +271,39 @@ export const COLUMN_EN = {
       { h: 'PhotoMatch Shoots Are Designed Not to Look Overdone', b: 'PhotoMatch shoots take place in everyday settings such as streets and parks in Nagoya and Gifu, using natural light. Vetted photographers chat with you as they shoot, so your photos keep your own expressions rather than forced smiles. In 45 minutes, you get photos for both your main and sub slots. Even if you have no photos at all, feel free to start here.', link: 'See available slots' },
     ],
   },
+  'howto-women': {
+    title: 'For Women: How to Take Dating-App Photos That Get More Likes, Without Overdoing It',
+    lead: '"I get likes, but I rarely match with people who suit me." This is a common worry for women. Who chooses you depends a lot on your photos. Here is how to take photos that make sincere people think, "I would like to meet her."',
+    sections: [
+      { h: 'Main Photo: A Bright Smile Where Your Face Is Clearly Visible', b: 'Your main photo should be an upper-body shot where your face is clearly visible. Masks, sunglasses, stickers covering your face and shots taken from far away do not show who you are, and the most serious people are the first to pass. Smile with slightly raised corners of your mouth in bright natural light. Turning just a little from the front makes your expression look softer.' },
+      { h: 'Keep Editing to Evening Out Your Skin', b: 'Edits that change your face shape or eye size are what make people think "she looks different from her photos" when you meet. Limit yourself to slightly evening out skin tone and brightness, and choose a photo that shows the usual you on your best day. Photos that are not overdone also make your first date feel more reassuring.', link: 'Read how to choose photos with no gap from the real you' },
+      { h: 'Use Sub Photos to Show Your Vibe and Your Days Off', b: 'For sub photos, add one full-body shot and photos that show your days off, such as cafés, trips or hobbies. Keep photos with friends to a minimum, since it becomes hard to tell which one is you. Everyday smart outfits tend to draw sincere people more than revealing clothes.', link: 'Read how to combine main and sub photos' },
+      { h: 'Soft Colors Brighten Your Face', b: 'Soft colors like white, beige, pale blue and lavender brighten your face and make you look approachable. A top with a clean neckline keeps the focus on your face. Plain fabrics look more refined in photos than big patterns.' },
+      { h: 'You Can Request a Female Photographer', b: 'At PhotoMatch, you can request a female photographer or bring someone along to the shoot. Shoots take 45 minutes at seasonal locations in Nagoya and Gifu. Because you chat with the photographer as you go, your photos keep natural expressions rather than forced smiles, and you get both main and sub photos in one shoot.', link: 'See available slots' },
+    ],
+  },
+  'age-30-40': {
+    title: 'Dating-App Photos in Your 30s and 40s: Showing a Clean, Calm Look That Suits Your Age',
+    lead: 'In your 30s and 40s, what people look for in your photos is less "youth" and more "does this person seem trustworthy?" Here is how to bring out, in photos, the appeal that comes with age.',
+    sections: [
+      { h: 'Aim for Your Best Self Now, Not a Younger One', b: 'Photos from years ago, or edits that remove wrinkles or reshape your face, backfire by creating a gap when you meet. The goal is not a photo that makes you look younger, but one where the current you looks your best. A calm, age-appropriate look actually comes across as reassuring in photos.' },
+      { h: 'Cleanliness Comes Down to Hair, Skin and Fit', b: 'The older you get, the more differences in grooming show in photos. Get a haircut about a week before the shoot so it settles naturally. Tidying your eyebrows and moisturizing your skin alone changes the impression. Choose clothes that fit you, without pilling or wear.' },
+      { h: 'Smart Casual Clothes Show Composure', b: 'Rather than chasing younger trends, go for classic smart casual pieces such as shirts, knitwear and jackets. Center your colors on white, navy, beige and gray. Fabrics with some texture look high-quality in photos too.', link: 'Read which colors and fits look best in photos' },
+      { h: 'Use Sub Photos to Show a Settled Life and Your Personality', b: 'In your sub photos, include shots that show a calm, settled lifestyle, such as cooking, hobbies, travel or a café on your day off. Marriage-minded apps in particular put weight on sincerity and stability. Each app looks for different things, so choosing photos to suit the app you use also helps.', link: 'Read which photos suit each type of app' },
+      { h: 'Leave Age-Appropriate Light and Expressions to a Pro', b: 'The direction and angle of natural light change how your skin and expression look. PhotoMatch shoots choose soft light at seasonal locations in Nagoya and Gifu. Because the photographer chats with you as they shoot, even people who dislike being photographed end up with natural expressions. In 45 minutes, you get both main and sub photos.', link: 'See available slots' },
+    ],
+  },
+  'winter-photo': {
+    title: 'Winter Profile Photos: Tips for Looking Great in Coats and Knitwear, Plus Winter Spots in Nagoya and Gifu',
+    lead: 'Winter has a reputation for heavy-looking clothes and dark photos, but it is actually a season when knitwear and coats bring a warm feel. Here are tips for winter profile photos that make a good impression.',
+    sections: [
+      { h: 'Add One Bright Color to Winter Photos', b: 'An outfit of only black or gray coats tends to look heavy and dark in photos. Adding one bright color near your face, such as a white or beige knit or a bright scarf, instantly lights up your expression.' },
+      { h: 'Wear Your Coat Open to Show What Is Underneath', b: 'A buttoned-up coat can make you look bulky. Opening it to show the knit or shirt underneath looks neater and cleaner. Taking a few shots without the coat also gives you sub photos that show your build and style.' },
+      { h: 'Keep the Cold from Stiffening Your Face', b: 'Cold makes faces stiff and noses and cheeks red. Wait somewhere warm until just before the shoot, and warm up with hand warmers or a hot drink. Days are short in winter, so daytime is best for natural light. From 5:00 pm, you can get an evening shot with city lights in the background.' },
+      { h: 'Winter Locations in Nagoya and Gifu', b: 'PhotoMatch winter shoots take place around Sakae Station in Nagoya and around Gifu Station in Gifu. Both are close to the station, so there is little walking even on cold days. You can shoot a stylish cityscape by day and city lights by night.', link: 'See photo spots for each season' },
+      { h: 'Winter Is the Time for a Warm, Inviting Photo', b: 'Shoots take 45 minutes, so you do not need to stay outside for long even in the cold season. Because you chat with the photographer as you go, your natural smile comes through. Why not refresh your profile photos before the New Year or Valentine\'s Day?', link: 'See available slots' },
+    ],
+  },
   'omiai-with': {
     links: { 0: "Read the trends by type of app" },
     imageAlt: "Illustration: a sincere main photo of a man in a light-blue shirt beside sub photos of cooking, reading in a caf\u00e9 and hiking, with a handshake icon and a heart icon joined by a dotted line",
