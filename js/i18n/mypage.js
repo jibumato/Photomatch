@@ -281,6 +281,7 @@ const ENTRIES = {
   'review.submit': { ja: '投稿する', en: 'Post Review' },
   'review.update': { ja: '更新する', en: 'Update' },
   'review.bookingLabel': { ja: '{date} ・ {name}さん', en: '{date} · {name}' },
+  'review.googleAsk': { ja: '口コミの投稿ありがとうございます。\nよろしければ、Googleマップにも同じ感想を投稿していただけませんか？（Googleの口コミのページが開きます）', en: 'Thank you for your review!\nWould you mind posting it on Google Maps as well? (This opens the Google review page.)' },
   'review.duplicate': { ja: 'この撮影のレビューは、すでに投稿されています。', en: 'A review for this shoot has already been posted.' },
   'review.saveFailed': { ja: '投稿できませんでした。撮影の終了後に、ご自身のご予約についてのみ投稿できます。時間をおいて再度お試しください。', en: 'Could not post your review. Reviews can only be posted for your own bookings after the shoot has ended. Please try again shortly.' },
   'review.confirmDelete': { ja: 'このレビューを削除します。よろしいですか？', en: 'This will delete your review. Continue?' },

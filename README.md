@@ -291,10 +291,11 @@ Stripe の管理画面 → 開発者 → Webhook（イベントの送信先）�
 
 - `node scripts/build-articles.mjs` で、次をまとめて生成する（生成物は手で編集しない）
   - コラム記事の個別ページ（`column-<id>.html`。Article ＋ パンくずの構造化データつき）
-  - エリア別ページ（`nagoya.html` / `gifu.html`。`scripts/area-pages.mjs`）。料金・季節のロケーション・集合場所・撮影の流れ・よくある質問を静的HTMLで出力し、Service ＋ パンくずの構造化データを付ける。文言は `js/data.js` の `AREA_PAGES`
+  - エリア別ページ（`nagoya.html` / `gifu.html`。`scripts/area-pages.mjs`）。お客様の声（`TESTIMONIALS`。`area` を付けた声はそのエリアで先に出す）・料金・季節のロケーション・集合場所・安心の取り組みと対応アプリ・撮影の流れ・エリアのよくある質問（撮影場所・集合場所・行き方は data.js から組み立て、ほかは共通の FAQ から選ぶ）を静的HTMLで出力し、Service ＋ FAQPage ＋ パンくずの構造化データを付ける。文言は `js/data.js` の `AREA_PAGES`。「そのエリアのカメラマン」はデータベースにあるので、`functions/nagoya.js`・`functions/gifu.js`（`functions/_lib/areaPage.js`）がサーバーで入れ、`js/pages/area.js` が画面で描き直す（いなければ欄ごと隠す）
   - `sitemap.xml`、トップの FAQ 構造化データ
   - トップページ（`index.html`）と集合場所（`meeting-points.html`）の中身の書き出し（`scripts/prerender.mjs`）。画面と同じ描画関数（`js/topSections.js`・`js/meetingPointsHtml.js`）で作った HTML を、空のコンテナの `<!--prerender-->…<!--/prerender-->` の間に入れる。事業者情報（LocalBusiness。料金は `PRICING_PLANS` から、Instagram を sameAs に）と集合場所（ItemList / Place）の構造化データも作る。「いまの季節」の印は入れない（画面の JavaScript が付ける）
 - 料金・季節のロケーション・集合場所・FAQ を `js/data.js` で変えたら、このスクリプトを実行してエリア別ページ・トップページにも反映する
+- **Google の口コミ**：`js/data.js` の `GOOGLE_REVIEW_URL` に Googleビジネスプロフィールの「口コミを書く」リンクを入れると、納品メールと、サイトで口コミを投稿した直後（評価にかかわらず全員）に案内が出る。空のあいだは出ない
 - **AI 検索・検索エンジン向け（JavaScript なしでも中身が読めるように）**：ChatGPT・Claude・Perplexity などのクローラーの多くは JavaScript を実行しないため、画面が JavaScript で描いている中身を HTML にも入れておく。トップと集合場所は上の書き出し、カメラマンのページと一覧はデータベースにあるので、Cloudflare Functions がリクエストのたびに中身を入れて返す（`functions/profile.js`・`functions/search.js`。描画は `js/photographerHtml.js` を画面と共用、データは anon キーで公開データだけ読む `functions/_lib/publicData.js`）。プロフィールにはタイトル・説明文・正規URL・構造化データ（Person）も付き、運営が非公開にしたカメラマンは noindex。データが取れないときは元のページをそのまま返す。公開中のカメラマンのページは `/sitemap-photographers.xml`（`functions/sitemap-photographers.xml.js`、robots.txt から案内）
 - 画面の HTML を変えるときは、共用の描画関数（`js/topSections.js`・`js/meetingPointsHtml.js`・`js/photographerHtml.js`）を直す（画面と書き出し・サーバーの両方に反映される）
 - SNS共有用の画像は `assets/og-image.jpg`（1200×630）。公開ページの `og:image` はすべてこれ
