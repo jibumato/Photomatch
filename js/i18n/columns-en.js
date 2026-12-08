@@ -229,6 +229,17 @@ export const COLUMN_EN = {
       { h: 'Shape Your Impression Before You Meet', b: 'Your profile photo is a second first impression, before you even meet. At PhotoMatch, a professional photographer brings out your natural expressions in a 45-minute shoot in Nagoya or Gifu. Show up looking like your photos, and your first date has a solid foundation for a second.', link: 'See available slots' },
     ],
   },
+  'pro-natural': {
+    title: 'Do Professional Photos Put People Off? A Photographer\'s Guide to Dating-App Photos That Do Not Look Overdone',
+    lead: '"I do not have a single photo of myself." "Asking a friend to take dating-app photos is embarrassing." "But professional photos might look too polished and put people off." These are common worries when starting a dating app. Here are the answers from the photographer\'s side.',
+    sections: [
+      { h: 'What Puts People Off Is Not "Professional" but "Unnatural"', b: 'What people notice is not who took the photo, but whether it looks natural. A plain studio backdrop, a stiff front-facing pose, retouching that changes skin or face shape: shots like these look like publicity photos, stand out in the app and can seem overdone. A photo taken in a natural place with a natural expression makes a good impression, even when a pro took it.' },
+      { h: 'What Makes a Pro Photo Look Natural', b: 'The aim is a photo that looks like a friend took it, but with the light and composition quietly right. Shoot in everyday places such as a café front, a street or a park, in natural light, wearing clean-cut everyday clothes. Rather than posed smiles, capture expressions that come out during conversation. Put these together and you get a photo that looks good without looking like you tried too hard.' },
+      { h: 'No Photos at All? A Pro Shoot Is the Shortcut', b: 'Having zero photos is fine. Selfies distort faces easily, results vary when friends take them, and asking for retake after retake feels awkward. A pro shoot gives you a main photo and sub photos with different looks in one go. The less used to being photographed you are, the more you gain from having your position and gaze guided.' },
+      { h: 'No Need to Feel Embarrassed About Asking', b: 'Booking a professional for dating-app photos is no longer unusual. The shoot is one-on-one with the photographer, so there is none of the awkwardness of asking someone you know. On the street, it simply looks like someone taking snapshots. For first-timers and people who dislike being photographed, the photographer talks you through each step on the day.', link: 'Read about the shoot day and natural smiles' },
+      { h: 'PhotoMatch Shoots Are Designed Not to Look Overdone', b: 'PhotoMatch shoots take place in everyday settings such as streets and parks in Nagoya and Gifu, using natural light. Vetted photographers chat with you as they shoot, so your photos keep your own expressions rather than forced smiles. In 45 minutes, you get photos for both your main and sub slots. Even if you have no photos at all, feel free to start here.', link: 'See available slots' },
+    ],
+  },
   'omiai-with': {
     title: 'Profile Photos for Omiai and with: Showing Sincerity and Personality',
     lead: 'The basics of a good photo are the same on every app, but what users look for differs a little from app to app. Here is how to choose photos that fit Omiai and with.',
