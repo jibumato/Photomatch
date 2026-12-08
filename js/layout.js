@@ -1,6 +1,7 @@
 import { initAnalytics } from './analytics.js';
 import { getSession, signOut } from './auth.js';
 import { getLang, setLang, applyI18n, t } from './i18n.js';
+import { GOOGLE_BUSINESS_URL } from './data.js';
 import { observeReveal, initInteractions } from './motion.js';
 
 const NAV_LINKS = [
@@ -73,6 +74,10 @@ function footerHtml() {
         @photomatch_form
       </a>
       <div class="pm-footer-note" data-i18n="footer.contactNote">InstagramのDMで受け付けています</div>
+      <a class="pm-footer-ig" href="${GOOGLE_BUSINESS_URL}" target="_blank" rel="noopener noreferrer" aria-label="${t('footer.googleAria')}" style="margin-top:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span data-i18n="footer.google" style="color:inherit;font:inherit">Googleマップ・口コミ</span>
+      </a>
     </div>
   </div>`;
 }
