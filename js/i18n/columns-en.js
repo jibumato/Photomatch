@@ -190,6 +190,7 @@ export const COLUMN_EN = {
     ],
   },
   'photo-gap': {
+    imageAlt: 'Illustration: at a café, a woman smiles in relief as a man arrives looking just like the smiling profile photo on her phone',
     title: 'Worried You Look Different from Your Photos? How to Choose Dating-App Photos with No Gap',
     lead: '"What if they think I look different from my photos?" "Should I use my most flattering shot?" These are common dating-app worries. Here is how to think about photos so your first date is not a letdown.',
     sections: [

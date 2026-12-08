@@ -34,6 +34,7 @@ function applyEnglish() {
   if (en) {
     setText(art.querySelector('[data-col-title]'), en.title);
     setText(art.querySelector('[data-col-lead]'), en.lead);
+    if (en.imageAlt) art.querySelector('[data-col-image]')?.setAttribute('alt', en.imageAlt);
     (en.sections || []).forEach((s, i) => {
       setText(art.querySelector(`[data-col-h="${i}"]`), s.h);
       setText(art.querySelector(`[data-col-b="${i}"]`), s.b);
