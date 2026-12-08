@@ -145,6 +145,7 @@ export const COLUMN_EN = {
     ],
   },
   'nagoya-spots': {
+    imageAlt: "Illustration: four seasonal shoots in Nagoya: spring cherry blossoms, summer waterfront, autumn ginkgo trees by the castle, and winter lights around the TV tower",
     title: 'Photogenic Spots in Nagoya: Where to Take Profile Photos, Season by Season',
     lead: 'The background you choose changes how your dating-app profile photo comes across. Here are spots in Nagoya that suit profile photos, organized by season.',
     sections: [
