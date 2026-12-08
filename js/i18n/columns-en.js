@@ -6,6 +6,7 @@
 // falls back to the Japanese text.
 export const COLUMN_EN = {
   nagoya: {
+    imageAlt: "Illustration: with Nagoya Castle in the background, a man smiles naturally in dappled sunlight as a photographer takes his picture, leaving selfies behind",
     title: 'Getting Dating-App Photos Taken in Nagoya? Time to Retire the Selfie',
     lead: 'Sakae, Osu, Nagoya Castle: Nagoya has photogenic spots within walking distance of each other, which makes it a surprisingly good city for profile shoots. Here is how to get photos for your dating-app profile in Nagoya, compared on cost and time.',
     sections: [
@@ -24,6 +25,7 @@ export const COLUMN_EN = {
     ],
   },
   'howto-men': {
+    imageAlt: "Illustration: a man in a white shirt smiles naturally, surrounded by three photo cards (a smiling close-up, a full-body shot and a caf\u00e9 shot) with hearts piling up as likes",
     title: 'How to Take Photos That Get Men Noticed on Dating Apps [Save This]',
     lead: 'The same person can get several times more likes depending on the photo. This guide explains how men can take profile photos that get chosen on dating apps, split into main and sub photos.',
     sections: [
@@ -42,6 +44,7 @@ export const COLUMN_EN = {
     ],
   },
   'no-match': {
+    imageAlt: "Illustration: a man puzzles over his phone on a park bench; a dark selfie, a distant shot and a group photo get an \u00d7, a smiling close-up gets a heart, and a five-point checklist floats above",
     title: 'Not Getting Matches on Dating Apps? Your Photos May Be the Cause: 5 Things to Check',
     lead: '"I log in every day and still get no matches": in most cases, the real cause is the photos. Here are five checkpoints you can fix starting today.',
     sections: [
@@ -60,6 +63,7 @@ export const COLUMN_EN = {
     ],
   },
   selfie: {
+    imageAlt: "Illustration: on the left, a stiff selfie taken from below in a dim room; on the right, the same man laughing naturally in a sunny park as someone else photographs him",
     title: 'Why Are Selfies at a Disadvantage? Why Photos Taken by Others Raise Your Match Rate',
     lead: 'People often say "no selfies," but few can explain why. This article explains why photos taken by someone else have the advantage, from both a psychological and a visual angle.',
     sections: [
@@ -78,6 +82,7 @@ export const COLUMN_EN = {
     ],
   },
   outfit: {
+    imageAlt: "Illustration: a flat-lay of a white shirt, navy knit sweater, beige chinos, white sneakers, a watch and a leather bag, with white, navy and beige swatches ticked off",
     title: 'What to Wear in Dating-App Photos: Colors and Choices That Look Clean-Cut',
     lead: 'Clothing changes the impression of a photo a great deal. Here are the colors and silhouettes that make a good impression on a dating-app profile, and the items to avoid.',
     sections: [
@@ -96,6 +101,7 @@ export const COLUMN_EN = {
     ],
   },
   pairs: {
+    imageAlt: "Illustration: a woman in a caf\u00e9 scrolls a grid of profile photos on her phone; one smiling photo glows and catches her eye, with a stopwatch icon for the split-second first impression",
     title: 'Choosing a Main Photo for Pairs Without Mistakes: What Gets You More Likes',
     lead: 'From Pairs, one of the largest dating apps in Japan, to With and Omiai, the main photo matters just as much on every app. Here are the conditions for a main photo that gets more likes.',
     sections: [
@@ -114,6 +120,7 @@ export const COLUMN_EN = {
     ],
   },
   price: {
+    imageAlt: "Illustration: a man compares a studio shoot (many coins) with an outdoor shoot (fewer coins, with a check mark) and picks the outdoor one",
     title: 'How Much Do Matchmaking and Profile Photos Cost? Tips for Keeping Costs Down in Nagoya',
     lead: 'How much does it cost to have a pro take your profile photos? This article explains typical prices for studio and on-location shoots, and how to keep costs down smartly in Nagoya.',
     sections: [
@@ -132,6 +139,7 @@ export const COLUMN_EN = {
     ],
   },
   gifu: {
+    imageAlt: "Illustration: a woman is photographed against the old townhouses of Kawaramachi and the Nagara River in Gifu, with Mt. Kinka and Gifu Castle in the distance",
     title: 'Getting Dating-App Photos Taken in Gifu? Seasonal Spots from Kawaramachi to Shimizu Ryokuchi',
     lead: 'For profile photos in Gifu, the appeal is its calm locations — the old streets of Kawaramachi, green spaces near the station — that feel different from Nagoya. Here are our seasonal picks and how a shoot works.',
     sections: [
@@ -143,6 +151,7 @@ export const COLUMN_EN = {
     ],
   },
   'nagoya-spots': {
+    imageAlt: "Illustration: four seasonal shoots in Nagoya: spring cherry blossoms, summer waterfront, autumn ginkgo trees by the castle, and winter lights around the TV tower",
     title: 'Photogenic Spots in Nagoya: Where to Take Profile Photos, Season by Season',
     lead: 'The background you choose changes how your dating-app profile photo comes across. Here are spots in Nagoya that suit profile photos, organized by season.',
     sections: [
@@ -154,6 +163,7 @@ export const COLUMN_EN = {
     ],
   },
   'main-sub': {
+    imageAlt: "Illustration: photo cards on a wooden table, with a large smiling main photo in the center and four sub photos (full-body, cooking, caf\u00e9, strolling) connected by dotted lines",
     title: 'Main Photo vs. Sub Photos on Dating Apps: How Many, and Which Ones?',
     lead: 'You may put effort into your main photo but pick your sub photos almost at random. Each has its own role. Here is how many photos to post and how to combine them.',
     sections: [
@@ -165,6 +175,7 @@ export const COLUMN_EN = {
     ],
   },
   'camera-shy': {
+    imageAlt: "Illustration: a shy woman laughs with her hand over her mouth while a friendly photographer chats with her, the tension melting away",
     title: 'Not Comfortable in Front of the Camera? What Happens on the Day, and Tips for a Natural Smile',
     lead: '"I hate having my photo taken." "My smile looks forced." If that sounds like you, a pro shoot is especially worth it. Here is how the day goes and how to look natural on camera.',
     sections: [
@@ -176,6 +187,7 @@ export const COLUMN_EN = {
     ],
   },
   'app-types': {
+    imageAlt: "Illustration: five smartphones show the same man in different profile photos (shirt, white tee, close-up, caf\u00e9, jacket), showing that each type of app suits a different photo",
     title: 'Dating Apps by Type: What Each Kind of App Favors, and the Profile Photos That Fit',
     lead: 'The same photo can do well on one app and poorly on another, because users come with different goals and browse profiles in different ways. We sort dating apps into five types and explain the tendencies of each and the photos that suit them.',
     sections: [
@@ -246,6 +258,7 @@ export const COLUMN_EN = {
     ],
   },
   'omiai-with': {
+    imageAlt: "Illustration: a sincere main photo of a man in a light-blue shirt beside sub photos of cooking, reading in a caf\u00e9 and hiking, with a handshake icon and a heart icon joined by a dotted line",
     title: 'Profile Photos for Omiai and with: Showing Sincerity and Personality',
     lead: 'The basics of a good photo are the same on every app, but what users look for differs a little from app to app. Here is how to choose photos that fit Omiai and with.',
     sections: [
