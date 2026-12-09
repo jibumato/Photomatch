@@ -6,69 +6,72 @@
 <title>運営管理 | PhotoMatch</title>
 <meta name="robots" content="noindex, follow">
 <link rel="icon" href="assets/photomatch-icon-transparent.png">
-<link rel="stylesheet" href="css/tokens.css?v=2789b74b0d">
-<link rel="stylesheet" href="css/base.css?v=9c1d82bb9c">
-<link rel="stylesheet" href="css/components.css?v=3b0ff53a50">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
+<link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
+<link rel="stylesheet" href="css/base.css?v=567610d4f8">
+<link rel="stylesheet" href="css/components.css?v=30a4640bf8">
 
 <!-- asset-versions:start (scripts/stamp-assets.mjs) -->
 <script type="importmap">
 {
   "imports": {
-    "/js/addonModal.js": "/js/addonModal.js?v=987aa1e34f",
-    "/js/analytics.js": "/js/analytics.js?v=345ecf5552",
-    "/js/auth.js": "/js/auth.js?v=27a496f2ba",
-    "/js/availability.js": "/js/availability.js?v=0f62f86473",
-    "/js/chat.js": "/js/chat.js?v=5e6c88c6d6",
-    "/js/columnCards.js": "/js/columnCards.js?v=5ca4ca014d",
-    "/js/config.js": "/js/config.js?v=316aec0efa",
-    "/js/data.js": "/js/data.js?v=d5eae5eaec",
-    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=c6b12d3a3d",
-    "/js/i18n/columns.js": "/js/i18n/columns.js?v=084d4fd633",
-    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=263dd52245",
-    "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=45c0ca7d0e",
-    "/js/i18n.js": "/js/i18n.js?v=cd878cef42",
-    "/js/layout.js": "/js/layout.js?v=74a5c69c8e",
-    "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=8a27a13037",
-    "/js/motion.js": "/js/motion.js?v=fb02285456",
-    "/js/pages/admin.js": "/js/pages/admin.js?v=bb112fb12e",
-    "/js/pages/area.js": "/js/pages/area.js?v=c88ccbc034",
-    "/js/pages/booking.js": "/js/pages/booking.js?v=4e677fbfc6",
-    "/js/pages/column-article.js": "/js/pages/column-article.js?v=2ba2220461",
-    "/js/pages/column.js": "/js/pages/column.js?v=333855d692",
-    "/js/pages/email-confirmed.js": "/js/pages/email-confirmed.js?v=8978576cd9",
-    "/js/pages/login.js": "/js/pages/login.js?v=645935dc20",
-    "/js/pages/meeting-points.js": "/js/pages/meeting-points.js?v=fe26462da1",
-    "/js/pages/monitor.js": "/js/pages/monitor.js?v=0af207b168",
-    "/js/pages/mypage.js": "/js/pages/mypage.js?v=89afc65feb",
-    "/js/pages/ops-login.js": "/js/pages/ops-login.js?v=4eaaf19243",
-    "/js/pages/ops-sales.js": "/js/pages/ops-sales.js?v=6e33c3f091",
-    "/js/pages/ops.js": "/js/pages/ops.js?v=efa2d32c30",
-    "/js/pages/payslip.js": "/js/pages/payslip.js?v=33032a821d",
-    "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=2b89a7ec23",
-    "/js/pages/profile.js": "/js/pages/profile.js?v=0da19b3141",
-    "/js/pages/recruit.js": "/js/pages/recruit.js?v=7d57fa3ad3",
-    "/js/pages/reset-password.js": "/js/pages/reset-password.js?v=0ca86d22ae",
-    "/js/pages/search.js": "/js/pages/search.js?v=b38ef200c4",
-    "/js/pages/staff-pick.js": "/js/pages/staff-pick.js?v=f46c314b36",
-    "/js/pages/staff.js": "/js/pages/staff.js?v=295116b5e6",
-    "/js/pages/stylist.js": "/js/pages/stylist.js?v=d2c7c3e7e6",
-    "/js/pages/terms.js": "/js/pages/terms.js?v=fa75c8af22",
-    "/js/pages/top.js": "/js/pages/top.js?v=5cea83800d",
-    "/js/payslip.js": "/js/payslip.js?v=3f0acfd4d4",
-    "/js/photographerHtml.js": "/js/photographerHtml.js?v=0575b7f5ef",
-    "/js/profileEditor.js": "/js/profileEditor.js?v=930a99e89b",
-    "/js/repo.js": "/js/repo.js?v=46067ab3c2",
-    "/js/rescheduleModal.js": "/js/rescheduleModal.js?v=d6f714f5ea",
-    "/js/reviewModal.js": "/js/reviewModal.js?v=1e7fb1ac22",
-    "/js/sales.js": "/js/sales.js?v=fcf0d4ad55",
-    "/js/sheet.js": "/js/sheet.js?v=5fc0475c78",
-    "/js/staffPick.js": "/js/staffPick.js?v=3f6b5abf94",
-    "/js/staffPickForm.js": "/js/staffPickForm.js?v=5cfe1aa1d0",
-    "/js/supabaseClient.js": "/js/supabaseClient.js?v=e31b3a57d4",
-    "/js/topSections.js": "/js/topSections.js?v=a5e22fa0b0",
-    "/js/util.js": "/js/util.js?v=fddd5932f4",
-    "/js/weather.js": "/js/weather.js?v=7d5bf674d6"
+    "/js/addonModal.js": "/js/addonModal.js?v=0a63f685b7",
+    "/js/analytics.js": "/js/analytics.js?v=f5360ffbda",
+    "/js/auth.js": "/js/auth.js?v=ef1a5ba293",
+    "/js/availability.js": "/js/availability.js?v=6c98651534",
+    "/js/chat.js": "/js/chat.js?v=1b2cf4476d",
+    "/js/columnCards.js": "/js/columnCards.js?v=627edc25bd",
+    "/js/config.js": "/js/config.js?v=e841133368",
+    "/js/data.js": "/js/data.js?v=ecb661d5a1",
+    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=36b680531d",
+    "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
+    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e98d32f116",
+    "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=d939651089",
+    "/js/i18n.js": "/js/i18n.js?v=88a42e0e77",
+    "/js/layout.js": "/js/layout.js?v=e98974214a",
+    "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=05b738d842",
+    "/js/motion.js": "/js/motion.js?v=f0bd547016",
+    "/js/pages/admin.js": "/js/pages/admin.js?v=5fffddb5bd",
+    "/js/pages/area.js": "/js/pages/area.js?v=5f597f14f1",
+    "/js/pages/booking.js": "/js/pages/booking.js?v=e46e955e90",
+    "/js/pages/column-article.js": "/js/pages/column-article.js?v=4a771a2102",
+    "/js/pages/column.js": "/js/pages/column.js?v=d61b42e01c",
+    "/js/pages/email-confirmed.js": "/js/pages/email-confirmed.js?v=2b519bae27",
+    "/js/pages/login.js": "/js/pages/login.js?v=27b43e27ba",
+    "/js/pages/meeting-points.js": "/js/pages/meeting-points.js?v=270c3e6c7d",
+    "/js/pages/monitor.js": "/js/pages/monitor.js?v=9bb5e5dfba",
+    "/js/pages/mypage.js": "/js/pages/mypage.js?v=ca7bec02e9",
+    "/js/pages/ops-login.js": "/js/pages/ops-login.js?v=91fbd27662",
+    "/js/pages/ops-sales.js": "/js/pages/ops-sales.js?v=263bf39824",
+    "/js/pages/ops.js": "/js/pages/ops.js?v=84a8d9a8cd",
+    "/js/pages/payslip.js": "/js/pages/payslip.js?v=d7460912b4",
+    "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=f9ff966890",
+    "/js/pages/profile.js": "/js/pages/profile.js?v=8221abf00a",
+    "/js/pages/recruit.js": "/js/pages/recruit.js?v=c7fcebe2b6",
+    "/js/pages/reset-password.js": "/js/pages/reset-password.js?v=40375debb3",
+    "/js/pages/search.js": "/js/pages/search.js?v=f786ec2b5b",
+    "/js/pages/staff-pick.js": "/js/pages/staff-pick.js?v=6fe6a05d1d",
+    "/js/pages/staff.js": "/js/pages/staff.js?v=b3db417d7b",
+    "/js/pages/stylist.js": "/js/pages/stylist.js?v=70685679a5",
+    "/js/pages/terms.js": "/js/pages/terms.js?v=88ad4c0312",
+    "/js/pages/top.js": "/js/pages/top.js?v=75a0a9da90",
+    "/js/payslip.js": "/js/payslip.js?v=7b618722fc",
+    "/js/photographerHtml.js": "/js/photographerHtml.js?v=3548b2cf4b",
+    "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
+    "/js/repo.js": "/js/repo.js?v=09b0b3a3a5",
+    "/js/rescheduleModal.js": "/js/rescheduleModal.js?v=5614fa8587",
+    "/js/reviewModal.js": "/js/reviewModal.js?v=1138254c6d",
+    "/js/sales.js": "/js/sales.js?v=44c8b732b9",
+    "/js/sheet.js": "/js/sheet.js?v=db853ce739",
+    "/js/staffPick.js": "/js/staffPick.js?v=c5114d605d",
+    "/js/staffPickForm.js": "/js/staffPickForm.js?v=4d8c963dd3",
+    "/js/supabaseClient.js": "/js/supabaseClient.js?v=6e8b41def3",
+    "/js/topSections.js": "/js/topSections.js?v=927a087179",
+    "/js/util.js": "/js/util.js?v=7532352c60",
+    "/js/weather.js": "/js/weather.js?v=308937ac5b"
   }
 }
 </script>
@@ -270,6 +273,6 @@
 <div id="pm-chat-mount"></div>
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/ops.js?v=efa2d32c30"></script>
+<script type="module" src="js/pages/ops.js?v=84a8d9a8cd"></script>
 </body>
 </html>

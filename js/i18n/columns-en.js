@@ -6,7 +6,7 @@
 // falls back to the Japanese text.
 export const COLUMN_EN = {
   nagoya: {
-    links: { 1: "See the best seasonal photo spots in Nagoya", 2: "See shoots, prices and meeting points in Nagoya" },
+    links: { 0: "Read our comparison of ways to get photos in Nagoya", 1: "See the best seasonal photo spots in Nagoya", 2: "See shoots, prices and meeting points in Nagoya" },
     imageAlt: "Illustration: with Nagoya Castle in the background, a man smiles naturally in dappled sunlight as a photographer takes his picture, leaving selfies behind",
     title: 'Getting Dating-App Photos Taken in Nagoya? Time to Retire the Selfie',
     lead: 'Sakae, Osu, Nagoya Castle: Nagoya has photogenic spots within walking distance of each other, which makes it a surprisingly good city for profile shoots. Here is how to get photos for your dating-app profile in Nagoya, compared on cost and time.',
@@ -372,6 +372,19 @@ export const COLUMN_EN = {
       { h: 'Meijo Park: For a Slow Talk Surrounded by Green', b: 'This large park lies just north of Nagoya Castle. Walking among the trees, you can talk at a relaxed pace. It is perfect for a slow stroll after tea at a café. The scenery changes with the seasons, so coming back in a different season for a second date is fun too.', link: 'See Nagoya photo spots for each season' },
       { h: 'Kakuozan and Nagoya Station: Choose by Mood or Convenience', b: 'If you like a calm atmosphere, try Kakuozan, where small cafés and shops line the approach to Nittaiji temple. If your date is coming from far away, or it is raining, the Nagoya Station area is convenient: you can spend time indoors close to the station without worrying about the weather.' },
       { h: 'Get Your Profile Photos Ready Before You Meet', b: 'The reassurance of a first date starts with "they look just like their photos." If you use photos that naturally show the current you, there is no gap when you meet and you can focus on the conversation. With PhotoMatch, you get main and sub photos in 45 minutes at seasonal locations in Nagoya.', link: 'See available slots' },
+    ],
+  },
+  'nagoya-compare': {
+    title: 'Comparing Ways to Get Dating-App Photos in Nagoya: Selfies, Friends, Freelance Photographers, Studios and Photo Services',
+    lead: 'You want dating-app photos in Nagoya but are not sure who to ask. Here is a rundown of each option\'s typical cost, who it suits, and what to check when choosing.',
+    sections: [
+      { h: 'First, the Options: Five Ways', b: 'Broadly, there are five ways to get dating-app photos: selfies, asking a friend, hiring a freelance photographer, going to a photo studio, or using a photo service that specializes in dating apps. Each balances cost, effort and results differently, so choose the one that fits you.' },
+      { h: 'Selfies and Friends: Free, but with Limits', b: 'The biggest advantage is that they cost nothing. But selfies are taken from arm\'s length, which distorts your face and always looks self-taken. If you ask a friend, it feels awkward to ask for retake after retake, and results vary. People with few photos of themselves often get stuck here.', link: 'Read why selfies work against you' },
+      { h: 'Freelance Photographers: Prices Vary Widely', b: 'You can find photographers working in Nagoya on skill-sharing sites or social media. Many shoot around Nagoya Station or Sakae, and prices range from a few thousand yen to over 10,000 yen. They are easy to book, but skill, number of photos delivered and familiarity with dating-app photos vary from person to person. Always check past work and reviews.' },
+      { h: 'Photo Studios: Polished, but Can Look Stiff on Apps', b: 'Studios have proper lighting, so the finish is polished. The going rate is around 20,000 to 30,000 yen. The background tends to be a plain indoor backdrop, which can look formal, like a marriage-interview photo, on dating apps. Studios suit photos for marriage agencies.', link: 'Read about typical prices for profile photos' },
+      { h: 'Dating-App Photo Services: Natural Photos That Work on Apps', b: 'These are on-location shoots that specialize in dating-app photos. Shooting outdoors in natural light while chatting brings out natural expressions, so your photos fit right in on the app. You can get main and sub photos together, shot with an eye to how they will look in the app.', link: 'See shoots, prices and meeting points in Nagoya' },
+      { h: 'Five Things to Check When Choosing', b: '1) Number of photos delivered and the file format (easy to use on a phone?), 2) location (a natural outdoor background?), 3) shoot length and how the day runs, 4) the photographer\'s track record and whether they are vetted, 5) whether reshoots or a guarantee are offered. Choosing on price alone often leaves you with few usable photos.' },
+      { h: 'PhotoMatch Specializes in Dating-App Photos in Nagoya', b: 'PhotoMatch is an on-location shoot specializing in dating-app photos, with vetted photographers shooting at seasonal locations in Nagoya such as Meijo Park and Sakae. In 45 minutes, plans start at 7,800 yen for 20 smartphone photos (9,800 yen and up for DSLR). Photos are delivered within three business days, with a match-count guarantee. There is also a plan for marriage agencies.', link: 'See available slots' },
     ],
   },
   'omiai-with': {

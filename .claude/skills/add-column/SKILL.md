@@ -64,7 +64,8 @@ convert "$S" -crop 1254x659+0+Y +repage -resize 1200x630! -strip -interlace Plan
 - シェア用の画像は必ず Read で目で見て確認する。顔や大事なアイコンが切れていたら Y を変える。
 - 4分割やカードの寄せ集めのように切り抜くと崩れる絵は、全体を縮小して左右に余白を足す：
   `convert "$S" -resize x630 -background "<背景色>" -gravity center -extent 1200x630 ...`（背景色は `-format '%[pixel:p{3,3}]' info:` などで絵から取る）
-- 記事データに `image: { src: 'assets/column-<id>.jpg', og: 'assets/column-<id>-og.jpg', w: 1000, h: 1000, alt: '<絵の内容を説明する日本語>' }` を `related` の前に、英語版に `imageAlt` を足す。
+- 続けて `bash scripts/make-webp.sh` を実行し、表示用の `column-<id>.webp`（記事用）と `column-<id>-thumb.webp`（カード用 480px）を作る。シェア用の `-og.jpg` は JPEG のまま使う。
+- 記事データに `image: { src: 'assets/column-<id>.webp', og: 'assets/column-<id>-og.jpg', w: 1000, h: 1000, alt: '<絵の内容を説明する日本語>' }` を `related` の前に、英語版に `imageAlt` を足す（`src` は WebP、`og` は JPEG）。
 - 挿し絵は記事のタイトル下・コラム一覧・「あわせて読みたい」・トップ・エリアページのカードに自動で出る。
 
 ### 挿し絵のプロンプト（ユーザーに渡す）

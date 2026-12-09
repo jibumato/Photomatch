@@ -9,6 +9,8 @@ import { tagText, readMinText } from './i18n/columns.js';
 import { COLUMN_EN } from './i18n/columns-en.js';
 import { escapeHtml } from './util.js';
 
+export const thumbOf = (src) => String(src).replace(/\.(webp|jpe?g)$/, '-thumb.webp');
+
 const byId = (id) => COLUMN_ARTICLES.find((a) => a.id === id);
 const textOf = (a, field) => (getLang() === 'en' && COLUMN_EN[a.id]?.[field]) || a[field];
 
@@ -21,8 +23,9 @@ export function columnCardHtml(a, { withLead = false } = {}) {
   const en = getLang() === 'en';
   const tag = en ? tagText(a.tag) : a.tag;
   const readMin = en ? readMinText(a.readMin) : `読了 約${a.readMin}分`;
+  // カードは小さく表示するので、480px のサムネイル（scripts/make-webp.sh が作る column-<id>-thumb.webp）を使う。
   const img = a.image
-    ? `<img class="pm-colcard-img" src="${escapeHtml(a.image.src)}" alt="" width="${a.image.w}" height="${a.image.h}" loading="lazy" decoding="async">`
+    ? `<img class="pm-colcard-img" src="${escapeHtml(thumbOf(a.image.src))}" alt="" width="480" height="480" loading="lazy" decoding="async">`
     : '';
   return `
   <a href="column-${a.id}.html" data-col-card="${a.id}" class="pm-card pm-colcard${withLead ? ' has-lead' : ''}">

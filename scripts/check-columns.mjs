@@ -14,6 +14,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMN_ARTICLES, TOP_COLUMN_IDS, AREA_PAGES } from '../js/data.js';
 import { COLUMN_EN } from '../js/i18n/columns-en.js';
+import { thumbOf } from '../js/columnCards.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TAGS = ['名古屋ローカル', '岐阜ローカル', 'ノウハウ', 'お悩み解決', 'アプリ別', '料金'];
@@ -45,7 +46,7 @@ for (const a of COLUMN_ARTICLES) {
   });
 
   if (a.image) {
-    for (const f of [a.image.src, a.image.og].filter(Boolean)) if (!existsSync(join(ROOT, f))) at(`画像 ${f} がありません`);
+    for (const f of [a.image.src, a.image.og, thumbOf(a.image.src)].filter(Boolean)) if (!existsSync(join(ROOT, f))) at(`画像 ${f} がありません（bash scripts/make-webp.sh で作れます）`);
     if (!a.image.alt) at('image.alt がありません');
   } else {
     warns.push(`${a.id}: 挿し絵（image）がまだありません`);

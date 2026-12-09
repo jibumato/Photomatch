@@ -47,30 +47,32 @@ export const STATS = [
 // area?: 'nagoya' | 'gifu' … 撮影したエリアが分かっている声だけに付ける（エリア別ページで先に出す）。
 export const TESTIMONIALS = [
   {
-    before: { src: 'assets/voice-01-before.jpg', alt: '撮影前：ご自身で撮った自撮り写真', altEn: 'Before: a selfie taken by the customer' },
-    after: { src: 'assets/voice-01-after.jpg', alt: '撮影後：カフェで撮影したプロフィール写真', altEn: 'After: a profile photo shot at a café' },
-    comment: '自分では気づかなかった魅力を引き出してもらえました！プロフィール写真を変える良いきっかけになりました。',
-    commentEn: 'They brought out a side of me I had never noticed myself! It was a great push to finally update my profile photos.',
-    badge: 'いいねUP！👍',
-    badgeEn: 'More likes! 👍',
-  },
-  {
-    before: { src: 'assets/voice-02-before-v2.jpg', alt: '撮影前：自宅の鏡で撮った自撮り写真', altEn: 'Before: a mirror selfie taken at home' },
-    after: { src: 'assets/voice-02-after.jpg', alt: '撮影後：栄の中部電力 MIRAI TOWER の前で撮影した全身写真', altEn: 'After: a full-body shot in front of Chubu Electric Power MIRAI TOWER in Sakae' },
+    before: { src: 'assets/voice-02-before-v2.webp', alt: '撮影前：自宅の鏡で撮った自撮り写真', altEn: 'Before: a mirror selfie taken at home' },
+    after: { src: 'assets/voice-02-after.webp', alt: '撮影後：栄の中部電力 MIRAI TOWER の前で撮影した全身写真', altEn: 'After: a full-body shot in front of Chubu Electric Power MIRAI TOWER in Sakae' },
     comment: '撮影前は1人も会えなくて諦めかけてましたが、撮影後はマッチ数20倍で無事彼女できました！',
     commentEn: "Before the shoot I couldn't get a single date and was about to give up. Afterwards my matches went up 20x, and I found a girlfriend!",
     badge: 'マッチ数20倍！👍',
     badgeEn: '20x more matches! 👍',
     area: 'nagoya', // 栄（中部電力 MIRAI TOWER の前）で撮影
     // トップのファーストビューで見せる順（小さいほど先。書いていないものは最後）。
-    heroRank: 2,
+    heroRank: 3,
     // 結果（マッチ数）に触れる声なので、個人の感想である旨を添える。
     note: '※個人の感想です。結果には個人差があります。',
     noteEn: '* Individual experience. Results vary.',
   },
   {
-    before: { src: 'assets/voice-03-before.jpg', alt: '撮影前：自宅で撮った自撮り写真', altEn: 'Before: a selfie taken at home' },
-    after: { src: 'assets/voice-03-after.jpg', alt: '撮影後：木々のある公園で撮影したスーツ姿の写真', altEn: 'After: a portrait in a suit, shot in a leafy park' },
+    before: { src: 'assets/voice-01-before.webp', alt: '撮影前：ご自身で撮った自撮り写真', altEn: 'Before: a selfie taken by the customer' },
+    after: { src: 'assets/voice-01-after.webp', alt: '撮影後：カフェで撮影したプロフィール写真', altEn: 'After: a profile photo shot at a café' },
+    comment: '自分では気づかなかった魅力を引き出してもらえました！プロフィール写真を変える良いきっかけになりました。',
+    commentEn: 'They brought out a side of me I had never noticed myself! It was a great push to finally update my profile photos.',
+    badge: 'いいねUP！👍',
+    badgeEn: 'More likes! 👍',
+    // トップのファーストビューで見せる順（小さいほど先。書いていないものは最後）。
+    heroRank: 2,
+  },
+  {
+    before: { src: 'assets/voice-03-before.webp', alt: '撮影前：自宅で撮った自撮り写真', altEn: 'Before: a selfie taken at home' },
+    after: { src: 'assets/voice-03-after.webp', alt: '撮影後：木々のある公園で撮影したスーツ姿の写真', altEn: 'After: a portrait in a suit, shot in a leafy park' },
     comment: '自撮りでは真顔ばかりでしたが、話しながら撮ってもらううちに自然と笑えていました。スーツ姿の写真で、誠実な印象のプロフィールになりました。',
     commentEn: 'My selfies were all straight-faced, but chatting during the shoot had me smiling naturally. The suit photos gave my profile a sincere, trustworthy look.',
     badge: '笑顔が自然に！😊',
@@ -120,7 +122,7 @@ export const HOW_IT_WORKS = [
     descEn: 'Choose a photographer and plan, then tap a time on the calendar. Pay on the spot and your booking is confirmed instantly.',
     note: '天気予報つきカレンダーで、3日後〜30日先まで選べます',
     noteEn: 'The calendar shows the forecast and lets you book 3 to 30 days out',
-    img: 'assets/how-it-works-01-booking.jpg',
+    img: 'assets/how-it-works-01-booking.webp',
   },
   {
     step: '02',
@@ -130,7 +132,7 @@ export const HOW_IT_WORKS = [
     descEn: "Say hello at the meeting point, confirm the look you're going for, and start shooting. The photographer leads your pose and expression, so nerves are no problem.",
     note: '所要45分／着替えたい服が1〜2着あると印象違いのカットが撮れます',
     noteEn: '45 minutes total — bring an extra outfit or two for some variety',
-    img: 'assets/how-it-works-02-meet.jpg',
+    img: 'assets/how-it-works-02-meet.webp',
   },
   {
     step: '03',
@@ -140,7 +142,7 @@ export const HOW_IT_WORKS = [
     descEn: "That's it for the day — your photos arrive by email, usually within 3 business days.",
     note: 'そのままマッチングアプリのメイン写真に使えます',
     noteEn: 'Ready to use as your main dating-app photo',
-    img: 'assets/how-it-works-03-delivery.jpg',
+    img: 'assets/how-it-works-03-delivery.webp',
   },
 ];
 
@@ -352,22 +354,22 @@ export const SEASONAL_LOCATIONS = [
         catch: '季節の彩りと、開放感を一枚に。', catchEn: 'Seasonal color and open space, in one shot.',
         desc: '広い芝生と季節の花々。春の桜や新緑を背景に、明るい写真を。', descEn: 'Wide lawns and seasonal flowers. Bright photos framed by spring cherry blossoms and fresh greenery.',
         mapUrl: 'https://maps.app.goo.gl/v2TLAb2xZ2wrv88u6',
-        img: 'assets/location-nagoya-spring.jpg', imgAlt: '庄内緑地公園の芝生広場と赤いモニュメント', imgAltEn: 'The lawn and red monument at Shonai Ryokuchi Park' },
+        img: 'assets/location-nagoya-spring.webp', imgAlt: '庄内緑地公園の芝生広場と赤いモニュメント', imgAltEn: 'The lawn and red monument at Shonai Ryokuchi Park' },
       { season: 'summer', name: 'ガーデンふ頭臨港緑園', nameEn: 'Garden Pier Rinko Ryokuen',
         catch: '海と空が広がる、爽やかなロケーション。', catchEn: 'A refreshing spot where the sea meets the sky.',
         desc: '水辺と広場の緑を背景に、港ならではの開放感を写真に。', descEn: 'The waterfront and green plazas bring the open feel of the harbor into your photos.',
         mapUrl: 'https://maps.app.goo.gl/TY7FRXSZe7WJiHZq9',
-        img: 'assets/location-nagoya-summer.jpg', imgAlt: 'ガーデンふ頭の芝生広場と南極観測船ふじ', imgAltEn: 'The lawn at Garden Pier, with the Antarctic research ship Fuji' },
+        img: 'assets/location-nagoya-summer.webp', imgAlt: 'ガーデンふ頭の芝生広場と南極観測船ふじ', imgAltEn: 'The lawn at Garden Pier, with the Antarctic research ship Fuji' },
       { season: 'autumn', name: '名城公園', nameEn: 'Meijo Park',
         catch: '緑と水辺に、季節を映して。', catchEn: 'The season, reflected in greenery and water.',
         desc: '木々や芝生、おふけ池を背景に、落ち着きと自然の奥行きを感じる一枚を。', descEn: 'Trees, lawns, and Ofuke Pond create calm photos with natural depth.',
         mapUrl: 'https://maps.app.goo.gl/e3Q5GFvrvEU4iBfc9',
-        img: 'assets/location-nagoya-autumn.jpg', imgAlt: '名城公園のおふけ池と、木々の向こうに見える名古屋城', imgAltEn: 'Ofuke Pond at Meijo Park, with Nagoya Castle beyond the trees' },
+        img: 'assets/location-nagoya-autumn.webp', imgAlt: '名城公園のおふけ池と、木々の向こうに見える名古屋城', imgAltEn: 'Ofuke Pond at Meijo Park, with Nagoya Castle beyond the trees' },
       { season: 'winter', name: '栄駅周辺', nameEn: 'Around Sakae Station', note: '都会的な街並みが魅力', noteEn: 'Stylish city streets',
         catch: '昼も夜も、都会的な一枚を。', catchEn: 'An urban look, day or night.',
         desc: '昼は青空とテレビ塔、夜は街や店舗の明かりを背景に。時間帯を問わず、都会ならではの雰囲気を写真に。', descEn: 'Blue sky and the TV tower by day, city and shop lights after dark — a distinctly urban atmosphere in your photos at any hour.',
         mapUrl: 'https://maps.app.goo.gl/NYJhfg4vKjhtz7J28',
-        img: 'assets/location-nagoya-winter.jpg', imgAlt: 'オアシス21の水の宇宙船から見た中部電力 MIRAI TOWER と栄の街並み', imgAltEn: 'Chubu Electric Power MIRAI TOWER and the Sakae skyline, seen from Oasis 21' },
+        img: 'assets/location-nagoya-winter.webp', imgAlt: 'オアシス21の水の宇宙船から見た中部電力 MIRAI TOWER と栄の街並み', imgAltEn: 'Chubu Electric Power MIRAI TOWER and the Sakae skyline, seen from Oasis 21' },
     ],
   },
   {
@@ -379,26 +381,26 @@ export const SEASONAL_LOCATIONS = [
         desc: '川原町の古い町並み、日中友好庭園、岐阜公園など。風情ある景色を背景に、やわらかな雰囲気の一枚を。', descEn: 'The historic Kawaramachi streets, the Japan-China Friendship Garden, Gifu Park and more — a soft, atmospheric backdrop.',
         access: '岐阜駅からバスで約15分（250円）', accessEn: 'About 15 min by bus from Gifu Station (¥250)',
         mapUrl: 'https://maps.app.goo.gl/Ek6m1ttjTNZU1AsJ6?g_st=ic',
-        img: 'assets/location-gifu-spring-hq.jpg', imgAlt: '川原町の、石垣と木造の家並みが続く細い坂道', imgAltEn: 'A narrow lane lined with stone walls and wooden houses in Kawaramachi' },
+        img: 'assets/location-gifu-spring-hq.webp', imgAlt: '川原町の、石垣と木造の家並みが続く細い坂道', imgAltEn: 'A narrow lane lined with stone walls and wooden houses in Kawaramachi' },
       { season: 'summer', name: '岐阜市役所・メディアコスモス周辺', nameEn: 'Around Gifu City Hall & Media Cosmos',
         catch: '木陰の緑で、涼やかな一枚を。', catchEn: 'Cool, shady greenery for summer.',
         desc: '木陰の多い緑地に、暑い日でも涼めるテラスやスターバックスも。夏でも快適に、爽やかな写真を。', descEn: 'Plenty of shade, plus a terrace and a Starbucks to cool off on hot days — fresh photos in comfort, even in summer.',
         access: '岐阜駅からバスで約15分（250円）', accessEn: 'About 15 min by bus from Gifu Station (¥250)',
         mapUrl: 'https://maps.app.goo.gl/RUGa3BWXUrxph3AU9?g_st=ic',
-        img: 'assets/location-gifu-summer-hq.jpg', imgAlt: 'メディアコスモス周辺の、木陰が続く並木道と芝生', imgAltEn: 'A shady tree-lined path and lawn around Media Cosmos' },
+        img: 'assets/location-gifu-summer-hq.webp', imgAlt: 'メディアコスモス周辺の、木陰が続く並木道と芝生', imgAltEn: 'A shady tree-lined path and lawn around Media Cosmos' },
       { season: 'autumn', name: '清水緑地', nameEn: 'Shimizu Ryokuchi',
         catch: '水と緑の遊歩道で、自然体の一枚を。', catchEn: 'Natural shots along a leafy waterside path.',
         desc: '岐阜駅近くの、川沿いに続く緑地。木々と水辺を背景に、秋の落ち着いた雰囲気の写真を。', descEn: 'A green strip along a stream near Gifu Station. Trees and water set a calm autumn mood.',
         access: '岐阜駅から徒歩約5分', accessEn: 'About 5 min on foot from Gifu Station',
         mapUrl: 'https://maps.app.goo.gl/J5JH9QHbvvrGB24u6?g_st=ic',
-        img: 'assets/location-gifu-autumn-hq.jpg', imgAlt: '清水緑地の、緑と花に囲まれた木の遊歩道', imgAltEn: 'A wooden boardwalk among greenery and flowers at Shimizu Ryokuchi' },
+        img: 'assets/location-gifu-autumn-hq.webp', imgAlt: '清水緑地の、緑と花に囲まれた木の遊歩道', imgAltEn: 'A wooden boardwalk among greenery and flowers at Shimizu Ryokuchi' },
       { season: 'winter', name: '岐阜駅周辺', nameEn: 'Around Gifu Station', note: '天候に左右されない', noteEn: 'Rain or shine',
         catch: '天候に左右されず、街の一枚を。', catchEn: 'City shots, whatever the weather.',
         desc: '室内撮影は複合商業施設「ACTIVE G」、夜はイルミネーションの夜景。カフェや街並みでの撮影も、緑地へも徒歩5分。', descEn: 'Indoor shots at the ACTIVE G shopping complex, illuminated night views after dark, cafés and streets — and greenery just 5 min away on foot.',
         access: '岐阜駅すぐ', accessEn: 'Right by Gifu Station',
         // 共有リンクの指定がないため、Google マップの「岐阜駅」の検索結果を開く。
         mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%B2%90%E9%98%9C%E9%A7%85',
-        img: 'assets/location-gifu-winter-station-hq.jpg', imgAlt: '岐阜駅周辺の、ビルと緑が見える駅前のデッキ', imgAltEn: 'The deck by Gifu Station, with buildings and greenery' },
+        img: 'assets/location-gifu-winter-station-hq.webp', imgAlt: '岐阜駅周辺の、ビルと緑が見える駅前のデッキ', imgAltEn: 'The deck by Gifu Station, with buildings and greenery' },
     ],
   },
 ];
@@ -408,7 +410,7 @@ export const SEASONAL_LOCATIONS = [
 // key は AREAS・SEASONAL_LOCATIONS の key と同じ。
 export const AREA_PAGES = [
   {
-    key: 'nagoya', name: '名古屋', city: '名古屋市', eyebrow: 'NAGOYA', columnTag: '名古屋ローカル', columnIds: ['nagoya', 'nagoya-spots', 'nagoya-date', 'pro-natural'], eveningPlace: '栄エリア',
+    key: 'nagoya', name: '名古屋', city: '名古屋市', eyebrow: 'NAGOYA', columnTag: '名古屋ローカル', columnIds: ['nagoya-compare', 'nagoya', 'nagoya-spots', 'nagoya-date'], compareColumnId: 'nagoya-compare', eveningPlace: '栄エリア',
     title: '名古屋のマッチングアプリ写真撮影｜プロが45分で出張撮影 ¥7,800〜 | PhotoMatch',
     description: '名古屋で、マッチングアプリ用プロフィール写真の出張撮影を予約できます。集合は季節のスポット（秋は名城公園、冬は栄・オアシス21前）。審査済みのプロカメラマンが45分で自然な一枚を撮影。¥7,800〜（税込）、通常3営業日以内に納品。',
     h1: '名古屋でマッチングアプリの写真撮影',
@@ -417,7 +419,7 @@ export const AREA_PAGES = [
     ctaTitle: '名古屋で、次のマッチングにつながる一枚を。',
   },
   {
-    key: 'gifu', name: '岐阜', city: '岐阜市', eyebrow: 'GIFU', columnTag: '岐阜ローカル', columnIds: ['gifu', 'pro-natural', 'camera-shy', 'outfit'], eveningPlace: '岐阜駅周辺',
+    key: 'gifu', name: '岐阜', city: '岐阜市', eyebrow: 'GIFU', columnTag: '岐阜ローカル', columnIds: ['gifu', 'pro-natural', 'camera-shy', 'outfit'], compareColumnId: 'price', eveningPlace: '岐阜駅周辺',
     title: '岐阜のマッチングアプリ写真撮影｜プロが45分で出張撮影 ¥7,800〜 | PhotoMatch',
     description: '岐阜で、マッチングアプリ用プロフィール写真の出張撮影を予約できます。川原町・清水緑地など季節のスポットに集合して、審査済みのプロカメラマンが45分で撮影。¥7,800〜（税込）。',
     h1: '岐阜でマッチングアプリの写真撮影',
@@ -570,10 +572,10 @@ export const COLUMN_ARTICLES = [
     id: 'nagoya', priority: 1, keyword: 'マッチングアプリ 写真 名古屋', tag: '名古屋ローカル', readMin: 5,
     title: '名古屋でマッチングアプリの写真を撮るなら？自撮り卒業のすすめ',
     lead: '栄・大須・名古屋城――写真映えするスポットが徒歩圏に揃う名古屋は、実はプロフィール撮影に向いた街です。名古屋でマッチングアプリ用の写真を用意する方法を、費用と時間の観点から整理します。',
-    image: { src: 'assets/column-nagoya.jpg', og: 'assets/column-nagoya-og.jpg', w: 1000, h: 1000, alt: '名古屋城を背景に、木漏れ日の中でカメラマンに撮影される男性。自撮りを卒業し、自然な笑顔で写るイラスト' },
+    image: { src: 'assets/column-nagoya.webp', og: 'assets/column-nagoya-og.jpg', w: 1000, h: 1000, alt: '名古屋城を背景に、木漏れ日の中でカメラマンに撮影される男性。自撮りを卒業し、自然な笑顔で写るイラスト' },
     related: ['nagoya-spots', 'nagoya-date', 'pro-natural'],
     sections: [
-      { h: '名古屋で写真を用意する3つの方法', b: '①自撮り：無料だが不自然になりやすく、他撮りに比べマッチ率が落ちる傾向。②スタジオの婚活写真：クオリティは高いが¥20,000〜30,000と高額で、背景も証明写真的になりがち。③出張ロケ撮影：街なかの自然光で撮るため“アプリらしい”自然な1枚になり、費用も抑えられます。' },
+      { h: '名古屋で写真を用意する3つの方法', b: '①自撮り：無料だが不自然になりやすく、他撮りに比べマッチ率が落ちる傾向。②スタジオの婚活写真：クオリティは高いが¥20,000〜30,000と高額で、背景も証明写真的になりがち。③出張ロケ撮影：街なかの自然光で撮るため“アプリらしい”自然な1枚になり、費用も抑えられます。', link: { href: 'column-nagoya-compare.html', text: '名古屋での撮影方法の比較を読む' } },
       { h: 'なぜ屋外ロケがマッチングアプリ向きなのか', b: 'マッチングアプリのメイン写真で好まれるのは、スタジオの作り込んだ写真より「休日にたまたま撮れたような自然体の1枚」。栄の街並みや鶴舞公園の緑を背景にすると、清潔感と親しみやすさが同時に伝わります。', link: { href: 'column-nagoya-spots.html', text: '名古屋の季節別おすすめ撮影スポットを見る' } },
       { h: '名古屋・岐阜エリアなら最短45分', b: 'PhotoMatchは名古屋を拠点に岐阜まで対応。栄や大須など集合しやすい場所で待ち合わせ、撮影は45分で完結します。仕事帰りや休日のスキマ時間で撮影でき、写真は通常3営業日以内にお届けします。', link: { href: 'nagoya.html', text: '名古屋エリアの撮影・料金・集合場所を見る' } },
     ],
@@ -582,7 +584,7 @@ export const COLUMN_ARTICLES = [
     id: 'howto-men', priority: 4, keyword: 'マッチングアプリ 写真 撮り方 男', tag: 'ノウハウ', readMin: 6,
     title: 'マッチングアプリでモテる写真の撮り方【男性版・保存必須】',
     lead: '同じ人でも、写真次第でいいね数は何倍も変わります。男性がマッチングアプリで“選ばれる”ためのプロフィール写真の撮り方を、メイン・サブに分けて解説します。',
-    image: { src: 'assets/column-howto-men.jpg', og: 'assets/column-howto-men-og.jpg', w: 1000, h: 1000, alt: '白いシャツで自然に笑う男性と、周りに並ぶ3枚の写真（笑顔のアップ・全身・カフェ）。ハートのアイコンが増えていき、いいねが集まるイメージのイラスト' },
+    image: { src: 'assets/column-howto-men.webp', og: 'assets/column-howto-men-og.jpg', w: 1000, h: 1000, alt: '白いシャツで自然に笑う男性と、周りに並ぶ3枚の写真（笑顔のアップ・全身・カフェ）。ハートのアイコンが増えていき、いいねが集まるイメージのイラスト' },
     related: ['howto-women', 'main-sub', 'outfit'],
     sections: [
       { h: 'メイン写真は「清潔感×自然な笑顔」が9割', b: '第一印象を決めるメイン写真は、上半身・正面・自然な笑顔が鉄則。歯を見せすぎない口角の上げ方、カメラ目線と外しのバランスで印象は大きく変わります。サングラスや帽子で顔が隠れる写真、加工が強すぎる写真は避けましょう。' },
@@ -594,7 +596,7 @@ export const COLUMN_ARTICLES = [
     id: 'no-match', priority: 6, keyword: 'マッチングアプリ マッチしない 原因 写真', tag: 'お悩み解決', readMin: 5,
     title: 'マッチングアプリでマッチしない原因は写真？見直すべき5つの点',
     lead: '「毎日ログインしているのに全然マッチしない」――その原因の多くは、実は写真にあります。今日から直せる5つのチェックポイントを紹介します。',
-    image: { src: 'assets/column-no-match.jpg', og: 'assets/column-no-match-og.jpg', w: 1000, h: 1000, alt: '公園のベンチでスマホを見て悩む男性。暗い自撮り・遠くからの写真・集合写真には×、笑顔のアップにはハート、5項目のチェックリストが浮かぶイラスト' },
+    image: { src: 'assets/column-no-match.webp', og: 'assets/column-no-match-og.jpg', w: 1000, h: 1000, alt: '公園のベンチでスマホを見て悩む男性。暗い自撮り・遠くからの写真・集合写真には×、笑顔のアップにはハート、5項目のチェックリストが浮かぶイラスト' },
     related: ['selfie', 'photo-refresh', 'main-sub'],
     sections: [
       { h: '① メイン写真が自撮りになっていないか', b: '自撮りは「他人から見た自分」が写らず、実物とのギャップや自信のなさが伝わりがち。他撮りに変えるだけでマッチ率が上がるケースは非常に多いです。', link: { href: 'column-selfie.html', text: '自撮りが不利な理由を詳しく読む' } },
@@ -606,7 +608,7 @@ export const COLUMN_ARTICLES = [
     id: 'selfie', priority: 8, keyword: 'マッチングアプリ 自撮り NG', tag: 'ノウハウ', readMin: 4,
     title: '自撮りはなぜ不利？他撮り写真がマッチ率を上げる理由',
     lead: '「自撮りはNG」とよく言われますが、その理由をきちんと説明できる人は多くありません。他撮りが有利な理由を、心理と見た目の両面から解説します。',
-    image: { src: 'assets/column-selfie.jpg', og: 'assets/column-selfie-og.jpg', w: 1000, h: 1000, alt: '左は薄暗い部屋で見上げるように撮る、こわばった表情の自撮り。右は明るい公園でカメラマンに撮られ、自然に笑う他撮りの対比イラスト' },
+    image: { src: 'assets/column-selfie.webp', og: 'assets/column-selfie-og.jpg', w: 1000, h: 1000, alt: '左は薄暗い部屋で見上げるように撮る、こわばった表情の自撮り。右は明るい公園でカメラマンに撮られ、自然に笑う他撮りの対比イラスト' },
     related: ['no-match', 'pro-natural', 'camera-shy'],
     sections: [
       { h: '自撮りが伝えてしまう“3つの印象”', b: '至近距離のレンズによる顔の歪み、生活感のある背景、そして「一緒に写真を撮る相手がいない」という無意識の印象。これらがマイナスに働きます。' },
@@ -618,7 +620,7 @@ export const COLUMN_ARTICLES = [
     id: 'outfit', priority: 9, keyword: 'マッチングアプリ 写真 服装', tag: 'ノウハウ', readMin: 4,
     title: 'マッチングアプリ写真の服装｜清潔感が伝わる色と選び方',
     lead: '写真の印象は服装で大きく変わります。マッチングアプリのプロフィールで好印象を与える服の色・シルエット・避けたいアイテムをまとめました。',
-    image: { src: 'assets/column-outfit.jpg', og: 'assets/column-outfit-og.jpg', w: 1000, h: 1000, alt: '白シャツ・紺のニット・ベージュのチノパン・白いスニーカー・腕時計・革のバッグを並べた服装のイラスト。白・ネイビー・ベージュの色見本にチェックマーク' },
+    image: { src: 'assets/column-outfit.webp', og: 'assets/column-outfit-og.jpg', w: 1000, h: 1000, alt: '白シャツ・紺のニット・ベージュのチノパン・白いスニーカー・腕時計・革のバッグを並べた服装のイラスト。白・ネイビー・ベージュの色見本にチェックマーク' },
     related: ['first-date-outfit', 'winter-photo', 'howto-men'],
     sections: [
       { h: 'まずは白・ネイビー・ベージュ', b: '明るめの無地は肌をきれいに見せ、清潔感が伝わります。特に白シャツやネイビーのニットは万人受けする鉄板。派手な柄や真っ黒のコーデは顔色が沈みやすいので避けましょう。' },
@@ -630,7 +632,7 @@ export const COLUMN_ARTICLES = [
     id: 'pairs', priority: 10, keyword: 'Pairs メイン写真 コツ', tag: 'アプリ別', readMin: 4,
     title: 'Pairsのメイン写真で失敗しない選び方｜いいねが増える1枚とは',
     lead: '国内最大級のPairsをはじめWith・Omiaiなど、メイン写真の重要性はどのアプリでも共通です。いいねが増えるメイン写真の条件を整理します。',
-    image: { src: 'assets/column-pairs.jpg', og: 'assets/column-pairs-og.jpg', w: 1000, h: 1000, alt: 'カフェでスマホのプロフィール写真一覧を見る女性。笑顔の1枚だけが光って目に留まり、ストップウォッチのアイコンが第一印象の速さを表すイラスト' },
+    image: { src: 'assets/column-pairs.webp', og: 'assets/column-pairs-og.jpg', w: 1000, h: 1000, alt: 'カフェでスマホのプロフィール写真一覧を見る女性。笑顔の1枚だけが光って目に留まり、ストップウォッチのアイコンが第一印象の速さを表すイラスト' },
     related: ['app-types', 'tapple', 'main-sub'],
     sections: [
       { h: 'メイン写真は“0.5秒”で判断される', b: 'ユーザーは大量のプロフィールをスワイプします。判断は一瞬。だからこそ、顔がはっきり見え、自然に笑っている明るい1枚を選ぶことが最優先です。', link: { href: 'column-app-types.html', text: 'アプリの種類ごとの傾向と合う写真を読む' } },
@@ -642,7 +644,7 @@ export const COLUMN_ARTICLES = [
     id: 'gifu', priority: 2, keyword: 'マッチングアプリ 写真 岐阜', tag: '岐阜ローカル', readMin: 5,
     title: '岐阜でマッチングアプリの写真を撮るなら？川原町・清水緑地など季節のおすすめスポット',
     lead: '岐阜でプロフィール写真を撮るなら、川原町の古い町並みや駅近くの緑地など、名古屋とはひと味違う落ち着いたロケーションが魅力です。季節ごとのおすすめスポットと、撮影の進め方を紹介します。',
-    image: { src: 'assets/column-gifu.jpg', og: 'assets/column-gifu-og.jpg', w: 1000, h: 1000, alt: '岐阜・川原町の古い町並みと長良川を背景に、カメラマンに撮影される女性。遠くに金華山と岐阜城が見える、落ち着いた自然体のイラスト' },
+    image: { src: 'assets/column-gifu.webp', og: 'assets/column-gifu-og.jpg', w: 1000, h: 1000, alt: '岐阜・川原町の古い町並みと長良川を背景に、カメラマンに撮影される女性。遠くに金華山と岐阜城が見える、落ち着いた自然体のイラスト' },
     related: ['pro-natural', 'camera-shy', 'outfit'],
     sections: [
       { h: '岐阜は“落ち着いた自然体”が撮りやすい街', b: '岐阜駅周辺は名古屋の繁華街に比べて人の流れがゆったりしていて、周りの目を気にせず撮影に集中しやすいのが特長です。古い町並み、緑地、駅前の街並みと、背景のバリエーションも十分。都会的すぎない、やわらかい雰囲気の写真は「話しかけやすそう」という印象につながり、マッチングアプリのメイン写真にぴったりです。' },
@@ -656,7 +658,7 @@ export const COLUMN_ARTICLES = [
     id: 'nagoya-spots', priority: 3, keyword: '名古屋 写真映え スポット', tag: '名古屋ローカル', readMin: 5,
     title: '名古屋で写真映えする撮影スポット｜プロフィール写真に向く場所を季節別に紹介',
     lead: 'マッチングアプリのプロフィール写真は、背景の選び方で印象が大きく変わります。名古屋でプロフィール写真に向いている撮影スポットを、季節ごとに紹介します。',
-    image: { src: 'assets/column-nagoya-spots.jpg', og: 'assets/column-nagoya-spots-og.jpg', w: 1000, h: 1000, alt: '名古屋の春（庄内緑地の桜）・夏（ガーデンふ頭の海辺）・秋（名城公園のいちょう）・冬（栄駅周辺のイルミネーション）で撮影される4つの季節のイラスト' },
+    image: { src: 'assets/column-nagoya-spots.webp', og: 'assets/column-nagoya-spots-og.jpg', w: 1000, h: 1000, alt: '名古屋の春（庄内緑地の桜）・夏（ガーデンふ頭の海辺）・秋（名城公園のいちょう）・冬（栄駅周辺のイルミネーション）で撮影される4つの季節のイラスト' },
     related: ['nagoya', 'winter-photo', 'outfit'],
     sections: [
       { h: 'プロフィール写真に向くスポットの条件', b: 'ポイントは3つです。①背景がごちゃごちゃしていないこと（人物が引き立つ）、②自然光が入ること（肌がきれいに見える）、③季節感や雰囲気があること（会話のきっかけになる）。観光名所そのものより、「休日に出かけた先で撮った」ように見える場所が、アプリでは好印象です。', link: { href: 'column-nagoya.html', text: '名古屋で写真を用意する方法と費用を読む' } },
@@ -670,7 +672,7 @@ export const COLUMN_ARTICLES = [
     id: 'main-sub', priority: 5, keyword: 'マッチングアプリ サブ写真 枚数', tag: 'ノウハウ', readMin: 5,
     title: 'マッチングアプリのメイン写真とサブ写真の役割｜何枚・どんな写真を載せる？',
     lead: 'メイン写真には力を入れても、サブ写真はなんとなく選んでいませんか？メインとサブにはそれぞれ役割があります。載せる枚数の目安と、組み合わせ方を解説します。',
-    image: { src: 'assets/column-main-sub.jpg', og: 'assets/column-main-sub-og.jpg', w: 1000, h: 1000, alt: '木のテーブルに並んだ写真カード。中央に笑顔の大きなメイン写真、まわりに全身・料理・カフェ・街歩きの4枚のサブ写真があり、点線でつながっているイラスト' },
+    image: { src: 'assets/column-main-sub.webp', og: 'assets/column-main-sub-og.jpg', w: 1000, h: 1000, alt: '木のテーブルに並んだ写真カード。中央に笑顔の大きなメイン写真、まわりに全身・料理・カフェ・街歩きの4枚のサブ写真があり、点線でつながっているイラスト' },
     related: ['howto-men', 'message-continue', 'app-types'],
     sections: [
       { h: 'メインは「入口」、サブは「中身」', b: 'メイン写真は、検索結果やおすすめ一覧で目に入る「入口」です。顔がはっきり見えて、明るく、自然に笑っている一枚が基本。一方サブ写真は、プロフィールを開いた人が「どんな人か」を確かめるための「中身」です。全身の雰囲気、休日の過ごし方、表情のバリエーションなど、メインでは伝えきれない情報を補います。' },
@@ -684,7 +686,7 @@ export const COLUMN_ARTICLES = [
     id: 'camera-shy', priority: 7, keyword: '写真 苦手 笑顔 コツ', tag: 'お悩み解決', readMin: 5,
     title: '写真が苦手でも大丈夫？撮影当日の流れと自然な笑顔のコツ',
     lead: '「写真を撮られるのが苦手」「笑顔がぎこちなくなる」――そんな方こそ、プロに撮ってもらう価値があります。撮影当日の流れと、自然な表情で写るためのコツを紹介します。',
-    image: { src: 'assets/column-camera-shy.jpg', og: 'assets/column-camera-shy-og.jpg', w: 1000, h: 1000, alt: '照れて口元を手で隠して笑う女性と、優しく話しかけるカメラマン。緊張がほぐれていく様子のイラスト' },
+    image: { src: 'assets/column-camera-shy.webp', og: 'assets/column-camera-shy-og.jpg', w: 1000, h: 1000, alt: '照れて口元を手で隠して笑う女性と、優しく話しかけるカメラマン。緊張がほぐれていく様子のイラスト' },
     related: ['grooming', 'pro-natural', 'outfit'],
     sections: [
       { h: '写真が苦手な人ほど、プロ撮影が向いている', b: '写真への苦手意識の多くは、「どこに立てばいいか」「どんな顔をすればいいか」がわからないことから生まれます。プロの撮影では、立ち位置やポーズ、目線をカメラマンが一つずつリードします。自分で考える必要がないので、表情づくりだけに集中できます。', link: { href: 'column-pro-natural.html', text: 'プロが撮った写真は引かれる？を読む' } },
@@ -698,7 +700,7 @@ export const COLUMN_ARTICLES = [
     id: 'omiai-with', priority: 11, keyword: 'Omiai with 写真', tag: 'アプリ別', readMin: 5,
     title: 'Omiai・withのプロフィール写真｜誠実さと人柄が伝わる選び方',
     lead: '写真の基本はどのアプリでも同じですが、アプリによって利用者が重視するポイントは少しずつ違います。Omiaiとwithで、それぞれの特徴に合わせた写真の選び方を紹介します。',
-    image: { src: 'assets/column-omiai-with.jpg', og: 'assets/column-omiai-with-og.jpg', w: 1000, h: 1000, alt: '水色のシャツで誠実に微笑むメイン写真と、料理・カフェで読書・登山のサブ写真。握手のアイコンとハートのアイコンが点線でつながるイラスト' },
+    image: { src: 'assets/column-omiai-with.webp', og: 'assets/column-omiai-with-og.jpg', w: 1000, h: 1000, alt: '水色のシャツで誠実に微笑むメイン写真と、料理・カフェで読書・登山のサブ写真。握手のアイコンとハートのアイコンが点線でつながるイラスト' },
     related: ['app-types', 'pairs', 'main-sub'],
     sections: [
       { h: '基本はどのアプリでも共通', b: '顔がはっきり見えること、明るく自然な笑顔であること、清潔感があること。この3つはどのアプリでも欠かせません。そのうえで、アプリの雰囲気や利用者が重視する点に合わせて、メインとサブの選び方を調整すると、より効果的です。', link: { href: 'column-app-types.html', text: 'アプリの種類ごとの傾向を読む' } },
@@ -712,7 +714,7 @@ export const COLUMN_ARTICLES = [
     id: 'app-types', priority: 4.5, keyword: 'マッチングアプリ 種類 写真', tag: 'アプリ別', readMin: 6,
     title: 'マッチングアプリの種類別｜アプリごとの傾向と、合うプロフィール写真の選び方',
     lead: '同じ写真でも、アプリによって伸び方は変わります。利用者の目的や、相手を探す画面のつくりが違うからです。マッチングアプリを5つのタイプに分けて、それぞれの傾向と相性のよい写真を紹介します。',
-    image: { src: 'assets/column-app-types.jpg', og: 'assets/column-app-types-og.jpg', w: 1000, h: 1000, alt: '5台のスマホに、シャツ・白T・アップ・カフェ・ジャケットと、タイプの違う同じ男性のプロフィール写真が並ぶ。アプリごとに合う写真が違うことを表したイラスト' },
+    image: { src: 'assets/column-app-types.webp', og: 'assets/column-app-types-og.jpg', w: 1000, h: 1000, alt: '5台のスマホに、シャツ・白T・アップ・カフェ・ジャケットと、タイプの違う同じ男性のプロフィール写真が並ぶ。アプリごとに合う写真が違うことを表したイラスト' },
     related: ['pairs', 'omiai-with', 'main-sub'],
     sections: [
       { h: 'アプリによって「最初に見られるもの」が違う', b: 'アプリ選びでまず違うのは、利用者の目的（結婚を意識した出会いか、気軽な出会いか）と、相手を探す画面のつくり（一覧で並ぶか、1人ずつスワイプするか）です。真剣度が高いアプリでは「誠実そうか」が、スワイプ型のアプリでは「ひと目で印象が伝わるか」が重視されやすくなります。顔がはっきり見える・明るい・自然な笑顔・清潔感、という基本はどのアプリでも共通。そのうえで、アプリのタイプに合わせてメイン写真とサブ写真の選び方を調整すると、より結果につながります。' },
@@ -729,7 +731,7 @@ export const COLUMN_ARTICLES = [
     id: 'photo-gap', priority: 13, keyword: 'マッチングアプリ 写真と違う 実物', tag: 'お悩み解決', readMin: 4,
     title: '「写真と違う」と思われたくない｜マッチングアプリで実物とのギャップをなくす写真の選び方',
     lead: '「会ったら写真と違うと思われたらどうしよう」「盛れた写真を使うべき？」――マッチングアプリでよくある悩みです。初デートでがっかりされないための、写真の考え方をまとめました。',
-    image: { src: 'assets/column-photo-gap.jpg', og: 'assets/column-photo-gap-og.jpg', w: 1000, h: 1000, alt: 'カフェで待ち合わせ。スマホのプロフィール写真と同じ笑顔でやって来た男性に、女性がほっとして笑顔を向けるイラスト' },
+    image: { src: 'assets/column-photo-gap.webp', og: 'assets/column-photo-gap-og.jpg', w: 1000, h: 1000, alt: 'カフェで待ち合わせ。スマホのプロフィール写真と同じ笑顔でやって来た男性に、女性がほっとして笑顔を向けるイラスト' },
     related: ['main-sub', 'first-date-outfit', 'pro-natural'],
     sections: [
       { h: 'ギャップが生まれるのは「盛りすぎ」の写真', b: '加工アプリで肌や輪郭を大きく変えた写真、何年も前の写真、奇跡の1枚だけを載せたプロフィールは、会ったときの「あれ？」につながりやすくなります。マッチングはしても、2回目につながらない原因になることもあります。' },
@@ -742,7 +744,7 @@ export const COLUMN_ARTICLES = [
     id: 'first-date-outfit', priority: 14, keyword: 'マッチングアプリ 初デート 服装', tag: 'お悩み解決', readMin: 4,
     title: 'マッチングアプリの初デート、何を着ていく？｜清潔感が伝わる服装と、写真との意外な関係',
     lead: '「初デートに何を着ていけばいいか分からない」という悩みはとても多いもの。好印象につながる服装の基本と、プロフィール写真とそろえるとよい理由を紹介します。',
-    image: { src: 'assets/column-first-date-outfit.jpg', og: 'assets/column-first-date-outfit-og.jpg', w: 1000, h: 1000, alt: '初デートの前に、紺のニットと白いシャツを手に鏡の前でどちらを着るか考える男性。ベッドにはベージュのチノパンと白いスニーカー' },
+    image: { src: 'assets/column-first-date-outfit.webp', og: 'assets/column-first-date-outfit-og.jpg', w: 1000, h: 1000, alt: '初デートの前に、紺のニットと白いシャツを手に鏡の前でどちらを着るか考える男性。ベッドにはベージュのチノパンと白いスニーカー' },
     related: ['outfit', 'nagoya-date', 'second-date'],
     sections: [
       { h: '基本は「清潔感」と「サイズ感」', b: 'おしゃれさより、まずは清潔感。シワや毛玉のない服、汚れていない靴、整えた髪と爪が基本です。服は体に合ったサイズを選び、白・ネイビー・ベージュなど明るめの無地を中心にすると、誰からも好印象になりやすいです。', link: { href: 'column-outfit.html', text: '写真映えする服の色と選び方を読む' } },
@@ -755,7 +757,7 @@ export const COLUMN_ARTICLES = [
     id: 'message-continue', priority: 15, keyword: 'マッチングアプリ メッセージ 続かない', tag: 'お悩み解決', readMin: 4,
     title: 'マッチングしてもメッセージが続かない…｜会話が広がるプロフィールと写真の作り方',
     lead: '「マッチングはするのに、数往復でメッセージが途切れてしまう」――よくある悩みですが、原因はメッセージの文章だけでなく、プロフィールにあることも少なくありません。',
-    image: { src: 'assets/column-message-continue.jpg', og: 'assets/column-message-continue-og.jpg', w: 1000, h: 1000, alt: 'ソファでスマホのメッセージ画面を見る男性。相手のプロフィール写真から、コーヒー・カメラ・山・犬・ラーメンなど会話の話題のアイコンが広がるイラスト' },
+    image: { src: 'assets/column-message-continue.webp', og: 'assets/column-message-continue-og.jpg', w: 1000, h: 1000, alt: 'ソファでスマホのメッセージ画面を見る男性。相手のプロフィール写真から、コーヒー・カメラ・山・犬・ラーメンなど会話の話題のアイコンが広がるイラスト' },
     related: ['self-intro', 'main-sub', 'second-date'],
     sections: [
       { h: '話題がないと、メッセージは続かない', b: 'メッセージが続かないとき、多くの場合は「何を話せばいいか分からない」状態です。プロフィールに相手が質問したくなる材料がないと、挨拶と自己紹介だけで終わってしまいます。' },
@@ -768,7 +770,7 @@ export const COLUMN_ARTICLES = [
     id: 'second-date', priority: 16, keyword: 'マッチングアプリ 2回目のデート 続かない', tag: 'お悩み解決', readMin: 4,
     title: '初デートの後、2回目につながらない｜マッチングアプリで次につなげるための見直しポイント',
     lead: '「初デートまでは行けるのに、2回目の約束につながらない」という悩みもよく聞きます。デートの中身だけでなく、会う前の印象づくりも見直してみましょう。',
-    image: { src: 'assets/column-second-date.jpg', og: 'assets/column-second-date-og.jpg', w: 1000, h: 1000, alt: '初デートの帰り道、カフェを出て並んで歩く男女。男性が次に行く場所を指さし、女性が笑顔でうなずくイラスト' },
+    image: { src: 'assets/column-second-date.webp', og: 'assets/column-second-date-og.jpg', w: 1000, h: 1000, alt: '初デートの帰り道、カフェを出て並んで歩く男女。男性が次に行く場所を指さし、女性が笑顔でうなずくイラスト' },
     related: ['first-date-outfit', 'nagoya-date', 'photo-gap'],
     sections: [
       { h: '初デートは「短め」で「もう少し話したい」を残す', b: '初デートは、カフェで1〜2時間くらいが目安です。長すぎると疲れてしまい、印象がぼやけます。「もう少し話したかった」くらいで切り上げると、次の約束につなげやすくなります。別れたあとは、その日のうちにお礼のメッセージを送りましょう。' },
@@ -781,7 +783,7 @@ export const COLUMN_ARTICLES = [
     id: 'pro-natural', priority: 6.5, keyword: 'マッチングアプリ プロ 写真 引かれる', tag: 'お悩み解決', readMin: 5,
     title: 'プロが撮った写真は引かれる？｜「キメすぎ」に見えないアプリ写真の撮り方をプロ目線で解説',
     lead: '「自分の写真が1枚もない」「友人にアプリ用に撮ってと頼むのは恥ずかしい」「でもプロに頼むと、キメすぎで逆に引かれそう」――アプリを始めるときによく聞く悩みです。撮影する側の視点から、答えをまとめました。',
-    image: { src: 'assets/column-pro-natural.jpg', og: 'assets/column-pro-natural-og.jpg', w: 1000, h: 1000, alt: '街路樹の歩道を、カメラを持った女性カメラマンと笑い合いながら歩く男性。スタジオではなく街なかで自然体のまま撮影するイラスト' },
+    image: { src: 'assets/column-pro-natural.webp', og: 'assets/column-pro-natural-og.jpg', w: 1000, h: 1000, alt: '街路樹の歩道を、カメラを持った女性カメラマンと笑い合いながら歩く男性。スタジオではなく街なかで自然体のまま撮影するイラスト' },
     related: ['camera-shy', 'selfie', 'price'],
     sections: [
       { h: '引かれるのは「プロの写真」ではなく「不自然な写真」', b: '相手が気にしているのは、誰が撮ったかではなく、自然に見えるかどうかです。スタジオの無地背景、正面から直立したポーズ、肌や輪郭を大きく変えるレタッチ――こうした「宣材写真」のような1枚は、アプリの中で浮いてしまい、「やりすぎ」に見えやすくなります。反対に、自然な場所で自然な表情をしていれば、プロが撮った写真でも好印象につながります。' },
@@ -795,7 +797,7 @@ export const COLUMN_ARTICLES = [
     id: 'howto-women', priority: 4.2, keyword: 'マッチングアプリ 写真 女性', tag: 'ノウハウ', readMin: 5,
     title: '【女性版】マッチングアプリでいいねが増える写真の撮り方｜盛りすぎず「会ってみたい」と思われる1枚',
     lead: '「いいねはもらえるけれど、合う人となかなかマッチしない」――女性によくある悩みです。どんな人から選ばれるかは、写真で大きく変わります。誠実な相手に「会ってみたい」と思ってもらえる写真の撮り方を紹介します。',
-    image: { src: 'assets/column-howto-women.jpg', og: 'assets/column-howto-women-og.jpg', w: 1000, h: 1000, alt: '淡いラベンダーのブラウスで明るく笑う女性と、全身・カフェ・海辺のサブ写真。女性カメラマンが撮影し、ハートが集まるイラスト' },
+    image: { src: 'assets/column-howto-women.webp', og: 'assets/column-howto-women-og.jpg', w: 1000, h: 1000, alt: '淡いラベンダーのブラウスで明るく笑う女性と、全身・カフェ・海辺のサブ写真。女性カメラマンが撮影し、ハートが集まるイラスト' },
     related: ['photo-gap', 'main-sub', 'camera-shy'],
     sections: [
       { h: 'メイン写真は「顔がはっきりわかる、明るい笑顔」', b: 'メイン写真は、顔がはっきり見える上半身のカットが基本です。マスクやサングラス、顔を隠すスタンプ、遠くから撮った写真は、どんな人かが伝わらず、真剣な相手ほど見送ってしまいます。明るい自然光の下で、少し口角を上げた笑顔を。正面から少しだけ角度をつけると、表情がやわらかく見えます。' },
@@ -809,7 +811,7 @@ export const COLUMN_ARTICLES = [
     id: 'age-30-40', priority: 4.3, keyword: 'マッチングアプリ 30代 40代 写真', tag: 'ノウハウ', readMin: 5,
     title: '30代・40代のマッチングアプリ写真｜年齢に合った「清潔感」と「落ち着き」の出し方',
     lead: '30代・40代になると、相手が写真から読み取ろうとするのは「若さ」よりも「この人は信頼できそうか」です。年齢を重ねたからこそ伝わる魅力を、写真で引き出すポイントを紹介します。',
-    image: { src: 'assets/column-age-30-40.jpg', og: 'assets/column-age-30-40-og.jpg', w: 1000, h: 1000, alt: '紺のニットに白いシャツを合わせ、並木道で穏やかに微笑む30代後半の男性。料理やカフェで読書をするサブ写真が並ぶ、落ち着いた雰囲気のイラスト' },
+    image: { src: 'assets/column-age-30-40.webp', og: 'assets/column-age-30-40-og.jpg', w: 1000, h: 1000, alt: '紺のニットに白いシャツを合わせ、並木道で穏やかに微笑む30代後半の男性。料理やカフェで読書をするサブ写真が並ぶ、落ち着いた雰囲気のイラスト' },
     related: ['outfit', 'app-types', 'pro-natural'],
     sections: [
       { h: '若く見せるより「今のいちばん良い状態」を', b: '数年前の写真や、しわ・輪郭を大きく変える加工は、会ったときのギャップにつながり逆効果です。目指すのは「若く見える写真」ではなく、「今の自分がいちばん良く見える写真」。年齢相応の落ち着きは、写真ではむしろ安心感として伝わります。' },
@@ -823,7 +825,7 @@ export const COLUMN_ARTICLES = [
     id: 'winter-photo', priority: 3.5, keyword: 'プロフィール写真 冬 服装', tag: 'ノウハウ', readMin: 4,
     title: '冬のプロフィール写真｜コート・ニットで好印象に撮るコツと、名古屋・岐阜の冬のロケ地',
     lead: '冬は「服が重く見える」「写真が暗くなりがち」と思われがちですが、実はニットやコートで温かい雰囲気が出せる季節です。冬のプロフィール写真を好印象に撮るコツを紹介します。',
-    image: { src: 'assets/column-winter-photo.jpg', og: 'assets/column-winter-photo-og.jpg', w: 1000, h: 1000, alt: '冬の夕方、イルミネーションが灯る駅前広場で、ベージュのコートと白いニット・マフラー姿の男性が温かい飲み物を手に笑顔で撮影されるイラスト' },
+    image: { src: 'assets/column-winter-photo.webp', og: 'assets/column-winter-photo-og.jpg', w: 1000, h: 1000, alt: '冬の夕方、イルミネーションが灯る駅前広場で、ベージュのコートと白いニット・マフラー姿の男性が温かい飲み物を手に笑顔で撮影されるイラスト' },
     related: ['outfit', 'nagoya-spots', 'camera-shy'],
     sections: [
       { h: '冬の写真は「明るい色」を1つ入れる', b: '黒やグレーのコートだけでまとめると、写真では重く暗い印象になりがちです。白やベージュのニット、明るい色のマフラーなど、顔まわりに明るい色を1つ入れるだけで、表情がぱっと明るく見えます。' },
@@ -837,7 +839,7 @@ export const COLUMN_ARTICLES = [
     id: 'self-intro', priority: 4.6, keyword: 'マッチングアプリ 自己紹介文 例文', tag: 'ノウハウ', readMin: 5,
     title: 'マッチングアプリの自己紹介文｜写真と組み合わせて会話が続く書き方と例文',
     lead: '写真で興味を持ってもらったあと、相手が次に読むのが自己紹介文です。何を書けばいいかわからない、短くなってしまう――そんな方のために、写真と組み合わせて「話しかけたくなる」自己紹介文の書き方を、例文つきで紹介します。',
-    image: { src: 'assets/column-self-intro.jpg', og: 'assets/column-self-intro-og.jpg', w: 1000, h: 1000, alt: 'カフェでスマホの自己紹介文を書きながら微笑む女性。コーヒー・料理・公園の趣味のアイコンと吹き出しが浮かび、画面にはカフェでの自分の写真が表示されているイラスト' },
+    image: { src: 'assets/column-self-intro.webp', og: 'assets/column-self-intro-og.jpg', w: 1000, h: 1000, alt: 'カフェでスマホの自己紹介文を書きながら微笑む女性。コーヒー・料理・公園の趣味のアイコンと吹き出しが浮かび、画面にはカフェでの自分の写真が表示されているイラスト' },
     related: ['message-continue', 'main-sub', 'howto-women'],
     sections: [
       { h: '自己紹介文は「写真の続き」', b: '写真で第一印象を持ってもらい、文章で人柄を知ってもらう。自己紹介文は、写真を見て「いいな」と思った人が、次に確かめる場所です。写真の雰囲気と文章の内容がつながっていると、「この人は信頼できそう」という安心感が生まれます。' },
@@ -852,7 +854,7 @@ export const COLUMN_ARTICLES = [
     id: 'grooming', priority: 7.5, keyword: '撮影前 身だしなみ 髪型 眉 肌', tag: 'ノウハウ', readMin: 4,
     title: '撮影前の身だしなみ｜髪型・眉・肌で、プロフィール写真の印象はここまで変わる',
     lead: 'プロに撮ってもらうなら、少しの準備で仕上がりはさらに良くなります。撮影の前日・当日にできる身だしなみのポイントを、髪型・眉・肌・手元に分けて紹介します。',
-    image: { src: 'assets/column-grooming.jpg', og: 'assets/column-grooming-og.jpg', w: 1000, h: 1000, alt: '朝の洗面所で鏡を見ながら髪を整える男性。カウンターにはヘアワックス・眉用のコーム・化粧水・カミソリ、横にアイロンをかけたシャツが掛かっているイラスト' },
+    image: { src: 'assets/column-grooming.webp', og: 'assets/column-grooming-og.jpg', w: 1000, h: 1000, alt: '朝の洗面所で鏡を見ながら髪を整える男性。カウンターにはヘアワックス・眉用のコーム・化粧水・カミソリ、横にアイロンをかけたシャツが掛かっているイラスト' },
     related: ['camera-shy', 'outfit', 'age-30-40'],
     sections: [
       { h: '髪：カットは撮影の1週間前に', b: '切った直後の髪は、写真では不自然に見えがちです。撮影の1週間ほど前にカットしておくと、ちょうどよくなじみます。当日はスタイリング剤を少量にして、自然な質感に。前髪が目にかからないようにすると、表情がはっきり写ります。' },
@@ -866,7 +868,7 @@ export const COLUMN_ARTICLES = [
     id: 'photo-refresh', priority: 8.5, keyword: 'マッチングアプリ 写真 変える タイミング', tag: 'お悩み解決', readMin: 4,
     title: 'マッチングアプリの写真を変えるタイミング｜反応が落ちてきたら見直す3つのサイン',
     lead: '「始めた頃はいいねが来ていたのに、最近は反応が少ない」――そんなときは、プロフィール写真を見直すタイミングかもしれません。写真を変えるべきサインと、効率よく入れ替える方法を紹介します。',
-    image: { src: 'assets/column-photo-refresh.jpg', og: 'assets/column-photo-refresh-og.jpg', w: 1000, h: 1000, alt: 'ソファでスマホのプロフィール写真を入れ替える男性。冬の古い写真に×、明るい新緑の中の新しい笑顔の写真にハートが付き、矢印とカレンダーのアイコンが添えられたイラスト' },
+    image: { src: 'assets/column-photo-refresh.webp', og: 'assets/column-photo-refresh-og.jpg', w: 1000, h: 1000, alt: 'ソファでスマホのプロフィール写真を入れ替える男性。冬の古い写真に×、明るい新緑の中の新しい笑顔の写真にハートが付き、矢印とカレンダーのアイコンが添えられたイラスト' },
     related: ['no-match', 'main-sub', 'winter-photo'],
     sections: [
       { h: '写真を見直したい3つのサイン', b: '①いいねやマッチの数が、始めた頃より明らかに減った。②今の写真を撮ってから1年以上たっている。③髪型や体型、メガネなど、見た目が写真から変わった。どれか1つでも当てはまれば、写真を変えることで反応が戻る可能性があります。' },
@@ -880,7 +882,7 @@ export const COLUMN_ARTICLES = [
     id: 'tapple', priority: 10.5, keyword: 'タップル 写真', tag: 'アプリ別', readMin: 4,
     title: 'タップルの写真選び｜スワイプ型アプリで「ひと目で伝わる」1枚と、趣味が伝わるサブ写真',
     lead: 'タップルは、写真を見て1人ずつ「いいかも」か「イマイチ」かを選んでいくスワイプ型のアプリです。判断は一瞬なので、写真の比重がとても大きくなります。タップルで選ばれる写真のポイントを紹介します。',
-    image: { src: 'assets/column-tapple.jpg', og: 'assets/column-tapple-og.jpg', w: 1000, h: 1000, alt: 'スマホに大きく表示された笑顔の男性のプロフィール写真と、後ろに重なる全身・カフェ・登山のサブ写真。指でスワイプしようとしていて、コーヒー・カメラ・山の趣味のアイコンが浮かぶイラスト' },
+    image: { src: 'assets/column-tapple.webp', og: 'assets/column-tapple-og.jpg', w: 1000, h: 1000, alt: 'スマホに大きく表示された笑顔の男性のプロフィール写真と、後ろに重なる全身・カフェ・登山のサブ写真。指でスワイプしようとしていて、コーヒー・カメラ・山の趣味のアイコンが浮かぶイラスト' },
     related: ['app-types', 'pairs', 'self-intro'],
     sections: [
       { h: 'タップルは「写真」と「趣味」で選ばれる', b: 'スワイプ型のアプリでは、相手は写真を見てすぐに判断します。プロフィール文を読むのは、写真で興味を持ってからです。さらにタップルは趣味をきっかけにした出会いが特徴なので、写真で「どんな休日を過ごす人か」が伝わると強くなります。', link: { href: 'column-app-types.html', text: 'アプリの種類ごとの傾向と合う写真を読む' } },
@@ -894,7 +896,7 @@ export const COLUMN_ARTICLES = [
     id: 'nagoya-date', priority: 3.2, keyword: '名古屋 初デート エリア', tag: '名古屋ローカル', readMin: 5,
     title: '名古屋の初デートにおすすめのエリア｜栄・大須・名城公園など、マッチングアプリで会う日の場所選び',
     lead: 'マッチングアプリで知り合った人と、はじめて会う日。どこで待ち合わせて、どこで過ごせばいいか迷いますよね。名古屋で初デートに向いているエリアを、雰囲気や過ごし方別に紹介します。',
-    image: { src: 'assets/column-nagoya-date.jpg', og: 'assets/column-nagoya-date-og.jpg', w: 1000, h: 1000, alt: 'テレビ塔とガラス屋根の建物が見える栄の公園の並木道を、コーヒーを手に笑顔で並んで歩く男女。カフェ・木・地図のピンのアイコンが浮かぶ初デートのイラスト' },
+    image: { src: 'assets/column-nagoya-date.webp', og: 'assets/column-nagoya-date-og.jpg', w: 1000, h: 1000, alt: 'テレビ塔とガラス屋根の建物が見える栄の公園の並木道を、コーヒーを手に笑顔で並んで歩く男女。カフェ・木・地図のピンのアイコンが浮かぶ初デートのイラスト' },
     related: ['second-date', 'first-date-outfit', 'nagoya'],
     sections: [
       { h: '初デートは「カフェ＋少し歩ける場所」が基本', b: '初デートは、1〜2時間ほどカフェでお茶をするくらいがちょうどいい長さです。話が弾んだら、近くを少し散歩する。そんな流れが作れるエリアを選ぶと、無理なく過ごせます。お互いが行きやすいよう、駅から近い場所を選ぶのも大切です。', link: { href: 'column-second-date.html', text: '初デートを2回目につなげるコツを読む' } },
@@ -906,11 +908,26 @@ export const COLUMN_ARTICLES = [
     ],
   },
   {
+    id: 'nagoya-compare', priority: 2.5, keyword: '名古屋 マッチングアプリ 写真 撮影 比較', tag: '名古屋ローカル', readMin: 6,
+    title: '名古屋でマッチングアプリの写真を撮る方法を比較｜自撮り・友人・個人カメラマン・スタジオ・撮影サービスの選び方',
+    lead: '名古屋でマッチングアプリ用の写真を用意したいけれど、どこに頼めばいいかわからない――。方法ごとの料金の目安と向いている人、選ぶときのチェックポイントをまとめました。',
+    related: ['price', 'pro-natural', 'nagoya'],
+    sections: [
+      { h: 'まずは選択肢を整理：方法は5つ', b: 'マッチングアプリの写真を用意する方法は、大きく分けて「自撮り」「友人に撮ってもらう」「個人カメラマンに依頼」「写真スタジオ」「マッチングアプリ専門の撮影サービス」の5つです。料金・手間・仕上がりのバランスがそれぞれ違うので、自分に合うものを選びましょう。' },
+      { h: '自撮り・友人に頼む：無料だけど限界もある', b: '費用がかからないのが最大の利点です。ただ、自撮りは腕の長さの距離から撮るため顔がゆがみやすく、どうしても「自分で撮った感じ」が出ます。友人に頼む場合は、何度も撮り直してもらうのは気が引けますし、出来にも差が出ます。手元に写真が少ない人ほど、ここで止まってしまいがちです。', link: { href: 'column-selfie.html', text: '自撮りが不利な理由を読む' } },
+      { h: '個人カメラマン：料金の幅が大きい', b: 'スキル販売サイトやSNSで、名古屋で活動するカメラマンを探して依頼する方法です。名古屋駅や栄のまわりで撮るプランが多く、料金は数千円から1万円台まで幅があります。気軽に頼める一方、撮影の腕や納品枚数、アプリ向けの撮り方に慣れているかは人によって差があります。過去の撮影例や口コミを必ず確認しましょう。' },
+      { h: '写真スタジオ：丁寧だが、アプリでは硬い印象になりがち', b: '照明が整ったスタジオで撮るので、仕上がりは丁寧です。相場は¥20,000〜30,000程度。背景が室内の無地になりやすく、マッチングアプリでは「お見合い写真」のようなかたい印象になることがあります。結婚相談所に出す写真には向いています。', link: { href: 'column-price.html', text: '婚活・プロフィール写真の相場を読む' } },
+      { h: 'マッチングアプリ専門の撮影サービス：アプリで映える自然な写真', b: 'マッチングアプリの写真に特化した出張撮影です。屋外の自然光で、会話をしながら自然な表情を撮るので、アプリの中で浮かない写真になります。メイン写真とサブ写真をまとめてそろえられ、アプリでの見え方も踏まえて撮ってもらえるのが強みです。', link: { href: 'nagoya.html', text: '名古屋エリアの撮影・料金・集合場所を見る' } },
+      { h: '選ぶときの5つのチェックポイント', b: '①納品枚数とデータの形式（スマホで使いやすいか）、②撮影場所（屋外の自然な背景か）、③撮影時間と当日の流れ、④カメラマンの実績や審査の有無、⑤撮り直しや保証があるか。料金の安さだけで選ぶと、使える写真が少なかったということになりがちです。' },
+      { h: 'フォトマッチは、名古屋のマッチングアプリ写真専門', b: 'フォトマッチは、審査済みのカメラマンが名城公園や栄など名古屋の季節のロケーションで撮影する、マッチングアプリ写真専門の出張撮影です。45分で、スマホ20枚納品の¥7,800〜（一眼レフは¥9,800〜）。3営業日以内に納品し、マッチング数保証もついています。結婚相談所向けのプランもあります。', link: { href: 'search.html', text: '空き枠を見てみる' } },
+    ],
+  },
+  {
     id: 'price', priority: 12, keyword: '婚活写真 相場 名古屋', tag: '料金', readMin: 4,
     title: '婚活・プロフィール写真の相場は？名古屋で費用を抑えるコツ',
     lead: 'プロフィール写真をプロに頼むといくらかかるのか。スタジオ・出張撮影それぞれの相場と、名古屋で賢く費用を抑える方法を解説します。',
-    image: { src: 'assets/column-price.jpg', og: 'assets/column-price-og.jpg', w: 1000, h: 1000, alt: 'スタジオ撮影（コインが多い）と屋外ロケ撮影（コインが少なくチェックマーク）を見比べて、屋外を選ぶ男性のイラスト' },
-    related: ['pro-natural', 'nagoya', 'camera-shy'],
+    image: { src: 'assets/column-price.webp', og: 'assets/column-price-og.jpg', w: 1000, h: 1000, alt: 'スタジオ撮影（コインが多い）と屋外ロケ撮影（コインが少なくチェックマーク）を見比べて、屋外を選ぶ男性のイラスト' },
+    related: ['nagoya-compare', 'pro-natural', 'nagoya'],
     sections: [
       { h: 'スタジオ撮影の相場は¥20,000〜30,000', b: 'スタジオの婚活写真はヘアメイクや台紙込みで高額になりがち。仕上がりは丁寧ですが、背景が単調で“アプリらしさ”に欠けることもあります。' },
       { h: '出張ロケ撮影なら¥7,800〜が目安', b: 'カメラマンが街なかまで来てくれる出張撮影は、スタジオ料金がかからない分リーズナブル。自然光のロケ撮影で、マッチングアプリに最適な雰囲気の写真が残せます。', link: { href: 'nagoya.html', text: '名古屋エリアの料金・撮影の流れを見る' } },
