@@ -47,14 +47,6 @@ export const STATS = [
 // area?: 'nagoya' | 'gifu' … 撮影したエリアが分かっている声だけに付ける（エリア別ページで先に出す）。
 export const TESTIMONIALS = [
   {
-    before: { src: 'assets/voice-01-before.webp', alt: '撮影前：ご自身で撮った自撮り写真', altEn: 'Before: a selfie taken by the customer' },
-    after: { src: 'assets/voice-01-after.webp', alt: '撮影後：カフェで撮影したプロフィール写真', altEn: 'After: a profile photo shot at a café' },
-    comment: '自分では気づかなかった魅力を引き出してもらえました！プロフィール写真を変える良いきっかけになりました。',
-    commentEn: 'They brought out a side of me I had never noticed myself! It was a great push to finally update my profile photos.',
-    badge: 'いいねUP！👍',
-    badgeEn: 'More likes! 👍',
-  },
-  {
     before: { src: 'assets/voice-02-before-v2.webp', alt: '撮影前：自宅の鏡で撮った自撮り写真', altEn: 'Before: a mirror selfie taken at home' },
     after: { src: 'assets/voice-02-after.webp', alt: '撮影後：栄の中部電力 MIRAI TOWER の前で撮影した全身写真', altEn: 'After: a full-body shot in front of Chubu Electric Power MIRAI TOWER in Sakae' },
     comment: '撮影前は1人も会えなくて諦めかけてましたが、撮影後はマッチ数20倍で無事彼女できました！',
@@ -63,10 +55,20 @@ export const TESTIMONIALS = [
     badgeEn: '20x more matches! 👍',
     area: 'nagoya', // 栄（中部電力 MIRAI TOWER の前）で撮影
     // トップのファーストビューで見せる順（小さいほど先。書いていないものは最後）。
-    heroRank: 2,
+    heroRank: 3,
     // 結果（マッチ数）に触れる声なので、個人の感想である旨を添える。
     note: '※個人の感想です。結果には個人差があります。',
     noteEn: '* Individual experience. Results vary.',
+  },
+  {
+    before: { src: 'assets/voice-01-before.webp', alt: '撮影前：ご自身で撮った自撮り写真', altEn: 'Before: a selfie taken by the customer' },
+    after: { src: 'assets/voice-01-after.webp', alt: '撮影後：カフェで撮影したプロフィール写真', altEn: 'After: a profile photo shot at a café' },
+    comment: '自分では気づかなかった魅力を引き出してもらえました！プロフィール写真を変える良いきっかけになりました。',
+    commentEn: 'They brought out a side of me I had never noticed myself! It was a great push to finally update my profile photos.',
+    badge: 'いいねUP！👍',
+    badgeEn: 'More likes! 👍',
+    // トップのファーストビューで見せる順（小さいほど先。書いていないものは最後）。
+    heroRank: 2,
   },
   {
     before: { src: 'assets/voice-03-before.webp', alt: '撮影前：自宅で撮った自撮り写真', altEn: 'Before: a selfie taken at home' },
