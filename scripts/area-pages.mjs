@@ -135,8 +135,42 @@ function areaFaqs(page) {
   if (withAccess.length) {
     out.push({ q: `${page.name}の撮影スポットへの行き方は？`, a: `${bySeason((sp) => `${sp.name}（${sp.access || '—'}）`)}です。` });
   }
+  {
+    const min = [...PRICING_PLANS].filter((p) => !/相談所/.test(p.name)).sort((a, b) => Number(a.price.replace(/,/g, '')) - Number(b.price.replace(/,/g, '')))[0];
+    out.push({
+      q: `${page.name}でのマッチングアプリ写真撮影の料金相場は？`,
+      a: `写真スタジオは¥20,000〜30,000程度、個人カメラマンへの依頼は数千円〜1万円台と幅があります。フォトマッチは${page.name}の季節のロケーションで撮影する出張撮影で、45分・${min.desc.replace(/^45分・/, '')}の¥${min.price}〜（税込）です。`,
+    });
+  }
   const want = ['天候が悪い', '当日の流れ', '持ち物', '服装', '着替え', '人に見られない', 'どのくらい前', 'いつ受け取れ', 'キャンセル'];
   return [...out, ...want.map((w) => FAQS.find((f) => f.q.includes(w))).filter(Boolean)];
+}
+
+// 「〇〇でマッチングアプリの写真を撮る方法と相場」：比べて選んでいる人向け。他社名は出さず、方法ごとの違いを書く。
+// スタジオの相場はコラム「婚活・プロフィール写真の相場」と同じ数字。フォトマッチの料金は PRICING_PLANS から。
+function compareHtml(page) {
+  const plans = [...PRICING_PLANS].filter((p) => !/相談所/.test(p.name)).sort((a, b) => Number(a.price.replace(/,/g, '')) - Number(b.price.replace(/,/g, '')));
+  const cheapest = plans[0];
+  const dslr = plans.find((p) => /一眼/.test(p.desc));
+  const ways = [
+    { h: '写真スタジオ', price: '¥20,000〜30,000程度', b: '照明が整っていて、仕上がりは丁寧です。一方で背景が室内の無地になりやすく、マッチングアプリでは少しかたい印象になることがあります。お見合い写真向きです。' },
+    { h: '個人カメラマンに依頼', price: '数千円〜1万円台と幅広い', b: 'スキル販売サイトなどで気軽に頼めます。撮影の腕や納品枚数、アプリ向けの撮り方に慣れているかは人によって差があるので、実績や口コミの確認が大切です。' },
+    { h: 'フォトマッチ（マッチングアプリ写真専門の出張撮影）', price: `¥${cheapest.price}〜（税込）`, b: `審査済みのカメラマンが、${page.name}の季節のロケーションで、自然光を使って撮影します。45分で${cheapest.desc.replace(/^45分・/, '')}${dslr ? `（一眼レフは¥${dslr.price}〜）` : ''}。3営業日以内に納品し、マッチング数保証もついています。`, featured: true },
+  ];
+  const col = page.compareColumnId ? COLUMN_ARTICLES.find((a) => a.id === page.compareColumnId) : null;
+  return `  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
+    <h2 class="pm-section-title">${esc(page.name)}でマッチングアプリの写真を撮る方法と相場</h2>
+    <p class="pm-section-sub" style="margin-bottom:24px">プロに頼む方法は、大きく3つあります。料金だけでなく、撮影場所や納品枚数、アプリ向けの撮り方に慣れているかで選ぶのがおすすめです。</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+${ways.map((w) => `      <div class="pm-card" style="padding:18px 20px${w.featured ? ';border:2px solid oklch(0.7 0.12 210)' : ''}">
+        <h3 style="font:700 15px/1.5 var(--pm-font-body);margin:0 0 6px">${esc(w.h)}</h3>
+        <div style="font:700 14px var(--pm-font-body);color:oklch(0.45 0.14 210);margin-bottom:8px">${esc(w.price)}</div>
+        <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0">${esc(w.b)}</p>
+      </div>`).join('\n')}
+    </div>
+${col ? `    <p style="font:13px var(--pm-font-body);margin:14px 0 0;text-align:center"><a href="column-${col.id}.html" style="color:oklch(0.45 0.14 210);text-decoration:underline">${esc(page.name)}での撮影方法の選び方を詳しく読む</a></p>\n` : ''}  </section>
+
+`;
 }
 
 function render(page, SITE) {
@@ -206,6 +240,10 @@ function render(page, SITE) {
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/photomatch-icon-transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
@@ -238,7 +276,7 @@ ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, 
     <div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:8px">空き枠の確認は会員登録なしでできます</div>
   </section>
 
-${voicesHtml(page)}  <section class="pm-wrap" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
+${voicesHtml(page)}${compareHtml(page)}  <section class="pm-wrap" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">${esc(page.name)}の季節のおすすめロケーション</h2>
     <p class="pm-section-sub" style="margin-bottom:24px">${esc(page.spotsLead)}</p>
 ${eveningTimeHtml(SEASONAL_LOCATIONS.find((l) => l.key === page.key).evening)}

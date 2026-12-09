@@ -13,6 +13,8 @@
 - 画面の文言やコンテンツの出典は `js/data.js`。英語表示は `js/i18n.js` と `js/i18n/*.js`。
 - 生成物（`column-*.html`・`column.html` の一覧・`nagoya.html`・`gifu.html`・`sitemap.xml`・`index.html` と `meeting-points.html` の書き出し部分・各 HTML の `?v=` スタンプ）は手で編集しない。`node scripts/build-articles.mjs` で作り直す。詳しくは README の「SEO」の章。
 - コラムの追加・挿し絵は `.claude/skills/add-column/SKILL.md` の手順で。点検は `node scripts/check-columns.mjs`。
+- 画像は表示用に WebP を使う（`bash scripts/make-webp.sh` で JPEG から作る）。シェア用（`og-image.jpg`・`*-og.jpg`）だけ JPEG。
+- フォント（Google Fonts）は各ページの `<head>` で、表示を止めない読み込み方（`media="print" onload=…`）にしている。CSS の `@import` には戻さない。
 
 ## 確認のしかた
 

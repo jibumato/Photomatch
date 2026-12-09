@@ -17,8 +17,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/photomatch-icon-transparent.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
-<link rel="stylesheet" href="css/base.css?v=4a95132642">
+<link rel="stylesheet" href="css/base.css?v=567610d4f8">
 <link rel="stylesheet" href="css/components.css?v=e44209d4ca">
 <style>.pm-column-card { transition: border-color .15s; } .pm-column-card:hover { border-color: oklch(0.7 0.12 210); }</style>
 
@@ -31,10 +35,10 @@
     "/js/auth.js": "/js/auth.js?v=ef1a5ba293",
     "/js/availability.js": "/js/availability.js?v=6c98651534",
     "/js/chat.js": "/js/chat.js?v=1b2cf4476d",
-    "/js/columnCards.js": "/js/columnCards.js?v=c344d7a569",
+    "/js/columnCards.js": "/js/columnCards.js?v=627edc25bd",
     "/js/config.js": "/js/config.js?v=e841133368",
-    "/js/data.js": "/js/data.js?v=228e14207c",
-    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=402b6b72e3",
+    "/js/data.js": "/js/data.js?v=19d6785d9c",
+    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=36b680531d",
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e98d32f116",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=d939651089",
@@ -102,182 +106,189 @@
   <section class="pm-wrap-narrow" style="padding:clamp(32px,6vw,48px) clamp(20px,5vw,32px) 80px">
     <div id="pm-column-list" style="display:flex;flex-direction:column;gap:20px"><!--prerender-->
   <a href="column-nagoya.html" data-col-card="nagoya" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-nagoya.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-nagoya-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">名古屋ローカル</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">名古屋でマッチングアプリの写真を撮るなら？自撮り卒業のすすめ</div>
       <p class="pm-colcard-lead">栄・大須・名古屋城――写真映えするスポットが徒歩圏に揃う名古屋は、実はプロフィール撮影に向いた街です。名古屋でマッチングアプリ用の写真を用意する方法を、費用と時間の観点から整理します。</p>
     </div>
   </a>
   <a href="column-gifu.html" data-col-card="gifu" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-gifu.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-gifu-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">岐阜ローカル</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">岐阜でマッチングアプリの写真を撮るなら？川原町・清水緑地など季節のおすすめスポット</div>
       <p class="pm-colcard-lead">岐阜でプロフィール写真を撮るなら、川原町の古い町並みや駅近くの緑地など、名古屋とはひと味違う落ち着いたロケーションが魅力です。季節ごとのおすすめスポットと、撮影の進め方を紹介します。</p>
     </div>
   </a>
+  <a href="column-nagoya-compare.html" data-col-card="nagoya-compare" class="pm-card pm-colcard has-lead">
+    <div class="pm-colcard-body">
+      <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">名古屋ローカル</span><span data-col-readmin="6">読了 約6分</span></div>
+      <div data-col-title class="pm-colcard-title">名古屋でマッチングアプリの写真を撮る方法を比較｜自撮り・友人・個人カメラマン・スタジオ・撮影サービスの選び方</div>
+      <p class="pm-colcard-lead">名古屋でマッチングアプリ用の写真を用意したいけれど、どこに頼めばいいかわからない――。方法ごとの料金の目安と向いている人、選ぶときのチェックポイントをまとめました。</p>
+    </div>
+  </a>
   <a href="column-nagoya-spots.html" data-col-card="nagoya-spots" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-nagoya-spots.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-nagoya-spots-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">名古屋ローカル</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">名古屋で写真映えする撮影スポット｜プロフィール写真に向く場所を季節別に紹介</div>
       <p class="pm-colcard-lead">マッチングアプリのプロフィール写真は、背景の選び方で印象が大きく変わります。名古屋でプロフィール写真に向いている撮影スポットを、季節ごとに紹介します。</p>
     </div>
   </a>
   <a href="column-nagoya-date.html" data-col-card="nagoya-date" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-nagoya-date.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-nagoya-date-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">名古屋ローカル</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">名古屋の初デートにおすすめのエリア｜栄・大須・名城公園など、マッチングアプリで会う日の場所選び</div>
       <p class="pm-colcard-lead">マッチングアプリで知り合った人と、はじめて会う日。どこで待ち合わせて、どこで過ごせばいいか迷いますよね。名古屋で初デートに向いているエリアを、雰囲気や過ごし方別に紹介します。</p>
     </div>
   </a>
   <a href="column-winter-photo.html" data-col-card="winter-photo" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-winter-photo.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-winter-photo-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">冬のプロフィール写真｜コート・ニットで好印象に撮るコツと、名古屋・岐阜の冬のロケ地</div>
       <p class="pm-colcard-lead">冬は「服が重く見える」「写真が暗くなりがち」と思われがちですが、実はニットやコートで温かい雰囲気が出せる季節です。冬のプロフィール写真を好印象に撮るコツを紹介します。</p>
     </div>
   </a>
   <a href="column-howto-men.html" data-col-card="howto-men" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-howto-men.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-howto-men-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="6">読了 約6分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングアプリでモテる写真の撮り方【男性版・保存必須】</div>
       <p class="pm-colcard-lead">同じ人でも、写真次第でいいね数は何倍も変わります。男性がマッチングアプリで“選ばれる”ためのプロフィール写真の撮り方を、メイン・サブに分けて解説します。</p>
     </div>
   </a>
   <a href="column-howto-women.html" data-col-card="howto-women" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-howto-women.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-howto-women-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">【女性版】マッチングアプリでいいねが増える写真の撮り方｜盛りすぎず「会ってみたい」と思われる1枚</div>
       <p class="pm-colcard-lead">「いいねはもらえるけれど、合う人となかなかマッチしない」――女性によくある悩みです。どんな人から選ばれるかは、写真で大きく変わります。誠実な相手に「会ってみたい」と思ってもらえる写真の撮り方を紹介します。</p>
     </div>
   </a>
   <a href="column-age-30-40.html" data-col-card="age-30-40" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-age-30-40.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-age-30-40-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">30代・40代のマッチングアプリ写真｜年齢に合った「清潔感」と「落ち着き」の出し方</div>
       <p class="pm-colcard-lead">30代・40代になると、相手が写真から読み取ろうとするのは「若さ」よりも「この人は信頼できそうか」です。年齢を重ねたからこそ伝わる魅力を、写真で引き出すポイントを紹介します。</p>
     </div>
   </a>
   <a href="column-app-types.html" data-col-card="app-types" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-app-types.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-app-types-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">アプリ別</span><span data-col-readmin="6">読了 約6分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングアプリの種類別｜アプリごとの傾向と、合うプロフィール写真の選び方</div>
       <p class="pm-colcard-lead">同じ写真でも、アプリによって伸び方は変わります。利用者の目的や、相手を探す画面のつくりが違うからです。マッチングアプリを5つのタイプに分けて、それぞれの傾向と相性のよい写真を紹介します。</p>
     </div>
   </a>
   <a href="column-self-intro.html" data-col-card="self-intro" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-self-intro.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-self-intro-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングアプリの自己紹介文｜写真と組み合わせて会話が続く書き方と例文</div>
       <p class="pm-colcard-lead">写真で興味を持ってもらったあと、相手が次に読むのが自己紹介文です。何を書けばいいかわからない、短くなってしまう――そんな方のために、写真と組み合わせて「話しかけたくなる」自己紹介文の書き方を、例文つきで紹介します。</p>
     </div>
   </a>
   <a href="column-main-sub.html" data-col-card="main-sub" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-main-sub.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-main-sub-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングアプリのメイン写真とサブ写真の役割｜何枚・どんな写真を載せる？</div>
       <p class="pm-colcard-lead">メイン写真には力を入れても、サブ写真はなんとなく選んでいませんか？メインとサブにはそれぞれ役割があります。載せる枚数の目安と、組み合わせ方を解説します。</p>
     </div>
   </a>
   <a href="column-no-match.html" data-col-card="no-match" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-no-match.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-no-match-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">お悩み解決</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングアプリでマッチしない原因は写真？見直すべき5つの点</div>
       <p class="pm-colcard-lead">「毎日ログインしているのに全然マッチしない」――その原因の多くは、実は写真にあります。今日から直せる5つのチェックポイントを紹介します。</p>
     </div>
   </a>
   <a href="column-pro-natural.html" data-col-card="pro-natural" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-pro-natural.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-pro-natural-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">お悩み解決</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">プロが撮った写真は引かれる？｜「キメすぎ」に見えないアプリ写真の撮り方をプロ目線で解説</div>
       <p class="pm-colcard-lead">「自分の写真が1枚もない」「友人にアプリ用に撮ってと頼むのは恥ずかしい」「でもプロに頼むと、キメすぎで逆に引かれそう」――アプリを始めるときによく聞く悩みです。撮影する側の視点から、答えをまとめました。</p>
     </div>
   </a>
   <a href="column-camera-shy.html" data-col-card="camera-shy" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-camera-shy.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-camera-shy-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">お悩み解決</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">写真が苦手でも大丈夫？撮影当日の流れと自然な笑顔のコツ</div>
       <p class="pm-colcard-lead">「写真を撮られるのが苦手」「笑顔がぎこちなくなる」――そんな方こそ、プロに撮ってもらう価値があります。撮影当日の流れと、自然な表情で写るためのコツを紹介します。</p>
     </div>
   </a>
   <a href="column-grooming.html" data-col-card="grooming" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-grooming.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-grooming-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">撮影前の身だしなみ｜髪型・眉・肌で、プロフィール写真の印象はここまで変わる</div>
       <p class="pm-colcard-lead">プロに撮ってもらうなら、少しの準備で仕上がりはさらに良くなります。撮影の前日・当日にできる身だしなみのポイントを、髪型・眉・肌・手元に分けて紹介します。</p>
     </div>
   </a>
   <a href="column-selfie.html" data-col-card="selfie" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-selfie.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-selfie-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">自撮りはなぜ不利？他撮り写真がマッチ率を上げる理由</div>
       <p class="pm-colcard-lead">「自撮りはNG」とよく言われますが、その理由をきちんと説明できる人は多くありません。他撮りが有利な理由を、心理と見た目の両面から解説します。</p>
     </div>
   </a>
   <a href="column-photo-refresh.html" data-col-card="photo-refresh" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-photo-refresh.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-photo-refresh-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">お悩み解決</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングアプリの写真を変えるタイミング｜反応が落ちてきたら見直す3つのサイン</div>
       <p class="pm-colcard-lead">「始めた頃はいいねが来ていたのに、最近は反応が少ない」――そんなときは、プロフィール写真を見直すタイミングかもしれません。写真を変えるべきサインと、効率よく入れ替える方法を紹介します。</p>
     </div>
   </a>
   <a href="column-outfit.html" data-col-card="outfit" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-outfit.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-outfit-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">ノウハウ</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングアプリ写真の服装｜清潔感が伝わる色と選び方</div>
       <p class="pm-colcard-lead">写真の印象は服装で大きく変わります。マッチングアプリのプロフィールで好印象を与える服の色・シルエット・避けたいアイテムをまとめました。</p>
     </div>
   </a>
   <a href="column-pairs.html" data-col-card="pairs" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-pairs.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-pairs-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">アプリ別</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">Pairsのメイン写真で失敗しない選び方｜いいねが増える1枚とは</div>
       <p class="pm-colcard-lead">国内最大級のPairsをはじめWith・Omiaiなど、メイン写真の重要性はどのアプリでも共通です。いいねが増えるメイン写真の条件を整理します。</p>
     </div>
   </a>
   <a href="column-tapple.html" data-col-card="tapple" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-tapple.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-tapple-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">アプリ別</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">タップルの写真選び｜スワイプ型アプリで「ひと目で伝わる」1枚と、趣味が伝わるサブ写真</div>
       <p class="pm-colcard-lead">タップルは、写真を見て1人ずつ「いいかも」か「イマイチ」かを選んでいくスワイプ型のアプリです。判断は一瞬なので、写真の比重がとても大きくなります。タップルで選ばれる写真のポイントを紹介します。</p>
     </div>
   </a>
   <a href="column-omiai-with.html" data-col-card="omiai-with" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-omiai-with.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-omiai-with-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">アプリ別</span><span data-col-readmin="5">読了 約5分</span></div>
       <div data-col-title class="pm-colcard-title">Omiai・withのプロフィール写真｜誠実さと人柄が伝わる選び方</div>
       <p class="pm-colcard-lead">写真の基本はどのアプリでも同じですが、アプリによって利用者が重視するポイントは少しずつ違います。Omiaiとwithで、それぞれの特徴に合わせた写真の選び方を紹介します。</p>
     </div>
   </a>
   <a href="column-price.html" data-col-card="price" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-price.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-price-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">料金</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">婚活・プロフィール写真の相場は？名古屋で費用を抑えるコツ</div>
       <p class="pm-colcard-lead">プロフィール写真をプロに頼むといくらかかるのか。スタジオ・出張撮影それぞれの相場と、名古屋で賢く費用を抑える方法を解説します。</p>
     </div>
   </a>
   <a href="column-photo-gap.html" data-col-card="photo-gap" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-photo-gap.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-photo-gap-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">お悩み解決</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">「写真と違う」と思われたくない｜マッチングアプリで実物とのギャップをなくす写真の選び方</div>
       <p class="pm-colcard-lead">「会ったら写真と違うと思われたらどうしよう」「盛れた写真を使うべき？」――マッチングアプリでよくある悩みです。初デートでがっかりされないための、写真の考え方をまとめました。</p>
     </div>
   </a>
   <a href="column-first-date-outfit.html" data-col-card="first-date-outfit" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-first-date-outfit.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-first-date-outfit-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">お悩み解決</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングアプリの初デート、何を着ていく？｜清潔感が伝わる服装と、写真との意外な関係</div>
       <p class="pm-colcard-lead">「初デートに何を着ていけばいいか分からない」という悩みはとても多いもの。好印象につながる服装の基本と、プロフィール写真とそろえるとよい理由を紹介します。</p>
     </div>
   </a>
   <a href="column-message-continue.html" data-col-card="message-continue" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-message-continue.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-message-continue-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">お悩み解決</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">マッチングしてもメッセージが続かない…｜会話が広がるプロフィールと写真の作り方</div>
       <p class="pm-colcard-lead">「マッチングはするのに、数往復でメッセージが途切れてしまう」――よくある悩みですが、原因はメッセージの文章だけでなく、プロフィールにあることも少なくありません。</p>
     </div>
   </a>
   <a href="column-second-date.html" data-col-card="second-date" class="pm-card pm-colcard has-lead">
-    <img class="pm-colcard-img" src="assets/column-second-date.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async"><div class="pm-colcard-body">
+    <img class="pm-colcard-img" src="assets/column-second-date-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">お悩み解決</span><span data-col-readmin="4">読了 約4分</span></div>
       <div data-col-title class="pm-colcard-title">初デートの後、2回目につながらない｜マッチングアプリで次につなげるための見直しポイント</div>
       <p class="pm-colcard-lead">「初デートまでは行けるのに、2回目の約束につながらない」という悩みもよく聞きます。デートの中身だけでなく、会う前の印象づくりも見直してみましょう。</p>
