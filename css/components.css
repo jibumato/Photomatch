@@ -233,14 +233,18 @@
 .pm-hero2-glow--b { bottom: -130px; left: -50px; width: 380px; height: 380px; background: radial-gradient(circle, oklch(0.8 0.1 240 / 0.3), transparent 70%); animation: pm-drift2 19s ease-in-out infinite; }
 .pm-hero2-grid {
   position: relative; max-width: 1120px; margin: 0 auto; padding: 18px 20px 28px;
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "photos" "act"; gap: 12px;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "cta" "photos" "act"; gap: 12px;
 }
 .pm-hero2-head { grid-area: head; }
+.pm-hero2-cta { grid-area: cta; }
+.pm-hero2-ctanote { margin: 8px 0 0; font: 12px/1.5 var(--pm-font-body); color: var(--pm-text-3); }
 .pm-hero2-ba { grid-area: photos; }
 .pm-hero2-act { grid-area: act; }
 .pm-hero2-badge { display: inline-flex; align-items: center; gap: 7px; background: oklch(1 0 0 / 0.75); border: 1px solid oklch(0.85 0.05 205); color: oklch(0.44 0.1 220); font: 700 12px var(--pm-font-body); padding: 6px 13px; border-radius: 100px; margin-bottom: 12px; }
 .pm-hero2-badge > span:first-child { width: 6px; height: 6px; border-radius: 50%; background: oklch(0.72 0.14 200); }
-.pm-hero2-title { font: 900 clamp(27px, 7.4vw, 50px)/1.35 var(--pm-font-hand); margin: 0 0 10px; letter-spacing: 0.01em; color: oklch(0.24 0.03 245); }
+.pm-hero2-title { font: 900 clamp(28px, 8.4vw, 54px)/1.35 var(--pm-font-hand); margin: 0 0 10px; letter-spacing: 0.01em; color: oklch(0.24 0.03 245); }
+/* 「自撮りじゃない、」は小さく、「“選ばれる一枚”を。」を大きく見せて強弱をつける */
+.pm-hero2-title > span:first-child { font-size: 0.58em; font-weight: 700; color: oklch(0.4 0.03 245); letter-spacing: 0.04em; }
 .pm-hero2-hl { background: linear-gradient(120deg, oklch(0.64 0.15 200), oklch(0.56 0.16 245)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .pm-hero2-lead { font: clamp(14px, 3.6vw, 17px)/1.8 var(--pm-font-body); color: var(--pm-text-2); margin: 0; }
 /* 撮影実績：撮影例の見出しの下に小さく */
@@ -305,13 +309,13 @@
 .pm-hero2-ba-dot[aria-current="true"]::before { width: 22px; background: oklch(0.62 0.14 215); }
 .pm-hero2-ba-dot:focus-visible { outline: 2px solid oklch(0.55 0.15 220); outline-offset: 1px; }
 .pm-hero2-ba-note { margin: 2px 20px 0; text-align: center; font: 11px/1.6 var(--pm-font-body); color: var(--pm-text-muted); }
-.pm-hero2-ctas { margin-bottom: 14px; }
+.pm-hero2-ctas { margin-bottom: 0; }
 .pm-hero2-ctas { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .pm-hero2-ctas .pm-btn-lg { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 auto; justify-content: center; }
 .pm-hero2-ctas .pm-btn-lg small { font: 700 11px var(--pm-font-body); background: oklch(1 0 0 / 0.22); border-radius: 100px; padding: 2px 8px; }
 .pm-hero2-sublink { font: 700 13px var(--pm-font-body); color: oklch(0.45 0.14 210); text-decoration: underline; text-underline-offset: 3px; }
 /* 4つの特長：白い枠1つ。スマホは2×2、PCは横1列（点線で区切る） */
-.pm-hero2-feats { list-style: none; margin: 0 0 14px; padding: 14px 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; border-radius: 18px;
+.pm-hero2-feats { list-style: none; margin: 0 0 14px; padding: 14px 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-radius: 18px;
   background: linear-gradient(oklch(1 0 0 / 0.9), oklch(1 0 0 / 0.9)) padding-box, var(--pm-edge, linear-gradient(140deg, oklch(0.88 0.07 200), oklch(0.9 0.05 250))) border-box; border: 1px solid transparent;
   box-shadow: inset 0 1px 0 #fff, 0 12px 26px -14px oklch(0.55 0.1 225 / 0.32); }
 .pm-hero2-feats li { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
@@ -322,15 +326,16 @@
 .pm-hero2-feats b { word-break: auto-phrase; }
 .pm-hero2-feat-ic { flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: oklch(0.95 0.04 205); color: oklch(0.48 0.13 212); display: flex; align-items: center; justify-content: center; }
 .pm-hero2-feat-ic.is-yen { font: 800 15px/1 var(--pm-font-num); }
+.pm-hero2-feats li { flex-direction: column; gap: 6px; padding-right: 8px; border-right: 1px dashed oklch(0.88 0.03 210); }
+.pm-hero2-feats li:last-child { border-right: 0; padding-right: 0; }
 @media (min-width: 861px) {
-  .pm-hero2-feats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px 18px; }
-  .pm-hero2-feats li { flex-direction: column; gap: 6px; padding-right: 10px; border-right: 1px dashed oklch(0.88 0.03 210); }
-  .pm-hero2-feats li:last-child { border-right: 0; padding-right: 0; }
+  .pm-hero2-feats { gap: 12px; padding: 16px 18px; }
+  .pm-hero2-feats li { padding-right: 10px; }
   .pm-hero2-feat-ic { width: 30px; height: 30px; }
 }
 @media (max-width: 360px) {
-  .pm-hero2-feats { padding: 12px; gap: 12px 8px; }
-  .pm-hero2-feats li { gap: 7px; }
+  .pm-hero2-feats { padding: 12px 8px; gap: 8px; }
+  .pm-hero2-feats li { gap: 7px; padding-right: 6px; }
   .pm-hero2-feat-ic { width: 26px; height: 26px; border-radius: 8px; }
   .pm-hero2-feat-ic svg { width: 14px; height: 14px; }
   .pm-hero2-feats b { font-size: 13px; }
@@ -346,8 +351,9 @@
 .pm-hero2-proof-note:hover { text-decoration: underline; }
 /* PC：左にコピーと判断材料、右に写真を2×2で */
 @media (min-width: 861px) {
-  .pm-hero2-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "head photos" "act photos"; column-gap: 56px; row-gap: 22px; align-items: end; padding: 64px 32px 72px; }
+  .pm-hero2-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: 1fr auto 1fr; grid-template-areas: "head photos" "cta photos" "act photos"; column-gap: 56px; row-gap: 0; align-items: end; padding: 64px 32px 72px; }
   .pm-hero2-head { align-self: end; }
+  .pm-hero2-cta { align-self: start; margin: 2px 0 20px; }
   .pm-hero2-act { align-self: start; }
   .pm-hero2-badge { margin-bottom: 18px; }
   .pm-hero2-title { margin-bottom: 16px; }
@@ -444,12 +450,12 @@
 @media (prefers-reduced-motion: no-preference) {
   /* ヒーロー：読み込み時に、上から順番にふわっと（JS を待たないよう CSS だけで動かす）。
      写真は LCP を遅らせないよう、透明にはせず位置と大きさだけ動かす。 */
-  .pm-hero2-badge, .pm-hero2-title, .pm-hero2-lead, .pm-hero2-feats, .pm-hero2-ctas, .pm-hero2-proof {
+  .pm-hero2-badge, .pm-hero2-title, .pm-hero2-lead, .pm-hero2-feats, .pm-hero2-cta, .pm-hero2-proof {
     animation: pm-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   .pm-hero2-title { animation-delay: 0.08s; }
   .pm-hero2-lead { animation-delay: 0.18s; }
-  .pm-hero2-ctas { animation-delay: 0.4s; }
+  .pm-hero2-cta { animation-delay: 0.3s; }
   .pm-hero2-feats { animation-delay: 0.55s; }
   .pm-hero2-proof { animation-delay: 0.85s; }
   .pm-hero2-ba { animation: pm-photo-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
