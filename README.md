@@ -295,6 +295,7 @@ Stripe の管理画面 → 開発者 → Webhook（イベントの送信先）�
   - `sitemap.xml`、トップの FAQ 構造化データ
   - トップページ（`index.html`）と集合場所（`meeting-points.html`）の中身の書き出し（`scripts/prerender.mjs`）。画面と同じ描画関数（`js/topSections.js`・`js/meetingPointsHtml.js`）で作った HTML を、空のコンテナの `<!--prerender-->…<!--/prerender-->` の間に入れる。事業者情報（LocalBusiness。料金は `PRICING_PLANS` から、Instagram を sameAs に）と集合場所（ItemList / Place）の構造化データも作る。「いまの季節」の印は入れない（画面の JavaScript が付ける）
 - 料金・季節のロケーション・集合場所・FAQ を `js/data.js` で変えたら、このスクリプトを実行してエリア別ページ・トップページにも反映する
+- **コラムの追加・編集**：手順は `.claude/skills/add-column/SKILL.md`（Claude Code のプロジェクトスキル）。生成の前に `node scripts/check-columns.mjs` で、関連記事・本文リンクのリンク切れ、英訳のもれ、挿し絵の画像ファイルの有無を点検する。コラムのカード（挿し絵つき）は `js/columnCards.js` で、トップ・コラム一覧・記事末尾・エリアページで共用
 - **Google の口コミ**：`js/data.js` の `GOOGLE_REVIEW_URL` に Googleビジネスプロフィールの「口コミを書く」リンクを入れると、納品メールと、サイトで口コミを投稿した直後（評価にかかわらず全員）に案内が出る。空のあいだは出ない
 - **AI 検索・検索エンジン向け（JavaScript なしでも中身が読めるように）**：ChatGPT・Claude・Perplexity などのクローラーの多くは JavaScript を実行しないため、画面が JavaScript で描いている中身を HTML にも入れておく。トップと集合場所は上の書き出し、カメラマンのページと一覧はデータベースにあるので、Cloudflare Functions がリクエストのたびに中身を入れて返す（`functions/profile.js`・`functions/search.js`。描画は `js/photographerHtml.js` を画面と共用、データは anon キーで公開データだけ読む `functions/_lib/publicData.js`）。プロフィールにはタイトル・説明文・正規URL・構造化データ（Person）も付き、運営が非公開にしたカメラマンは noindex。データが取れないときは元のページをそのまま返す。公開中のカメラマンのページは `/sitemap-photographers.xml`（`functions/sitemap-photographers.xml.js`、robots.txt から案内）
 - 画面の HTML を変えるときは、共用の描画関数（`js/topSections.js`・`js/meetingPointsHtml.js`・`js/photographerHtml.js`）を直す（画面と書き出し・サーバーの両方に反映される）
