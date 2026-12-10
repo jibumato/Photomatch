@@ -265,8 +265,8 @@ ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, 
     <h1 style="font:700 clamp(24px,5.5vw,34px)/1.45 var(--pm-font-body);margin:0 0 16px">${esc(page.h1)}</h1>
     <p style="font:15px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0 0 20px">${esc(page.lead)}</p>
     <ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px">
+      <li class="pm-badge" style="font-size:12px;padding:6px 12px;background:linear-gradient(90deg, oklch(0.93 0.08 85), oklch(0.9 0.05 215) 55%, oklch(0.82 0.07 272));color:oklch(0.24 0.04 250);border:0;font-weight:800">☀ 朝6時〜夜22時まで撮影OK 🌙</li>
       <li class="pm-badge" style="font-size:12px;padding:6px 12px">撮影45分</li>
-      <li class="pm-badge" style="font-size:12px;padding:6px 12px">朝6時〜夜22時まで撮影OK</li>
       <li class="pm-badge" style="font-size:12px;padding:6px 12px">¥${minPrice.toLocaleString()}〜（税込・1枚¥${minPerPhotoPrice().toLocaleString()}〜）</li>
       <li class="pm-badge" style="font-size:12px;padding:6px 12px">通常3営業日以内に納品</li>
       <li class="pm-badge" style="font-size:12px;padding:6px 12px">審査済みカメラマン</li>
