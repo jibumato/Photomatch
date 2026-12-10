@@ -1085,3 +1085,35 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
   .pm-colcard.has-lead .pm-colcard-title { font-size: 17px; }
   .pm-colcard.has-lead .pm-colcard-lead { display: block; font: 13px/1.9 var(--pm-font-body); color: var(--pm-text-3); margin: 0; }
 }
+
+/* ---- 撮影できる時間帯（朝6時〜夜22時）---- */
+/* ファーストビュー：朝→夜のグラデーションの帯（押すと下の「TIME」セクションへ） */
+.pm-hero2-hours { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 7px 14px 7px 8px; border-radius: 100px; background: #fff; border: 1px solid oklch(0.86 0.05 220); box-shadow: 0 6px 18px oklch(0.5 0.1 240 / 0.12); color: oklch(0.28 0.04 245); text-decoration: none; font: 700 clamp(13px, 3.5vw, 15px) var(--pm-font-body); white-space: nowrap; max-width: 100%; }
+.pm-hero2-hours-ic { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.pm-hero2-hours-ic.is-sun { background: oklch(0.95 0.08 90); color: oklch(0.62 0.16 65); }
+.pm-hero2-hours-ic.is-moon { background: oklch(0.38 0.1 270); color: oklch(0.93 0.11 95); }
+.pm-hero2-hours-bar { flex: 0 1 46px; min-width: 22px; height: 6px; border-radius: 6px; background: linear-gradient(90deg, oklch(0.88 0.12 80), oklch(0.82 0.1 210) 55%, oklch(0.42 0.12 272)); }
+.pm-hero2-hours-txt { color: oklch(0.45 0.14 215); }
+/* トップの「TIME」セクション */
+.pm-hours-bar { position: relative; max-width: 760px; margin: 0 auto 6px; height: 10px; border-radius: 10px; background: linear-gradient(90deg, oklch(0.92 0.09 88) 0%, oklch(0.88 0.11 75) 30%, oklch(0.86 0.08 210) 62%, oklch(0.5 0.13 272) 69%, oklch(0.3 0.09 265) 100%); }
+.pm-hours-bar span { position: absolute; top: 14px; transform: translateX(-50%); font: 700 11px var(--pm-font-num); color: var(--pm-text-3); }
+.pm-hours-bar span:nth-child(1) { left: 0; transform: none; }
+.pm-hours-bar span:nth-child(2) { left: 37.5%; }
+.pm-hours-bar span:nth-child(3) { left: 68.75%; }
+.pm-hours-bar span:nth-child(4) { right: 0; left: auto; transform: none; }
+.pm-hours-grid { max-width: 960px; margin: 34px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.pm-hours-card { border-radius: 18px; padding: 18px 20px; }
+.pm-hours-card h3 { font: 700 16px/1.5 var(--pm-font-body); margin: 2px 0 6px; }
+.pm-hours-card p { font: 13px/1.8 var(--pm-font-body); margin: 0; }
+.pm-hours-ic { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.pm-hours-time { font: 800 13px var(--pm-font-num); letter-spacing: 0.04em; }
+.pm-hours-card.is-morning { background: oklch(0.985 0.025 85); border: 1px solid oklch(0.9 0.06 85); color: oklch(0.3 0.03 240); }
+.pm-hours-card.is-morning .pm-hours-ic { background: oklch(0.94 0.08 80); color: oklch(0.6 0.15 60); }
+.pm-hours-card.is-morning .pm-hours-time { color: oklch(0.58 0.14 60); }
+.pm-hours-card.is-day { background: oklch(0.98 0.02 210); border: 1px solid oklch(0.88 0.05 210); color: oklch(0.3 0.03 240); }
+.pm-hours-card.is-day .pm-hours-ic { background: oklch(0.93 0.06 205); color: oklch(0.55 0.14 220); }
+.pm-hours-card.is-day .pm-hours-time { color: oklch(0.5 0.14 220); }
+.pm-hours-card.is-night { background: linear-gradient(135deg, oklch(0.32 0.09 268), oklch(0.42 0.12 275)); color: #fff; box-shadow: 0 10px 24px oklch(0.3 0.1 270 / 0.25); }
+.pm-hours-card.is-night .pm-hours-ic { background: oklch(1 0 0 / 0.14); color: oklch(0.92 0.12 95); }
+.pm-hours-card.is-night .pm-hours-time { color: oklch(0.9 0.1 95); }
+.pm-hours-card.is-night p { color: oklch(0.9 0.02 260); }

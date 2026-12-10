@@ -142,7 +142,7 @@ function areaFaqs(page) {
       a: `写真スタジオは¥20,000〜30,000程度、個人カメラマンへの依頼は数千円〜1万円台と幅があります。フォトマッチは${page.name}の季節のロケーションで撮影する出張撮影で、45分・${min.desc.replace(/^45分・/, '')}の¥${min.price}〜（税込）です。`,
     });
   }
-  const want = ['天候が悪い', '当日の流れ', '持ち物', '服装', '着替え', '人に見られない', 'どのくらい前', 'いつ受け取れ', 'キャンセル'];
+  const want = ['何時から何時', '天候が悪い', '当日の流れ', '持ち物', '服装', '着替え', '人に見られない', 'どのくらい前', 'いつ受け取れ', 'キャンセル'];
   return [...out, ...want.map((w) => FAQS.find((f) => f.q.includes(w))).filter(Boolean)];
 }
 
@@ -155,7 +155,7 @@ function compareHtml(page) {
   const ways = [
     { h: '写真スタジオ', price: '¥20,000〜30,000程度', b: '照明が整っていて、仕上がりは丁寧です。一方で背景が室内の無地になりやすく、マッチングアプリでは少しかたい印象になることがあります。お見合い写真向きです。' },
     { h: '個人カメラマンに依頼', price: '数千円〜1万円台と幅広い', b: 'スキル販売サイトなどで気軽に頼めます。撮影の腕や納品枚数、アプリ向けの撮り方に慣れているかは人によって差があるので、実績や口コミの確認が大切です。' },
-    { h: 'フォトマッチ（マッチングアプリ写真専門の出張撮影）', price: `¥${cheapest.price}〜（税込）`, b: `審査済みのカメラマンが、${page.name}の季節のロケーションで、自然光を使って撮影します。45分で${cheapest.desc.replace(/^45分・/, '')}${dslr ? `（一眼レフは¥${dslr.price}〜）` : ''}。3営業日以内に納品し、マッチング数保証もついています。`, featured: true },
+    { h: 'フォトマッチ（マッチングアプリ写真専門の出張撮影）', price: `¥${cheapest.price}〜（税込）`, b: `審査済みのカメラマンが、${page.name}の季節のロケーションで、自然光を使って撮影します。45分で${cheapest.desc.replace(/^45分・/, '')}${dslr ? `（一眼レフは¥${dslr.price}〜）` : ''}。朝6時から夜22時まで撮影できるので、出勤前や仕事帰りにも。3営業日以内に納品し、マッチング数保証もついています。`, featured: true },
   ];
   const col = page.compareColumnId ? COLUMN_ARTICLES.find((a) => a.id === page.compareColumnId) : null;
   return `  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
@@ -265,6 +265,7 @@ ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, 
     <h1 style="font:700 clamp(24px,5.5vw,34px)/1.45 var(--pm-font-body);margin:0 0 16px">${esc(page.h1)}</h1>
     <p style="font:15px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0 0 20px">${esc(page.lead)}</p>
     <ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px">
+      <li class="pm-badge" style="font-size:12px;padding:6px 12px;background:linear-gradient(90deg, oklch(0.93 0.08 85), oklch(0.9 0.05 215) 55%, oklch(0.82 0.07 272));color:oklch(0.24 0.04 250);border:0;font-weight:800">☀ 朝6時〜夜22時まで撮影OK 🌙</li>
       <li class="pm-badge" style="font-size:12px;padding:6px 12px">撮影45分</li>
       <li class="pm-badge" style="font-size:12px;padding:6px 12px">¥${minPrice.toLocaleString()}〜（税込・1枚¥${minPerPhotoPrice().toLocaleString()}〜）</li>
       <li class="pm-badge" style="font-size:12px;padding:6px 12px">通常3営業日以内に納品</li>
