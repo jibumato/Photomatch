@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMN_ARTICLES, FAQS } from '../js/data.js';
-import { columnsByIds, columnCardsHtml, columnCardHtml } from '../js/columnCards.js';
+import { columnsByIds, columnCardsHtml, columnCardHtml, thumbOf } from '../js/columnCards.js';
 import { fillContainer } from '../functions/_lib/htmlFill.js';
 import { buildAreaPages } from './area-pages.mjs';
 import { prerenderPages } from './prerender.mjs';
@@ -57,12 +57,20 @@ function relatedHtml(current) {
   </section>`;
 }
 
+// 挿し絵は記事でいちばん大きな要素（LCP）なので、最優先で読み込む（<head> の preload と fetchpriority="high"）。
+// 画面が小さいときは 480px のサムネイル、それ以外は 1000px を使う。
+const HERO_SIZES = '(max-width: 600px) calc(100vw - 40px), 560px';
+const heroSrcset = (img) => `${thumbOf(img.src)} 480w, ${img.src} ${img.w}w`;
+const heroPreload = (article) => (article.image
+  ? `\n<link rel="preload" as="image" href="${article.image.src}" imagesrcset="${heroSrcset(article.image)}" imagesizes="${HERO_SIZES}" fetchpriority="high">`
+  : '');
+
 function heroHtml(article) {
   const img = article.image;
   if (!img) return '';
   const maxW = img.w / img.h < 1.2 ? '560px' : '100%';
   return `    <figure style="margin:0 auto 28px;max-width:${maxW}">
-      <img data-col-image src="${img.src}" alt="${esc(img.alt)}" width="${img.w}" height="${img.h}" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px">
+      <img data-col-image src="${img.src}" srcset="${heroSrcset(img)}" sizes="${HERO_SIZES}" alt="${esc(img.alt)}" width="${img.w}" height="${img.h}" fetchpriority="high" style="display:block;width:100%;height:auto;border-radius:16px">
     </figure>
 `;
 }
@@ -115,7 +123,7 @@ function render(article) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">${article.image?.og ? `\n<meta property="og:image:alt" content="${esc(article.image.alt)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/photomatch-icon-transparent.png">
+<link rel="icon" href="assets/photomatch-icon-transparent.png">${heroPreload(article)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap" media="print" onload="this.media='all'">
