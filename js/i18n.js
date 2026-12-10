@@ -348,7 +348,7 @@ const DICT = {
   'top.cta.see': { ja: '空き枠を見てみる', en: 'See open times' },
   'top.hero.ctaNote': { ja: '登録不要', en: 'no sign-up' },
   'top.hero.priceLink': { ja: '料金を見る →', en: 'See pricing →' },
-  'top.hero.lead': { ja: 'プロカメラマンが、街なかで45分撮影。<br>名古屋・岐阜で、手ぶらでOK。', en: 'A pro photographer shoots you around town in 45 minutes.<br>In Nagoya & Gifu — nothing to bring.' },
+  'top.hero.lead': { ja: 'プロが街なかで45分撮影。手ぶらでOK。<br>朝6時〜夜22時、仕事の前後にも。', en: 'A pro photographer shoots you around town in 45 minutes — nothing to bring.<br>Shoots from 6 am to 10 pm, before or after work.' },
   'top.hero.ctaSub': { ja: '登録不要・3営業日以内に納品', en: 'No sign-up · Photos within 3 business days' },
   'top.pains.pre': { ja: 'マッチしない原因、', en: "Not getting matches? " },
   'top.pains.highlight': { ja: '写真かもしれません。', en: 'It might be your photo.' },
