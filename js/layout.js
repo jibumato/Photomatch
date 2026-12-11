@@ -50,7 +50,7 @@ function footerHtml() {
   <div class="pm-footer-inner">
     <div>
       <img src="assets/photomatch-logo-full-transparent.png" alt="PhotoMatch" style="height:120px;width:auto;object-fit:contain;margin-bottom:10px">
-      <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3)"><span data-i18n="footer.tagline">名古屋発、マッチングアプリ写真専門サービス</span><br>© 2026 PhotoMatch</div>
+      <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3)"><span data-i18n="footer.tagline">東海発、マッチングアプリ写真専門サービス</span><br>© 2026 PhotoMatch</div>
     </div>
     <div class="pm-footer-links">
       <div class="pm-h" data-i18n="footer.serviceInfo">サービス情報</div>

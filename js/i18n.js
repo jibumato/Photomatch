@@ -54,7 +54,7 @@ const DICT = {
   // サイト内の入口のボタンは「空き枠を見てみる」にそろえる（予約が確定するのは予約画面の「お支払いへ進む」だけ）。
   'nav.cta': { ja: '空き枠を見てみる', en: 'See open times' },
   'nav.menu': { ja: 'メニュー', en: 'Menu' },
-  'footer.tagline': { ja: '名古屋発、マッチングアプリ写真専門サービス', en: 'Nagoya-based dating-app photo service' },
+  'footer.tagline': { ja: '東海発、マッチングアプリ写真専門サービス', en: 'Tokai-based dating-app photo service' },
   'footer.serviceInfo': { ja: 'サービス情報', en: 'Service Info' },
   'footer.areas': { ja: '対応エリア', en: 'Areas' },
   'footer.areaNagoya': { ja: '名古屋で撮影', en: 'Shoot in Nagoya' },
@@ -316,10 +316,10 @@ const DICT = {
   'booking.confirm.sheetOpenTitle': { ja: '{date} {start}〜 ・ {name}さん', en: '{date} {start}– ・ {name}' },
 
   // -- index.html (top page) --
-  'top.badge': { ja: '名古屋発、マッチングアプリ写真専門', en: 'Nagoya-based · Dating App Photography' },
+  'top.badge': { ja: '東海発、マッチングアプリ写真専門', en: 'Tokai-based · Dating App Photography' },
   'top.h1.pre': { ja: '自撮りじゃない、', en: 'Not a selfie — ' },
   'top.h1.highlight': { ja: '“選ばれる一枚”を。', en: 'the photo that gets chosen.' },
-  'page.title.top': { ja: 'PhotoMatch（フォトマッチ）| 名古屋発、マッチングアプリ写真専門の出張撮影', en: 'PhotoMatch | On-location dating-app profile photos in Nagoya' },
+  'page.title.top': { ja: 'PhotoMatch（フォトマッチ）| 東海発、名古屋・岐阜のマッチングアプリ写真専門の出張撮影', en: 'PhotoMatch | On-location dating-app profile photos in Nagoya' },
   'page.title.search': { ja: 'カメラマンを探す（名古屋・岐阜）| PhotoMatch', en: 'Find a Photographer | PhotoMatch' },
   'page.title.profile': { ja: 'カメラマンプロフィール | PhotoMatch', en: 'Photographer Profile | PhotoMatch' },
   'page.title.booking': { ja: '撮影を予約する | PhotoMatch', en: 'Book a Shoot | PhotoMatch' },
