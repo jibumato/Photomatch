@@ -7,15 +7,34 @@
 //   ・運営画面・カメラマンの管理画面・報酬明細など、会員の内部ページ（EXCLUDED_PAGES）
 //   ・パスワード再設定・メール確認のページ（URL にトークンが付くため）
 //   ・ローカル確認（localhost など）
+//   ・運営・カメラマン・スタッフの端末（下の INTERNAL_PAGES を開いたことのある端末、または ?pm_internal=1 を開いた端末）
 // お名前・メール・電話番号などの個人情報は、イベントにも入れない。
 // プライバシーポリシー（js/data.js の LEGAL_PAGES.privacy の「6. アクセス解析ツールについて」）に、利用を明記している。
 
 export const GA_MEASUREMENT_ID = 'G-JMP7045LFD';
 
 const EXCLUDED_PAGES = [
-  'ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip',
+  'ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip', 'staff',
   'reset-password', 'email-confirmed',
 ];
+
+// 運営・カメラマン・スタッフ（内部の人）の端末は、公開ページを見ても数えない。
+// 内部向けのページ（運営画面・カメラマンの管理画面・スタッフ画面など）を一度でも開いた端末（ブラウザ）に
+// 目印（localStorage の pm_internal）を付け、以後はその端末からは何も送らない。
+// 内部向けのページを開かない端末は、URL に ?pm_internal=1 を付けて一度開くと目印が付く（?pm_internal=0 で外れる）。
+const INTERNAL_PAGES = ['ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip', 'staff'];
+const INTERNAL_KEY = 'pm_internal';
+
+function isInternalDevice() {
+  try {
+    const q = new URLSearchParams(location.search).get(INTERNAL_KEY);
+    if (q === '1' || INTERNAL_PAGES.includes(currentPage())) localStorage.setItem(INTERNAL_KEY, '1');
+    else if (q === '0') localStorage.removeItem(INTERNAL_KEY);
+    return localStorage.getItem(INTERNAL_KEY) === '1';
+  } catch (e) {
+    return false; // storage unavailable (private mode etc.): can't remember the device, so count it
+  }
+}
 
 function currentPage() {
   const last = location.pathname.split('/').pop() || 'index';
@@ -25,6 +44,7 @@ function currentPage() {
 function enabled() {
   if (!/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) return false;
   if (['localhost', '127.0.0.1', ''].includes(location.hostname)) return false;
+  if (isInternalDevice()) return false;
   return !EXCLUDED_PAGES.includes(currentPage());
 }
 
