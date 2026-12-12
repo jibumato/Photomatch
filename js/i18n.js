@@ -362,7 +362,6 @@ const DICT = {
   'top.hours.night.d': { ja: '名古屋は栄、岐阜は岐阜駅周辺で。街の明かりを背景に、大人っぽい1枚が撮れます。', en: 'In Sakae (Nagoya) or around Gifu Station (Gifu), with city lights behind you for a grown-up look.' },
   'top.hours.note': { ja: '※開始時刻は6:00〜21:30（30分ごと）。空いている時間はカメラマンによって異なります。', en: '* Start times from 6:00 am to 9:30 pm, every 30 minutes. Open times vary by photographer.' },
   'top.hours.cta': { ja: '都合のいい時間の空き枠を見る', en: 'Find a time that works for you' },
-  'top.hero.ctaSub': { ja: '3営業日以内に納品', en: 'Photos within 3 business days' },
   'top.pains.pre': { ja: 'マッチしない原因、', en: "Not getting matches? " },
   'top.pains.highlight': { ja: '写真かもしれません。', en: 'It might be your photo.' },
   'top.pains.lead': { ja: 'だからこそ、チャンスです。写真は、いちばん変えやすいポイントだから。', en: "Which is good news: your photo is the easiest thing to change." },

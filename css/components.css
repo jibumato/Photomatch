@@ -237,7 +237,6 @@
 }
 .pm-hero2-head { grid-area: head; }
 .pm-hero2-cta { grid-area: cta; }
-.pm-hero2-ctanote { margin: 8px 0 0; font: 12px/1.5 var(--pm-font-body); color: var(--pm-text-3); }
 .pm-hero2-ba { grid-area: photos; }
 .pm-hero2-act { grid-area: act; }
 .pm-hero2-badge { display: inline-flex; align-items: center; gap: 7px; background: oklch(1 0 0 / 0.75); border: 1px solid oklch(0.85 0.05 205); color: oklch(0.44 0.1 220); font: 700 12px var(--pm-font-body); padding: 6px 13px; border-radius: 100px; margin-bottom: 12px; }
