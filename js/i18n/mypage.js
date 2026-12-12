@@ -276,7 +276,7 @@ const ENTRIES = {
   'review.nameLabel': { ja: '表示名（任意）', en: 'Display name (optional)' },
   'review.anonymous': { ja: '匿名のお客様', en: 'Anonymous customer' },
   'review.nameHint': { ja: '本名でなくてかまいません。未入力の場合は「{name}」と表示します。', en: "It doesn't have to be your real name. If you leave it blank, we'll show \"{name}\"." },
-  'review.notice': { ja: '投稿したレビューは、カメラマンのプロフィールページに公開されます。個人が特定できる情報や、誹謗中傷にあたる内容はご遠慮ください。運営が不適切と判断した場合は、非表示にすることがあります。', en: "Your review will be published on the photographer's profile page. Please don't include personal information or defamatory content. Our team may hide reviews it considers inappropriate." },
+  'review.notice': { ja: '投稿したレビューは、カメラマンのプロフィールページに公開されます。また、表示名・評価・コメントを、サイト内（トップページなど）でお客様の声として紹介させていただく場合があります。個人が特定できる情報や、誹謗中傷にあたる内容はご遠慮ください。運営が不適切と判断した場合は、非表示にすることがあります。', en: "Your review will be published on the photographer's profile page. We may also feature your display name, rating and comment as a customer review elsewhere on our site (such as the top page). Please don't include personal information or defamatory content. Our team may hide reviews it considers inappropriate." },
   'review.delete': { ja: '削除', en: 'Delete' },
   'review.submit': { ja: '投稿する', en: 'Post Review' },
   'review.update': { ja: '更新する', en: 'Update' },

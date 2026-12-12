@@ -312,6 +312,12 @@
 .pm-hero2-ba-dot[aria-current="true"]::before { width: 22px; background: oklch(0.62 0.14 215); }
 .pm-hero2-ba-dot:focus-visible { outline: 2px solid oklch(0.55 0.15 220); outline-offset: 1px; }
 .pm-hero2-ba-note { margin: 2px 20px 0; text-align: center; font: 11px/1.6 var(--pm-font-body); color: var(--pm-text-muted); }
+.pm-hero2-voice { margin: 14px 20px 0; border-left: 3px solid oklch(0.72 0.13 200); padding: 2px 0 2px 14px; }
+.pm-hero2-voice-label { display: inline-flex; font: 800 11px var(--pm-font-body); letter-spacing: 0.04em; color: oklch(0.45 0.14 210); background: oklch(0.95 0.04 205); border-radius: 100px; padding: 4px 10px; margin-bottom: 8px; }
+.pm-hero2-voice-q { margin: 0; font: 600 14px/1.85 var(--pm-font-hand); color: oklch(0.28 0.03 245); }
+.pm-hero2-voice-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; font: 12px var(--pm-font-body); color: var(--pm-text-3); }
+.pm-hero2-voice-stars { color: oklch(0.75 0.15 75); letter-spacing: 1px; }
+.pm-hero2-voice-foot a { font: 700 12px var(--pm-font-body); color: oklch(0.45 0.14 210); text-decoration: underline; }
 .pm-hero2-ctas { margin-bottom: 0; }
 .pm-hero2-ctas { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .pm-hero2-ctas .pm-btn-lg { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 auto; justify-content: center; }

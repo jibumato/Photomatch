@@ -317,6 +317,10 @@ const DICT = {
 
   // -- index.html (top page) --
   'top.badge': { ja: '東海発、マッチングアプリ写真専門', en: 'Tokai-based · Dating App Photography' },
+  'top.voice.label': { ja: '撮影に緊張する方へ — お客様の声', en: 'Nervous about being photographed? — A customer review' },
+  'top.voice.quote': { ja: '「撮影時は周りに人がいた事もあり、とても緊張していましたが、終始話しかけて下さりながら撮影して頂いたお陰で途中からはリラックスして撮影する事が出来ました。」', en: '"There were people around during the shoot and I was very nervous, but the photographer kept talking with me the whole time, and partway through I was able to relax." (translated from Japanese)' },
+  'top.voice.meta': { ja: '岐阜で撮影・匿名のお客様', en: 'Shot in Gifu · Anonymous customer' },
+  'top.voice.link': { ja: 'レビューを見る →', en: 'Read the review →' },
   'top.h1.pre': { ja: '会えば伝わる魅力を、', en: 'The charm people see in person,' },
   'top.h1.highlight': { ja: '会う前に。', en: 'before you even meet.' },
   'top.h1.sub': { ja: 'あなたの街から、素敵な出会いを。', en: 'A wonderful match, starting in your town.' },
