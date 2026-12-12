@@ -317,8 +317,9 @@ const DICT = {
 
   // -- index.html (top page) --
   'top.badge': { ja: '東海発、マッチングアプリ写真専門', en: 'Tokai-based · Dating App Photography' },
-  'top.h1.pre': { ja: '自撮りじゃない、', en: 'Not a selfie — ' },
-  'top.h1.highlight': { ja: '“選ばれる一枚”を。', en: 'the photo that gets chosen.' },
+  'top.h1.pre': { ja: '会えば伝わる魅力を、', en: 'The charm people see in person,' },
+  'top.h1.highlight': { ja: '会う前に。', en: 'before you even meet.' },
+  'top.h1.sub': { ja: 'あなたの街から、素敵な出会いを。', en: 'A wonderful match, starting in your town.' },
   'page.title.top': { ja: 'PhotoMatch（フォトマッチ）| 東海発、名古屋・岐阜のマッチングアプリ写真専門の出張撮影', en: 'PhotoMatch | On-location dating-app profile photos in Nagoya' },
   'page.title.search': { ja: 'カメラマンを探す（名古屋・岐阜）| PhotoMatch', en: 'Find a Photographer | PhotoMatch' },
   'page.title.profile': { ja: 'カメラマンプロフィール | PhotoMatch', en: 'Photographer Profile | PhotoMatch' },

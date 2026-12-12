@@ -9,6 +9,15 @@ import {
 
 mountLayout({ ctaKey: 'top.cta.see' });
 
+// キャッチコピーは日本語の手書き画像なので、英語表示のときだけ文字に差し替える。
+if (getLang() === 'en') {
+  const h1 = document.querySelector('.pm-hero2-catch');
+  if (h1) {
+    h1.classList.remove('pm-hero2-catch');
+    h1.innerHTML = `<span>${t('top.h1.pre')}</span><br><span class="pm-hero2-hl">${t('top.h1.highlight')}</span><span class="pm-hero2-sub">${t('top.h1.sub')}</span>`;
+  }
+}
+
 // 撮影実績は、撮影例の見出しの下に小さく添える（※注記はセクションの下）。
 document.getElementById('pm-stats').innerHTML = statsHtml();
 
