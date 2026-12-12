@@ -1,4 +1,4 @@
-import { initAnalytics } from './analytics.js';
+import { initAnalytics, trackEvent } from './analytics.js';
 import { getSession, signOut } from './auth.js';
 import { getLang, setLang, applyI18n, t } from './i18n.js';
 import { GOOGLE_BUSINESS_URL } from './data.js';
@@ -85,6 +85,14 @@ function footerHtml() {
 // ctaKey: the header's booking button label (the top page uses 「空き枠を見てみる」).
 export async function mountLayout({ ctaKey } = {}) {
   initAnalytics();
+  // アクセス解析：空き枠（search.html）へのボタンが押された場所（ヘッダー・ファーストビュー・画面下の固定ボタンなど）。
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="search.html"]');
+    if (!a) return;
+    const sec = a.closest('#pm-header, #pm-mobile-cta, #pm-footer, section, [id]');
+    const where = sec ? (sec.id || (sec.className || '').toString().split(' ')[0] || sec.tagName.toLowerCase()) : 'page';
+    trackEvent('cta_click', { cta_location: where, cta_text: (a.textContent || '').trim().slice(0, 40) });
+  }, { capture: true });
   const headerEl = document.getElementById('pm-header');
   const footerEl = document.getElementById('pm-footer');
 

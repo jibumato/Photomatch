@@ -26,6 +26,8 @@ const DRAFT_KEY = 'pm_booking_draft';
 const steps = ['plan', 'slot', 'contact', 'payment', 'confirm'];
 function showStep(name) {
   steps.forEach((s) => { document.getElementById('step-' + s).style.display = s === name ? '' : 'none'; });
+  // アクセス解析：どのステップまで進んだか（離脱の把握用。セッションごとに各1回）。完了は purchase で数える。
+  if (name !== 'confirm') trackEventOnce(`booking_step_${name}`, `booking_${name}`);
   // The running-total bar only applies to the contact step (where options are
   // still being chosen); other steps show their own totals inline.
   document.getElementById('contact-sticky-bar').style.display = name === 'contact' ? '' : 'none';
@@ -714,6 +716,8 @@ function renderConfirmPlace(booking) {
     // must still be viewable even if the photographer went unavailable since.
     const paidBookingId = params.get('paid_booking');
     const canceled = params.get('canceled');
+    // アクセス解析：Stripe の決済画面から戻ってきた（決済をやめた）。
+    if (canceled) trackEvent('checkout_canceled');
     if (paidBookingId) {
       document.getElementById('pm-loading').remove();
       clearDraft();

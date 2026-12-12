@@ -1,4 +1,5 @@
 import { mountLayout } from '../layout.js';
+import { trackEvent } from '../analytics.js';
 import { getPhotographer, getPlans, getReviews, isBookable } from '../repo.js';
 import { t } from '../i18n.js';
 import { hasRating } from '../util.js';
@@ -55,6 +56,8 @@ if (!id) { location.replace('search.html'); throw new Error('no photographer id'
       // A plan chosen on the top page (?plan=名前) goes straight to that plan.
       const wanted = plans.findIndex((pl) => pl.name === params.get('plan'));
       document.getElementById('pm-book-btn').href = `booking.html?id=${photographer.id}${wanted >= 0 ? `&plan=${wanted}` : ''}`;
+      // アクセス解析：予約できるカメラマンのページを見た（離脱の把握用）。
+      trackEvent('view_item', { items: [{ item_id: String(photographer.id), item_category: 'photographer' }] });
       document.getElementById('pm-plans').innerHTML = profilePlansHtml(photographer, plans);
     }
 

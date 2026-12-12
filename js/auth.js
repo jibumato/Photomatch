@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient.js';
+import { trackEvent } from './analytics.js';
 
 // profiles.role is either 'client' or 'photographer'.
 // A DB trigger (see supabase/schema.sql: handle_new_user) creates the
@@ -43,7 +44,7 @@ export async function signUp({ email, password, name, gender, role, redirectTo }
 // { status: 'email_not_confirmed' }. Other failures throw.
 export async function signInOrSignUp({ email, password, name, gender, redirectTo }) {
   const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({ email, password });
-  if (!signInError && signInData.session) return { status: 'signed_in' };
+  if (!signInError && signInData.session) { trackEvent('login', { method: 'email' }); return { status: 'signed_in' }; }
   if (signInError && /not confirmed/i.test(signInError.message || '')) return { status: 'email_not_confirmed' };
   if (signInError && !/invalid login credentials/i.test(signInError.message || '')) throw signInError;
 
@@ -56,7 +57,9 @@ export async function signInOrSignUp({ email, password, name, gender, redirectTo
     if (/already registered|already exists/i.test(error.message || '')) return { status: 'wrong_password' };
     throw error;
   }
-  if (data.session) return { status: 'signed_in' };
+  if (data.session) { trackEvent('sign_up', { method: 'email' }); return { status: 'signed_in' }; }
+  // アクセス解析：登録したが、確認メールのリンクを開くまで先に進めない状態（離脱しやすい）。
+  if (data.user && (data.user.identities || []).length) trackEvent('sign_up_email_pending');
   // With email confirmation on, Supabase answers a sign-up for an existing
   // address with a user that has no identities (to avoid revealing which
   // addresses are registered) — since login just failed, the password is wrong.
@@ -78,6 +81,7 @@ export async function resendSignupEmail(email, redirectTo) {
 export async function signIn({ email, password }) {
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) throw error;
+  trackEvent('login', { method: 'email' });
   return data;
 }
 
