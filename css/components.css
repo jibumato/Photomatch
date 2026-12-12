@@ -237,7 +237,6 @@
 }
 .pm-hero2-head { grid-area: head; }
 .pm-hero2-cta { grid-area: cta; }
-.pm-hero2-ctanote { margin: 8px 0 0; font: 12px/1.5 var(--pm-font-body); color: var(--pm-text-3); }
 .pm-hero2-ba { grid-area: photos; }
 .pm-hero2-act { grid-area: act; }
 .pm-hero2-badge { display: inline-flex; align-items: center; gap: 7px; background: oklch(1 0 0 / 0.75); border: 1px solid oklch(0.85 0.05 205); color: oklch(0.44 0.1 220); font: 700 12px var(--pm-font-body); padding: 6px 13px; border-radius: 100px; margin-bottom: 12px; }
@@ -246,6 +245,10 @@
 /* 「自撮りじゃない、」は小さく、「“選ばれる一枚”を。」を大きく見せて強弱をつける */
 .pm-hero2-title > span:first-child { font-size: 0.58em; font-weight: 700; color: oklch(0.4 0.03 245); letter-spacing: 0.04em; }
 .pm-hero2-hl { background: linear-gradient(120deg, oklch(0.64 0.15 200), oklch(0.56 0.16 245)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* 手書きのキャッチコピー（画像） */
+.pm-hero2-catch { margin: 2px 0 10px; line-height: 0; }
+.pm-hero2-catch-img { display: block; width: 100%; max-width: 460px; height: auto; }
+.pm-hero2-sub { display: block; margin-top: 8px; font: 700 0.42em/1.6 var(--pm-font-hand); color: oklch(0.4 0.03 245); }
 .pm-hero2-lead { font: clamp(14px, 3.6vw, 17px)/1.8 var(--pm-font-body); color: var(--pm-text-2); margin: 0; }
 /* 撮影実績：撮影例の見出しの下に小さく */
 .pm-stats-inline { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }

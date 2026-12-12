@@ -317,8 +317,9 @@ const DICT = {
 
   // -- index.html (top page) --
   'top.badge': { ja: '東海発、マッチングアプリ写真専門', en: 'Tokai-based · Dating App Photography' },
-  'top.h1.pre': { ja: '自撮りじゃない、', en: 'Not a selfie — ' },
-  'top.h1.highlight': { ja: '“選ばれる一枚”を。', en: 'the photo that gets chosen.' },
+  'top.h1.pre': { ja: '会えば伝わる魅力を、', en: 'The charm people see in person,' },
+  'top.h1.highlight': { ja: '会う前に。', en: 'before you even meet.' },
+  'top.h1.sub': { ja: 'あなたの街から、素敵な出会いを。', en: 'A wonderful match, starting in your town.' },
   'page.title.top': { ja: 'PhotoMatch（フォトマッチ）| 東海発、名古屋・岐阜のマッチングアプリ写真専門の出張撮影', en: 'PhotoMatch | On-location dating-app profile photos in Nagoya' },
   'page.title.search': { ja: 'カメラマンを探す（名古屋・岐阜）| PhotoMatch', en: 'Find a Photographer | PhotoMatch' },
   'page.title.profile': { ja: 'カメラマンプロフィール | PhotoMatch', en: 'Photographer Profile | PhotoMatch' },
@@ -362,7 +363,6 @@ const DICT = {
   'top.hours.night.d': { ja: '名古屋は栄、岐阜は岐阜駅周辺で。街の明かりを背景に、大人っぽい1枚が撮れます。', en: 'In Sakae (Nagoya) or around Gifu Station (Gifu), with city lights behind you for a grown-up look.' },
   'top.hours.note': { ja: '※開始時刻は6:00〜21:30（30分ごと）。空いている時間はカメラマンによって異なります。', en: '* Start times from 6:00 am to 9:30 pm, every 30 minutes. Open times vary by photographer.' },
   'top.hours.cta': { ja: '都合のいい時間の空き枠を見る', en: 'Find a time that works for you' },
-  'top.hero.ctaSub': { ja: '3営業日以内に納品', en: 'Photos within 3 business days' },
   'top.pains.pre': { ja: 'マッチしない原因、', en: "Not getting matches? " },
   'top.pains.highlight': { ja: '写真かもしれません。', en: 'It might be your photo.' },
   'top.pains.lead': { ja: 'だからこそ、チャンスです。写真は、いちばん変えやすいポイントだから。', en: "Which is good news: your photo is the easiest thing to change." },
