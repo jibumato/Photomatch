@@ -1,7 +1,7 @@
 // POST /api/line/webhook — set as the Webhook URL of the PhotoMatch LINE
 // account's Messaging API channel. Handles:
-//   - a photographer sending their link code (PM-XXXXXX, from admin.html)
-//     -> links that LINE to their account
+//   - a photographer (admin.html) or customer (mypage.html) sending their
+//     link code (PM-XXXXXX) -> links that LINE to their account
 //   - the 「確認しました」 button on a booking notification (postback)
 //   - unfollow (blocked the account) -> stops sending to them
 // Other messages are left alone (ops can answer them from LINE Official
@@ -14,18 +14,31 @@ import { RESCHEDULABLE_STATUSES } from '../../../js/data.js';
 
 const text = (t) => ({ type: 'text', text: t });
 
+// Photographer codes first, then customer codes (both PM-XXXXXX; a clash is
+// astronomically unlikely and would only make the newer one fail to link).
+const LINK_KINDS = [
+  { codes: 'line_link_codes', links: 'line_links', keyCol: 'photographer_id', where: '管理画面',
+    done: 'PhotoMatchのLINE通知を設定しました。予約の確定・日程変更・キャンセルや、依頼者からのメッセージをこのLINEでお知らせします。' },
+  { codes: 'customer_line_link_codes', links: 'customer_line_links', keyCol: 'profile_id', where: 'マイページ',
+    done: 'PhotoMatchのLINE通知を設定しました。ご予約の確定・日程変更・キャンセル、カメラマンからのメッセージ、写真の納品などを、このLINEでもお知らせします。' },
+];
+
 async function handleCode(env, event, code) {
-  const [row] = await restSelect(env, 'line_link_codes', { code: `eq.${code}`, select: '*' });
-  if (!row || new Date(row.expires_at) <= new Date()) {
-    return lineReply(env, event.replyToken, [text('コードが見つからないか、有効期限（30分）が切れています。管理画面の「LINE通知」で、コードを発行し直してください。')]);
+  for (const k of LINK_KINDS) {
+    const [row] = await restSelect(env, k.codes, { code: `eq.${code}`, select: '*' });
+    if (!row) continue;
+    if (new Date(row.expires_at) <= new Date()) {
+      return lineReply(env, event.replyToken, [text(`コードの有効期限（30分）が切れています。${k.where}の「LINE通知」で、コードを発行し直してください。`)]);
+    }
+    await restUpsert(env, k.links, {
+      [k.keyCol]: row[k.keyCol], line_user_id: event.source.userId, active: true,
+      linked_at: new Date().toISOString(), last_error: null, last_error_at: null,
+    });
+    // Single use.
+    await restUpdate(env, k.codes, { [k.keyCol]: `eq.${row[k.keyCol]}` }, { expires_at: new Date().toISOString() });
+    return lineReply(env, event.replyToken, [text(k.done)]);
   }
-  await restUpsert(env, 'line_links', {
-    photographer_id: row.photographer_id, line_user_id: event.source.userId, active: true,
-    linked_at: new Date().toISOString(), last_error: null, last_error_at: null,
-  });
-  // Single use.
-  await restUpdate(env, 'line_link_codes', { photographer_id: `eq.${row.photographer_id}` }, { expires_at: new Date().toISOString() });
-  return lineReply(env, event.replyToken, [text('PhotoMatchのLINE通知を設定しました。予約の確定・日程変更・キャンセルや、依頼者からのメッセージをこのLINEでお知らせします。')]);
+  return lineReply(env, event.replyToken, [text('コードが見つかりません。管理画面またはマイページの「LINE通知」で、コードを発行し直してください。')]);
 }
 
 async function handleAck(env, event, params) {
@@ -56,7 +69,7 @@ async function handleEvent(env, event) {
     const params = new URLSearchParams(event.postback.data || '');
     if (params.get('ack')) await handleAck(env, event, params);
   } else if (event.type === 'unfollow') {
-    await restUpdate(env, 'line_links', { line_user_id: `eq.${userId}` }, { active: false });
+    for (const k of LINK_KINDS) await restUpdate(env, k.links, { line_user_id: `eq.${userId}` }, { active: false });
   }
 }
 

@@ -5,7 +5,7 @@ import { getSession, getProfile, signOut } from '../auth.js';
 import {
   getMyBookings, cancelBooking, getMessageCounts, getReadTimestamps, getCounselingSheetsForBookings,
   getGuaranteeClaimsForBookings, getReceiptUrl, applyGuaranteeClaim, submitGuaranteeClaim, getMyReviewsByBooking, createReshoot,
-  getPaidAddons,
+  getPaidAddons, lineLink,
 } from '../repo.js';
 import { mountAddonModal } from '../addonModal.js';
 import { staffPickCardHtml } from '../staffPick.js';
@@ -300,6 +300,7 @@ async function load() {
   reshootsById = Object.fromEntries(bookings.filter((x) => x.reshoot_of).map((x) => [x.id, x]));
   document.getElementById('pm-loading').style.display = 'none';
   document.getElementById('pm-mypage').style.display = 'block';
+  renderLineSection();
   document.getElementById('pm-user-line').textContent = tf('mypage.userLine', { name: profile?.name || t('mypage.guestName'), email: profile?.email || session.user.email });
 
   const today = todayIso();
@@ -381,3 +382,76 @@ load().catch((err) => {
   document.getElementById('pm-loading').textContent = t('mypage.loadFailed');
   console.error(err);
 });
+
+// ---- LINE通知（ご予約・メッセージ・納品のお知らせを LINE でも受け取る） ----
+// Hidden until LINE is set up on the server (/api/line/link reports it).
+let linePoll = null;
+let lineRendered = false;
+
+async function renderLineSection(force = false) {
+  if (lineRendered && !force) return; // load() runs again after closing modals
+  lineRendered = true;
+  const el = document.getElementById('pm-line-section');
+  let status;
+  try {
+    status = await lineLink('status', 'customer');
+  } catch (err) {
+    return; // keep it hidden; email notifications still work
+  }
+  if (!status.configured) return;
+  el.style.display = 'block';
+  const esc = escapeHtml;
+  const fmt = (iso) => new Date(iso).toLocaleString(getLang() === 'en' ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const lineIcon = '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#06C755;color:#fff;font:800 9px/1 var(--pm-font-num);letter-spacing:0">LINE</span>';
+  const title = `<div style="display:flex;align-items:center;gap:8px;font:700 15px var(--pm-font-body);margin-bottom:6px">${lineIcon}${esc(t('mypage.line.title'))}</div>`;
+  const note = (txt) => `<p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 12px">${txt}</p>`;
+  if (status.linked) {
+    if (linePoll) { clearInterval(linePoll); linePoll = null; }
+    el.innerHTML = `${title}
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span style="padding:3px 10px;border-radius:100px;font:700 11px var(--pm-font-body);background:oklch(0.94 0.07 150);color:oklch(0.4 0.12 155)">${esc(t('mypage.line.linked'))}</span>
+      <span style="font:12px var(--pm-font-body);color:var(--pm-text-3)">${esc(t('mypage.line.linkedNote'))}</span></div>
+      ${status.last_error_at ? `<p style="font:12px/1.7 var(--pm-font-body);color:var(--pm-warn-text);margin:6px 0 8px">${esc(tf('mypage.line.error', { when: fmt(status.last_error_at) }))}</p>` : ''}
+      <button class="pm-btn-outline" id="line-unlink-btn" style="font-size:12px;margin-top:6px">${esc(t('mypage.line.unlink'))}</button>`;
+    document.getElementById('line-unlink-btn').addEventListener('click', async (e) => {
+      if (!confirm(t('mypage.line.unlinkConfirm'))) return;
+      e.currentTarget.disabled = true;
+      try { await lineLink('unlink', 'customer'); } catch (err) { alert(err.message); }
+      renderLineSection(true);
+    });
+    return;
+  }
+  el.innerHTML = `${title}
+    ${note(esc(t('mypage.line.pitch')))}
+    <div id="line-steps"></div>
+    <button class="pm-btn pm-btn-primary" id="line-start-btn" style="align-self:flex-start">${esc(t('mypage.line.start'))}</button>`;
+  document.getElementById('line-start-btn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    let issued;
+    try {
+      issued = await lineLink('code', 'customer');
+    } catch (err) {
+      alert(err.message);
+      btn.disabled = false;
+      return;
+    }
+    btn.style.display = 'none';
+    const linkBtn = (href, label) => (href ? `<a href="${esc(href)}" target="_blank" rel="noopener" class="pm-btn-outline" style="display:inline-flex;font-size:13px;text-decoration:none">${esc(label)}</a>` : '');
+    document.getElementById('line-steps').innerHTML = `
+      <ol style="font:13px/1.9 var(--pm-font-body);color:oklch(0.35 0.02 235);margin:0 0 12px;padding-left:20px">
+        <li style="margin-bottom:10px">${esc(t('mypage.line.step1'))}<div style="margin-top:6px">${linkBtn(issued.add_friend_url, t('mypage.line.addFriend'))}</div></li>
+        <li>${esc(t('mypage.line.step2'))}<div style="font:800 24px/1.4 var(--pm-font-num);letter-spacing:2px;margin:6px 0">${esc(issued.code)}</div>${linkBtn(issued.send_code_url, t('mypage.line.sendCode'))}</li>
+      </ol>
+      <p style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin:0">${esc(t('mypage.line.waiting'))}</p>`;
+    // Watch for the webhook to finish linking (up to the code's 30 minutes).
+    const until = Date.now() + 30 * 60e3;
+    if (linePoll) clearInterval(linePoll);
+    linePoll = setInterval(async () => {
+      if (Date.now() > until) { clearInterval(linePoll); linePoll = null; return; }
+      try {
+        const st = await lineLink('status', 'customer');
+        if (st.linked) renderLineSection(true);
+      } catch (err) { /* keep waiting */ }
+    }, 4000);
+  });
+}

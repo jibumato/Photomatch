@@ -1090,6 +1090,29 @@ create table if not exists line_link_codes (
 alter table line_link_codes enable row level security;
 revoke all on line_link_codes from anon, authenticated;
 
+-- 依頼者（お客様）のLINE通知（mypage.html の「LINE通知」、/api/line/link の who: 'customer'）。
+-- 予約の確定・日程変更・キャンセル、カメラマンからのメッセージ、納品などをLINEでも知らせる。
+create table if not exists customer_line_links (
+  profile_id uuid primary key references profiles(id) on delete cascade,
+  line_user_id text not null,
+  active boolean not null default true,
+  linked_at timestamptz not null default now(),
+  last_sent_at timestamptz,
+  last_error text,
+  last_error_at timestamptz
+);
+create index if not exists customer_line_links_user_idx on customer_line_links (line_user_id);
+alter table customer_line_links enable row level security;
+revoke all on customer_line_links from anon, authenticated;
+
+create table if not exists customer_line_link_codes (
+  profile_id uuid primary key references profiles(id) on delete cascade,
+  code text not null unique,
+  expires_at timestamptz not null
+);
+alter table customer_line_link_codes enable row level security;
+revoke all on customer_line_link_codes from anon, authenticated;
+
 -- カメラマンのカレンダー連携（admin.html の「カレンダー連携」、/api/calendar/link）。
 -- token を含むURL（/api/calendar/feed/<token>.ics）を Googleカレンダーの「URLで追加」や
 -- iPhone のカレンダー照会に登録すると、予約・日程変更・キャンセルが自動で反映される。

@@ -1,5 +1,6 @@
-// POST /api/line/link  { action: 'status' | 'code' | 'unlink' }
-// The logged-in photographer's LINE通知 settings (admin.html):
+// POST /api/line/link  { action: 'status' | 'code' | 'unlink', who?: 'customer' }
+// The logged-in photographer's LINE通知 settings (admin.html), or with
+// who: 'customer' the logged-in customer's (mypage.html):
 //   status  whether LINE is linked (and whether LINE is set up at all)
 //   code    issues a one-time code (30 minutes) to send to the PhotoMatch
 //           LINE account; /api/line/webhook links the sender's LINE to them
@@ -29,13 +30,21 @@ export async function onRequestPost({ request, env }) {
   }
   const user = await verifyUser(request);
   if (!user) return jsonResponse({ error: 'ログインが必要です。' }, 401);
-  const [photographer] = await restSelect(env, 'photographers', { profile_id: `eq.${user.id}`, select: 'id' });
-  if (!photographer) return jsonResponse({ error: 'カメラマンのアカウントでログインしてください。' }, 403);
+  // Which LINE settings: the photographer's (line_links) or the customer's own (customer_line_links).
+  let target;
+  if (payload && payload.who === 'customer') {
+    target = { links: 'customer_line_links', codes: 'customer_line_link_codes', keyCol: 'profile_id', id: user.id };
+  } else {
+    const [photographer] = await restSelect(env, 'photographers', { profile_id: `eq.${user.id}`, select: 'id' });
+    if (!photographer) return jsonResponse({ error: 'カメラマンのアカウントでログインしてください。' }, 403);
+    target = { links: 'line_links', codes: 'line_link_codes', keyCol: 'photographer_id', id: photographer.id };
+  }
+  const key = { [target.keyCol]: `eq.${target.id}` };
 
   const configured = isLineConfigured(env);
   const action = payload && payload.action;
   if (action === 'status') {
-    const [link] = configured ? await restSelect(env, 'line_links', { photographer_id: `eq.${photographer.id}`, select: '*' }) : [];
+    const [link] = configured ? await restSelect(env, target.links, { ...key, select: '*' }) : [];
     const linked = !!(link && link.active);
     return jsonResponse({
       configured,
@@ -50,13 +59,13 @@ export async function onRequestPost({ request, env }) {
   if (action === 'code') {
     const code = newCode();
     const expiresAt = new Date(Date.now() + LINK_CODE_MINUTES * 60e3).toISOString();
-    // One pending code per photographer: a new one replaces the old.
-    await restUpsert(env, 'line_link_codes', { photographer_id: photographer.id, code, expires_at: expiresAt });
+    // One pending code per account: a new one replaces the old.
+    await restUpsert(env, target.codes, { [target.keyCol]: target.id, code, expires_at: expiresAt });
     const { addFriendUrl, sendCodeUrl } = lineLinks(env, code);
     return jsonResponse({ code, expires_at: expiresAt, add_friend_url: addFriendUrl, send_code_url: sendCodeUrl });
   }
   if (action === 'unlink') {
-    await restUpdate(env, 'line_links', { photographer_id: `eq.${photographer.id}` }, { active: false });
+    await restUpdate(env, target.links, key, { active: false });
     return jsonResponse({ ok: true });
   }
   return jsonResponse({ error: '不正なリクエストです。' }, 400);

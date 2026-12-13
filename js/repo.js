@@ -266,9 +266,10 @@ export async function createAddonCheckout(bookingId, optionKeys, extendCount) {
   return res.url;
 }
 
-// The photographer's LINE通知 settings: action 'status' | 'code' | 'unlink'.
-export async function lineLink(action) {
-  return callApi('/api/line/link', { action }, 'LINE連携の処理に失敗しました。');
+// LINE通知 settings: action 'status' | 'code' | 'unlink'. who: 'photographer'
+// (admin.html, default) or 'customer' (mypage.html).
+export async function lineLink(action, who = 'photographer') {
+  return callApi('/api/line/link', who === 'customer' ? { action, who } : { action }, 'LINE連携の処理に失敗しました。');
 }
 
 // The photographer's カレンダー連携 (calendar URL): action 'status' | 'create' | 'reset' | 'delete'.
