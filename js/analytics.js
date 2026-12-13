@@ -14,7 +14,7 @@
 export const GA_MEASUREMENT_ID = 'G-JMP7045LFD';
 
 const EXCLUDED_PAGES = [
-  'ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip', 'staff',
+  'ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip', 'staff', 'coordinator',
   'reset-password', 'email-confirmed',
 ];
 
@@ -22,7 +22,7 @@ const EXCLUDED_PAGES = [
 // 内部向けのページ（運営画面・カメラマンの管理画面・スタッフ画面など）を一度でも開いた端末（ブラウザ）に
 // 目印（localStorage の pm_internal）を付け、以後はその端末からは何も送らない。
 // 内部向けのページを開かない端末は、URL に ?pm_internal=1 を付けて一度開くと目印が付く（?pm_internal=0 で外れる）。
-const INTERNAL_PAGES = ['ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip', 'staff'];
+const INTERNAL_PAGES = ['ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip', 'staff', 'coordinator'];
 const INTERNAL_KEY = 'pm_internal';
 
 function isInternalDevice() {

@@ -266,6 +266,17 @@ export async function createAddonCheckout(bookingId, optionKeys, extendCount) {
   return res.url;
 }
 
+// 服装コーディネート：チャット（依頼者・コーディネーター・運営）、コーディネーターの画面、運営画面。
+export async function coordMessages(bookingId, action = 'list', extra = {}) {
+  return callApi('/api/coordinate/messages', { booking_id: bookingId, action, ...extra }, 'コーデのチャットの処理に失敗しました。');
+}
+export async function coordWork(action = 'list', extra = {}) {
+  return callApi('/api/coordinate/work', { action, ...extra }, '処理に失敗しました。');
+}
+export async function coordOps(action = 'list', extra = {}) {
+  return callApi('/api/coordinate/ops', { action, ...extra }, '処理に失敗しました。');
+}
+
 // LINE通知 settings: action 'status' | 'code' | 'unlink'. who: 'photographer'
 // (admin.html, default) or 'customer' (mypage.html).
 export async function lineLink(action, who = 'photographer') {

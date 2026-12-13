@@ -10,7 +10,7 @@ import {
   AREAS, optionsForPlan, bookingOptionItems, SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, weatherIconFor,
   MONITOR_PLAN_NAMES, monitorPriceFor, areasFor, meetingPointForArea, mapUrlFor, seasonalMeetingList, shootingSpotFor,
   CUSTOMER_GENDERS, needsGenderForOptions, normalizePhone, isValidPhone, bookingCalendarEvent, googleCalendarUrl,
-  EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel, extendLabelEn,
+  EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel, extendLabelEn, COORDINATE_OPTION_KEY, coordinateBookableFor,
 } from '../data.js';
 import { t, tf, L, getLang, areaText, weekdayText, planNameText, planDescText, discountLabelText, taxIncludedSuffix } from '../i18n.js';
 
@@ -400,8 +400,21 @@ function extendTileHtml(o) {
 }
 
 function renderOptionTiles() {
+  // 服装コーディネートは、撮影日の5日前までの予約だけ（選んだ日が近いときは外して、選べない理由を出す）。
+  const dayIso = state.days && state.dayIndex != null ? (state.days[state.dayIndex] || {}).iso : null;
+  const coordinateOk = !dayIso || coordinateBookableFor(dayIso);
+  if (!coordinateOk) state.options = state.options.filter((k) => k !== COORDINATE_OPTION_KEY);
   document.getElementById('option-tiles').innerHTML = optionsForPlan(state.plans[state.planIndex]).map((o) => {
     if (o.perUnit) return extendTileHtml(o);
+    if (o.key === COORDINATE_OPTION_KEY && !coordinateOk) {
+      return `<div class="option-tile" aria-disabled="true" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px dashed oklch(0.88 0.01 220);border-radius:14px;padding:14px 16px;background:oklch(0.98 0.004 220);opacity:.75">
+        <div style="padding-left:32px">
+          <div style="font:700 13px var(--pm-font-body);color:oklch(0.45 0.02 235)">${L(o, 'label')}</div>
+          <div style="font:11px/1.6 var(--pm-font-body);color:var(--pm-warn-text)">${t('booking.option.coordinateTooLate')}</div>
+        </div>
+        <div style="font:700 14px var(--pm-font-num);color:oklch(0.6 0.02 220);white-space:nowrap">+¥${o.price.toLocaleString()}</div>
+      </div>`;
+    }
     const active = state.options.includes(o.key);
     return `<button type="button" data-key="${o.key}" class="option-tile pm-unbutton" aria-pressed="${active}" style="cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:${active ? '2px solid oklch(0.62 0.14 210)' : '1px solid var(--pm-border)'};border-radius:12px;padding:14px 16px;background:${active ? 'var(--pm-bg-mint)' : '#fff'}">
       <div style="display:flex;align-items:center;gap:12px">

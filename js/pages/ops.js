@@ -17,6 +17,7 @@ import {
 import { mountRescheduleModal } from '../rescheduleModal.js';
 import { mountChatModal } from '../chat.js';
 import { mountStaffPickForm } from '../staffPickForm.js';
+import { mountOpsCoordinate } from '../opsCoordinate.js';
 import { safePhotoUrl } from '../util.js';
 
 mountLayout();
@@ -949,6 +950,7 @@ async function load() {
   // スタッフ名を予約カード（「〇〇が送信済み」）に出すので、予約より先に読む。
   await section('異性セレクトのスタッフ', loadStaff);
   await section('予約の管理', loadBookings);
+  await section('服装コーディネート', () => mountOpsCoordinate(document.getElementById('pm-coord-section')));
   await section('掲載管理', loadListings);
   await section('口コミ', loadReviews);
   await section('モニター', loadMonitorApplications);

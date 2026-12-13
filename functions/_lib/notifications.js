@@ -1,12 +1,13 @@
 // Booking confirmed / canceled notifications, sent to the customer, the
 // photographer and ops at the same time. Never throws: a mail failure must
 // not break the payment webhook or the cancel request that triggered it.
-import { meetingPointForArea, mapUrlFor, WEEKDAY_JP, PHOTOGRAPHER_ACK_HOURS, bookingOptionItems, splitCustomerContact, planDetailItems, bookingCalendarEvent, googleCalendarUrl, deliveryDueDate, extendLabel, cancelCompLabel } from '../../js/data.js';
+import { meetingPointForArea, mapUrlFor, WEEKDAY_JP, PHOTOGRAPHER_ACK_HOURS, bookingOptionItems, splitCustomerContact, planDetailItems, bookingCalendarEvent, googleCalendarUrl, deliveryDueDate, extendLabel, cancelCompLabel, hasCoordinate, COORDINATE_OPTION_KEY } from '../../js/data.js';
 import { restSelect, restUpdate } from './supabaseAdmin.js';
 import { sendEmail } from './email.js';
 import { bookingIcs, icsAttachment } from './ics.js';
 import { ackUrl } from './ackToken.js';
 import { pushToPhotographer, pushToCustomer, clip } from './line.js';
+import { notifyOpsCoordinateRequest, notifyCoordinatorOfBookingChange } from './coordinate.js';
 
 const CANCEL_POLICY = '撮影日の3日前まで：無料 ／ 2日前：プラン料金の50% ／ 前日・当日：プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません）';
 const CONTACT = 'info.photomatch@gmail.com';
@@ -319,6 +320,9 @@ export async function notifyBooking(env, bookingId, kind, origin, extra = {}) {
     if (lineMessages) sends.push(pushToPhotographer(env, booking.photographer_id, lineMessages));
     const customerLine = lineCustomerMessages(kind, booking, photographerName, origin);
     if (customerLine) sends.push(pushToCustomer(env, booking.client_id, customerLine));
+    // 服装コーディネート：申し込みは運営に割り当てを頼み、日程変更・キャンセルは担当のコーディネーターへ。
+    if (kind === 'confirmed' && hasCoordinate(booking) && !booking.coordinator_id) sends.push(notifyOpsCoordinateRequest(env, booking, origin));
+    sends.push(notifyCoordinatorOfBookingChange(env, booking, kind, origin));
     const results = await Promise.allSettled(sends);
     results.filter((r) => r.status === 'rejected').forEach((r) => console.error('notifyBooking send failed', r.reason));
   } catch (err) {
@@ -416,6 +420,7 @@ export async function notifyAddon(env, booking, addon, origin, { clash = null } 
     if (emailOf(booking.client_id)) sends.push(sendEmail(env, { to: emailOf(booking.client_id), ...customer, log: { booking_id: booking.id, kind: 'addon', role: 'customer' } }));
     if (photographer && photographer.profile_id && emailOf(photographer.profile_id)) sends.push(sendEmail(env, { to: emailOf(photographer.profile_id), ...pro, log: { booking_id: booking.id, kind: 'addon', role: 'photographer' } }));
     sends.push(sendEmail(env, { to: env.OPS_EMAIL || CONTACT, ...ops }));
+    if (keys.includes(COORDINATE_OPTION_KEY)) sends.push(notifyOpsCoordinateRequest(env, booking, origin, { viaAddon: true }));
     sends.push(pushToPhotographer(env, booking.photographer_id, [{ type: 'text', text: clip(`【オプション追加】\n${order}${when} ${booking.customer_name} 様\n${lines.replace(/：¥[\d,]+/g, '')}${effects ? `\n${effects}` : ''}\n\n${origin}/admin.html`, 4900) }]));
     const results = await Promise.allSettled(sends);
     results.filter((r) => r.status === 'rejected').forEach((r) => console.error('notifyAddon send failed', r.reason));

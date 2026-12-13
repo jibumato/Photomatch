@@ -15,6 +15,9 @@ const next = safeNext(params.get('next'), '');
   } else if (profile && profile.role === 'staff') {
     // 異性セレクトのスタッフ（セレクト専用アカウント）はスタッフの画面へ。
     location.href = 'staff.html';
+  } else if (profile && profile.role === 'coordinator') {
+    // 服装コーディネートのコーディネーターは、コーディネーターの画面へ。
+    location.href = 'coordinator.html';
   }
 })();
 
@@ -83,6 +86,7 @@ submitBtn.addEventListener('click', async () => {
       await signIn({ email, password });
       const profile = await getProfile().catch(() => null);
       if (profile && profile.role === 'staff') { location.href = 'staff.html'; return; }
+      if (profile && profile.role === 'coordinator') { location.href = 'coordinator.html'; return; }
     }
     location.href = next || 'admin.html';
   } catch (err) {

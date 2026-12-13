@@ -5,7 +5,7 @@
 // redirect to.
 import {
   AREAS, SLOT_TIMES, MONITOR_PLAN_NAMES, monitorPriceFor, monitorBookingCounts, areasFor, HIDDEN_AREAS,
-  EXTRA_OPTIONS, CHECKOUT_EXPIRES_MIN, isValidCustomerGender, needsGenderForOptions,
+  EXTRA_OPTIONS, COORDINATE_OPTION_KEY, COORDINATE_DEADLINE_DAYS, coordinateBookableFor, CHECKOUT_EXPIRES_MIN, isValidCustomerGender, needsGenderForOptions,
   splitCustomerContact, isValidPhone, EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel,
 } from '../../../js/data.js';
 import { verifyUser, restSelect, restInsert, restUpdate } from '../../_lib/supabaseAdmin.js';
@@ -125,6 +125,10 @@ export async function onRequestPost({ request, env }) {
   // the photographer payout (option payout) must all count the same list.
   // 撮影延長は個数（extend_count）で受け取るので、option_keys からは外す。
   const validOptionKeys = EXTRA_OPTIONS.filter((o) => !o.perUnit).map((o) => o.key).filter((k) => (Array.isArray(optionKeys) ? optionKeys : []).includes(k));
+  // 服装コーディネートは、撮影日の5日前までの予約だけ。
+  if (validOptionKeys.includes(COORDINATE_OPTION_KEY) && !coordinateBookableFor(bookingDate)) {
+    return jsonResponse({ error: `服装コーディネートは、撮影日の${COORDINATE_DEADLINE_DAYS}日前までのご予約でお申し込みいただけます。オプションを外すか、日程を選び直してください。` }, 400);
+  }
   const optionsTotal = optionsTotalFor(validOptionKeys, extendCount);
   const extendDef = EXTRA_OPTIONS.find((o) => o.key === EXTEND_OPTION_KEY);
   const storedOptions = validOptionKeys.map((key) => { const o = EXTRA_OPTIONS.find((x) => x.key === key); return { key, label: o.label, price: o.price }; });

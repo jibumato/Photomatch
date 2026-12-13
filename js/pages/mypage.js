@@ -10,10 +10,11 @@ import {
 import { mountAddonModal } from '../addonModal.js';
 import { staffPickCardHtml } from '../staffPick.js';
 import { mountChatModal } from '../chat.js';
+import { mountCoordChat } from '../coordChat.js';
 import { mountSheetModal } from '../sheet.js';
 import { mountReviewModal } from '../reviewModal.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
-import { cancellationQuote, rescheduleQuote, RESCHEDULE_DENIED_MESSAGE, RESCHEDULE_OPTION_KEY, jstDateIso, isValidDeliveryUrl, guaranteeClaimDeadline, PENDING_PAYMENT_HOLD_MIN, addDaysToIso, RESCHEDULABLE_STATUSES, bookingCalendarEvent, googleCalendarUrl, addonWindowOpen } from '../data.js';
+import { cancellationQuote, rescheduleQuote, RESCHEDULE_DENIED_MESSAGE, RESCHEDULE_OPTION_KEY, jstDateIso, isValidDeliveryUrl, guaranteeClaimDeadline, PENDING_PAYMENT_HOLD_MIN, addDaysToIso, RESCHEDULABLE_STATUSES, bookingCalendarEvent, googleCalendarUrl, addonOptionsFor, hasCoordinate } from '../data.js';
 
 mountLayout();
 
@@ -22,6 +23,7 @@ const sheetModal = mountSheetModal(document.getElementById('pm-sheet-mount'));
 const reviewModal = mountReviewModal(document.getElementById('pm-review-mount'));
 const reschedModal = mountRescheduleModal(document.getElementById('pm-resched-mount'));
 const addonModal = mountAddonModal(document.getElementById('pm-addon-mount'));
+const coordChat = mountCoordChat(document.getElementById('pm-coord-mount'));
 const addonBtnHtml = (b) => `<button data-booking-id="${b.id}" class="btn-addon" style="background:var(--pm-brand-grad-soft);border:none;border-radius:100px;padding:9px 16px;font:700 12px var(--pm-font-body);color:#fff;cursor:pointer;white-space:nowrap">${t('mypage.btn.addon')}</button>`;
 
 const STATUS_STYLE = {
@@ -44,6 +46,9 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// 服装コーディネートのチャット（申し込んだ予約だけ。撮影日を過ぎても、2週間は読める）。
+const coordBtnHtml = (b) => `<button data-booking-id="${b.id}" class="btn-coord" style="display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid oklch(0.8 0.08 30);border-radius:100px;padding:9px 16px;font:700 12px var(--pm-font-body);color:oklch(0.5 0.13 35);cursor:pointer">${t('mypage.btn.coordinate')}${b.coordinate_done_at ? '<span style="color:oklch(0.6 0.14 150);font:700 13px var(--pm-font-num)">✓</span>' : ''}</button>`;
+const showCoordBtn = (b) => hasCoordinate(b) && b.status !== 'canceled' && b.status !== 'pending_payment' && b.booking_date >= addDaysIso(todayIso(), -14);
 const chatBtnHtml = (bookingId, unread) => `
   <button data-booking-id="${bookingId}" class="btn-chat" style="position:relative;display:flex;align-items:center;gap:6px;background:var(--pm-brand-grad-soft);border:none;border-radius:100px;padding:9px 16px;font:700 12px var(--pm-font-body);color:#fff;cursor:pointer;white-space:nowrap">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.9-.9L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"></path></svg>
@@ -142,14 +147,15 @@ function bookingCardHtml(b, meta, { history }) {
       actions.push(`<button data-booking-id="${b.id}" class="btn-reschedule" style="background:#fff;border:1.5px solid oklch(0.86 0.03 215);border-radius:100px;padding:9px 16px;font:700 12px var(--pm-font-body);color:oklch(0.4 0.06 235);cursor:pointer;white-space:nowrap">${t('mypage.btn.reschedule')}</button>`);
     }
     if (cancellable) actions.push(`<button data-booking-id="${b.id}" class="btn-cancel pm-btn-danger-outline">${t('mypage.btn.cancel')}</button>`);
-    if (addonWindowOpen(b)) actions.unshift(addonBtnHtml(b));
+    if (addonOptionsFor(b).length) actions.unshift(addonBtnHtml(b));
   } else if (b.status !== 'canceled' && (!b.delivered_at || b.booking_date >= addDaysIso(todayIso(), -30) || (meta.guarantee && meta.guarantee.status === 'approved'))) {
     // After the shoot the customer can still message the photographer — about
     // delivery, or for 30 days after (and during a free reshoot).
     actions.push(chatBtnHtml(b.id, meta));
   }
+  if (showCoordBtn(b)) actions.unshift(coordBtnHtml(b));
   // 撮影後・納品前（過去の予約の欄）も、オプションを追加できる。
-  if (history && addonWindowOpen(b)) actions.unshift(addonBtnHtml(b));
+  if (history && addonOptionsFor(b).length) actions.unshift(addonBtnHtml(b));
 
   return `
   <div class="pm-card" style="padding:18px 20px;${history ? 'background:var(--pm-bg)' : ''}">
@@ -195,6 +201,9 @@ function wireCardEvents(root, bookingsById) {
         el.disabled = false;
       }
     });
+  });
+  root.querySelectorAll('.btn-coord').forEach((el) => {
+    el.addEventListener('click', () => coordChat.open(el.dataset.bookingId, 'client'));
   });
   root.querySelectorAll('.btn-addon').forEach((el) => {
     el.addEventListener('click', () => addonModal.open(bookingsById[el.dataset.bookingId]));
@@ -297,6 +306,7 @@ async function load() {
   let [profile, bookings] = await Promise.all([getProfile(), getMyBookings()]);
   // 異性セレクトのスタッフ（セレクト専用アカウント）は、ヘッダーの「マイページ」からスタッフの画面へ。
   if (profile && profile.role === 'staff') { location.href = 'staff.html'; return; }
+  if (profile && profile.role === 'coordinator') { location.href = 'coordinator.html'; return; }
   reshootsById = Object.fromEntries(bookings.filter((x) => x.reshoot_of).map((x) => [x.id, x]));
   document.getElementById('pm-loading').style.display = 'none';
   document.getElementById('pm-mypage').style.display = 'block';
