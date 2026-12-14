@@ -10,7 +10,7 @@ import {
 } from '../../../js/data.js';
 import { verifyUser, restSelect, restInsert, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { bookingWindowError, checkSlot } from '../../_lib/slots.js';
-import { stripe } from '../../_lib/stripe.js';
+import { stripe, checkoutPaymentMethodTypes } from '../../_lib/stripe.js';
 import { optionsTotalFor } from '../../_lib/pricing.js';
 
 function jsonResponse(body, status = 200) {
@@ -184,7 +184,7 @@ export async function onRequestPost({ request, env }) {
       // Card only: delayed methods (konbini, bank transfer) complete after
       // checkout, which the webhook doesn't wait for — the slot would be
       // released while the customer is still on their way to pay.
-      payment_method_types: ['card'],
+      payment_method_types: checkoutPaymentMethodTypes(env),
       customer_email: user.email,
       line_items: [
         {

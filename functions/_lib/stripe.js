@@ -54,6 +54,11 @@ async function stripeRequest(env, method, path, params, { idempotencyKey } = {})
   return data;
 }
 
+// Checkout で選べる支払い方法。PayPay は Stripe のダッシュボードで有効にして審査が通ってから、
+// Cloudflare の環境変数 STRIPE_PAYPAY_ENABLED を 1 にすると出る（有効になっていないアカウントで
+// 'paypay' を渡すと決済ページを作れないため、環境変数で切り替える）。
+export const checkoutPaymentMethodTypes = (env) => (String(env.STRIPE_PAYPAY_ENABLED || '') === '1' ? ['card', 'paypay'] : ['card']);
+
 export const stripe = {
   checkoutSessions: {
     create: (env, params) => stripeRequest(env, 'POST', '/checkout/sessions', params),

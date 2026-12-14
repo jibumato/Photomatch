@@ -1,7 +1,11 @@
 // POST /api/stripe/webhook
 // Registered in the Stripe dashboard against this URL, subscribed to
-// checkout.session.completed, checkout.session.expired, charge.refunded,
-// charge.dispute.created and charge.dispute.closed.
+// checkout.session.completed, checkout.session.async_payment_succeeded,
+// checkout.session.async_payment_failed, checkout.session.expired,
+// charge.refunded, charge.dispute.created and charge.dispute.closed.
+// 支払いがその場で終わらない支払い方法（PayPay など、Stripe が「後で結果を知らせる」もの）は、
+// completed の時点では payment_status が 'unpaid' のことがある。そのときは
+// async_payment_succeeded（＝支払い完了）で同じ処理をし、async_payment_failed は期限切れと同じに扱う。
 // Finalizing the booking here — rather than trusting the browser's redirect
 // back to success_url — is what actually confirms payment; a customer
 // closing the tab after paying must not leave the booking unpaid.
@@ -30,15 +34,17 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    if (event.type === 'checkout.session.completed' && event.data.object.metadata && event.data.object.metadata.addon_id) {
+    const paidEvent = event.type === 'checkout.session.completed' || event.type === 'checkout.session.async_payment_succeeded';
+    if (paidEvent && event.data.object.metadata && event.data.object.metadata.addon_id) {
       // 当日・撮影後のオプション追加（booking_addons）の支払い。
       const session = event.data.object;
       if (session.payment_status === 'paid') await handleAddonPaid(env, session, new URL(request.url).origin);
-    } else if (event.type === 'checkout.session.completed') {
+    } else if (paidEvent) {
       const session = event.data.object;
       const bookingId = session.metadata && session.metadata.booking_id;
       if (bookingId && session.payment_status === 'paid') {
         let chargeId = null;
+        let paymentMethod = null; // 'card' | 'paypay'（確定メールの「お支払い方法」に出す）
         if (session.payment_intent) {
           const paymentIntent = await stripe.paymentIntents.retrieve(env, session.payment_intent, {
             expand: ['latest_charge'],
@@ -46,6 +52,8 @@ export async function onRequestPost({ request, env }) {
           chargeId = typeof paymentIntent.latest_charge === 'string'
             ? paymentIntent.latest_charge
             : (paymentIntent.latest_charge && paymentIntent.latest_charge.id) || null;
+          const details = paymentIntent.latest_charge && typeof paymentIntent.latest_charge === 'object' && paymentIntent.latest_charge.payment_method_details;
+          paymentMethod = (details && details.type) || null;
         }
         const origin = new URL(request.url).origin;
         const [booking] = await restSelect(env, 'bookings', { id: `eq.${bookingId}`, select: '*' });
@@ -69,7 +77,7 @@ export async function onRequestPost({ request, env }) {
               stripe_charge_id: chargeId,
             });
             if (updated.length) {
-              await notifyBooking(env, bookingId, 'confirmed', origin);
+              await notifyBooking(env, bookingId, 'confirmed', origin, { paymentMethod });
             }
           }
         } else if (booking.status === 'canceled' && !booking.stripe_payment_intent_id) {
@@ -83,7 +91,7 @@ export async function onRequestPost({ request, env }) {
       await handleRefunded(env, event.data.object, new URL(request.url).origin);
     } else if (event.type === 'charge.dispute.created' || event.type === 'charge.dispute.closed') {
       await handleDispute(env, event.type, event.data.object, new URL(request.url).origin);
-    } else if (event.type === 'checkout.session.expired') {
+    } else if (event.type === 'checkout.session.expired' || event.type === 'checkout.session.async_payment_failed') {
       // Free the slot immediately instead of waiting for the 20-minute
       // pending_payment staleness window in the booking_slots view.
       const session = event.data.object;

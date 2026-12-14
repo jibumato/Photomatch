@@ -9,7 +9,7 @@ import {
 } from '../../../js/data.js';
 import { verifyUser, restSelect, restInsert, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { extensionClash } from '../../_lib/addons.js';
-import { stripe } from '../../_lib/stripe.js';
+import { stripe, checkoutPaymentMethodTypes } from '../../_lib/stripe.js';
 import { optionsTotalFor } from '../../_lib/pricing.js';
 
 function jsonResponse(body, status = 200) {
@@ -71,7 +71,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const session = await stripe.checkoutSessions.create(env, {
       mode: 'payment',
-      payment_method_types: ['card'],
+      payment_method_types: checkoutPaymentMethodTypes(env),
       customer_email: user.email,
       line_items: [{
         quantity: 1,
