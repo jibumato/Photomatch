@@ -123,3 +123,29 @@ export async function adminSetPassword(env, userId, password) {
   }
   return data;
 }
+
+// ---- Storage（service role。バケットは非公開のまま、見せるときは期限つきのリンクを発行する） ----
+// bytes: Uint8Array / ArrayBuffer。path はバケット内のパス（例 "<booking_id>/<uuid>.jpg"）。
+export async function storageUpload(env, bucket, path, bytes, contentType) {
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${path}`, {
+    method: 'POST',
+    headers: serviceHeaders(env, { 'Content-Type': contentType, 'x-upsert': 'false' }),
+    body: bytes,
+  });
+  if (!res.ok) throw new Error(`Supabase storage upload failed on ${bucket}: ${res.status} ${await res.text()}`);
+}
+
+// 期限つきのリンク（expiresIn 秒）。{ [path]: url }。発行できなかったパスは入らない。
+export async function storageSignedUrls(env, bucket, paths, expiresIn = 3600) {
+  if (!paths.length) return {};
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/${bucket}`, {
+    method: 'POST',
+    headers: serviceHeaders(env, { 'Content-Type': 'application/json' }),
+    body: JSON.stringify({ expiresIn, paths }),
+  });
+  if (!res.ok) throw new Error(`Supabase storage sign failed on ${bucket}: ${res.status} ${await res.text()}`);
+  const rows = await res.json();
+  const out = {};
+  (rows || []).forEach((r) => { if (r && r.signedURL && !r.error) out[r.path] = `${SUPABASE_URL}/storage/v1${r.signedURL}`; });
+  return out;
+}

@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env }) {
 
   const available = addonOptionsFor(booking);
   if (!available.length) {
-    return jsonResponse({ error: 'このご予約には、いまオプションを追加できません（追加できるのは撮影日から納品前までです）。' }, 409);
+    return jsonResponse({ error: 'このご予約には、いまオプションを追加できません（追加できるのは撮影日から納品前までです。服装コーディネートは撮影日の5日前まで）。' }, 409);
   }
   const requested = Array.isArray(payload.option_keys) ? payload.option_keys : [];
   const keys = available.filter((o) => !o.perUnit && requested.includes(o.key)).map((o) => o.key);

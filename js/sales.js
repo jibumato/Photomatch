@@ -10,6 +10,8 @@
 //            （送金済みは記録した額、未送金は今の設定での見込み。b.photographers が必要）
 //            ＋異性スタッフ写真セレクトの報酬（b.staff_pick_reward：staff_pick_rewards の行。受け取るのは
 //            担当スタッフの受取先のカメラマンだが、原価はそのセレクトをした予約〈撮影月〉に計上する）
+//            ＋服装コーディネートの報酬（b.coordinate_reward：coordinate_rewards の行。コーディネーター本人に払う。
+//            原価はその予約〈撮影月〉に計上する）
 //   粗利   = 売上 − 原価
 //   手数料 = Stripe の決済手数料の概算（受け取った額 × STRIPE_FEE_RATE。返金しても戻らない）
 //   利益   = 粗利 − 手数料（概算）
@@ -38,11 +40,13 @@ export function bookingFinancials(b) {
   const net = paid - refunded;
   const shootPayout = isCounted(b) ? photographerPayoutFor(b) - recordedOrEstimatedTaxDeduction(b, b.photographers) : 0;
   const staffReward = isCounted(b) && b.staff_pick_reward ? b.staff_pick_reward.amount || 0 : 0;
-  const payout = shootPayout + staffReward;
+  // 服装コーディネートの報酬は、提案を完了したら（予約がキャンセルされても）払うので、常に原価に入れる。
+  const coordReward = b.coordinate_reward ? b.coordinate_reward.amount || 0 : 0;
+  const payout = shootPayout + staffReward + coordReward;
   const fee = Math.round(paid * STRIPE_FEE_RATE);
   const canceled = b.status === 'canceled';
   return {
-    paid, refunded, net, payout, shootPayout, staffReward, fee,
+    paid, refunded, net, payout, shootPayout, staffReward, coordReward, fee,
     gross: net - payout,
     profit: net - payout - fee,
     // 内訳：キャンセル料収入（キャンセルで返金しなかった分）／通常の売上
@@ -61,7 +65,7 @@ export const monthOf = (b) => String(b.booking_date).slice(0, 7);
 const ZERO = () => ({
   bookings: 0, canceledBookings: 0, paid: 0, refunded: 0, net: 0, payout: 0, gross: 0, fee: 0, profit: 0,
   serviceRevenue: 0, cancelRevenue: 0, planRevenue: 0, optionRevenue: 0,
-  payoutPending: 0, payoutReleased: 0, refundFailedCount: 0, staffReward: 0,
+  payoutPending: 0, payoutReleased: 0, refundFailedCount: 0, staffReward: 0, coordReward: 0,
 });
 
 export function summarize(list) {
@@ -75,6 +79,8 @@ export function summarize(list) {
     if (f.shootPayout > 0) t[b.payout_status === 'released' ? 'payoutReleased' : 'payoutPending'] += f.shootPayout;
     if (f.staffReward > 0) t[b.staff_pick_reward.payout_status === 'released' ? 'payoutReleased' : 'payoutPending'] += f.staffReward;
     t.staffReward += f.staffReward;
+    if (f.coordReward > 0) t[b.coordinate_reward.payout_status === 'released' ? 'payoutReleased' : 'payoutPending'] += f.coordReward;
+    t.coordReward += f.coordReward;
     if (f.refundFailed) t.refundFailedCount += 1;
   }
   t.averageOrder = t.bookings ? Math.round(t.serviceRevenue / t.bookings) : 0;
@@ -173,6 +179,14 @@ export function payoutsReleasedIn(list, month) {
     if (jstDateIso(new Date(r.payout_released_at)).slice(0, 7) !== month) continue;
     paid += r.amount || 0;
     withholding += r.payout_withholding || 0;
+    count += 1;
+  }
+  // 服装コーディネートの報酬（同じく、振込済みにした月で集計）。
+  for (const b of list) {
+    const r = b.coordinate_reward;
+    if (!r || r.payout_status !== 'released' || !r.payout_released_at) continue;
+    if (jstDateIso(new Date(r.payout_released_at)).slice(0, 7) !== month) continue;
+    paid += r.amount || 0;
     count += 1;
   }
   return { paid, withholding, transferred: paid - withholding, count };

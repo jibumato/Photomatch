@@ -1090,6 +1090,29 @@ create table if not exists line_link_codes (
 alter table line_link_codes enable row level security;
 revoke all on line_link_codes from anon, authenticated;
 
+-- 依頼者（お客様）のLINE通知（mypage.html の「LINE通知」、/api/line/link の who: 'customer'）。
+-- 予約の確定・日程変更・キャンセル、カメラマンからのメッセージ、納品などをLINEでも知らせる。
+create table if not exists customer_line_links (
+  profile_id uuid primary key references profiles(id) on delete cascade,
+  line_user_id text not null,
+  active boolean not null default true,
+  linked_at timestamptz not null default now(),
+  last_sent_at timestamptz,
+  last_error text,
+  last_error_at timestamptz
+);
+create index if not exists customer_line_links_user_idx on customer_line_links (line_user_id);
+alter table customer_line_links enable row level security;
+revoke all on customer_line_links from anon, authenticated;
+
+create table if not exists customer_line_link_codes (
+  profile_id uuid primary key references profiles(id) on delete cascade,
+  code text not null unique,
+  expires_at timestamptz not null
+);
+alter table customer_line_link_codes enable row level security;
+revoke all on customer_line_link_codes from anon, authenticated;
+
 -- カメラマンのカレンダー連携（admin.html の「カレンダー連携」、/api/calendar/link）。
 -- token を含むURL（/api/calendar/feed/<token>.ics）を Googleカレンダーの「URLで追加」や
 -- iPhone のカレンダー照会に登録すると、予約・日程変更・キャンセルが自動で反映される。
@@ -1376,3 +1399,79 @@ create policy "staff_pick_rewards: read" on staff_pick_rewards
     or payee_photographer_id in (select p.id from photographers p where p.profile_id = auth.uid())
     or is_ops()
   );
+
+-- ============================================================
+-- 服装コーディネート（オプション。js/data.js の COORDINATE_OPTION_KEY）
+-- ============================================================
+-- 外部のコーディネーター（profiles.role = 'coordinator'）が、依頼者と専用のチャットで撮影用のコーデを提案する。
+-- 担当は運営が予約ごとに割り当てる。コーディネーターの画面は coordinator.html（pro-login.html からログイン）。
+-- 以下のテーブルは、すべてサーバー（functions/api/coordinate/*、service role）からだけ読み書きする
+-- （ブラウザから直接は読めない。口座番号やお客様とのやり取りを守るため）。
+alter table profiles drop constraint if exists profiles_role_check;
+alter table profiles add constraint profiles_role_check check (role in ('client', 'photographer', 'ops', 'staff', 'coordinator'));
+
+create table if not exists coordinators (
+  profile_id uuid primary key references profiles(id) on delete cascade,
+  name text not null,
+  active boolean not null default true,
+  -- 報酬の振込先（本人がコーディネーターの画面で登録する）
+  bank_name text,
+  branch_name text,
+  account_type text check (account_type in ('ordinary', 'checking')),
+  account_number text,
+  account_holder_name text,
+  bank_updated_at timestamptz,
+  created_at timestamptz not null default now()
+);
+alter table coordinators enable row level security;
+revoke all on coordinators from anon, authenticated;
+
+-- 予約ごとの担当（運営が割り当てる）と、提案が完了した日時（完了後は返金しない。js/data.js の cancellationQuote）。
+alter table bookings add column if not exists coordinator_id uuid references profiles(id) on delete set null;
+alter table bookings add column if not exists coordinator_assigned_at timestamptz;
+alter table bookings add column if not exists coordinate_done_at timestamptz;
+
+-- コーデのチャット（依頼者・担当コーディネーター。画像は Storage の coordinate バケットに置き、image_path にパスを入れる）。
+create table if not exists coord_messages (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null references bookings(id) on delete cascade,
+  sender_role text not null check (sender_role in ('client', 'coordinator')),
+  sender_id uuid references profiles(id) on delete set null,
+  text text not null default '',
+  image_path text,
+  created_at timestamptz not null default now()
+);
+create index if not exists coord_messages_booking_idx on coord_messages (booking_id, created_at);
+alter table coord_messages enable row level security;
+revoke all on coord_messages from anon, authenticated;
+
+-- チャットのお知らせ（メール・LINE）を、同じ予約・相手には10分に1通までにするための記録。
+create table if not exists coord_message_notifications (
+  booking_id uuid not null references bookings(id) on delete cascade,
+  recipient text not null check (recipient in ('client', 'coordinator')),
+  last_sent_at timestamptz not null,
+  primary key (booking_id, recipient)
+);
+alter table coord_message_notifications enable row level security;
+revoke all on coord_message_notifications from anon, authenticated;
+
+-- コーディネーターの報酬（提案を「完了」にしたとき1件 COORDINATE_REWARD。完了月末締め・翌月25日払い）。
+create table if not exists coordinate_rewards (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null unique references bookings(id) on delete cascade,
+  order_number text,
+  coordinator_profile_id uuid not null references profiles(id),
+  amount int not null,
+  completed_at timestamptz not null default now(),
+  payout_status text not null default 'pending' check (payout_status in ('pending', 'released')),
+  payout_released_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists coordinate_rewards_coordinator_idx on coordinate_rewards (coordinator_profile_id, completed_at);
+alter table coordinate_rewards enable row level security;
+revoke all on coordinate_rewards from anon, authenticated;
+
+-- チャットの画像の置き場所（非公開。サーバーが期限つきのリンクを発行して見せる）。1枚5MBまで。
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('coordinate', 'coordinate', false, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;

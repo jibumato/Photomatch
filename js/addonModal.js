@@ -4,7 +4,7 @@
 // この後の時間に別の予約がない分だけ選べる（サーバーでも確かめる）。
 import { t, tf, L } from './i18n.js';
 import { getTakenSlots, createAddonCheckout } from './repo.js';
-import { addonOptionsFor, EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, extendLabel, extendLabelEn } from './data.js';
+import { addonOptionsFor, COORDINATE_OPTION_KEY, EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, extendLabel, extendLabelEn } from './data.js';
 import { timeToMinutes } from './availability.js';
 
 export function mountAddonModal(container) {
@@ -20,7 +20,7 @@ export function mountAddonModal(container) {
         <button class="pm-modal-close" id="addon-close" aria-label="${t('resched.close')}">×</button>
       </div>
       <div class="pm-sheet-body">
-        <p style="font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px;padding:12px 14px;background:oklch(0.97 0.015 210);border-radius:12px">${t('addon.lead')}</p>
+        <p id="addon-lead" style="font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px;padding:12px 14px;background:oklch(0.97 0.015 210);border-radius:12px">${t('addon.lead')}</p>
         <div id="addon-notice" class="pm-note-box" style="display:none;margin-bottom:12px"></div>
         <div id="addon-list" style="display:flex;flex-direction:column;gap:10px"></div>
         <div class="pm-error-text" id="addon-error" style="display:none;margin-top:10px"></div>
@@ -141,6 +141,8 @@ export function mountAddonModal(container) {
       const options = addonOptionsFor(booking);
       if (!options.length) { alert(t('addon.unavailable')); return; }
       cur = { booking, options, keys: new Set(), extend: 0, extendMax: 0 };
+      // 撮影前は「服装コーディネート」だけ（撮影日の5日前まで）。
+      $('addon-lead').textContent = options.every((o) => o.key === COORDINATE_OPTION_KEY) ? t('addon.leadCoordinate') : t('addon.lead');
       $('addon-label').textContent = tf('addon.label', { name: booking.photographer_name || '', date: booking.booking_date, start: String(booking.start_time).slice(0, 5), end: String(booking.end_time).slice(0, 5) });
       const n = $('addon-notice');
       n.textContent = notice;

@@ -6,6 +6,7 @@
 import { isValidDeliveryUrl, deliveryDueDate, OPPOSITE_SEX_OPTION_KEY, jstDateIso, staffCanPick, GOOGLE_REVIEW_URL } from '../../../js/data.js';
 import { verifyUser, getProfile, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { sendEmail } from '../../_lib/email.js';
+import { pushToCustomer, clip } from '../../_lib/line.js';
 import { notifyOps } from '../../_lib/notifications.js';
 
 const DELIVERABLE = ['paid', 'confirmed', 'requested', 'completed'];
@@ -61,6 +62,11 @@ export async function onRequestPost({ request, env }) {
       console.error('deliver: customer email failed', err);
     }
   }
+  // Also on the customer's LINE, if linked from マイページ.
+  await pushToCustomer(env, booking.client_id, [
+    { type: 'text', text: clip(`${first ? '【撮影データをお届けします】\nPhotoMatchをご利用いただき、ありがとうございました。' : '【撮影データのリンクを更新しました】'}\n\n■撮影データ（Googleドライブ）\n${url}\n\n撮影日：${booking.booking_date} ${booking.start_time.slice(0, 5)}〜\nカメラマン：${(photographer && photographer.name) || '-'}\n\nデータの保存期間は撮影月の翌々月末日までです。お早めに保存してください。`, 4900) },
+    { type: 'text', text: `リンクはマイページからも確認できます。撮影の感想を「レビューを書く」からお寄せいただけると励みになります。\n${origin}/mypage.html` },
+  ]);
   if (first) {
     const due = deliveryDueDate(booking);
     // 期限は日本時間の日付で比べる（UTC だと 0〜9時の納品が前日扱いになり、期限超過を見逃す）。

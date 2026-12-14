@@ -10,6 +10,7 @@
 import { OPPOSITE_SEX_OPTION_KEY, normalizeStaffPick, staffPickStaffLabel, staffCanPick, STAFF_PICK_REWARD } from '../../../js/data.js';
 import { verifyUser, getProfile, restSelect, restUpdate, restInsert } from '../../_lib/supabaseAdmin.js';
 import { sendEmail } from '../../_lib/email.js';
+import { pushToCustomer } from '../../_lib/line.js';
 import { getActiveStaff } from '../../_lib/staff.js';
 
 function jsonResponse(body, status = 200) {
@@ -81,5 +82,8 @@ export async function onRequestPost({ request, env }) {
       console.error('staff-pick: email failed', err);
     }
   }
+  await pushToCustomer(env, booking.client_id, [
+    { type: 'text', text: `${first ? '【異性スタッフが選んだ「おすすめの3枚」が届きました】' : '【「おすすめの3枚」を更新しました】'}\n${staffPickStaffLabel(booking.customer_gender)}の目線で選んだ写真とコメントを、マイページでご覧いただけます。\n${origin}/mypage.html` },
+  ]);
   return jsonResponse({ ok: true, first });
 }

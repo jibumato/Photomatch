@@ -1,11 +1,11 @@
 // POST /api/messages/notify  { booking_id }
-// Called by the chat after a message is sent: emails the other party that a
-// new message arrived (the chat itself is only seen while the page is open).
+// Called by the chat after a message is sent: emails (and, if linked, LINEs)
+// the other party that a new message arrived (the chat itself is only seen while the page is open).
 // At most one email per booking and recipient every 10 minutes, and only
 // when the caller really did just send a message in that booking.
 import { verifyUser, restSelect, restUpsert } from '../../_lib/supabaseAdmin.js';
 import { sendEmail } from '../../_lib/email.js';
-import { pushToPhotographer, clip } from '../../_lib/line.js';
+import { pushToPhotographer, pushToCustomer, clip } from '../../_lib/line.js';
 
 const THROTTLE_MS = 10 * 60 * 1000;
 
@@ -60,6 +60,12 @@ export async function onRequestPost({ request, env }) {
     await pushToPhotographer(env, booking.photographer_id, [
       { type: 'text', text: clip(`【メッセージ】${booking.customer_name || 'お客様'} 様（${booking.booking_date.slice(5).replace('-', '/')} ${booking.start_time.slice(0, 5)}〜の予約）\n\n${snippet}`, 4900) },
       { type: 'text', text: `返信は管理画面から\n${origin}/admin.html` },
+    ]);
+  } else {
+    // The customer's LINE, if linked from マイページ (same 10-minute throttle).
+    await pushToCustomer(env, booking.client_id, [
+      { type: 'text', text: clip(`【メッセージ】カメラマン（${(photographer && photographer.name) || ''}）から、${booking.booking_date.slice(5).replace('-', '/')} ${booking.start_time.slice(0, 5)}〜のご予約についてメッセージが届きました。\n\n${snippet}`, 4900) },
+      { type: 'text', text: `返信はマイページの「メッセージ」から\n${origin}/mypage.html` },
     ]);
   }
   try {

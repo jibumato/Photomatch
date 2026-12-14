@@ -184,7 +184,7 @@ export const LEGAL_PAGES = {
       { k: '商品代金以外の費用', v: '交通費等が発生する場合は予約前に明示します', kEn: 'Charges Other Than the Price', vEn: 'If transportation or other costs apply, we will state them before you book' },
       { k: '支払方法', v: 'クレジットカード（Stripe）／予約時に全額をお支払いいただきます', kEn: 'Payment Method', vEn: 'Credit card (Stripe) / full payment is taken at the time of booking' },
       { k: '役務の提供時期', v: 'ご予約いただいた撮影日時に提供します', kEn: 'Service Timing', vEn: 'Provided at the shoot date and time you booked' },
-      { k: 'キャンセル', v: '撮影日の3日前まで無料／2日前 プラン料金の50%／前日・当日 プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません。返金はお支払いのカードへ）', kEn: 'Cancellation', vEn: 'Free up to 3 days before the shoot date / 2 days before: 50% of the plan price / the day before or the day of: 100% of the plan price (option fees are refunded in full up to 3 days before, but not refunded from 2 days before; refunds go to the card used for payment)' },
+      { k: 'キャンセル', v: '撮影日の3日前まで無料／2日前 プラン料金の50%／前日・当日 プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません。返金はお支払いのカードへ）', kEn: 'Cancellation', vEn: 'Free up to 3 days before the shoot date / 2 days before: 50% of the plan price / the day before or the day of: 100% of the plan price (option fees are refunded in full up to 3 days before, but not refunded from 2 days before; Outfit Coordination is not refunded once the suggestions are complete; refunds go to the card used for payment)' },
     ],
   },
   privacy: {
@@ -211,7 +211,7 @@ export const LEGAL_PAGES = {
       { h: '第1条（本サービスの概要）', b: '本サービスは、お客様とカメラマンとの間で撮影日時・場所を調整し、マッチングアプリ用プロフィール写真を中心とした出張撮影を提供するものです。撮影場所の使用許可等の手配は、当社またはカメラマンが行います。', hEn: 'Article 1 (Overview of the Service)', bEn: 'The Service coordinates the shoot date, time, and location between you and a photographer, and provides on-location photo shoots centered on profile photos for dating apps. Arrangements such as permission to use a shooting location are handled by us or the photographer.' },
       { h: '第2条（申込みと契約成立）', b: 'お客様は、サイト上の空き枠カレンダーから希望日時・プランを選択し、必要事項を入力のうえお申込みください。決済が完了した時点で契約が成立し、予約が確定します。', hEn: 'Article 2 (Booking and Formation of Contract)', bEn: 'Choose your preferred date, time, and plan from the availability calendar on the site, enter the required details, and submit your booking. The contract is formed, and your booking confirmed, when payment is completed.' },
       { h: '第3条（支払方法）', b: '利用料金は、予約確定時にサイト上のクレジットカード決済（Stripe）にて全額をお支払いいただきます。表示価格はすべて税込です。撮影当日・撮影後にオプションを追加する場合は、追加分をサイト上のクレジットカード決済（Stripe）にてお支払いいただきます。', hEn: 'Article 3 (Payment)', bEn: 'The fee is paid in full by credit card (Stripe) on the site when your booking is confirmed. All displayed prices include tax. If you add options on or after the shoot day, you pay for the additions by credit card (Stripe) on the site.' },
-      { h: '第4条（変更・キャンセル）', b: '撮影日の3日前まで：無料でキャンセル・日程変更が可能です。撮影日の2日前から撮影開始前までの日程変更は、「あんしん振替プラン」にご加入のお客様に限り、1回まで無料で可能です（未加入の場合はキャンセルとなります）。撮影日の2日前：プラン料金の50%をキャンセル料として申し受けます。撮影日の前日・当日：プラン料金の100%をキャンセル料として申し受けます。撮影日の3日前までのキャンセルでは、オプション料金は全額返金します。2日前以降のキャンセル（遅刻による当日キャンセルを含みます）では、オプション料金は返金しません。キャンセル料を差し引いた金額は、お支払いに使われたクレジットカードへ返金します。キャンセル・日程変更はマイページから承ります（撮影開始時刻以降のキャンセル・日程変更はお問い合わせください）。', hEn: 'Article 4 (Changes and Cancellation)', bEn: 'Up to 3 days before the shoot date: you can cancel or reschedule free of charge. From 2 days before the shoot date until the shoot starts, rescheduling is free, once only, for customers who have the "Peace-of-Mind Reschedule Plan" (without the plan, it is treated as a cancellation). 2 days before the shoot date: a cancellation fee of 50% of the plan price applies. The day before or the day of the shoot: a cancellation fee of 100% of the plan price applies. For cancellations up to 3 days before the shoot date, option fees are refunded in full. For cancellations from 2 days before (including same-day cancellations due to lateness), option fees are not refunded. The amount after deducting the cancellation fee is refunded to the credit card used for payment. Cancellations and rescheduling are handled from My Page (for cancellations or rescheduling after the shoot start time, please contact us).' },
+      { h: '第4条（変更・キャンセル）', b: '撮影日の3日前まで：無料でキャンセル・日程変更が可能です。撮影日の2日前から撮影開始前までの日程変更は、「あんしん振替プラン」にご加入のお客様に限り、1回まで無料で可能です（未加入の場合はキャンセルとなります）。撮影日の2日前：プラン料金の50%をキャンセル料として申し受けます。撮影日の前日・当日：プラン料金の100%をキャンセル料として申し受けます。撮影日の3日前までのキャンセルでは、オプション料金は全額返金します。2日前以降のキャンセル（遅刻による当日キャンセルを含みます）では、オプション料金は返金しません。ただし、「服装コーディネート」は、コーディネーターによる提案が完了した後は、撮影日の3日前までのキャンセルでも返金しません。キャンセル料を差し引いた金額は、お支払いに使われたクレジットカードへ返金します。キャンセル・日程変更はマイページから承ります（撮影開始時刻以降のキャンセル・日程変更はお問い合わせください）。', hEn: 'Article 4 (Changes and Cancellation)', bEn: 'Up to 3 days before the shoot date: you can cancel or reschedule free of charge. From 2 days before the shoot date until the shoot starts, rescheduling is free, once only, for customers who have the "Peace-of-Mind Reschedule Plan" (without the plan, it is treated as a cancellation). 2 days before the shoot date: a cancellation fee of 50% of the plan price applies. The day before or the day of the shoot: a cancellation fee of 100% of the plan price applies. For cancellations up to 3 days before the shoot date, option fees are refunded in full. For cancellations from 2 days before (including same-day cancellations due to lateness), option fees are not refunded. However, the Outfit Coordination fee is not refunded once the coordinator has completed the suggestions, even for cancellations up to 3 days before. The amount after deducting the cancellation fee is refunded to the credit card used for payment. Cancellations and rescheduling are handled from My Page (for cancellations or rescheduling after the shoot start time, please contact us).' },
       { h: '第5条（遅刻）', b: '集合時間に15分以上遅れて指定場所にお越しいただいた場合、当日キャンセルとして扱い、前条に定めるキャンセル料（返金なし）を申し受けます。15分未満の遅刻の場合も、撮影時間の短縮など提供内容を変更させていただくことがあり、この場合も返金・代金の減額は行いません。ただし、集合時間より前に当社所定の方法（マイページのメッセージ等）でご連絡があり、公共交通機関の運休・遅延（遅延証明書や運行情報等により確認できるものに限ります）により集合時間に15分以上遅れる場合は、1回に限り無料で日程を変更します。日程の調整がつかない場合は、全額を返金します。道路の渋滞、乗り遅れその他お客様のご都合による遅れは対象外です。なお、カメラマンの遅刻により撮影時間が短くなる場合は、遅れた分だけ終了時間を延ばして対応します。延長ができない場合やカメラマンが15分以上遅れた場合は、お客様のご希望により、無料での日程変更または全額返金を行います。', hEn: 'Article 5 (Lateness)', bEn: 'If you arrive at the designated place 15 minutes or more after the meeting time, it is treated as a same-day cancellation and the cancellation fee set out in the previous article applies (no refund). Even if you are less than 15 minutes late, we may have to change what we provide, for example by shortening the shoot; in that case, no refund or fee reduction is given. However, if you contact us before the meeting time by the method we specify (such as a message on My Page) and you will be 15 minutes or more late because public transport is suspended or delayed (only where this can be confirmed, for example by a delay certificate or service information), we will reschedule your shoot once free of charge. If no new date can be arranged, we will refund the full amount. Delays due to road traffic, missing a train, or other personal reasons are not covered. If your photographer is late and the shoot would be shortened, we will extend the end time by the length of the delay; if that is not possible, or if the photographer is 15 minutes or more late, we will reschedule free of charge or give a full refund, as you prefer.' },
       { h: '第6条（データの納品）', b: '撮影データは、撮影日から通常3営業日以内に、Googleドライブの共有リンクを電子メールおよびマイページにてお送りする方法で納品します。お客様はGoogleドライブの利用規約に同意のうえご使用ください。納品後のデータ保存期間は撮影月の翌々月末日までとし、それを超える保存について当社は責任を負いません。', hEn: 'Article 6 (Delivery of Photos)', bEn: 'Photos are delivered as a Google Drive share link, sent by email and shown on My Page, usually within 3 business days after the shoot date. Please use Google Drive in accordance with its terms of service. Delivered photos are kept until the last day of the second month after the month of the shoot, and we are not responsible for storage beyond that.' },
       { h: '第7条（システム障害等の免責）', b: 'Googleドライブその他当社が利用するシステムの中断・停止等、当社の責によらない事由により本サービスの提供またはデータ納品が遅延・不能となった場合、当社はその責任を負いません。', hEn: 'Article 7 (Disclaimer for System Failures)', bEn: 'We are not liable if provision of the Service or delivery of photos is delayed or becomes impossible due to causes beyond our control, such as an interruption or outage of Google Drive or another system we use.' },
@@ -237,7 +237,7 @@ export const LEGAL_PAGES = {
       { h: '3. 予約が入ったら', b: '予約が確定すると、メールでお知らせします。管理画面の予約一覧で、日時・プラン・オプション・連絡先・集合場所と、お客様の事前カウンセリングの回答を確認できます。お客様との連絡は、サイト内のメッセージで行ってください（新着メッセージはメールでもお知らせします）。集合場所は、エリアごとに決まった場所です。「撮影延長」のオプション（15分単位・最大60分）がある予約は、その分だけ撮影時間が長くなり、予約一覧の終了時刻にも反映されます（延長分の枠も予約で埋まります）。納品枚数は変わりません。' },
       { h: '4. 撮影当日', b: '撮影は、公園や街なかなど公共の場所で行い、密室での撮影は行わないでください。お客様から遅れる連絡があった場合、15分未満の遅れであれば、そのまま撮影してください（次の予約が空いていれば、できる範囲で時間をずらして撮影時間を確保してください）。お客様が集合時間に15分以上遅れた場合は、運営にご連絡ください。事前の連絡がなかった場合や、お客様のご都合による遅れの場合は、運営が当日キャンセルとして処理します。公共交通機関の運休・遅延による遅れの場合は、運営が1回に限り無料で日程を変更します（この場合、キャンセルの補償はありません。変更後の撮影で通常どおり報酬をお支払いします）。ご自身が遅れそうな場合は、すぐにお客様と運営にご連絡ください。遅れた分だけ終了時間を延ばして撮影してください。当日、お客様からオプション（撮影延長・全データ納品など）を追加したいと言われた場合は、管理画面の予約の「オプション追加のリンクを送る」を押してください。お客様がマイページからカードで支払うと、予約カードに「追加オプション・お支払い済み」と表示され、メールでもお知らせします。リンクを送った後は管理画面を開いたままにしておくと、支払いが済んだ時点で自動で表示が変わり、お知らせが出ます（この表示を確認してから延長などの対応をしてください）。現金などで直接受け取ることはしないでください。' },
       { h: '5. 納品', b: '撮影日から3営業日以内（スピード納品のオプションがある場合は翌営業日。土日・祝日を除く）に、写真をGoogleドライブのフォルダにアップロードし、共有設定を「リンクを知っている全員（閲覧者）」にしたうえで、管理画面の「納品する」からそのフォルダのリンクを登録してください。お客様にメールで届き、マイページにも表示されます。写真のファイル名は、「01.jpg」「02.jpg」…のように連番にしてからアップロードしてください（お客様が写真を探しやすくなり、「異性スタッフ写真セレクト」のおすすめもファイル名でお知らせするためです）。納品した後は、ファイル名を変えないでください。期限は予約一覧に表示されます。全データ納品・スキンレタッチ（20枚まで）・スピード納品のオプションが付いた予約は、その内容で納品してください。「異性スタッフ写真セレクト」は、運営が依頼したセレクト担当のスタッフが行います（担当を引き受けたカメラマンには、1件¥1,500の報酬を撮影の報酬と一緒にお支払いします）。' },
-      { h: '6. 報酬', b: '撮影1件あたりの報酬（税込）は、インボイス（適格請求書発行事業者）の登録の有無にかかわらず、次のとおりです。スマホプラン：¥3,000。スタンダード・スタンダードプラス・結婚相談所プラン：¥4,000（モニター価格の予約も同じ額です）。お客様がオプションを申し込み、対応した場合は、オプション報酬として1予約につき¥1,500を加算します。オプション報酬は、オプションの内容・数にかかわらず1予約につき1回です。ただし、「撮影延長」はオプション報酬とは別に、延長15分ごとに¥1,500を加算します（撮影延長だけの予約には、オプション報酬はつかず延長分のみ加算します）。「あんしん振替プラン」と「異性スタッフ写真セレクト」は、カメラマンの作業が増えないオプションのため、オプション報酬の対象外です（これらだけを追加した予約には、オプション報酬はつきません）。報酬には、撮影・写真選定・レタッチ・データ納品など、業務に付随する作業の対価を含みます。交通費・駐車場代・通信費など、業務に必要な費用はご自身の負担となり、別途お支払いしません。お客様都合のキャンセルの場合は、補償として、前日のキャンセルは¥1,000、当日のキャンセル（遅刻によるキャンセルを含みます）は¥2,000をお支払いします。それ以外のキャンセル、運営の判断によるキャンセル、マッチング数保証による無料再撮影は、報酬の対象外です。お支払いは納品月末締め・翌月25日に、ご登録の口座へ銀行振込します（納品した月の翌月25日。キャンセルの補償は撮影予定日の月の翌月25日）。振込手数料は運営が負担します。個人の方は、報酬から源泉徴収税（10.21%）を差し引いてお振込みします。インボイスに登録された方は、登録番号を運営にお知らせください（報酬額は変わりません）。運営が消費税の課税事業者となった場合は、インボイス未登録の方の報酬額について、事前にお知らせのうえご相談します。不審請求の申し立てなどがあった予約は、確認が済むまでお支払いを保留します。報酬の見込みと送金の状況は、管理画面の「報酬」で確認できます。' },
+      { h: '6. 報酬', b: '撮影1件あたりの報酬（税込）は、インボイス（適格請求書発行事業者）の登録の有無にかかわらず、次のとおりです。スマホプラン：¥3,000。スタンダード・スタンダードプラス・結婚相談所プラン：¥4,000（モニター価格の予約も同じ額です）。お客様がオプションを申し込み、対応した場合は、オプション報酬として1予約につき¥1,500を加算します。オプション報酬は、オプションの内容・数にかかわらず1予約につき1回です。ただし、「撮影延長」はオプション報酬とは別に、延長15分ごとに¥1,500を加算します（撮影延長だけの予約には、オプション報酬はつかず延長分のみ加算します）。「あんしん振替プラン」「異性スタッフ写真セレクト」「服装コーディネート」は、カメラマンの作業が増えないオプションのため、オプション報酬の対象外です（これらだけを追加した予約には、オプション報酬はつきません）。報酬には、撮影・写真選定・レタッチ・データ納品など、業務に付随する作業の対価を含みます。交通費・駐車場代・通信費など、業務に必要な費用はご自身の負担となり、別途お支払いしません。お客様都合のキャンセルの場合は、補償として、前日のキャンセルは¥1,000、当日のキャンセル（遅刻によるキャンセルを含みます）は¥2,000をお支払いします。それ以外のキャンセル、運営の判断によるキャンセル、マッチング数保証による無料再撮影は、報酬の対象外です。お支払いは納品月末締め・翌月25日に、ご登録の口座へ銀行振込します（納品した月の翌月25日。キャンセルの補償は撮影予定日の月の翌月25日）。振込手数料は運営が負担します。個人の方は、報酬から源泉徴収税（10.21%）を差し引いてお振込みします。インボイスに登録された方は、登録番号を運営にお知らせください（報酬額は変わりません）。運営が消費税の課税事業者となった場合は、インボイス未登録の方の報酬額について、事前にお知らせのうえご相談します。不審請求の申し立てなどがあった予約は、確認が済むまでお支払いを保留します。報酬の見込みと送金の状況は、管理画面の「報酬」で確認できます。' },
       { h: '7. 日程変更・キャンセル', b: 'お客様は、撮影日の3日前まで無料で日程を変更・キャンセルできます。2日前以降の日程変更は、「あんしん振替プラン」に加入したお客様だけが1回できます。悪天候やカメラマンのご都合で撮影できないときは、運営が日程変更またはキャンセルを行います。いずれの場合も、メールでお知らせし、元の枠は再び予約を受け付けられる状態になります。ご都合で撮影できなくなったときは、できるだけ早く運営にご連絡ください。' },
       { h: '8. マッチング数保証', b: 'お客様の申請を運営が承認した場合、同じプランで無料の再撮影を行います。お客様がマイページから日時を選ぶと、通常の予約と同じくメールでお知らせします。受け付けられる日時は、シフトで開けておいてください。' },
       { h: '9. 禁止事項', b: 'お客様と、サイト外の連絡先（電話番号・SNSなど）を交換すること、サイトを通さずに取引することは禁止です。撮影した写真を、お客様の事前の許諾なく、作例やSNSなどに掲載・二次利用しないでください。お客様の個人情報は、撮影と納品以外の目的に使わないでください。違反があった場合は、掲載を停止することがあります。' },
@@ -270,7 +270,7 @@ export const FAQS = [
     a: '撮影後、通常3営業日以内に、Googleドライブの共有リンクをメールとマイページでお届けします（Googleアカウントがなくてもご覧・保存いただけます）。スピード納品オプションをご利用の場合は、翌営業日（土日祝を除く）にお渡しします。',
     aEn: 'Usually within 3 business days after the shoot, as a Google Drive share link sent by email and shown on My Page (no Google account needed to view or save). With the Speed Delivery option, it arrives the next business day (excluding weekends and holidays).' },
   { top: true, q: 'キャンセルはできますか？', qEn: 'Can I cancel my booking?',
-    a: '撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません）。マイページからお手続きいただけ、残りの金額はお支払いのカードへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。',
+    a: '撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません）。マイページからお手続きいただけ、残りの金額はお支払いのカードへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。',
     aEn: "Free up to 3 days before the shoot; 50% of the plan fee at 2 days before; 100% of the plan fee the day before or on the day (options are refunded in full up to 3 days before, but not from 2 days before). Cancel from My Page — the rest is refunded to your card automatically. Arriving more than 15 minutes late may be treated as a same-day cancellation, which is non-refundable." },
   { q: '電車の遅れなどで、集合時間に間に合わないときは？', qEn: "What if a train delay means I can't make the meeting time?",
     a: '遅れそうだと分かった時点で、集合時間の前にマイページのメッセージからご連絡ください。15分未満の遅れであれば、そのまま撮影します（撮影時間が短くなる場合があります）。公共交通機関の運休・遅延（遅延証明書や運行情報で確認できるもの）で15分以上遅れる場合は、1回に限り無料で日程を変更します。ご連絡がないまま15分以上遅れた場合や、道路の渋滞・乗り遅れなどお客様のご都合による遅れの場合は、当日キャンセル扱いとなります。',
@@ -476,6 +476,26 @@ export const CUSTOMER_GENDERS = [
 ];
 export const isValidCustomerGender = (g) => CUSTOMER_GENDERS.some((x) => x.key === g);
 export const OPPOSITE_SEX_OPTION_KEY = 'oppositeSexPick';
+
+// 「服装コーディネート」：撮影の前に、アパレル経験のあるコーディネーター（外部の方。profiles.role = 'coordinator'、
+// schema.sql の coordinators）が、依頼者と専用のチャット（coord_messages、画像も送れる）でやり取りして、
+// 撮影用のコーデを2案（修正1回）提案する。担当は運営が予約ごとに割り当てる（bookings.coordinator_id）。
+//   ・申し込めるのは撮影日の COORDINATE_DEADLINE_DAYS 日前まで（予約時、または予約後にマイページから追加）
+//   ・カメラマンの報酬の対象外（NON_PAYOUT_OPTION_KEYS）。コーディネーターには、提案を「完了」にしたとき
+//     COORDINATE_REWARD を記録し（coordinate_rewards）、完了月末締め・翌月25日に本人の口座へ振り込む
+//   ・完了したあとは、撮影日の3日前までのキャンセルでも、このオプションの料金は返金しない（cancellationQuote）
+export const COORDINATE_OPTION_KEY = 'coordinate';
+export const COORDINATE_DEADLINE_DAYS = 5;
+export const COORDINATE_REWARD = 3000; // 税込・1件
+export const hasCoordinate = (b) => ((b && b.options) || []).some((o) => o.key === COORDINATE_OPTION_KEY);
+// その撮影日なら申し込めるか（日本時間で、撮影日の5日前まで）。
+export function coordinateBookableFor(bookingDate, todayIso = jstDateIso()) {
+  return !!bookingDate && daysBetweenIso(todayIso, String(bookingDate)) >= COORDINATE_DEADLINE_DAYS;
+}
+// コーディネートのチャットを使える予約か（申し込み済み・キャンセルされていない）。撮影日を過ぎたら読むだけ。
+export const coordinateChatOpen = (b, todayIso = jstDateIso()) => hasCoordinate(b) && b.status !== 'canceled' && String(b.booking_date) >= todayIso;
+// コーディネーターの報酬の締め：完了した日（日本時間）の月末締め・翌月25日払い。
+export const coordinateRewardBasisDate = (r) => jstDateIso(new Date(r.completed_at));
 
 // 「異性スタッフ写真セレクト」でお渡しする内容（bookings.staff_pick_note に JSON 文字列で保存）。
 // おすすめの写真3枚（Googleドライブのファイル名＋ひとこと）と、そのうち「いちばんのおすすめ」1枚
@@ -988,6 +1008,7 @@ export const EXTRA_OPTIONS = [
   { key: 'speed', label: 'スピード納品', labelEn: 'Speed Delivery', desc: '撮影日から原則3営業日以内の通常納期を、撮影日の翌営業日（土日祝を除く）に早めるオプションです。', descEn: 'Moves the usual 3-business-day turnaround up to the next business day after your shoot (excluding weekends/holidays).', price: 3800 },
   { key: 'reschedule', label: 'あんしん振替プラン', labelEn: 'Peace-of-Mind Reschedule Plan', desc: '撮影日の2日前〜当日の急な不調・急用でも、1回まで無料で日程変更できます（3日前までは、プランなしでも無料）', descEn: 'Reschedule once for free from 2 days before up to the day itself — sudden illness or an urgent conflict. (Until 3 days before, rescheduling is free without the plan.)', price: 4800 },
   { key: 'oppositeSexPick', label: '異性スタッフ写真セレクト', labelEn: 'Opposite-Gender Staff Pick', desc: '異性のスタッフ目線で、マッチングアプリで好印象につながる写真を3枚選び、いちばんのおすすめにはコメントを添えてお渡しします（納品後にお届け）', descEn: "A staff member of the opposite gender picks the 3 photos most likely to land well on dating apps, with a comment on their top pick (sent after delivery).", price: 3800 },
+  { key: 'coordinate', label: '服装コーディネート', labelEn: 'Outfit Coordination', desc: 'アパレル経験のあるコーディネーターが、手持ちの服の写真をもとに、撮影用のコーデをチャットで2案ご提案します（修正1回）。撮影日の5日前までにお申し込みください', descEn: 'A coordinator with apparel experience suggests 2 outfits for your shoot over chat, based on photos of your own clothes (1 revision). Book at least 5 days before the shoot. (Chat in Japanese.)', price: 6500 },
 ];
 
 // スマホだけで撮影するプラン（スマホプラン）か。説明の「スマホ撮影」（以前の説明）または
@@ -1034,6 +1055,10 @@ export function addonWindowOpen(b, todayIso = jstDateIso()) {
 }
 // 追加できるオプション：[{ ...EXTRA_OPTIONS の定義, maxQty（撮影延長のみ） }]。すでに付いているものは出さない。
 export function addonOptionsFor(b, todayIso = jstDateIso()) {
+  // 撮影前（撮影日の5日前まで）は「服装コーディネート」だけ追加できる。
+  if (b && ['paid', 'confirmed'].includes(b.status) && !hasCoordinate(b) && coordinateBookableFor(b.booking_date, todayIso)) {
+    return [EXTRA_OPTIONS.find((o) => o.key === COORDINATE_OPTION_KEY)];
+  }
   if (!addonWindowOpen(b, todayIso)) return [];
   const shootDay = String(b.booking_date) === todayIso;
   const has = new Set(((b && b.options) || []).map((o) => o.key));
@@ -1058,7 +1083,8 @@ export const extendLabelEn = (qty) => `Extra Shooting Time ${qty * EXTEND_UNIT_M
 export function bookedOptionLabel(o) {
   const base = o && o.key === EXTEND_OPTION_KEY ? extendLabel(Math.max(1, Number(o.qty) || 1))
     : (EXTRA_OPTIONS.find((x) => x.key === (o && o.key)) || {}).label || (o && o.label) || '';
-  return base && o && o.addon_id ? `${base}（当日追加）` : base;
+  if (!base || !o || !o.addon_id) return base;
+  return o.key === COORDINATE_OPTION_KEY ? `${base}（予約後に追加）` : `${base}（当日追加）`;
 }
 // 予約のオプション（bookings.options）を、名前と金額つきで返す。金額は予約時に保存した
 // ものを優先する（あとで料金を変えても、過去の予約の明細は変わらない）。古い予約は
@@ -1203,8 +1229,9 @@ export const FIXED_OPTION_PAYOUT = { registered: 1500, unregistered: 1350 };
 export const EXTEND_PAYOUT_PER_UNIT = { registered: 1500, unregistered: 1350 }; // 撮影延長15分ごと
 export const PHOTOGRAPHER_PAYOUT_RATE = 0.5;   // 旧ルール
 export const OPTION_PAYOUT_PER_ITEM = 1500;    // 旧ルール
-// 報酬の対象外のオプション：あんしん振替プラン（日程変更の権利）、異性スタッフ写真セレクト（運営スタッフが選ぶ）。
-export const NON_PAYOUT_OPTION_KEYS = ['reschedule', 'oppositeSexPick'];
+// 報酬の対象外のオプション：あんしん振替プラン（日程変更の権利）、異性スタッフ写真セレクト（運営スタッフが選ぶ）、
+// 服装コーディネート（外部のコーディネーターが担当し、報酬は別に払う）。
+export const NON_PAYOUT_OPTION_KEYS = ['reschedule', 'oppositeSexPick', 'coordinate'];
 export const isPayoutOption = (option) => !NON_PAYOUT_OPTION_KEYS.includes(option && option.key);
 // 報酬の対象になるオプションの件数。
 export const payoutOptionCount = (booking) => (booking.options || []).filter(isPayoutOption).length;
@@ -1273,7 +1300,9 @@ export function cancellationQuote(booking, now = new Date()) {
   const rate = daysBefore >= 3 ? 0 : daysBefore === 2 ? 0.5 : 1;
   const paid = booking.status === 'pending_payment' ? 0 : booking.total_price;
   const planFee = paid ? Math.min(paid, Math.round(booking.plan_price * rate)) : 0;
-  const optionsKept = paid && daysBefore <= 2 ? Math.min(paid - planFee, nonRefundableOptionsTotal(booking)) : 0;
+  // 服装コーディネートは、提案が完了していれば3日前までのキャンセルでも返金しない。
+  const coordinateKept = booking.coordinate_done_at ? ((booking.options || []).find((o) => o.key === COORDINATE_OPTION_KEY) || {}).price || 0 : 0;
+  const optionsKept = !paid ? 0 : Math.min(paid - planFee, daysBefore <= 2 ? nonRefundableOptionsTotal(booking) : coordinateKept);
   const fee = planFee + optionsKept;
   return {
     allowed: true,
