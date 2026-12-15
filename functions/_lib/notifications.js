@@ -88,7 +88,7 @@ function messages(kind, b, photographerName, origin, customerEmail) {
       `${planLabel}：${yen(b.plan_price)}`,
       ...options.map((o) => `${o.label}：${yen(o.price)}`),
       `合計：${yen(b.total_price)}`,
-      b.total_price > 0 ? 'お支払い方法：クレジットカード（お支払い済み）' : null,
+      b.total_price > 0 ? `お支払い方法：${b.payment_method_type === 'paypay' ? 'PayPay' : 'クレジットカード'}（お支払い済み）` : null,
     ].filter(Boolean).join('\n');
     return {
       customer: {
@@ -276,6 +276,7 @@ export async function notifyBooking(env, bookingId, kind, origin, extra = {}) {
   try {
     let [booking] = await restSelect(env, 'bookings', { id: `eq.${bookingId}`, select: '*' });
     if (!booking) return;
+    if (extra.paymentMethod) booking = { ...booking, payment_method_type: extra.paymentMethod };
     if (extra.rescheduleReason || extra.rescheduleReasonLabel) {
       booking = { ...booking, reschedule_reason_text: extra.rescheduleReason || '', reschedule_reason_label: extra.rescheduleReasonLabel || '' };
     }

@@ -297,8 +297,13 @@ LINE通知を設定したカメラマンには、カメラマン宛ての「予�
 Stripe の管理画面 → 開発者 → Webhook（イベントの送信先）で、送信先 `https://photo-match.jp/api/stripe/webhook` に、次のイベントを登録する（本番モード・テストモードそれぞれ）。
 
 - `checkout.session.completed` / `checkout.session.expired`
+- `checkout.session.async_payment_succeeded` / `checkout.session.async_payment_failed`（PayPay など、支払いの結果が後から届く支払い方法のため）
 - `charge.refunded`
 - `charge.dispute.created` / `charge.dispute.closed`
+
+### PayPay
+
+Stripe の管理画面 → 設定 → 決済手段 で PayPay を有効にし（Stripe の審査あり）、使えるようになったら Cloudflare Pages の環境変数 `STRIPE_PAYPAY_ENABLED` を `1` にして再デプロイする。予約・オプション追加の決済ページに、カードと並んで PayPay が出る（`functions/_lib/stripe.js` の `checkoutPaymentMethodTypes`）。未設定のあいだはカードだけ（有効になっていないアカウントで PayPay を指定すると、決済ページを作れないため）。キャンセルの返金は、カードと同じく自動で PayPay に戻る。予約確定メールの「お支払い方法」は、実際に使った方法（クレジットカード／PayPay）になる。
 
 ## SEO（生成ページ・構造化データ）
 
