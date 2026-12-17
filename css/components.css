@@ -1145,3 +1145,21 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-paymethod-brands span.is-logo img { display: block; height: 30px; width: auto; }
 /* Visa：白のブランドマークは Visa Blue の地に置く（Visa Brand Center の指定色） */
 .pm-paymethod-brands span.is-visa { background: #1434cb; }
+/* Mastercard：シンボルを白い地に（色は変えない） */
+.pm-paymethod-brands span.is-mastercard { background: #fff; border: 1px solid oklch(0.9 0.01 220); }
+/* JCB：ロゴの周りに少し余白をとって白い地に（色は変えない） */
+.pm-paymethod-brands span.is-jcb { background: #fff; border: 1px solid oklch(0.9 0.01 220); padding: 3px 8px; }
+.pm-paymethod-brands span.is-jcb img { height: 24px; }
+/* American Express：ブルーボックス（正方形）をそのまま */
+.pm-paymethod-brands span.is-amex { border-radius: 4px; }
+@media (max-width: 420px) {
+  .pm-paymethod { padding: 12px 10px; }
+  .pm-paymethod-brands { gap: 5px; }
+  .pm-paymethod-brands span.is-logo img { height: 26px; }
+  .pm-paymethod-brands span.is-jcb { padding: 3px 6px; }
+  .pm-paymethod-brands span.is-jcb img { height: 20px; }
+}
+/* PayPay：公式ロゴ（余白入りの SVG）を白い地に */
+.pm-paymethod-brands span.is-paypay-logo { background: #fff; border: 1px solid oklch(0.9 0.01 220); }
+.pm-paymethod-brands span.is-paypay-logo img { height: 80px; } /* SVG に余白が入っているので、ロゴ本体が 20px 以上になる大きさ */
+
