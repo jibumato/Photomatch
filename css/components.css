@@ -1177,3 +1177,12 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-final-pay-logos span.is-paypay-box { width: 98px; height: 28px; justify-content: center; }
 /* PayPay：SVG に余白が多いので、ロゴ本体が 20px 以上になる大きさで表示し、まわりの余白だけを枠の外に逃がす */
 .pm-final-pay-logos img.is-paypay { height: 80px; flex-shrink: 0; }
+
+/* ファーストビューのビフォーアフター：左上に撮影した場所のタグ（左の列の上に置き、ビフォー写真は下にそろえる） */
+.pm-ba-left { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-width: 0; }
+.pm-ba-place { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 5px 10px; border-radius: 12px; background: #fff; border: 1px solid oklch(0.88 0.04 210); font: 700 11px/1.35 var(--pm-font-body); color: oklch(0.42 0.11 215); box-shadow: 0 2px 6px oklch(0.5 0.08 220 / 0.12); }
+.pm-ba-place svg { flex-shrink: 0; }
+@media (min-width: 861px) { .pm-ba-place { font-size: 12px; padding: 6px 12px; } }
+.pm-ba-place { word-break: keep-all; overflow-wrap: anywhere; }
+.pm-ba-place-suffix { display: none; }
+@media (min-width: 600px) { .pm-ba-place-suffix { display: inline; } }

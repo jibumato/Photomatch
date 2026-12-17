@@ -22,9 +22,12 @@ export const heroProofHtml = () => `<svg class="pm-hero2-proof-star" width="14" 
 export const heroPairs = () => TESTIMONIALS.filter((x) => x.before && x.after).sort((a, b) => (a.heroRank ?? 99) - (b.heroRank ?? 99));
 export const heroSlidesHtml = (pairs = heroPairs()) => pairs.map((item, i) => `
       <figure class="pm-hero2-ba-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${pairs.length}">
-        <div class="pm-ba-before">
-          <span class="pm-ba-label">BEFORE</span>
-          <img src="${item.before.src}" alt="${escapeHtml(L(item.before, 'alt'))}" width="720" height="960" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
+        <div class="pm-ba-left">
+          ${L(item, 'place') ? `<span class="pm-ba-place"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.4 7-12a7 7 0 1 0-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>${escapeHtml(L(item, 'place'))}${getLang() === 'en' ? '' : '<span class="pm-ba-place-suffix">で撮影</span>'}</span></span>` : ''}
+          <div class="pm-ba-before">
+            <span class="pm-ba-label">BEFORE</span>
+            <img src="${item.before.src}" alt="${escapeHtml(L(item.before, 'alt'))}" width="720" height="960" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
+          </div>
         </div>
         <div class="pm-ba-after">
           <img src="${item.after.src}" alt="${escapeHtml(L(item.after, 'alt'))}" width="720" height="960" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>
