@@ -14,7 +14,7 @@ if (getLang() === 'en') {
   const h1 = document.querySelector('.pm-hero2-catch');
   if (h1) {
     h1.classList.remove('pm-hero2-catch');
-    h1.innerHTML = `<span>${t('top.h1.pre')}</span><br><span class="pm-hero2-hl">${t('top.h1.highlight')}</span><span class="pm-hero2-sub">${t('top.h1.sub')}</span>`;
+    h1.innerHTML = `<span>${t('top.h1.pre')}</span><br><span class="pm-hero2-hl">${t('top.h1.highlight')}</span>`;
   }
 }
 

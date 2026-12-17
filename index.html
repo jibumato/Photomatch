@@ -25,7 +25,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=28ea43e002">
+<link rel="stylesheet" href="css/components.css?v=18724afffb">
 
 <!-- 店舗を持たない出張型なので areaServed で提供地域を示す。
      Googleビジネスプロフィール（サービス提供地域型）の登録内容と揃えること。 -->
@@ -280,7 +280,7 @@
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e813b6716e",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=d939651089",
-    "/js/i18n.js": "/js/i18n.js?v=a4952fd94b",
+    "/js/i18n.js": "/js/i18n.js?v=ebe9fe1ffa",
     "/js/layout.js": "/js/layout.js?v=e1b384702b",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=05b738d842",
     "/js/motion.js": "/js/motion.js?v=f0bd547016",
@@ -309,7 +309,7 @@
     "/js/pages/staff.js": "/js/pages/staff.js?v=b3db417d7b",
     "/js/pages/stylist.js": "/js/pages/stylist.js?v=70685679a5",
     "/js/pages/terms.js": "/js/pages/terms.js?v=88ad4c0312",
-    "/js/pages/top.js": "/js/pages/top.js?v=95e9f65d56",
+    "/js/pages/top.js": "/js/pages/top.js?v=7b9bf6984d",
     "/js/payslip.js": "/js/payslip.js?v=7b618722fc",
     "/js/photographerHtml.js": "/js/photographerHtml.js?v=3548b2cf4b",
     "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
@@ -343,8 +343,8 @@
       <div class="pm-hero2-head">
         <div class="pm-hero2-badge"><span></span><span data-i18n="top.badge">東海発、マッチングアプリ写真専門</span></div>
         <!-- キャッチコピーは手書きの画像（白い原画を紺色にしたもの）。文言は alt に入れて、検索エンジン・読み上げにも伝える。英語表示のときは js/pages/top.js が文字に差し替える -->
-        <h1 class="pm-hero2-title pm-hero2-catch"><img class="pm-hero2-catch-img" src="assets/hero-catch.webp" alt="会えば伝わる魅力を、会う前に。あなたの街から、素敵な出会いを。" width="900" height="402" fetchpriority="high"></h1>
-        <p class="pm-hero2-lead" data-i18n-html="top.hero.lead">プロが街なかで45分撮影。手ぶらでOK。</p>
+        <h1 class="pm-hero2-title pm-hero2-catch"><img class="pm-hero2-catch-img" src="assets/hero-catch.webp" alt="会えば伝わる魅力を、会う前に。" width="900" height="322" fetchpriority="high"></h1>
+        <p class="pm-hero2-lead" data-i18n-html="top.hero.lead">プロが街なかで45分撮影、<br>あなたの街から素敵な出会いを。</p>
         <a class="pm-hero2-hours" href="#hours-section"><span class="pm-hero2-hours-ic is-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><b data-i18n="top.hours.from">朝6時</b><span class="pm-hero2-hours-bar" aria-hidden="true"></span><b data-i18n="top.hours.to">夜22時</b><span class="pm-hero2-hours-ic is-moon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></span><span class="pm-hero2-hours-txt" data-i18n="top.hours.ok">まで撮影OK</span></a>
       </div>
 
@@ -993,6 +993,18 @@
       <h2 data-reveal style="font:700 28px/1.5 var(--pm-font-body);margin:0 0 14px" data-i18n="top.finalCta.title">次のマッチングは、この一枚から。</h2>
       <p data-reveal style="--i:1;font:14px/1.9 var(--pm-font-body);color:oklch(0.38 0.04 245);margin:0 0 32px" data-i18n="top.finalCta.desc">プロのカメラマンが、あなたの魅力が伝わる一枚を撮影します。</p>
       <div class="pm-cta-stack" data-reveal="pop" style="--i:2"><span class="pm-cta-bubble" data-i18n="top.ctaNote.final">空き枠の確認は登録不要</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="search.html" data-i18n="top.cta.see">空き枠を見てみる</a></div>
+      <!-- 使える支払い方法（料金プランの下の「お支払い方法」と同じロゴを小さく） -->
+      <div class="pm-final-pay" data-reveal style="--i:3">
+        <div class="pm-final-pay-label" data-i18n="top.pay.final">カード・PayPayでお支払いいただけます</div>
+        <div class="pm-final-pay-logos">
+          <span class="is-visa"><img src="assets/pay/visa-white.svg" alt="Visa" width="46" height="22"></span>
+          <span class="is-light"><img src="assets/pay/mastercard.png" alt="Mastercard" width="31" height="22"></span>
+          <span class="is-light is-pad"><img src="assets/pay/jcb.gif" alt="JCB" width="23" height="18"></span>
+          <span><img src="assets/pay/amex.png" alt="American Express" width="22" height="22"></span>
+          <span><img src="assets/pay/diners.gif" alt="Diners Club International" width="30" height="22"></span>
+          <span class="is-light is-paypay-box"><img src="assets/pay/paypay.svg" alt="PayPay" width="160" height="80" class="is-paypay"></span>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -1010,6 +1022,6 @@
 
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/top.js?v=95e9f65d56"></script>
+<script type="module" src="js/pages/top.js?v=7b9bf6984d"></script>
 </body>
 </html>
