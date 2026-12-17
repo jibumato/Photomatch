@@ -56,6 +56,9 @@ export const TESTIMONIALS = [
     area: 'nagoya', // 栄（中部電力 MIRAI TOWER の前）で撮影
     // トップのファーストビューで見せる順（小さいほど先。書いていないものは最後）。
     heroRank: 3,
+    // ファーストビューのビフォーアフターの左上に出す、撮影した場所（PC では後ろに「で撮影」が付く）。
+    place: '栄・MIRAI TOWER前',
+    placeEn: 'MIRAI TOWER, Sakae',
     // 結果（マッチ数）に触れる声なので、個人の感想である旨を添える。
     note: '※個人の感想です。結果には個人差があります。',
     noteEn: '* Individual experience. Results vary.',
@@ -69,6 +72,9 @@ export const TESTIMONIALS = [
     badgeEn: 'More likes! 👍',
     // トップのファーストビューで見せる順（小さいほど先。書いていないものは最後）。
     heroRank: 2,
+    // ファーストビューのビフォーアフターの左上に出す、撮影した場所（PC では後ろに「で撮影」が付く）。
+    place: 'カフェ',
+    placeEn: 'Café',
   },
   {
     before: { src: 'assets/voice-03-before.webp', alt: '撮影前：自宅で撮った自撮り写真', altEn: 'Before: a selfie taken at home' },
@@ -78,6 +84,9 @@ export const TESTIMONIALS = [
     badge: '笑顔が自然に！😊',
     badgeEn: 'A natural smile! 😊',
     heroRank: 1,
+    // ファーストビューのビフォーアフターの左上に出す、撮影した場所（PC では後ろに「で撮影」が付く）。
+    place: '公園',
+    placeEn: 'Park',
   },
 ];
 
