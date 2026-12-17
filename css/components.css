@@ -1128,3 +1128,38 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-hours-card.is-night .pm-hours-ic { background: oklch(1 0 0 / 0.14); color: oklch(0.92 0.12 95); }
 .pm-hours-card.is-night .pm-hours-time { color: oklch(0.9 0.1 95); }
 .pm-hours-card.is-night p { color: oklch(0.9 0.02 260); }
+
+/* トップの「お支払い方法」（料金プランの下） */
+.pm-paymethods { max-width: 640px; margin: 32px auto 0; padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--pm-border); text-align: center; }
+.pm-paymethods-title { font: 700 14px var(--pm-font-body); color: oklch(0.3 0.02 235); margin-bottom: 12px; }
+.pm-paymethods-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pm-paymethod { flex: 1 1 220px; padding: 12px 14px; border-radius: 12px; background: oklch(0.975 0.01 215); }
+.pm-paymethod-head { display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 13px var(--pm-font-body); color: oklch(0.38 0.06 220); margin-bottom: 8px; }
+.pm-paymethod-brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pm-paymethod-brands span { padding: 4px 10px; border-radius: 6px; background: #fff; border: 1px solid oklch(0.9 0.01 220); font: 700 11px var(--pm-font-num); color: oklch(0.35 0.02 235); letter-spacing: .02em; }
+.pm-paymethod-brands span.is-paypay { background: #ff0033; border-color: #ff0033; color: #fff; font-size: 13px; padding: 5px 16px; }
+.pm-paymethods-note { margin: 12px 0 0; font: 11px/1.7 var(--pm-font-body); color: var(--pm-text-3); text-align: left; }
+@media (min-width: 600px) { .pm-paymethods-note { text-align: center; } }
+/* 公式ロゴ（各社のブランドセンターから入手したもの。色・形は変えない） */
+.pm-paymethod-brands span.is-logo { padding: 0; border: 0; display: inline-flex; align-items: center; overflow: hidden; }
+.pm-paymethod-brands span.is-logo img { display: block; height: 30px; width: auto; }
+/* Visa：白のブランドマークは Visa Blue の地に置く（Visa Brand Center の指定色） */
+.pm-paymethod-brands span.is-visa { background: #1434cb; }
+/* Mastercard：シンボルを白い地に（色は変えない） */
+.pm-paymethod-brands span.is-mastercard { background: #fff; border: 1px solid oklch(0.9 0.01 220); }
+/* JCB：ロゴの周りに少し余白をとって白い地に（色は変えない） */
+.pm-paymethod-brands span.is-jcb { background: #fff; border: 1px solid oklch(0.9 0.01 220); padding: 3px 8px; }
+.pm-paymethod-brands span.is-jcb img { height: 24px; }
+/* American Express：ブルーボックス（正方形）をそのまま */
+.pm-paymethod-brands span.is-amex { border-radius: 4px; }
+@media (max-width: 420px) {
+  .pm-paymethod { padding: 12px 10px; }
+  .pm-paymethod-brands { gap: 5px; }
+  .pm-paymethod-brands span.is-logo img { height: 26px; }
+  .pm-paymethod-brands span.is-jcb { padding: 3px 6px; }
+  .pm-paymethod-brands span.is-jcb img { height: 20px; }
+}
+/* PayPay：公式ロゴ（余白入りの SVG）を白い地に */
+.pm-paymethod-brands span.is-paypay-logo { background: #fff; border: 1px solid oklch(0.9 0.01 220); }
+.pm-paymethod-brands span.is-paypay-logo img { height: 80px; } /* SVG に余白が入っているので、ロゴ本体が 20px 以上になる大きさ */
+
