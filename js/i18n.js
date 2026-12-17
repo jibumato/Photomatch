@@ -429,6 +429,7 @@ const DICT = {
   'top.locations.mapAria': { ja: '{name}をGoogleマップで見る（新しいタブ）', en: 'View {name} on Google Maps (opens in a new tab)' },
   'top.pricing.ctaNote': { ja: 'プランは予約画面でも選べます', en: "You can also choose a plan on the booking screen" },
   'top.pay.title': { ja: 'お支払い方法', en: 'Payment methods' },
+  'top.pay.final': { ja: 'カード・PayPayでお支払いいただけます', en: 'Pay by card or PayPay' },
   'top.pay.card': { ja: 'クレジットカード', en: 'Credit card' },
   'top.pay.qr': { ja: 'スマホ決済', en: 'Mobile payment' },
   'top.pay.note': { ja: 'ご予約時に、サイト上で全額をお支払いいただきます（現地でのお支払いはありません）。キャンセル時の返金も、お支払いに使った方法へ自動で戻ります。', en: 'Full payment is made on the site when you book (no payment on the day). Refunds for cancellations go back automatically to the method you paid with.' },
