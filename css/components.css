@@ -1128,3 +1128,15 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-hours-card.is-night .pm-hours-ic { background: oklch(1 0 0 / 0.14); color: oklch(0.92 0.12 95); }
 .pm-hours-card.is-night .pm-hours-time { color: oklch(0.9 0.1 95); }
 .pm-hours-card.is-night p { color: oklch(0.9 0.02 260); }
+
+/* トップの「お支払い方法」（料金プランの下） */
+.pm-paymethods { max-width: 640px; margin: 32px auto 0; padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--pm-border); text-align: center; }
+.pm-paymethods-title { font: 700 14px var(--pm-font-body); color: oklch(0.3 0.02 235); margin-bottom: 12px; }
+.pm-paymethods-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pm-paymethod { flex: 1 1 220px; padding: 12px 14px; border-radius: 12px; background: oklch(0.975 0.01 215); }
+.pm-paymethod-head { display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 13px var(--pm-font-body); color: oklch(0.38 0.06 220); margin-bottom: 8px; }
+.pm-paymethod-brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pm-paymethod-brands span { padding: 4px 10px; border-radius: 6px; background: #fff; border: 1px solid oklch(0.9 0.01 220); font: 700 11px var(--pm-font-num); color: oklch(0.35 0.02 235); letter-spacing: .02em; }
+.pm-paymethod-brands span.is-paypay { background: #ff0033; border-color: #ff0033; color: #fff; font-size: 13px; padding: 5px 16px; }
+.pm-paymethods-note { margin: 12px 0 0; font: 11px/1.7 var(--pm-font-body); color: var(--pm-text-3); text-align: left; }
+@media (min-width: 600px) { .pm-paymethods-note { text-align: center; } }
