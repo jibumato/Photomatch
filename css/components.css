@@ -1186,3 +1186,12 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-ba-place { word-break: keep-all; overflow-wrap: anywhere; }
 .pm-ba-place-suffix { display: none; }
 @media (min-width: 600px) { .pm-ba-place-suffix { display: inline; } }
+
+/* ファーストビューの特長「マッチ数保証」：押すと下の説明（#guarantee）へ */
+.pm-hero2-feat-link { display: flex; flex-direction: column; gap: 6px; color: inherit; text-decoration: none; min-width: 0; }
+.pm-hero2-feat-link > div { min-width: 0; display: flex; flex-direction: column; }
+.pm-hero2-feat-link b { display: block; }
+.pm-hero2-feat-more { margin-left: 3px; }
+.pm-hero2-feat-more { font: 800 15px/1 var(--pm-font-num) !important; color: oklch(0.55 0.13 212) !important; }
+.pm-hero2-feat-link:hover b > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.pm-hero2-feats b > span[data-i18n] { font: inherit; color: inherit; word-break: auto-phrase; }
