@@ -251,7 +251,7 @@ const DICT = {
   'booking.contact.total': { ja: '合計（税込）', en: 'Total (tax incl.)' },
   'booking.payment.back': { ja: '← 連絡先入力に戻る', en: '← Back to Contact Details' },
   'booking.payment.title': { ja: 'お支払い', en: 'Payment' },
-  'booking.payment.lead': { ja: 'ご予約時に全額をお支払いいただきます。決済はクレジットカードに対応しています。', en: 'Full payment is collected at booking, by credit card.' },
+  'booking.payment.lead': { ja: 'ご予約時に全額をお支払いいただきます。お支払いはクレジットカードとPayPayに対応しています。', en: 'Full payment is collected at booking, by credit card or PayPay.' },
   'booking.payment.stripeNote': { ja: 'Stripeの決済ページへ移動します。カード情報はPhotoMatchのサーバーを経由しません。', en: "You'll be taken to Stripe's secure payment page. Your card details never pass through PhotoMatch's servers." },
   'booking.payment.cancelTitle': { ja: 'キャンセルポリシー', en: 'Cancellation Policy' },
   'booking.payment.cancelBody': { ja: '撮影日の3日前まで：無料 ／ 2日前：プラン料金の50% ／ 前日・当日：プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません）', en: '3+ days before: free ／ 2 days before: 50% of the plan fee ／ the day before or same day: 100% of the plan fee (options are refunded in full up to 3 days before, but not refunded from 2 days before; Outfit Coordination is not refunded once the suggestions are complete).' },
