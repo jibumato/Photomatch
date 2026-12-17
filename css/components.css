@@ -1195,3 +1195,5 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-hero2-feat-more { font: 800 15px/1 var(--pm-font-num) !important; color: oklch(0.55 0.13 212) !important; }
 .pm-hero2-feat-link:hover b > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
 .pm-hero2-feats b > span[data-i18n] { font: inherit; color: inherit; word-break: auto-phrase; }
+/* 撮影時間の帯と「空き枠を見てみる」のあいだを少しあける */
+.pm-hero2-hours { margin-bottom: clamp(10px, 2.5vw, 16px); }
