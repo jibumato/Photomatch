@@ -65,11 +65,11 @@ const ENTRIES = {
   'mypage.addon.paid': { ja: 'オプションの追加を受け付けました。お支払いが確認できしだい、ご予約に反映し、メールでお知らせします。', en: "We've received your add-on order. It will appear on your booking once the payment is confirmed, and we'll email you." },
   'addon.title': { ja: 'オプションを追加する', en: 'Add options' },
   'addon.label': { ja: '{name} ・ {date} {start}〜{end}', en: '{name} ・ {date} {start}–{end}' },
-  'addon.lead': { ja: '撮影日から納品前まで、オプションを追加できます。追加した分だけ、カードでお支払いいただきます（撮影延長とスピード納品は、撮影日の当日のみ）。', en: 'From the shoot day until delivery, you can add options and pay just for those by card. (Extra shooting time and Speed Delivery can only be added on the shoot day.)' },
+  'addon.lead': { ja: '撮影日から納品前まで、オプションを追加できます。追加した分だけ、カードまたはPayPayでお支払いいただきます（撮影延長とスピード納品は、撮影日の当日のみ）。', en: 'From the shoot day until delivery, you can add options and pay just for those by card or PayPay. (Extra shooting time and Speed Delivery can only be added on the shoot day.)' },
   'addon.total': { ja: '追加分 ¥{amount}', en: 'Add-ons ¥{amount}' },
-  'addon.pay': { ja: 'カードで支払う', en: 'Pay by card' },
+  'addon.pay': { ja: 'お支払いへ進む', en: 'Proceed to payment' },
   'addon.sep': { ja: '、', en: ', ' },
-  'addon.confirm': { ja: '次のオプションを追加し、¥{amount}をカードでお支払いします。\n\n{names}\n\nよろしいですか？', en: 'Add the following and pay ¥{amount} by card?\n\n{names}' },
+  'addon.confirm': { ja: '次のオプションを追加し、¥{amount}をお支払いします（カードまたはPayPay）。\n\n{names}\n\nよろしいですか？', en: 'Add the following and pay ¥{amount} (card or PayPay)?\n\n{names}' },
   'addon.failed': { ja: '決済ページを開けませんでした。時間をおいて、もう一度お試しください。', en: "We couldn't open the payment page. Please try again in a little while." },
   'addon.unavailable': { ja: 'このご予約には、いまオプションを追加できません（追加できるのは撮影日から納品前までです。服装コーディネートは撮影日の5日前まで）。', en: "Options can't be added to this booking right now (only from the shoot day until delivery; Outfit Coordination until 5 days before the shoot)." },
   'addon.leadCoordinate': { ja: '撮影日の5日前まで、「服装コーディネート」を追加できます。お支払い後、担当のコーディネーターが決まりしだい、マイページの「コーデの相談」からチャットでやり取りできます。', en: 'Until 5 days before the shoot, you can add Outfit Coordination. After payment, once a coordinator is assigned, you can chat with them from "Outfit chat" on My Page (in Japanese).' },
@@ -107,7 +107,7 @@ const ENTRIES = {
   'mypage.staffPick': { ja: '異性スタッフのおすすめ', en: 'Opposite-Gender Staff Pick' },
   'mypage.rescheduledFrom': { ja: '日程変更済み（変更前：{date} {time}〜）', en: 'Rescheduled (previously: {date} {time})' },
   'mypage.noShowNote': { ja: '集合時間に15分以上遅れたため、当日キャンセル扱いとなりました（利用規約第5条）', en: 'Treated as a same-day cancellation because you were more than 15 minutes late to the meeting point (Terms, Article 5).' },
-  'mypage.refund.done': { ja: 'ご返金：¥{amount}（カードへ返金済み）', en: 'Refund: ¥{amount} (refunded to your card)' },
+  'mypage.refund.done': { ja: 'ご返金：¥{amount}（お支払い方法へ返金済み）', en: 'Refund: ¥{amount} (refunded to your payment method)' },
   'mypage.refund.pending': { ja: 'ご返金：¥{amount}（運営より手続き中）', en: 'Refund: ¥{amount} (being processed by our team)' },
 
   // cancel flow
@@ -122,7 +122,7 @@ const ENTRIES = {
     ja: 'このご予約をキャンセルします。\n\nキャンセル料（プラン料金）：{planFee}\nオプション料金（返金なし）：{optionsKept}\nご返金額：{refund}\n\n※2日前以降のキャンセルでは、オプション料金は返金できません。\n※一度キャンセルすると取り消せません。\n\nキャンセルしますか？',
     en: 'This will cancel your booking.\n\nCancellation fee (plan fee): {planFee}\nOption fees (not refunded): {optionsKept}\nRefund amount: {refund}\n\n* Option fees are not refunded for cancellations made 2 days before the shoot or later.\n* A canceled booking cannot be restored.\n\nCancel this booking?',
   },
-  'mypage.cancel.doneCard': { ja: 'キャンセルしました。{refund}をご利用のカードへ返金しました（明細への反映まで数日〜2週間ほどかかる場合があります）。', en: 'Your booking has been canceled. {refund} has been refunded to your card (it may take a few days to 2 weeks to appear on your statement).' },
+  'mypage.cancel.doneCard': { ja: 'キャンセルしました。{refund}をお支払いに使ったカード・PayPayへ返金しました（反映まで数日〜2週間ほどかかる場合があります）。', en: 'Your booking has been canceled. {refund} has been refunded to the card or PayPay you paid with (it may take a few days to 2 weeks to appear).' },
   'mypage.cancel.donePending': { ja: 'キャンセルしました。{refund}のご返金は、運営より順次お手続きします。', en: 'Your booking has been canceled. Our team will process your {refund} refund shortly.' },
   'mypage.cancel.failed': { ja: 'キャンセル処理に失敗しました。', en: 'Could not cancel the booking.' },
 

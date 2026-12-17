@@ -110,7 +110,7 @@
       "name": "支払い方法を教えてください。",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "サイト上でのクレジットカード決済（Stripe）に対応しています。表示価格はすべて税込です。デビットカード・プリペイドカードは、カードの種類によってはお使いいただけない場合があります。ご利用の可否は、カード会社へお問い合わせください。コンビニ払い・銀行振込・各種ペイ決済には対応していません。"
+        "text": "サイト上でのクレジットカード決済と、PayPayでのお支払いに対応しています（決済はStripe）。表示価格はすべて税込です。デビットカード・プリペイドカードは、カードの種類によってはお使いいただけない場合があります。ご利用の可否は、カード会社へお問い合わせください。コンビニ払い・銀行振込・PayPay以外の各種ペイ決済には対応していません。"
       }
     },
     {
@@ -118,7 +118,7 @@
       "name": "現地払いはできますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "申し訳ありませんが、現地でのお支払いはできません。ご予約時にサイト上でクレジットカードのお支払いが完了した時点で、ご予約が確定します。お支払い手続きを完了しなかった場合は、料金はかからず、しばらくすると枠も空きます。キャンセル料は、ご予約確定（お支払い完了）後に、キャンセルポリシーに沿って発生します。"
+        "text": "申し訳ありませんが、現地でのお支払いはできません。ご予約時にサイト上でクレジットカードまたはPayPayのお支払いが完了した時点で、ご予約が確定します。お支払い手続きを完了しなかった場合は、料金はかからず、しばらくすると枠も空きます。キャンセル料は、ご予約確定（お支払い完了）後に、キャンセルポリシーに沿って発生します。"
       }
     },
     {
@@ -158,7 +158,7 @@
       "name": "キャンセルはできますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません）。マイページからお手続きいただけ、残りの金額はお支払いのカードへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。"
+        "text": "撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません）。マイページからお手続きいただけ、残りの金額はお支払いに使ったカード・PayPayへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。"
       }
     },
     {
@@ -174,7 +174,7 @@
       "name": "撮影当日や撮影後に、オプションを追加できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。撮影日の当日から納品前まで、マイページのご予約の「オプションを追加」から追加し、追加した分だけカードでお支払いいただけます（撮影延長とスピード納品は、撮影日の当日のみ）。撮影延長は、この後に別の予約がない時間までです。追加分の領収書は、マイページのご予約から別にご確認いただけます。"
+        "text": "はい。撮影日の当日から納品前まで、マイページのご予約の「オプションを追加」から追加し、追加した分だけカードまたはPayPayでお支払いいただけます（撮影延長とスピード納品は、撮影日の当日のみ）。撮影延長は、この後に別の予約がない時間までです。追加分の領収書は、マイページのご予約から別にご確認いただけます。"
       }
     },
     {
@@ -275,12 +275,12 @@
     "/js/columnCards.js": "/js/columnCards.js?v=627edc25bd",
     "/js/config.js": "/js/config.js?v=e841133368",
     "/js/coordChat.js": "/js/coordChat.js?v=ee7c29fff1",
-    "/js/data.js": "/js/data.js?v=328ba8df80",
+    "/js/data.js": "/js/data.js?v=8b9a0d1569",
     "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=7789bbaab4",
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
-    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=a44caacd54",
+    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e813b6716e",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=d939651089",
-    "/js/i18n.js": "/js/i18n.js?v=63c13a1175",
+    "/js/i18n.js": "/js/i18n.js?v=d6e821f4f2",
     "/js/layout.js": "/js/layout.js?v=e1b384702b",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=05b738d842",
     "/js/motion.js": "/js/motion.js?v=f0bd547016",
@@ -839,7 +839,7 @@
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">支払い方法を教えてください。</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">サイト上でのクレジットカード決済（Stripe）に対応しています。表示価格はすべて税込です。デビットカード・プリペイドカードは、カードの種類によってはお使いいただけない場合があります。ご利用の可否は、カード会社へお問い合わせください。コンビニ払い・銀行振込・各種ペイ決済には対応していません。</div>
+    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">サイト上でのクレジットカード決済と、PayPayでのお支払いに対応しています（決済はStripe）。表示価格はすべて税込です。デビットカード・プリペイドカードは、カードの種類によってはお使いいただけない場合があります。ご利用の可否は、カード会社へお問い合わせください。コンビニ払い・銀行振込・PayPay以外の各種ペイ決済には対応していません。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
@@ -860,7 +860,7 @@
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">キャンセルはできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません）。マイページからお手続きいただけ、残りの金額はお支払いのカードへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。</div>
+    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません）。マイページからお手続きいただけ、残りの金額はお支払いに使ったカード・PayPayへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
@@ -883,7 +883,7 @@
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">現地払いはできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">申し訳ありませんが、現地でのお支払いはできません。ご予約時にサイト上でクレジットカードのお支払いが完了した時点で、ご予約が確定します。お支払い手続きを完了しなかった場合は、料金はかからず、しばらくすると枠も空きます。キャンセル料は、ご予約確定（お支払い完了）後に、キャンセルポリシーに沿って発生します。</div>
+    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">申し訳ありませんが、現地でのお支払いはできません。ご予約時にサイト上でクレジットカードまたはPayPayのお支払いが完了した時点で、ご予約が確定します。お支払い手続きを完了しなかった場合は、料金はかからず、しばらくすると枠も空きます。キャンセル料は、ご予約確定（お支払い完了）後に、キャンセルポリシーに沿って発生します。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
@@ -911,7 +911,7 @@
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">撮影当日や撮影後に、オプションを追加できますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">はい。撮影日の当日から納品前まで、マイページのご予約の「オプションを追加」から追加し、追加した分だけカードでお支払いいただけます（撮影延長とスピード納品は、撮影日の当日のみ）。撮影延長は、この後に別の予約がない時間までです。追加分の領収書は、マイページのご予約から別にご確認いただけます。</div>
+    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">はい。撮影日の当日から納品前まで、マイページのご予約の「オプションを追加」から追加し、追加した分だけカードまたはPayPayでお支払いいただけます（撮影延長とスピード納品は、撮影日の当日のみ）。撮影延長は、この後に別の予約がない時間までです。追加分の領収書は、マイページのご予約から別にご確認いただけます。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">

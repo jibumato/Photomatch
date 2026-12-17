@@ -47,7 +47,7 @@ function refundLines(b) {
   if (!b.total_price || b.refund_status == null) return '';
   const refund = b.refund_amount || 0;
   const how = b.refund_status === 'succeeded'
-    ? 'ご利用のカードへ返金しました。カード会社によって、明細への反映まで数日〜2週間ほどかかる場合があります。'
+    ? `ご利用の${b.payment_method_type === 'paypay' ? 'PayPay' : 'お支払い方法（カード・PayPay）'}へ返金しました。反映まで数日〜2週間ほどかかる場合があります。`
     : b.refund_status === 'failed' || b.refund_status === 'pending'
       ? '運営より順次ご返金のお手続きをいたします。'
       : '';
