@@ -1140,3 +1140,8 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-paymethod-brands span.is-paypay { background: #ff0033; border-color: #ff0033; color: #fff; font-size: 13px; padding: 5px 16px; }
 .pm-paymethods-note { margin: 12px 0 0; font: 11px/1.7 var(--pm-font-body); color: var(--pm-text-3); text-align: left; }
 @media (min-width: 600px) { .pm-paymethods-note { text-align: center; } }
+/* 公式ロゴ（各社のブランドセンターから入手したもの。色・形は変えない） */
+.pm-paymethod-brands span.is-logo { padding: 0; border: 0; display: inline-flex; align-items: center; overflow: hidden; }
+.pm-paymethod-brands span.is-logo img { display: block; height: 30px; width: auto; }
+/* Visa：白のブランドマークは Visa Blue の地に置く（Visa Brand Center の指定色） */
+.pm-paymethod-brands span.is-visa { background: #1434cb; }
