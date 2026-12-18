@@ -718,8 +718,7 @@ img.pm-img-fade.is-loaded { opacity: 1; }
     radial-gradient(circle at 94% 22%, oklch(0.94 0.06 70 / 0.7), transparent 32%),
     linear-gradient(180deg, oklch(0.97 0.03 200) 0%, oklch(0.99 0.012 210) 60%, var(--pm-bg) 100%); }
 .pm-foryou-inner { position: relative; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.pm-foryou-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 100px; background: #fff; box-shadow: 0 6px 18px oklch(0.7 0.08 210 / 0.18); font: 800 12px/1 var(--pm-font-num); letter-spacing: 0.22em; color: oklch(0.45 0.13 210); margin-bottom: 18px; }
-.pm-foryou-eyebrow svg, .pm-foryou-footer svg { fill: oklch(0.75 0.15 68); flex-shrink: 0; }
+.pm-foryou-footer svg { fill: oklch(0.75 0.15 68); flex-shrink: 0; }
 .pm-foryou-title { margin: 0 0 10px; font: 900 clamp(23px, 5.2vw, 36px)/1.5 var(--pm-font-body); color: var(--pm-text); }
 .pm-foryou-hl { background: linear-gradient(120deg, oklch(0.62 0.14 200), oklch(0.52 0.15 240)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .pm-foryou-lead, .pm-foryou-footer { text-wrap: balance; }
