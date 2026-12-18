@@ -25,7 +25,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=97f693ffd4">
+<link rel="stylesheet" href="css/components.css?v=4bb53edb16">
 
 <!-- 店舗を持たない出張型なので areaServed で提供地域を示す。
      Googleビジネスプロフィール（サービス提供地域型）の登録内容と揃えること。 -->
@@ -345,7 +345,6 @@
         <!-- キャッチコピーは手書きの画像（白い原画を紺色にしたもの）。文言は alt に入れて、検索エンジン・読み上げにも伝える。英語表示のときは js/pages/top.js が文字に差し替える -->
         <h1 class="pm-hero2-title pm-hero2-catch"><img class="pm-hero2-catch-img" src="assets/hero-catch.webp" alt="会えば伝わる魅力を、会う前に。" width="900" height="322" fetchpriority="high"></h1>
         <p class="pm-hero2-lead" data-i18n-html="top.hero.lead">プロが街なかで45分撮影、<br>あなたの街から素敵な出会いを。</p>
-        <a class="pm-hero2-hours" href="#hours-section"><span class="pm-hero2-hours-ic is-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><b data-i18n="top.hours.from">朝6時</b><span class="pm-hero2-hours-bar" aria-hidden="true"></span><b data-i18n="top.hours.to">夜22時</b><span class="pm-hero2-hours-ic is-moon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></span><span class="pm-hero2-hours-txt" data-i18n="top.hours.ok">まで撮影OK</span></a>
       </div>
 
       <div class="pm-hero2-cta">
@@ -353,6 +352,8 @@
           <a class="pm-btn pm-btn-primary pm-btn-lg" href="search.html" id="hero-cta"><span data-i18n="top.hero.cta">空き枠を見てみる</span></a>
           <a class="pm-hero2-sublink" href="#pricing-section" data-i18n="top.hero.priceLink">料金を見る →</a>
         </div>
+        <!-- 撮影できる時間（予約ボタンのすぐ下に小さく。押すと下の「朝6時から夜22時まで」へ） -->
+        <a class="pm-hero2-hours" href="#hours-section"><span class="pm-hero2-hours-ic is-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><b data-i18n="top.hours.from">朝6時</b><span class="pm-hero2-hours-bar" aria-hidden="true"></span><b data-i18n="top.hours.to">夜22時</b><span class="pm-hero2-hours-ic is-moon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></span><span class="pm-hero2-hours-txt" data-i18n="top.hours.ok">まで撮影OK</span></a>
       </div>
 
       <div class="pm-hero2-ba" id="pm-hero-ba" role="region" aria-roledescription="carousel" aria-label="ビフォーアフター（お客様の声より）" data-i18n-aria-label="top.hero.baLabel">
