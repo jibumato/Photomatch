@@ -1320,3 +1320,8 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 @keyframes pm-ba-glow { 0% { filter: brightness(1); } 35% { filter: brightness(1.12) saturate(1.1); } 100% { filter: brightness(1); } }
 @keyframes pm-ba-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
 @keyframes pm-ba-badge { 0% { opacity: 0; scale: .2; } 70% { opacity: 1; scale: 1.12; } 100% { opacity: 1; scale: 1; } }
+
+/* 最後の呼びかけの見出し：トップのキャッチコピーと同じ手書き画像（英語表示は文字） */
+.pm-final-catch { margin: 0 auto clamp(14px, 3vw, 20px); }
+.pm-final-catch-img { display: block; width: min(88%, 440px); height: auto; margin-inline: auto; }
+.pm-final-catch.is-text { font: 700 28px/1.5 var(--pm-font-body); }

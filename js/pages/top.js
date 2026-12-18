@@ -16,6 +16,12 @@ if (getLang() === 'en') {
     h1.classList.remove('pm-hero2-catch');
     h1.innerHTML = `<span>${t('top.h1.pre')}</span><br><span class="pm-hero2-hl">${t('top.h1.highlight')}</span>`;
   }
+  // 最後の呼びかけの見出しも手書き画像なので、英語は文字で。
+  const fin = document.querySelector('.pm-final-catch');
+  if (fin) {
+    fin.classList.add('is-text');
+    fin.textContent = t('top.finalCta.title');
+  }
 }
 
 // 撮影実績は、撮影例の見出しの下に小さく添える（※注記はセクションの下）。
