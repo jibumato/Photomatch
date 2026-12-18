@@ -1209,3 +1209,38 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
   .pm-hero2-ctas .pm-btn-lg { width: 100%; }
   .pm-hero2-cta .pm-hero2-hours { margin-inline: auto; }
 }
+
+/* ---------- トップの料金プランのカード（色帯・料金・3つの枠・おすすめ・ボタン）。エリアページは .pm-plan-card のまま ---------- */
+.pm-plan-card2 { position: relative; display: flex !important; flex-direction: column; padding: 0 !important; overflow: hidden; border-radius: 20px !important; background: #fff; text-decoration: none; color: inherit; box-shadow: 0 1px 2px oklch(0.5 0.05 230 / 0.08), 0 16px 32px -18px oklch(0.4 0.08 230 / 0.35); transition: transform .2s ease, box-shadow .2s ease; }
+.pm-plan-card2:hover { transform: translateY(-3px); }
+.pm-plan-card2.is-featured { background: #fff; border: 0; box-shadow: 0 0 0 3px var(--plan-c2), 0 24px 44px -16px oklch(0.45 0.14 222 / 0.55); }
+@media (min-width: 861px) { .pm-plan-card2.is-featured { transform: translateY(-10px); } .pm-plan-card2.is-featured:hover { transform: translateY(-13px); } }
+.pm-plan-head { position: relative; overflow: hidden; padding: 18px 20px 16px; color: #fff; background: linear-gradient(135deg, var(--plan-c1), var(--plan-c2)); }
+.pm-plan-head::after { content: ""; position: absolute; right: -30px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: oklch(1 0 0 / 0.14); }
+.pm-plan-kind { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; background: oklch(1 0 0 / 0.22); font: 700 11px var(--pm-font-body); margin-bottom: 8px; }
+.pm-plan-name { font: 800 18px/1.3 var(--pm-font-body); }
+.pm-plan-ribbon { position: absolute; right: 14px; top: 14px; z-index: 2; padding: 5px 11px; border-radius: 100px; background: #fff; color: oklch(0.5 0.15 30); font: 800 11px var(--pm-font-body); box-shadow: 0 4px 10px oklch(0.3 0.05 30 / 0.25); }
+.pm-plan-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.pm-plan-price { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.pm-plan-price b { font: 800 30px/1 var(--pm-font-num); letter-spacing: -0.01em; }
+.pm-plan-price small { display: block; margin-top: 5px; font: 11px var(--pm-font-body); color: var(--pm-text-3); }
+.pm-plan-per2 { text-align: center; padding: 7px 11px; border-radius: 12px; background: oklch(0.96 0.03 210); color: oklch(0.38 0.1 222); }
+.pm-plan-per2 span { display: block; font: 700 10px/1 var(--pm-font-body); margin-bottom: 4px; }
+.pm-plan-per2 strong { font: 800 17px/1 var(--pm-font-num); }
+.pm-plan-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px 0; }
+.pm-plan-spec { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 4px; border-radius: 12px; background: oklch(0.975 0.01 215); font: 700 12px/1.3 var(--pm-font-body); color: oklch(0.32 0.03 240); text-align: center; }
+.pm-plan-spec svg { color: var(--plan-c2); }
+.pm-plan-spec em { font-style: normal; font: 11px/1.3 var(--pm-font-body); color: var(--pm-text-3); }
+.pm-plan-rec-title { font: 700 12px var(--pm-font-body); color: oklch(0.45 0.08 220); margin-bottom: 8px; }
+.pm-plan-rec2 { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.pm-plan-rec2 li { display: flex; gap: 8px; align-items: flex-start; font: 13px/1.6 var(--pm-font-body); color: var(--pm-text-2); }
+.pm-plan-rec2 li::before { content: ""; flex-shrink: 0; margin-top: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--plan-c2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5 12 10 17 19 7'/%3E%3C/svg%3E") center / 10px no-repeat; }
+.pm-plan-cta { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 13px 8px; border-radius: 12px; background: linear-gradient(135deg, var(--plan-c1), var(--plan-c2)); color: #fff; font: 700 14px/1.5 var(--pm-font-body); text-align: center; text-wrap: balance; box-shadow: 0 8px 16px -8px var(--plan-c2); }
+/* 全プラン共通 */
+.pm-plan-common { max-width: 900px; margin: 26px auto 0; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--pm-border); }
+.pm-plan-common-title { text-align: center; font: 700 13px var(--pm-font-body); color: oklch(0.35 0.04 235); margin-bottom: 12px; }
+.pm-plan-common ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+@media (min-width: 861px) { .pm-plan-common ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pm-plan-common li { display: flex; align-items: center; gap: 8px; font: 700 12px/1.4 var(--pm-font-body); color: oklch(0.32 0.03 240); }
+.pm-plan-common li > span:first-child { flex-shrink: 0; width: 30px; height: 30px; border-radius: 10px; background: oklch(0.95 0.04 205); color: oklch(0.48 0.13 212); display: flex; align-items: center; justify-content: center; }
+.pm-plan-common li a { color: inherit; text-decoration: underline; text-decoration-color: oklch(0.75 0.08 215); text-underline-offset: 3px; }
