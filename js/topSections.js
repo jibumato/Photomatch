@@ -240,7 +240,7 @@ export const faqHtml = (f) => `
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">${L(f, 'q')}</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">${L(f, 'a')}</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">${L(f, 'a')}</div>
   </details>`;
 export const topFaqs = () => FAQS.filter((f) => f.top);
 export const restFaqs = () => FAQS.filter((f) => !f.top);

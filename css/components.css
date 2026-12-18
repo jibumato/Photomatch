@@ -1325,3 +1325,34 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 .pm-final-catch { margin: 0 auto clamp(14px, 3vw, 20px); }
 .pm-final-catch-img { display: block; width: min(88%, 440px); height: auto; margin-inline: auto; }
 .pm-final-catch.is-text { font: 700 28px/1.5 var(--pm-font-body); }
+
+/* ---------- よくある質問：開いた質問を目立たせ、答えをふわっと出す ---------- */
+.pm-faq-item { transition: box-shadow .35s ease, border-color .35s ease, background-color .35s ease, translate .3s ease; }
+.pm-faq-q::before { transition: background .35s ease, color .35s ease, box-shadow .35s ease; }
+.pm-faq-icon { transition: transform .35s cubic-bezier(.34,1.56,.64,1), background .35s ease, color .35s ease !important; }
+/* 開いている質問：水色のふち・左の帯・Q と ＋ がブランドの色に */
+.pm-faq-item[open] { border-color: oklch(0.8 0.08 205); box-shadow: 0 0 0 3px oklch(0.92 0.05 205 / 0.7), 0 14px 28px -16px oklch(0.5 0.14 220 / 0.45); background: linear-gradient(180deg, oklch(0.985 0.012 205), #fff 60%); }
+.pm-faq-item { position: relative; }
+.pm-faq-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pm-brand-grad); transform: scaleY(0); transform-origin: top; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.pm-faq-item[open]::before { transform: scaleY(1); }
+.pm-faq-item[open] .pm-faq-q::before { background: var(--pm-brand-grad); color: #fff; box-shadow: 0 4px 10px -3px oklch(0.55 0.15 215 / 0.55); }
+.pm-faq-item[open] .pm-faq-icon { background: var(--pm-brand-grad) !important; color: #fff !important; }
+/* 答えの頭に「A」の印 */
+.pm-faq-a { position: relative; padding-left: 56px !important; }
+.pm-faq-a::before { content: "A"; position: absolute; left: 20px; top: 0; width: 26px; height: 26px; border-radius: 9px; background: oklch(0.96 0.04 350); color: oklch(0.55 0.18 355); font: 800 13px/26px var(--pm-font-num); text-align: center; }
+@media (hover: hover) {
+  .pm-faq-item:not([open]):hover { translate: 0 -2px; box-shadow: 0 10px 22px -14px oklch(0.5 0.14 220 / 0.4); border-color: oklch(0.86 0.05 205); }
+  .pm-faq-item:not([open]):hover .pm-faq-icon { transform: rotate(90deg); background: oklch(0.93 0.05 205); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 表示されたとき：カードに続いて Q の印がポンと出る */
+  .pm-motion .pm-faq-item[data-reveal]:not(.is-in) .pm-faq-q::before { scale: 0; }
+  .pm-motion .pm-faq-item[data-reveal].is-in .pm-faq-q::before { animation: pm-faq-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i, 0) * 70ms + .25s) both; }
+  /* 開いたとき：答えと A の印が下からふわっと */
+  .pm-faq-item[open] .pm-faq-a { animation: pm-faq-a-in .45s cubic-bezier(.2,.7,.2,1) .05s both; }
+  .pm-faq-item[open] .pm-faq-a::before { animation: pm-faq-pop .45s cubic-bezier(.34,1.56,.64,1) .15s both; }
+  /* 「ほかの質問を見る」：上から順に出てくる */
+  #pm-faqs-more:not([hidden]) .pm-faq-item { animation: pm-rise .45s cubic-bezier(.2,.7,.2,1) calc(var(--n, 0) * 50ms) both; }
+}
+@keyframes pm-faq-pop { from { scale: 0; rotate: -20deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes pm-faq-a-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
