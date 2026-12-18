@@ -118,8 +118,9 @@ export const pricingHtml = () => PRICING_PLANS.map((pl) => {
   const extra = planExtra(pl);
   const specs = [
     [PLAN_ICON.clock, tf('top.pricing.min', { n: planMinutes(pl) }), t('top.pricing.specShoot')],
-    [kind === 'phone' ? PLAN_ICON.phone : PLAN_ICON.camera, t(kind === 'phone' ? 'top.pricing.byPhone' : 'top.pricing.byCamera'), extra ? tf('top.pricing.plusPhone', { n: extra }) : t('top.pricing.specShoot')],
-    [PLAN_ICON.photos, tf('top.pricing.photos', { n: pl.photos }), t('top.pricing.specDelivered')],
+    [kind === 'phone' ? PLAN_ICON.phone : PLAN_ICON.camera, t(kind === 'phone' ? 'top.pricing.byPhone' : 'top.pricing.byCamera'), t('top.pricing.specShoot')],
+    // 納品：「一眼20枚」「スマホ20枚」のように撮り方つきで（スタンダードプラスは「＋スマホ用5枚」を添える）。
+    [PLAN_ICON.photos, tf(kind === 'phone' ? 'top.pricing.photosPhone' : 'top.pricing.photosCamera', { n: pl.photos }), extra ? tf('top.pricing.deliveredPlus', { n: extra }) : t('top.pricing.specDelivered')],
   ];
   const kindLabel = t({ phone: 'top.pricing.kindPhone', plus: 'top.pricing.kindPlus', camera: 'top.pricing.kindCamera' }[kind]);
   return `

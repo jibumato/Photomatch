@@ -1244,3 +1244,7 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-plan-common li { display: flex; align-items: center; gap: 8px; font: 700 12px/1.4 var(--pm-font-body); color: oklch(0.32 0.03 240); }
 .pm-plan-common li > span:first-child { flex-shrink: 0; width: 30px; height: 30px; border-radius: 10px; background: oklch(0.95 0.04 205); color: oklch(0.48 0.13 212); display: flex; align-items: center; justify-content: center; }
 .pm-plan-common li a { color: inherit; text-decoration: underline; text-decoration-color: oklch(0.75 0.08 215); text-underline-offset: 3px; }
+/* 料金カードの3つの枠：納品（「一眼20枚」など）の枠を少し広く、言葉の途中で折り返さない */
+.pm-plan-card2 .pm-plan-specs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr); }
+html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap; } /* 英語は長いので折り返す */
+.pm-plan-card2 .pm-plan-spec em { word-break: keep-all; }
