@@ -112,7 +112,8 @@ function planShootKind(pl) {
 const planMinutes = (pl) => (String(pl.desc || '').match(/(\d+)分/) || [])[1] || '45';
 const planExtra = (pl) => (String(pl.desc || '').match(/スマホ用(\d+)枚/) || [])[1];
 
-export const pricingHtml = () => PRICING_PLANS.map((pl) => {
+// hrefFor：カードの行き先（エリアページは area つき）。nameTag：プラン名の要素（エリアページは見出しの h3）。
+export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURIComponent(pl.name)}`, nameTag = 'div' } = {}) => PRICING_PLANS.map((pl) => {
   const kind = planShootKind(pl);
   const [c1, c2] = PLAN_THEME[pl.name] || PLAN_THEME['スタンダード'];
   const extra = planExtra(pl);
@@ -124,9 +125,9 @@ export const pricingHtml = () => PRICING_PLANS.map((pl) => {
   ];
   const kindLabel = t({ phone: 'top.pricing.kindPhone', plus: 'top.pricing.kindPlus', camera: 'top.pricing.kindCamera' }[kind]);
   return `
-  <a href="search.html?plan=${encodeURIComponent(pl.name)}" class="pm-card pm-plan-card pm-plan-card2${pl.featured ? ' is-featured' : ''}" style="--plan-c1:${c1};--plan-c2:${c2}">
+  <a href="${hrefFor(pl)}" class="pm-card pm-plan-card pm-plan-card2${pl.featured ? ' is-featured' : ''}" style="--plan-c1:${c1};--plan-c2:${c2}">
     ${pl.featured ? `<span class="pm-plan-ribbon">★ ${t('top.pricing.featured')}</span>` : ''}
-    <div class="pm-plan-head"><div class="pm-plan-kind">${(kind === 'phone' ? PLAN_ICON.phone : PLAN_ICON.camera).replace('width="18" height="18"', 'width="13" height="13"')}${kindLabel}</div><div class="pm-plan-name">${L(pl, 'name')}</div></div>
+    <div class="pm-plan-head"><div class="pm-plan-kind">${(kind === 'phone' ? PLAN_ICON.phone : PLAN_ICON.camera).replace('width="18" height="18"', 'width="13" height="13"')}${kindLabel}</div><${nameTag} class="pm-plan-name">${L(pl, 'name')}</${nameTag}></div>
     <div class="pm-plan-body">
       ${pl.originalPrice ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
         <span style="font:600 14px var(--pm-font-num);color:var(--pm-text-muted);text-decoration:line-through">¥${pl.originalPrice}</span>
@@ -139,6 +140,18 @@ export const pricingHtml = () => PRICING_PLANS.map((pl) => {
     </div>
   </a>`;
 }).join('');
+
+// 料金カードの下の「全プラン共通」。guaranteeHref：マッチ数保証の説明へのリンク先。
+export const planCommonHtml = ({ guaranteeHref = '#guarantee' } = {}) => `
+      <div class="pm-plan-common">
+        <div class="pm-plan-common-title" data-i18n="top.pricing.common.title">${t('top.pricing.common.title')}</div>
+        <ul>
+          <li><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span data-i18n="top.pricing.common.vetted">${t('top.pricing.common.vetted')}</span></li>
+          <li><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><a href="${guaranteeHref}" data-i18n="top.pricing.common.guarantee">${t('top.pricing.common.guarantee')}</a></li>
+          <li><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/><path d="M3 15l4-4 4 4 3-3 3 3"/></svg></span><span data-i18n="top.pricing.common.delivery">${t('top.pricing.common.delivery')}</span></li>
+          <li><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span data-i18n="top.pricing.common.spots">${t('top.pricing.common.spots')}</span></li>
+        </ul>
+      </div>`;
 
 export const safetyHtml = () => SAFETY_POINTS.map((s) => `
   <li>

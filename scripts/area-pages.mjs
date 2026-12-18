@@ -18,6 +18,7 @@ import {
   SAFETY_POINTS, SUPPORTED_APPS,
 } from '../js/data.js';
 import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
+import { pricingHtml, planCommonHtml } from '../js/topSections.js';
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -296,18 +297,10 @@ ${photographersHtml(page, area)}  <section class="pm-wrap-mid" style="padding:cl
       <div class="pm-campaign-reason">${esc(DISCOUNT_CAMPAIGN.reason)}</div>
       ${DISCOUNT_CAMPAIGN.until ? `<div class="pm-campaign-until">${esc(DISCOUNT_CAMPAIGN.until)}</div>` : ''}
     </div>` : ''}
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
-${PRICING_PLANS.map((p) => `      <a href="search.html?area=${encodeURIComponent(area.label)}&amp;plan=${encodeURIComponent(p.name)}" class="pm-card pm-plan-card${p.featured ? ' is-featured' : ''}" style="display:block;padding:20px;text-decoration:none;color:inherit">
-        <h3 style="font:700 15px var(--pm-font-body);margin:0 0 6px">${esc(p.name)}</h3>
-        ${p.originalPrice ? `<div style="font:600 13px var(--pm-font-num);color:var(--pm-text-muted)"><s>¥${esc(p.originalPrice)}</s> <span style="color:var(--pm-warn-text);font-weight:700">${esc(p.discountLabel)}</span></div>` : ''}
-        <div class="pm-plan-price-row">
-          <div style="font:800 24px var(--pm-font-num);margin:2px 0 0">¥${esc(p.price)}</div>
-          <div class="pm-plan-per"><span>1枚あたり</span><b>¥${perPhotoPrice(p).toLocaleString()}</b></div>
-        </div>
-        <div style="font:13px/1.7 var(--pm-font-body);color:var(--pm-text-3);margin:6px 0 10px">${esc(p.desc)}</div>
-        ${p.recommend ? `<div class="pm-plan-rec" style="margin-bottom:0"><div class="pm-plan-rec-title">こんな方におすすめ</div><ul>${p.recommend.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
-      </a>`).join('\n')}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:stretch">
+${pricingHtml({ hrefFor: (p) => `search.html?area=${encodeURIComponent(area.label)}&amp;plan=${encodeURIComponent(p.name)}`, nameTag: 'h3' })}
     </div>
+${planCommonHtml({ guaranteeHref: 'index.html#guarantee' })}
     <div style="text-align:center;margin-top:24px">
       <div class="pm-cta-stack"><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
     </div>
