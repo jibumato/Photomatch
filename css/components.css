@@ -1251,3 +1251,45 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 /* 料金カード：一眼で撮るプランの「一眼 撮影」の枠を、オーロラ色の枠＋「PRO」バッジに（グレードの違いを見せる） */
 .pm-plan-card2 .pm-plan-spec.is-pro { position: relative; overflow: visible; border: 2px solid transparent; background: linear-gradient(oklch(0.985 0.005 230), oklch(0.985 0.005 230)) padding-box, linear-gradient(120deg, oklch(0.85 0.1 350), oklch(0.9 0.09 90), oklch(0.87 0.1 160), oklch(0.83 0.1 230), oklch(0.82 0.11 300)) border-box; box-shadow: 0 4px 12px -6px oklch(0.6 0.12 300 / 0.5); }
 .pm-plan-card2 .pm-plan-spec.is-pro::before { content: "PRO"; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 100px; background: linear-gradient(120deg, oklch(0.75 0.14 350), oklch(0.75 0.13 250), oklch(0.72 0.14 300)); color: #fff; font: 800 9px/1.4 var(--pm-font-num); letter-spacing: .08em; white-space: nowrap; }
+
+/* ---------- 料金カードのアニメーション（動きを減らす設定の人には出さない） ---------- */
+/* 触れたとき：浮き上がって影が深くなる（おすすめはプランの色の光を保つ） */
+#pm-pricing .pm-plan-card2:hover, .pm-plan-card2:hover { box-shadow: 0 2px 4px oklch(0.5 0.05 230 / 0.08), 0 26px 44px -18px oklch(0.4 0.1 230 / 0.45); }
+#pm-pricing .pm-plan-card2.is-featured:hover, .pm-plan-card2.is-featured:hover { box-shadow: 0 0 0 3px var(--plan-c2), 0 30px 52px -16px oklch(0.45 0.14 222 / 0.6); }
+.pm-plan-head::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent 35%, oklch(1 0 0 / 0.45) 50%, transparent 65%); translate: -120% 0; }
+.pm-plan-head::after { transition: scale .6s cubic-bezier(.2,.7,.2,1); }
+.pm-plan-cta { position: relative; overflow: hidden; }
+.pm-plan-cta-arrow { display: inline-block; transition: translate .3s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: no-preference) {
+  /* 触れたとき：上の色帯に光が走り、丸い模様が広がる。ボタンの矢印が少し進む */
+  .pm-plan-card2:hover .pm-plan-head::before { animation: pm-plan-shine .9s ease; }
+  .pm-plan-card2:hover .pm-plan-head::after { scale: 1.25; }
+  .pm-plan-card2:hover .pm-plan-cta-arrow { translate: 5px 0; }
+  /* 表示されたとき：色帯に一度だけ光が走る */
+  .pm-motion .pm-plan-card2.is-in .pm-plan-head::before { animation: pm-plan-shine 1.1s ease .35s 1 both; }
+  /* 表示されたとき：3つの枠 → おすすめの項目 → ボタンの順に出てくる */
+  .pm-motion .pm-plan-card2 .pm-plan-spec, .pm-motion .pm-plan-card2 .pm-plan-rec2 li, .pm-motion .pm-plan-card2 .pm-plan-cta { transition: opacity .5s ease, translate .6s cubic-bezier(.2,.7,.2,1), scale .6s cubic-bezier(.34,1.56,.64,1); }
+  .pm-motion .pm-plan-card2:not(.is-in) .pm-plan-spec { opacity: 0; scale: .82; }
+  .pm-motion .pm-plan-card2:not(.is-in) .pm-plan-rec2 li { opacity: 0; translate: -10px 0; }
+  .pm-motion .pm-plan-card2:not(.is-in) .pm-plan-cta { opacity: 0; translate: 0 10px; }
+  .pm-motion .pm-plan-card2.is-in .pm-plan-spec:nth-child(1) { transition-delay: .3s; }
+  .pm-motion .pm-plan-card2.is-in .pm-plan-spec:nth-child(2) { transition-delay: .4s; }
+  .pm-motion .pm-plan-card2.is-in .pm-plan-spec:nth-child(3) { transition-delay: .5s; }
+  .pm-motion .pm-plan-card2.is-in .pm-plan-rec2 li:nth-child(1) { transition-delay: .6s; }
+  .pm-motion .pm-plan-card2.is-in .pm-plan-rec2 li:nth-child(2) { transition-delay: .7s; }
+  .pm-motion .pm-plan-card2.is-in .pm-plan-cta { transition-delay: .8s; }
+  /* 一眼の「PRO」：オーロラ色の枠がゆっくり流れ、バッジに光が走る */
+  .pm-plan-card2 .pm-plan-spec.is-pro { background-size: 100% 100%, 300% 300%; animation: pm-plan-aurora 6s ease-in-out infinite; }
+  .pm-plan-card2 .pm-plan-spec.is-pro::before { background-size: 220% 100%; animation: pm-plan-aurora-badge 4s ease-in-out infinite; }
+  /* おすすめのカード：光の輪がゆっくり呼吸する */
+  .pm-plan-card2.is-featured { animation: pm-plan-glow 3.6s ease-in-out infinite; }
+  .pm-plan-card2.is-featured:hover { animation: none; }
+  .pm-plan-ribbon { animation: pm-plan-bob 3.6s ease-in-out infinite; }
+  /* ボタン：ときどき光が横切る */
+  .pm-plan-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, oklch(1 0 0 / 0.35) 50%, transparent 60%); translate: -120% 0; animation: pm-plan-shine 5s ease-in-out 2s infinite; }
+}
+@keyframes pm-plan-shine { from { translate: -120% 0; } 60%, to { translate: 120% 0; } }
+@keyframes pm-plan-aurora { 0%, 100% { background-position: 0 0, 0% 50%; } 50% { background-position: 0 0, 100% 50%; } }
+@keyframes pm-plan-aurora-badge { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes pm-plan-glow { 0%, 100% { box-shadow: 0 0 0 3px var(--plan-c2), 0 24px 44px -16px oklch(0.45 0.14 222 / 0.5); } 50% { box-shadow: 0 0 0 3px var(--plan-c2), 0 0 0 9px oklch(0.8 0.08 215 / 0.35), 0 26px 48px -16px oklch(0.45 0.14 222 / 0.6); } }
+@keyframes pm-plan-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
