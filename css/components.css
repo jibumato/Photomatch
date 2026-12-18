@@ -1218,7 +1218,7 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-plan-head { position: relative; overflow: hidden; padding: 18px 20px 16px; color: #fff; background: linear-gradient(135deg, var(--plan-c1), var(--plan-c2)); }
 .pm-plan-head::after { content: ""; position: absolute; right: -30px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: oklch(1 0 0 / 0.14); }
 .pm-plan-kind { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; background: oklch(1 0 0 / 0.22); font: 700 11px var(--pm-font-body); margin-bottom: 8px; }
-.pm-plan-name { font: 800 18px/1.3 var(--pm-font-body); }
+.pm-plan-name { margin: 0; font: 800 18px/1.3 var(--pm-font-body); }
 .pm-plan-ribbon { position: absolute; right: 14px; top: 14px; z-index: 2; padding: 5px 11px; border-radius: 100px; background: #fff; color: oklch(0.5 0.15 30); font: 800 11px var(--pm-font-body); box-shadow: 0 4px 10px oklch(0.3 0.05 30 / 0.25); }
 .pm-plan-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
 .pm-plan-price { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
