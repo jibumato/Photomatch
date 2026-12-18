@@ -1356,3 +1356,29 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 }
 @keyframes pm-faq-pop { from { scale: 0; rotate: -20deg; } to { scale: 1; rotate: 0deg; } }
 @keyframes pm-faq-a-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- 選ばれる理由：イラストが弾んで登場 → ふわふわ浮く、見出しにマーカー、安心・安全のチェックを描く ---------- */
+.pm-reason-title { background: linear-gradient(transparent 58%, oklch(0.87 0.11 195 / 0.85) 58%, oklch(0.87 0.11 195 / 0.85) 94%, transparent 94%) no-repeat 0 0 / 100% 100%; display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pm-reason-title + .pm-reason-desc { margin-top: 6px; }
+.pm-reason img { transition: box-shadow .35s ease, scale .35s cubic-bezier(.34,1.56,.64,1), rotate .35s ease; }
+/* マッチ数保証の欄へリンクで飛んできたとき、ふちを光らせて場所を知らせる */
+.pm-reason:target img { animation: pm-reason-flash 1.6s ease .3s 2; }
+@media (hover: hover) {
+  .pm-reason:hover img { scale: 1.05; rotate: -2deg; box-shadow: 0 0 0 3px #fff, 0 0 0 5px oklch(0.75 0.12 205), 0 18px 28px -12px oklch(0.5 0.14 222 / 0.5); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pm-motion .pm-reason[data-reveal]:not(.is-in) img { scale: .7; rotate: -8deg; }
+  .pm-motion .pm-reason[data-reveal].is-in img { animation: pm-reason-in .8s cubic-bezier(.34,1.56,.64,1) calc(var(--i, 0) * 120ms + .1s) both, pm-reason-float 5s ease-in-out calc(var(--i, 0) * -1.6s + 1s) infinite; }
+  .pm-motion .pm-reason[data-reveal]:not(.is-in) .pm-reason-title { background-size: 0% 100%; }
+  .pm-motion .pm-reason[data-reveal].is-in .pm-reason-title { transition: background-size .8s cubic-bezier(.65,0,.35,1) calc(var(--i, 0) * 120ms + .55s); }
+  .pm-reason:hover img { animation-play-state: paused; }
+  .pm-motion .pm-reason[data-reveal].is-in:target img { animation: pm-reason-in .8s cubic-bezier(.34,1.56,.64,1) .1s both, pm-reason-float 5s ease-in-out 1s infinite, pm-reason-flash 1.6s ease .3s 2; }
+  /* 安心・安全：チェックの丸がポンと出て、レ点を描く */
+  .pm-motion .pm-safety-list li[data-reveal]:not(.is-in) .pm-safety-check { scale: 0; }
+  .pm-motion .pm-safety-list li[data-reveal].is-in .pm-safety-check { animation: pm-faq-pop .45s cubic-bezier(.34,1.56,.64,1) calc(var(--i, 0) * 90ms + .2s) both; }
+  .pm-motion .pm-safety-list li[data-reveal] .pm-safety-check polyline { stroke-dasharray: 22; stroke-dashoffset: 22; }
+  .pm-motion .pm-safety-list li[data-reveal].is-in .pm-safety-check polyline { transition: stroke-dashoffset .45s ease calc(var(--i, 0) * 90ms + .5s); stroke-dashoffset: 0; }
+}
+@keyframes pm-reason-in { from { scale: .7; rotate: -8deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes pm-reason-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes pm-reason-flash { 0%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 4px oklch(0.88 0.05 205), 0 12px 22px -10px oklch(0.5 0.1 225 / 0.45); } 40% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px oklch(0.78 0.13 205 / 0.8), 0 12px 26px -8px oklch(0.5 0.14 222 / 0.55); } }
