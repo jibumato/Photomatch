@@ -1195,5 +1195,8 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-hero2-feat-more { font: 800 15px/1 var(--pm-font-num) !important; color: oklch(0.55 0.13 212) !important; }
 .pm-hero2-feat-link:hover b > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
 .pm-hero2-feats b > span[data-i18n] { font: inherit; color: inherit; word-break: auto-phrase; }
-/* 撮影時間の帯と「空き枠を見てみる」のあいだを少しあける */
-.pm-hero2-hours { margin-bottom: clamp(10px, 2.5vw, 16px); }
+/* 撮影時間の帯：予約ボタンのすぐ下に、一回り小さく */
+.pm-hero2-cta .pm-hero2-hours { margin: 12px 0 0; padding: 4px 12px 4px 5px; gap: 6px; font-size: 13px; box-shadow: none; background: oklch(1 0 0 / 0.7); }
+.pm-hero2-cta .pm-hero2-hours-ic { width: 22px; height: 22px; }
+.pm-hero2-cta .pm-hero2-hours-ic svg { width: 13px; height: 13px; }
+.pm-hero2-cta .pm-hero2-hours-bar { flex-basis: 30px; height: 5px; }
