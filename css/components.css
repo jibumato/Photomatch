@@ -1293,3 +1293,35 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 @keyframes pm-plan-aurora-badge { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 @keyframes pm-plan-glow { 0%, 100% { box-shadow: 0 0 0 3px var(--plan-c2), 0 24px 44px -16px oklch(0.45 0.14 222 / 0.5); } 50% { box-shadow: 0 0 0 3px var(--plan-c2), 0 0 0 9px oklch(0.8 0.08 215 / 0.35), 0 26px 48px -16px oklch(0.45 0.14 222 / 0.6); } }
 @keyframes pm-plan-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+
+/* ---------- ファーストビューのビフォーアフター：カードが表示されるたびの登場アニメーション（js/pages/top.js が .is-active を付ける） ---------- */
+.pm-ba-after::before { content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none; background: linear-gradient(105deg, transparent 38%, oklch(1 0 0 / 0.5) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 160% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  /* 見えていないカードの小物（場所・矢印・AFTER・ステッカー）は隠しておき、カードが来たら順に登場させる */
+  .pm-hero2-ba.is-ready .pm-hero2-ba-slide:not(.is-active) :is(.pm-ba-place, .pm-ba-arrow, .pm-ba-tag, .pm-like-badge) { opacity: 0; }
+  /* 撮影場所 → ビフォー（傾きが戻る）→ 矢印（ポン）→ アフター（光が走る）→ AFTER のタグ → ステッカー（弾んで登場） */
+  .pm-hero2-ba-slide.is-active .pm-ba-place { animation: pm-ba-drop .5s cubic-bezier(.2,.7,.2,1) .1s both; }
+  .pm-hero2-ba-slide.is-active .pm-ba-before { animation: pm-ba-swing .8s cubic-bezier(.2,.75,.25,1.2) .1s both; }
+  .pm-hero2-ba-slide.is-active .pm-ba-arrow { animation: pm-ba-pop .5s cubic-bezier(.34,1.56,.64,1) .45s both, pm-ba-ring 2.4s ease-out 1.3s infinite; }
+  .pm-hero2-ba-slide.is-active .pm-ba-after img { animation: pm-ba-glow 1.2s ease .6s both; }
+  .pm-hero2-ba-slide.is-active .pm-ba-after::before { animation: pm-ba-shine 1.1s ease .65s both; }
+  .pm-hero2-ba-slide.is-active .pm-ba-tag { animation: pm-ba-pop .45s cubic-bezier(.34,1.56,.64,1) .8s both; }
+  .pm-hero2-ba-slide.is-active .pm-like-badge { animation: pm-ba-badge .65s cubic-bezier(.34,1.56,.64,1) 1.05s both, pm-like-pop 2.4s ease-in-out 2s infinite; }
+  /* PC：アフター写真に触れると少し寄る */
+  @media (hover: hover) {
+    .pm-ba-after img { transition: scale .35s ease; }
+    .pm-ba-after:hover img { scale: 1.03; }
+  }
+}
+@keyframes pm-ba-drop { from { opacity: 0; translate: 0 -10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pm-ba-swing { from { translate: -8px 6px; rotate: -5deg; } to { translate: 0 0; rotate: 0deg; } }
+@keyframes pm-ba-pop { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
+@keyframes pm-ba-ring { 0% { box-shadow: 0 0 0 3px #fff, 0 0 0 7px oklch(0.85 0.09 200 / 0.5), 0 6px 14px oklch(0.5 0.15 220 / 0.35); } 70%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 16px oklch(0.85 0.09 200 / 0), 0 6px 14px oklch(0.5 0.15 220 / 0.35); } }
+@keyframes pm-ba-glow { 0% { filter: brightness(1); } 35% { filter: brightness(1.12) saturate(1.1); } 100% { filter: brightness(1); } }
+@keyframes pm-ba-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+@keyframes pm-ba-badge { 0% { opacity: 0; scale: .2; } 70% { opacity: 1; scale: 1.12; } 100% { opacity: 1; scale: 1; } }
+
+/* 最後の呼びかけの見出し：トップのキャッチコピーと同じ手書き画像（英語表示は文字） */
+.pm-final-catch { margin: 0 auto clamp(14px, 3vw, 20px); }
+.pm-final-catch-img { display: block; width: min(88%, 440px); height: auto; margin-inline: auto; }
+.pm-final-catch.is-text { font: 700 28px/1.5 var(--pm-font-body); }

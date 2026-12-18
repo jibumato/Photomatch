@@ -16,6 +16,12 @@ if (getLang() === 'en') {
     h1.classList.remove('pm-hero2-catch');
     h1.innerHTML = `<span>${t('top.h1.pre')}</span><br><span class="pm-hero2-hl">${t('top.h1.highlight')}</span>`;
   }
+  // 最後の呼びかけの見出しも手書き画像なので、英語は文字で。
+  const fin = document.querySelector('.pm-final-catch');
+  if (fin) {
+    fin.classList.add('is-text');
+    fin.textContent = t('top.finalCta.title');
+  }
 }
 
 // 撮影実績は、撮影例の見出しの下に小さく添える（※注記はセクションの下）。
@@ -36,6 +42,11 @@ document.getElementById('pm-hero-proof').innerHTML = heroProofHtml();
     const track = document.getElementById('pm-hero-ba-track');
     const dotsBox = document.getElementById('pm-hero-ba-dots');
     track.innerHTML = heroSlidesHtml(pairs);
+    // 見えているカードに is-active を付ける（CSS がそのたびに、写真・矢印・タグ・ステッカーの登場アニメーションを流す）。
+    // is-ready は「JS が動いている」印。これがあるときだけ、見えていないカードのタグやステッカーを隠しておく。
+    const markActive = (i) => [...track.children].forEach((sl, k) => sl.classList.toggle('is-active', k === i));
+    markActive(0);
+    box.classList.add('is-ready');
     if (pairs.length < 2) {
       dotsBox.remove();
     } else {
@@ -43,8 +54,19 @@ document.getElementById('pm-hero-proof').innerHTML = heroProofHtml();
       const slides = [...track.children];
       const dots = [...dotsBox.children];
       const padLeft = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
-      const setActive = (i) => dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
-      const goTo = (i) => track.scrollTo({ left: slides[i].offsetLeft - padLeft(), behavior: 'smooth' });
+      const setActive = (i) => {
+        dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+        if (!slides[i].classList.contains('is-active')) markActive(i);
+      };
+      // ドットや自動送りで動かすときは、行き先のカードを先に is-active にして、入ってくる途中から動きを始める。
+      // 途中のカードを通り過ぎても、行き先に着くまでは切り替えない。
+      let target = null;
+      const goTo = (i) => {
+        target = i;
+        current = i;
+        setActive(i);
+        track.scrollTo({ left: slides[i].offsetLeft - padLeft(), behavior: 'smooth' });
+      };
       let current = 0;
       setActive(0);
       let ticking = false;
@@ -56,6 +78,7 @@ document.getElementById('pm-hero-proof').innerHTML = heroProofHtml();
           const left = track.scrollLeft + padLeft();
           let best = 0;
           slides.forEach((sl, k) => { if (Math.abs(sl.offsetLeft - left) < Math.abs(slides[best].offsetLeft - left)) best = k; });
+          if (target !== null) { if (best !== target) return; target = null; }
           current = best;
           setActive(best);
         });
