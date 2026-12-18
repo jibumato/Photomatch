@@ -25,7 +25,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=9ab041a76e">
+<link rel="stylesheet" href="css/components.css?v=7fd57a6c34">
 
 <!-- 店舗を持たない出張型なので areaServed で提供地域を示す。
      Googleビジネスプロフィール（サービス提供地域型）の登録内容と揃えること。 -->
@@ -309,7 +309,7 @@
     "/js/pages/staff.js": "/js/pages/staff.js?v=b3db417d7b",
     "/js/pages/stylist.js": "/js/pages/stylist.js?v=70685679a5",
     "/js/pages/terms.js": "/js/pages/terms.js?v=88ad4c0312",
-    "/js/pages/top.js": "/js/pages/top.js?v=9628edd2e7",
+    "/js/pages/top.js": "/js/pages/top.js?v=16cfca53a3",
     "/js/payslip.js": "/js/payslip.js?v=7b618722fc",
     "/js/photographerHtml.js": "/js/photographerHtml.js?v=3548b2cf4b",
     "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
@@ -321,7 +321,7 @@
     "/js/staffPick.js": "/js/staffPick.js?v=c5114d605d",
     "/js/staffPickForm.js": "/js/staffPickForm.js?v=4d8c963dd3",
     "/js/supabaseClient.js": "/js/supabaseClient.js?v=6e8b41def3",
-    "/js/topSections.js": "/js/topSections.js?v=9cca5de993",
+    "/js/topSections.js": "/js/topSections.js?v=096f9a7ec3",
     "/js/util.js": "/js/util.js?v=7532352c60",
     "/js/weather.js": "/js/weather.js?v=308937ac5b"
   }
@@ -860,49 +860,49 @@
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">予約はどのくらい前からできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">ご予約は、今日から3日後〜30日先の日程で承っています（直近の3日間は準備のため、受け付けていません）。空き枠カレンダーから、ご希望の日時をお選びください。会員登録をしなくても、空き枠は確認できます。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">ご予約は、今日から3日後〜30日先の日程で承っています（直近の3日間は準備のため、受け付けていません）。空き枠カレンダーから、ご希望の日時をお選びください。会員登録をしなくても、空き枠は確認できます。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">支払い方法を教えてください。</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">サイト上でのクレジットカード決済と、PayPayでのお支払いに対応しています（決済はStripe）。表示価格はすべて税込です。デビットカード・プリペイドカードは、カードの種類によってはお使いいただけない場合があります。ご利用の可否は、カード会社へお問い合わせください。コンビニ払い・銀行振込・PayPay以外の各種ペイ決済には対応していません。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">サイト上でのクレジットカード決済と、PayPayでのお支払いに対応しています（決済はStripe）。表示価格はすべて税込です。デビットカード・プリペイドカードは、カードの種類によってはお使いいただけない場合があります。ご利用の可否は、カード会社へお問い合わせください。コンビニ払い・銀行振込・PayPay以外の各種ペイ決済には対応していません。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">天候が悪いときはどうなりますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">予約カレンダーに天気予報を表示しているので、天気を見て日程をお選びいただけます。撮影日の3日前まではマイページから無料で日程を変更できます。当日が小雨程度の場合は、屋根のある場所（アーケードなど）へ場所を変えるなど、カメラマンが対応して撮影します。台風・大雨・災害などで撮影が難しい場合は、日程の再調整または返金で対応します（利用規約第9条）。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">予約カレンダーに天気予報を表示しているので、天気を見て日程をお選びいただけます。撮影日の3日前まではマイページから無料で日程を変更できます。当日が小雨程度の場合は、屋根のある場所（アーケードなど）へ場所を変えるなど、カメラマンが対応して撮影します。台風・大雨・災害などで撮影が難しい場合は、日程の再調整または返金で対応します（利用規約第9条）。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">マッチング数保証とは何ですか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">事前申請のうえ納品写真をメインに設定し、1ヶ月運用してもマッチング数が増えなかった場合、同じプランで無料で撮り直します。サイト経由のご予約が対象です。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">事前申請のうえ納品写真をメインに設定し、1ヶ月運用してもマッチング数が増えなかった場合、同じプランで無料で撮り直します。サイト経由のご予約が対象です。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">キャンセルはできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません）。マイページからお手続きいただけ、残りの金額はお支払いに使ったカード・PayPayへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影日の3日前まで無料、2日前はプラン料金の50%、前日・当日はプラン料金の100%をキャンセル料として申し受けます（オプション料金は、3日前までは全額返金し、2日前以降のキャンセルでは返金しません。服装コーディネートは、提案の完了後は返金しません）。マイページからお手続きいただけ、残りの金額はお支払いに使ったカード・PayPayへ自動で返金されます。なお、集合時間に15分以上遅れた場合はキャンセル扱いとなることがあり、その際の返金はできません。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">服装はどうすればいいですか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">清潔感のある普段着がおすすめです。白・ネイビー・ベージュなど明るめの無地は写真映えします。過度な柄物や暗い色は避けると仕上がりが良くなります。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">清潔感のある普段着がおすすめです。白・ネイビー・ベージュなど明るめの無地は写真映えします。過度な柄物や暗い色は避けると仕上がりが良くなります。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">何時から何時まで撮影できますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">朝6時から夜22時まで撮影できます（開始時刻は6:00〜21:30、30分ごと）。出勤前の早朝や、仕事帰りの夜にもご予約いただけます。空いている時間はカメラマンによって異なるので、空き枠カレンダーでご確認ください。17時以降は暗くなるため、撮影場所は名古屋エリアは栄エリア、岐阜エリアは岐阜駅周辺のみとなります。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">朝6時から夜22時まで撮影できます（開始時刻は6:00〜21:30、30分ごと）。出勤前の早朝や、仕事帰りの夜にもご予約いただけます。空いている時間はカメラマンによって異なるので、空き枠カレンダーでご確認ください。17時以降は暗くなるため、撮影場所は名古屋エリアは栄エリア、岐阜エリアは岐阜駅周辺のみとなります。</div>
   </details><!--/prerender--></div>
     <!-- よくある質問は代表的な6問だけ先に出し、残りはボタンで開く（js/pages/top.js） -->
     <div id="pm-faqs-more" hidden><div id="pm-faqs-more-list" style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><!--prerender-->
@@ -911,91 +911,91 @@
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">現地払いはできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">申し訳ありませんが、現地でのお支払いはできません。ご予約時にサイト上でクレジットカードまたはPayPayのお支払いが完了した時点で、ご予約が確定します。お支払い手続きを完了しなかった場合は、料金はかからず、しばらくすると枠も空きます。キャンセル料は、ご予約確定（お支払い完了）後に、キャンセルポリシーに沿って発生します。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">申し訳ありませんが、現地でのお支払いはできません。ご予約時にサイト上でクレジットカードまたはPayPayのお支払いが完了した時点で、ご予約が確定します。お支払い手続きを完了しなかった場合は、料金はかからず、しばらくすると枠も空きます。キャンセル料は、ご予約確定（お支払い完了）後に、キャンセルポリシーに沿って発生します。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">領収書は発行できますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">お支払い完了後、Stripeの領収書をマイページの予約の「領収書を開く」から、いつでも開いてPDFで保存できます（ご登録のメールアドレスにも、Stripeから領収書のメールが届く場合があります）。宛名（お名前・会社名）や但し書きが必要な領収書は、ご予約の注文番号を添えて、お問い合わせ先（info.photomatch@gmail.com）までご連絡ください。運営が個別に発行します。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">お支払い完了後、Stripeの領収書をマイページの予約の「領収書を開く」から、いつでも開いてPDFで保存できます（ご登録のメールアドレスにも、Stripeから領収書のメールが届く場合があります）。宛名（お名前・会社名）や但し書きが必要な領収書は、ご予約の注文番号を添えて、お問い合わせ先（info.photomatch@gmail.com）までご連絡ください。運営が個別に発行します。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">撮影データはいつ受け取れますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影後、通常3営業日以内に、Googleドライブの共有リンクをメールとマイページでお届けします（Googleアカウントがなくてもご覧・保存いただけます）。スピード納品オプションをご利用の場合は、翌営業日（土日祝を除く）にお渡しします。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影後、通常3営業日以内に、Googleドライブの共有リンクをメールとマイページでお届けします（Googleアカウントがなくてもご覧・保存いただけます）。スピード納品オプションをご利用の場合は、翌営業日（土日祝を除く）にお渡しします。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">電車の遅れなどで、集合時間に間に合わないときは？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">遅れそうだと分かった時点で、集合時間の前にマイページのメッセージからご連絡ください。15分未満の遅れであれば、そのまま撮影します（撮影時間が短くなる場合があります）。公共交通機関の運休・遅延（遅延証明書や運行情報で確認できるもの）で15分以上遅れる場合は、1回に限り無料で日程を変更します。ご連絡がないまま15分以上遅れた場合や、道路の渋滞・乗り遅れなどお客様のご都合による遅れの場合は、当日キャンセル扱いとなります。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">遅れそうだと分かった時点で、集合時間の前にマイページのメッセージからご連絡ください。15分未満の遅れであれば、そのまま撮影します（撮影時間が短くなる場合があります）。公共交通機関の運休・遅延（遅延証明書や運行情報で確認できるもの）で15分以上遅れる場合は、1回に限り無料で日程を変更します。ご連絡がないまま15分以上遅れた場合や、道路の渋滞・乗り遅れなどお客様のご都合による遅れの場合は、当日キャンセル扱いとなります。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">撮影当日や撮影後に、オプションを追加できますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">はい。撮影日の当日から納品前まで、マイページのご予約の「オプションを追加」から追加し、追加した分だけカードまたはPayPayでお支払いいただけます（撮影延長とスピード納品は、撮影日の当日のみ）。撮影延長は、この後に別の予約がない時間までです。追加分の領収書は、マイページのご予約から別にご確認いただけます。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">はい。撮影日の当日から納品前まで、マイページのご予約の「オプションを追加」から追加し、追加した分だけカードまたはPayPayでお支払いいただけます（撮影延長とスピード納品は、撮影日の当日のみ）。撮影延長は、この後に別の予約がない時間までです。追加分の領収書は、マイページのご予約から別にご確認いただけます。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">当日の流れを教えてください。</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">集合場所で簡単なご挨拶・撮影イメージの確認をした後、撮影スタートです。撮影中はカメラマンがポーズや表情もリードします。終了後はその場で解散、レタッチ済みデータは後日メールでお届けします。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">集合場所で簡単なご挨拶・撮影イメージの確認をした後、撮影スタートです。撮影中はカメラマンがポーズや表情もリードします。終了後はその場で解散、レタッチ済みデータは後日メールでお届けします。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">持ち物は何が必要ですか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">特別な持ち物は不要です。着替えたい服がある場合は他1〜2着、リップやヘアアイテムなど身だしなみを整えるものがあると安心です。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">特別な持ち物は不要です。着替えたい服がある場合は他1〜2着、リップやヘアアイテムなど身だしなみを整えるものがあると安心です。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">撮影中に着替えることはできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">着替えもできます（1〜2着が目安です）。撮影中に着替える場合は、お着替えの服を現地にご持参ください。なお、着替えのお時間も撮影時間（45分）に含まれます。上に羽織るだけ・重ね着を脱ぐだけなど、すぐに替えられる服を選ぶと、撮影の時間をたっぷり使えます。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">着替えもできます（1〜2着が目安です）。撮影中に着替える場合は、お着替えの服を現地にご持参ください。なお、着替えのお時間も撮影時間（45分）に含まれます。上に羽織るだけ・重ね着を脱ぐだけなど、すぐに替えられる服を選ぶと、撮影の時間をたっぷり使えます。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">夕方・夜（17時以降）の撮影はできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">はい、17時以降の撮影も承っています。ただし、17時以降は日の入りで暗くなるため、撮影場所は、名古屋エリアは栄エリアのみ、岐阜エリアは岐阜駅周辺のみとなります（集合場所も、名古屋はオアシス21前、岐阜は岐阜駅南口です）。街の明かりを背景にした撮影も可能です。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">はい、17時以降の撮影も承っています。ただし、17時以降は日の入りで暗くなるため、撮影場所は、名古屋エリアは栄エリアのみ、岐阜エリアは岐阜駅周辺のみとなります（集合場所も、名古屋はオアシス21前、岐阜は岐阜駅南口です）。街の明かりを背景にした撮影も可能です。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">カフェで撮影することはできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影は、公園や街なか、アーケードなどの公共の場所が基本です。お店の中での撮影には、お店ごとの許可が必要なため、お客様ご自身でお店に撮影の許可をとっていただいた場合に限り、カメラマンと相談のうえで対応します。その場合も、集合場所からお店までの移動時間や待ち時間は45分の撮影時間に含まれ、飲食代はお客様のご負担です。待ち時間を減らすため、テイクアウトの飲み物をお持ちいただくのがおすすめです。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影は、公園や街なか、アーケードなどの公共の場所が基本です。お店の中での撮影には、お店ごとの許可が必要なため、お客様ご自身でお店に撮影の許可をとっていただいた場合に限り、カメラマンと相談のうえで対応します。その場合も、集合場所からお店までの移動時間や待ち時間は45分の撮影時間に含まれ、飲食代はお客様のご負担です。待ち時間を減らすため、テイクアウトの飲み物をお持ちいただくのがおすすめです。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">人に見られない場所で撮ってもらうことはできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影は公共の場所で行うため、完全に人目を避けることはできませんが、できるだけ人通りの少ないスポットや時間帯を選んで撮影します。ご希望は、ご予約後の事前カウンセリングやカメラマンとのチャットでお伝えください。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">撮影は公共の場所で行うため、完全に人目を避けることはできませんが、できるだけ人通りの少ないスポットや時間帯を選んで撮影します。ご希望は、ご予約後の事前カウンセリングやカメラマンとのチャットでお伝えください。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">すべてスマホで撮ってもらうことはできますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">できます。「スマホプラン」（45分・スマホ20枚納品）をお選びください。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">できます。「スマホプラン」（45分・スマホ20枚納品）をお選びください。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">撮った写真は、マッチングアプリ以外にも使えますか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">もちろんお使いいただけます。SNSのアイコンやLINEのプロフィール写真などにお使いの方もいらっしゃいます。個人的な利用の範囲を超える使い方（商用利用など）をされる場合は、事前にご相談ください。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">もちろんお使いいただけます。SNSのアイコンやLINEのプロフィール写真などにお使いの方もいらっしゃいます。個人的な利用の範囲を超える使い方（商用利用など）をされる場合は、事前にご相談ください。</div>
   </details><!--/prerender--></div></div>
     <div style="text-align:center;margin-top:18px"><button type="button" id="pm-faqs-toggle" class="pm-btn pm-btn-outline" aria-controls="pm-faqs-more" aria-expanded="false" hidden></button></div>
   </section>
@@ -1035,6 +1035,6 @@
 
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/top.js?v=9628edd2e7"></script>
+<script type="module" src="js/pages/top.js?v=16cfca53a3"></script>
 </body>
 </html>

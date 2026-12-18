@@ -197,6 +197,8 @@ document.getElementById('pm-safety').innerHTML = safetyHtml();
   const toggle = document.getElementById('pm-faqs-toggle');
   if (rest.length) {
     document.getElementById('pm-faqs-more-list').innerHTML = rest.map(faqHtml).join('');
+    // 「ほかの質問を見る」で開いたとき、上から順に出てくるように番号を振る（CSS の animation-delay が使う）
+    [...document.getElementById('pm-faqs-more-list').children].forEach((el, k) => el.style.setProperty('--n', String(Math.min(k, 10))));
     const label = () => { toggle.textContent = moreEl.hidden ? tf('top.faq.more', { n: rest.length }) : t('top.faq.less'); };
     toggle.hidden = false;
     label();
