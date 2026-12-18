@@ -88,24 +88,56 @@ export function campaignHtml() {
   };
 }
 
-export const pricingHtml = () => PRICING_PLANS.map((pl) => `
-  <a href="search.html?plan=${encodeURIComponent(pl.name)}" class="pm-card pm-plan-card${pl.featured ? ' is-featured' : ''}" style="display:block;border-radius:18px;padding:28px;text-decoration:none;color:inherit">
-    <div style="font:700 15px var(--pm-font-body);margin-bottom:6px">${L(pl, 'name')}</div>
-    ${pl.originalPrice ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-      <span style="font:600 14px var(--pm-font-num);color:var(--pm-text-muted);text-decoration:line-through">¥${pl.originalPrice}</span>
-      <span style="font:700 11px var(--pm-font-body);color:#fff;background:var(--pm-warn);padding:2px 8px;border-radius:100px">${discountLabelText(pl.discountLabel)}</span>
-    </div>` : ''}
-    <div class="pm-plan-price-row">
-      <div>
-        <div style="font:800 26px var(--pm-font-num);margin-bottom:4px"><span data-count data-count-duration="1100">¥${pl.price}</span></div>
-        <div style="font:11px var(--pm-font-body);color:var(--pm-text-3)">${t('profile.taxIncluded')}</div>
-      </div>
-      <div class="pm-plan-per"><span>${t('top.pricing.perPhoto')}</span><b>¥${perPhotoPrice(pl).toLocaleString()}</b></div>
+// 料金プランのカード。上の色帯（撮影の種類とプラン名）、料金と1枚あたり、撮影時間・撮り方・納品枚数の3つの枠、
+// おすすめ、予約ボタン。色はプランごと（PLAN_THEME）。
+const PLAN_ICON = {
+  clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',
+  camera: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  photos: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/><path d="M3 15l4-4 4 4 3-3 3 3"/></svg>',
+};
+const PLAN_THEME = {
+  'スマホプラン': ['oklch(0.78 0.12 185)', 'oklch(0.6 0.13 200)'],
+  'スタンダード': ['oklch(0.72 0.13 210)', 'oklch(0.55 0.15 235)'],
+  'スタンダードプラス': ['oklch(0.66 0.13 250)', 'oklch(0.48 0.14 268)'],
+  '結婚相談所': ['oklch(0.68 0.08 60)', 'oklch(0.52 0.1 45)'],
+};
+// 撮り方：スマホだけ／一眼＋スマホ用／一眼（説明文から判定）。
+function planShootKind(pl) {
+  const desc = String(pl.desc || '');
+  if (/スマホ\d+枚/.test(desc)) return 'phone';
+  if (/スマホ用/.test(desc)) return 'plus';
+  return 'camera';
+}
+const planMinutes = (pl) => (String(pl.desc || '').match(/(\d+)分/) || [])[1] || '45';
+const planExtra = (pl) => (String(pl.desc || '').match(/スマホ用(\d+)枚/) || [])[1];
+
+export const pricingHtml = () => PRICING_PLANS.map((pl) => {
+  const kind = planShootKind(pl);
+  const [c1, c2] = PLAN_THEME[pl.name] || PLAN_THEME['スタンダード'];
+  const extra = planExtra(pl);
+  const specs = [
+    [PLAN_ICON.clock, tf('top.pricing.min', { n: planMinutes(pl) }), t('top.pricing.specShoot')],
+    [kind === 'phone' ? PLAN_ICON.phone : PLAN_ICON.camera, t(kind === 'phone' ? 'top.pricing.byPhone' : 'top.pricing.byCamera'), extra ? tf('top.pricing.plusPhone', { n: extra }) : t('top.pricing.specShoot')],
+    [PLAN_ICON.photos, tf('top.pricing.photos', { n: pl.photos }), t('top.pricing.specDelivered')],
+  ];
+  const kindLabel = t({ phone: 'top.pricing.kindPhone', plus: 'top.pricing.kindPlus', camera: 'top.pricing.kindCamera' }[kind]);
+  return `
+  <a href="search.html?plan=${encodeURIComponent(pl.name)}" class="pm-card pm-plan-card pm-plan-card2${pl.featured ? ' is-featured' : ''}" style="--plan-c1:${c1};--plan-c2:${c2}">
+    ${pl.featured ? `<span class="pm-plan-ribbon">★ ${t('top.pricing.featured')}</span>` : ''}
+    <div class="pm-plan-head"><div class="pm-plan-kind">${(kind === 'phone' ? PLAN_ICON.phone : PLAN_ICON.camera).replace('width="18" height="18"', 'width="13" height="13"')}${kindLabel}</div><div class="pm-plan-name">${L(pl, 'name')}</div></div>
+    <div class="pm-plan-body">
+      ${pl.originalPrice ? `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+        <span style="font:600 14px var(--pm-font-num);color:var(--pm-text-muted);text-decoration:line-through">¥${pl.originalPrice}</span>
+        <span style="font:700 11px var(--pm-font-body);color:#fff;background:var(--pm-warn);padding:2px 8px;border-radius:100px">${discountLabelText(pl.discountLabel)}</span>
+      </div>` : ''}
+      <div class="pm-plan-price"><div><b><span data-count data-count-duration="1100">¥${pl.price}</span></b><small>${t('profile.taxIncluded')}</small></div><div class="pm-plan-per2"><span>${t('top.pricing.perPhoto')}</span><strong>¥${perPhotoPrice(pl).toLocaleString()}</strong></div></div>
+      <div class="pm-plan-specs">${specs.map(([ic, v, sub]) => `<div class="pm-plan-spec">${ic}<span>${v}</span><em>${sub}</em></div>`).join('')}</div>
+      ${pl.recommend ? `<div class="pm-plan-rec-title">${t('top.pricing.recommend')}</div><ul class="pm-plan-rec2">${L(pl, 'recommend').map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''}
+      <div class="pm-plan-cta">${t('profile.bookThisPlan')} →</div>
     </div>
-    <div style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:8px 0 12px">${L(pl, 'desc')}</div>
-    ${pl.recommend ? `<div class="pm-plan-rec"><div class="pm-plan-rec-title">${t('top.pricing.recommend')}</div><ul>${L(pl, 'recommend').map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul></div>` : ''}
-    <div style="display:flex;align-items:center;justify-content:center;gap:6px;background:var(--pm-brand-grad);color:#fff;border-radius:10px;padding:12px 8px;font:700 13px/1.5 var(--pm-font-body);text-align:center;text-wrap:balance;word-break:auto-phrase">${t('profile.bookThisPlan')}</div>
-  </a>`).join('');
+  </a>`;
+}).join('');
 
 export const safetyHtml = () => SAFETY_POINTS.map((s) => `
   <li>
