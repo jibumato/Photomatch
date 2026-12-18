@@ -89,7 +89,7 @@ export function campaignHtml() {
 }
 
 // 料金プランのカード。上の色帯（撮影の種類とプラン名）、料金と1枚あたり、撮影時間・撮り方・納品枚数の3つの枠、
-// おすすめ、予約ボタン。色はプランごと（PLAN_THEME）。
+// おすすめ、予約ボタン。色はプランごと（PLAN_THEME）。一眼で撮るプランは、撮り方の枠をオーロラ色の枠＋「PRO」に（.is-pro）。
 const PLAN_ICON = {
   clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',
@@ -133,7 +133,7 @@ export const pricingHtml = () => PRICING_PLANS.map((pl) => {
         <span style="font:700 11px var(--pm-font-body);color:#fff;background:var(--pm-warn);padding:2px 8px;border-radius:100px">${discountLabelText(pl.discountLabel)}</span>
       </div>` : ''}
       <div class="pm-plan-price"><div><b><span data-count data-count-duration="1100">¥${pl.price}</span></b><small>${t('profile.taxIncluded')}</small></div><div class="pm-plan-per2"><span>${t('top.pricing.perPhoto')}</span><strong>¥${perPhotoPrice(pl).toLocaleString()}</strong></div></div>
-      <div class="pm-plan-specs">${specs.map(([ic, v, sub]) => `<div class="pm-plan-spec">${ic}<span>${v}</span><em>${sub}</em></div>`).join('')}</div>
+      <div class="pm-plan-specs">${specs.map(([ic, v, sub], k) => `<div class="pm-plan-spec${k === 1 && kind !== 'phone' ? ' is-pro' : ''}">${ic}<span>${v}</span><em>${sub}</em></div>`).join('')}</div>
       ${pl.recommend ? `<div class="pm-plan-rec-title">${t('top.pricing.recommend')}</div><ul class="pm-plan-rec2">${L(pl, 'recommend').map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''}
       <div class="pm-plan-cta">${t('profile.bookThisPlan')} →</div>
     </div>
