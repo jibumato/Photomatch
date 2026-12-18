@@ -1200,3 +1200,13 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-hero2-cta .pm-hero2-hours-ic { width: 22px; height: 22px; }
 .pm-hero2-cta .pm-hero2-hours-ic svg { width: 13px; height: 13px; }
 .pm-hero2-cta .pm-hero2-hours-bar { flex-basis: 30px; height: 5px; }
+/* スマホ：最初の画面の文章とボタンを中央揃えに（予約ボタンは幅いっぱい、「料金を見る」はその下） */
+@media (max-width: 860px) {
+  .pm-hero2-head { text-align: center; }
+  .pm-hero2-badge { margin-inline: auto; }
+  .pm-hero2-catch-img { margin-inline: auto; }
+  .pm-hero2-cta { text-align: center; }
+  .pm-hero2-ctas { flex-direction: column; gap: 10px; }
+  .pm-hero2-ctas .pm-btn-lg { width: 100%; }
+  .pm-hero2-cta .pm-hero2-hours { margin-inline: auto; }
+}
