@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://photo-match.jp/recruit">
 <meta property="og:site_name" content="PhotoMatch">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://photo-match.jp/assets/og-image.jpg">
+<meta property="og:image" content="https://photo-match.jp/assets/recruit-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -94,6 +94,76 @@
   .rc-req dt{border-bottom:none;padding-bottom:0}
   .rc-sp{display:inline}
 }
+/* ---- 写真・イラスト ---- */
+.rc-photo{margin:0}
+.rc-photo-frame{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 0 0 4px #fff,0 0 0 5px oklch(0.88 0.05 205),0 22px 40px -18px oklch(0.45 0.12 225/0.45);background:var(--pm-bg-mint)}
+.rc-photo-frame img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:scale .8s ease}
+.rc-photo-frame.is-illust{box-shadow:0 18px 36px -20px oklch(0.5 0.1 225/0.35)}
+.rc-photo figcaption{margin-top:8px;font:11px var(--pm-font-body);color:var(--pm-text-3);text-align:right}
+@media (hover:hover){.rc-photo-frame:hover img{scale:1.04}}
+/* ---- ヒーロー：PC は文字の右に写真、スマホは見出しの下に写真 ---- */
+.rc-hero{position:relative;overflow:hidden}
+.rc-hero::before,.rc-hero::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;opacity:.55}
+.rc-hero::before{width:340px;height:340px;right:-80px;top:-60px;background:oklch(0.88 0.08 200)}
+.rc-hero::after{width:280px;height:280px;left:-90px;bottom:-80px;background:oklch(0.93 0.07 90)}
+.rc-hero-grid{position:relative;z-index:1;display:grid;grid-template-areas:"head" "photo" "body";gap:0 40px}
+.rc-hero-head{grid-area:head}.rc-hero-photo{grid-area:photo;position:relative;margin:4px 0 22px}.rc-hero-body{grid-area:body}
+.rc-hero-photo .rc-hero-frame{overflow:hidden;border-radius:26px;box-shadow:0 0 0 5px #fff,0 26px 48px -20px oklch(0.4 0.12 225/0.5)}
+.rc-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.rc-hero-photo figcaption{position:absolute;left:14px;bottom:10px;font:10px var(--pm-font-body);color:#fff;text-shadow:0 1px 3px oklch(0 0 0/0.5)}
+.rc-float{position:absolute;padding:8px 14px;border-radius:100px;background:#fff;font:800 12px var(--pm-font-body);color:oklch(0.3 0.06 230);box-shadow:0 10px 22px -10px oklch(0.4 0.12 225/0.5);white-space:nowrap}
+.rc-float-a{left:-6px;top:14px}
+.rc-float-b{right:-6px;bottom:-14px;color:#fff;background:var(--pm-brand-grad)}
+@media (min-width:900px){
+  .rc-hero .rc-wrap.rc-hero-grid{max-width:1120px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"head photo" "body photo";align-items:start}
+  .rc-hero-photo{margin:64px 0 0}
+  .rc-hero-grid .rc-stats{grid-template-columns:repeat(2,1fr)}
+}
+/* ---- 想い：写真と文章を横並び（PC） ---- */
+.rc-mission{display:grid;gap:22px;margin-top:8px}
+@media (min-width:760px){.rc-mission{grid-template-columns:minmax(0,.95fr) minmax(0,1fr);align-items:center;gap:32px}}
+/* ---- 仕事の流れ ---- */
+.rc-work-photo,.rc-flow-photo{margin:14px 0 22px}
+.rc-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+@media (min-width:760px){.rc-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rc-steps li{position:relative;background:#fff;border-radius:18px;padding:18px 18px 18px;box-shadow:0 8px 22px oklch(0.7 0.08 220/0.12);font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3)}
+.rc-steps b{display:block;font:700 16px/1.5 var(--pm-font-body);color:oklch(0.26 0.02 245);margin:8px 0 4px}
+.rc-step-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;font:800 13px var(--pm-font-num)}
+/* ---- 流れ（応募）：番号をつなぐ線 ---- */
+.rc-flow li:not(:last-child)::after{content:"";position:absolute;left:32px;top:50px;bottom:-14px;width:2px;background:linear-gradient(oklch(0.75 0.12 205),oklch(0.85 0.06 210));transform-origin:top}
+/* ---- 動き（動きを減らす設定では動かさない） ---- */
+@media (prefers-reduced-motion:no-preference){
+  .rc-title span{display:inline-block;animation:pm-faq-a-in .7s cubic-bezier(.2,.7,.2,1) both}
+  .rc-title span:nth-of-type(2){animation-delay:.12s}.rc-title span:nth-of-type(3){animation-delay:.24s}
+  .rc-hero-photo .rc-hero-frame{animation:rc-photo-in 1.1s cubic-bezier(.65,0,.35,1) .2s both}
+  .rc-hero-photo img{animation:rc-kenburns 9s ease-out .2s both}
+  .rc-float-a{animation:pm-ba-badge .6s cubic-bezier(.34,1.56,.64,1) 1s both,rc-bob 4s ease-in-out 1.8s infinite}
+  .rc-float-b{animation:pm-ba-badge .6s cubic-bezier(.34,1.56,.64,1) 1.25s both,rc-bob 4s ease-in-out 2.6s infinite}
+  .rc-hero::before{animation:rc-drift 12s ease-in-out infinite alternate}
+  .rc-hero::after{animation:rc-drift 14s ease-in-out -4s infinite alternate-reverse}
+  .rc-cta{position:relative;overflow:hidden}
+  .rc-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,oklch(1 0 0/0.55) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:pm-col-btn-shine 4.5s ease 1.6s infinite;pointer-events:none}
+  .pm-motion .rc-photo[data-reveal].is-in .rc-photo-frame img{animation:pm-step-wipe 1s cubic-bezier(.65,0,.35,1) .1s both}
+  .pm-motion .rc-merit[data-reveal]:not(.is-in) .rc-num,.pm-motion .rc-steps li[data-reveal]:not(.is-in) .rc-step-n{scale:0}
+  .pm-motion .rc-merit[data-reveal].is-in .rc-num{display:inline-block;animation:pm-faq-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*80ms + .3s) both}
+  .pm-motion .rc-steps li[data-reveal].is-in .rc-step-n{animation:pm-step-num .6s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*150ms + .3s) both}
+  .pm-motion .rc-check[data-reveal]:not(.is-in)::before,.pm-motion .rc-flow li[data-reveal]:not(.is-in)::before{scale:0}
+  .pm-motion .rc-check[data-reveal].is-in::before,.pm-motion .rc-flow li[data-reveal].is-in::before{animation:pm-faq-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*80ms + .25s) both}
+  .pm-motion .rc-flow li[data-reveal]:not(.is-in)::after{scale:1 0}
+  .pm-motion .rc-flow li[data-reveal].is-in::after{transition:scale .6s ease calc(var(--i,0)*80ms + .5s)}
+  .pm-motion .rc-day[data-reveal]:not(.is-in) .rc-day-row{opacity:0}
+  .rc-day.is-in .rc-day-row{animation:pm-loc-from-left .45s cubic-bezier(.2,.7,.2,1) both}
+  .rc-day.is-in .rc-day-row:nth-child(2){animation-delay:.12s}.rc-day.is-in .rc-day-row:nth-child(3){animation-delay:.24s}.rc-day.is-in .rc-day-row:nth-child(4){animation-delay:.36s}.rc-day.is-in .rc-day-row:nth-child(5){animation-delay:.48s}.rc-day.is-in .rc-day-row:nth-child(6){animation-delay:.6s}
+  .rc-merit,.rc-steps li{transition:translate .3s ease,box-shadow .3s ease}
+  .rc-faq details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
+  .rc-faq details[open]::details-content{height:auto}
+}
+@media (hover:hover){.rc-merit:hover,.rc-steps li:hover{translate:0 -3px;box-shadow:0 16px 30px -14px oklch(0.5 0.12 220/0.35)}}
+.rc-faq details[open]{border-color:oklch(0.8 0.08 205);box-shadow:0 0 0 3px oklch(0.92 0.05 205/0.7)}
+@keyframes rc-photo-in{from{clip-path:inset(0 0 100% 0 round 26px);translate:0 20px}to{clip-path:inset(0 0 0 0 round 26px);translate:0 0}}
+@keyframes rc-kenburns{from{scale:1.12}to{scale:1}}
+@keyframes rc-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes rc-drift{from{translate:0 0}to{translate:-40px 30px}}
 </style>
 
 <!-- asset-versions:start (scripts/stamp-assets.mjs) -->
@@ -169,18 +239,28 @@
 <main class="rc">
   <!-- ヒーロー -->
   <section class="rc-hero">
-    <div class="rc-wrap">
+    <div class="rc-wrap rc-hero-grid">
+      <div class="rc-hero-head">
       <a class="pm-back-link" href="index.html">← トップに戻る</a>
       <div class="pm-eyebrow" style="margin-top:18px">PHOTOGRAPHER WANTED</div>
-      <h1 class="rc-title">名古屋・岐阜で、<br>出会いを後押しする<br class="rc-sp">カメラマンを募集しています</h1>
+      <h1 class="rc-title"><span>名古屋・岐阜で、</span><br><span>出会いを後押しする</span><br class="rc-sp"><span>カメラマンを募集しています</span></h1>
+      </div>
+      <figure class="rc-hero-photo">
+        <div class="rc-hero-frame"><img src="assets/recruit-hero.webp" alt="名古屋の街なかで、カメラマンが男性のプロフィール写真を撮影している様子" width="1200" height="800" fetchpriority="high" decoding="async"></div>
+        <span class="rc-float rc-float-a" aria-hidden="true">📍 名古屋・岐阜の街なかで</span>
+        <span class="rc-float rc-float-b" aria-hidden="true">📷 1件 ¥4,000〜</span>
+        <figcaption>※写真はイメージです</figcaption>
+      </figure>
+      <div class="rc-hero-body">
       <p class="rc-lead">PhotoMatchは、マッチングアプリ用のプロフィール写真に特化した出張撮影サービスです。集客・決済・日程調整は運営が担当。あなたは、撮影と写真選び・納品に集中できます。</p>
-      <div class="rc-stats">
-        <div class="rc-stat"><div class="rc-stat-k">撮影報酬</div><div class="rc-stat-v">¥4,000<small>〜/件</small></div><div class="rc-stat-note">一眼の場合<br class="rc-sp">（スマホは¥3,000）</div></div>
+      <div class="rc-stats" data-stagger="up">
+        <div class="rc-stat"><div class="rc-stat-k">撮影報酬</div><div class="rc-stat-v"><span data-count data-count-duration="1200">¥4,000</span><small>〜/件</small></div><div class="rc-stat-note">一眼の場合<br class="rc-sp">（スマホは¥3,000）</div></div>
         <div class="rc-stat"><div class="rc-stat-k">登録料</div><div class="rc-stat-v">¥0</div></div>
-        <div class="rc-stat"><div class="rc-stat-k">働き方</div><div class="rc-stat-v">30分<small>単位</small></div></div>
+        <div class="rc-stat"><div class="rc-stat-k">働き方</div><div class="rc-stat-v"><span data-count data-count-duration="900">30</span>分<small>単位</small></div></div>
         <div class="rc-stat"><div class="rc-stat-k">お支払い</div><div class="rc-stat-v">翌月<small>25日</small></div></div>
       </div>
       <a class="pm-btn pm-btn-primary rc-cta" href="#apply">応募フォームへ</a>
+      </div>
     </div>
   </section>
 
@@ -189,8 +269,13 @@
     <div class="rc-wrap">
       <div class="pm-eyebrow">OUR MISSION</div>
       <h2 class="pm-section-title">一枚の写真で、出会いのきっかけをつくる</h2>
+      <div class="rc-mission">
+      <figure class="rc-photo rc-mission-photo" data-reveal="zoom"><div class="rc-photo-frame"><img src="assets/recruit-talk.webp" alt="岐阜・長良川沿いで、カメラマンとお客様が笑顔で話している様子" width="1200" height="800" loading="lazy" decoding="async"></div><figcaption>※写真はイメージです</figcaption></figure>
+      <div class="rc-mission-text" data-reveal>
       <p class="rc-p">マッチングアプリでは、最初に見られるのはプロフィール写真です。人柄が良くても、写真で伝わらなければ、メッセージのやり取りまでたどり着けません。</p>
       <p class="rc-p">私たちが撮りたいのは、作り込んだ「作品」ではなく、<b>その人らしさが自然に伝わり、会ってみたいと思ってもらえる一枚</b>です。撮られることに慣れていないお客様の緊張をほぐし、いちばん良い表情を引き出せるカメラマンを探しています。</p>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -199,14 +284,28 @@
     <div class="rc-wrap">
       <div class="pm-eyebrow">MERITS</div>
       <h2 class="pm-section-title">PhotoMatchで働く6つのメリット</h2>
-      <div class="rc-grid">
+      <div class="rc-grid" data-stagger="up">
         <div class="rc-merit"><div class="rc-num">01</div><div class="rc-merit-t">好きな時間に、30分単位で働ける</div><div class="rc-merit-d">管理画面で、撮影を受けられる枠を30分単位で自由に開け閉めできます。予約は3日後以降の日程に入るので、急な予約に振り回されません。忙しい時期は「予約受付の一時休止」もできます。</div></div>
-        <div class="rc-merit"><div class="rc-num">02</div><div class="rc-merit-t">集客・決済・日程変更は運営におまかせ</div><div class="rc-merit-d">お客様は予約時にカードで支払い済み。料金の受け渡しや日程変更・キャンセルの手続きは運営が行います。カメラマンが営業や集金をする必要はありません。</div></div>
+        <div class="rc-merit"><div class="rc-num">02</div><div class="rc-merit-t">集客・決済・日程変更は運営におまかせ</div><div class="rc-merit-d">お客様は予約時にカード・PayPayで支払い済み。料金の受け渡しや日程変更・キャンセルの手続きは運営が行います。カメラマンが営業や集金をする必要はありません。</div></div>
         <div class="rc-merit"><div class="rc-num">03</div><div class="rc-merit-t">自分のページで「指名」される</div><div class="rc-merit-d">お客様は、カメラマンのプロフィールやレビューを見て、撮影をお願いするカメラマンを選びます。撮影後のレビューはあなたのページに載るので、撮るほどに実績と評判が積み上がります。</div></div>
         <div class="rc-merit"><div class="rc-num">04</div><div class="rc-merit-t">事前カウンセリングで準備しやすい</div><div class="rc-merit-d">使うアプリ、なりたい印象、当日の服装などを、お客様が予約後に回答します。撮影前に内容を確認できるので、初対面でもスムーズに撮影に入れます。</div></div>
         <div class="rc-merit"><div class="rc-num">05</div><div class="rc-merit-t">集合場所が決まっていて、移動が少ない</div><div class="rc-merit-d">撮影はエリアごとに決まった集合場所からスタート。同じ日に何件撮影しても、移動は基本的に1往復で済みます。1日に複数件まとめて入れるほど効率よく稼げます。</div></div>
         <div class="rc-merit"><div class="rc-num">06</div><div class="rc-merit-t">オプション・延長で報酬アップ</div><div class="rc-merit-d">お客様がオプションを付けると1予約につき¥1,500、撮影延長は15分ごとに¥1,500を加算。お客様の直前のキャンセルにも、補償（前日¥1,000・当日¥2,000）をお支払いします。</div></div>
       </div>
+    </div>
+  </section>
+
+  <!-- 仕事の流れ -->
+  <section class="rc-sec" id="work">
+    <div class="rc-wrap">
+      <div class="pm-eyebrow">WORK</div>
+      <h2 class="pm-section-title">撮影から納品までの、1件の流れ</h2>
+      <figure class="rc-photo rc-work-photo" data-reveal="zoom"><div class="rc-photo-frame is-illust"><img src="assets/recruit-work.webp" alt="街なかでの撮影、パソコンでの写真選び、オンラインでの納品の流れのイラスト" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+      <ol class="rc-steps" data-stagger="up">
+        <li><span class="rc-step-n">01</span><b>撮影（45分）</b><span>集合場所でお客様と合流。会話で緊張をほぐしながら、街なかで撮影します。</span></li>
+        <li><span class="rc-step-n">02</span><b>写真選び・補正</b><span>パソコンで写真を選び、明るさ・色味などの基本的な補正をします。</span></li>
+        <li><span class="rc-step-n">03</span><b>納品</b><span>Googleドライブで納品。撮影日から3営業日以内にお届けします。</span></li>
+      </ol>
     </div>
   </section>
 
@@ -235,7 +334,7 @@
         <li>報酬の見込み・明細は、カメラマン管理画面の「報酬」でいつでも確認できます。</li>
       </ul>
 
-      <div class="rc-day">
+      <div class="rc-day" data-reveal>
         <div class="rc-day-h">繁忙期の土曜日の例（名古屋）</div>
         <div class="rc-day-rows">
           <div class="rc-day-row"><span class="rc-time">10:00</span><span>撮影（1件目）スタンダード</span></div>
@@ -245,7 +344,7 @@
           <div class="rc-day-row"><span class="rc-time">14:30</span><span>撮影（4件目）スタンダード</span></div>
           <div class="rc-day-row"><span class="rc-time">15:30</span><span>撮影（5件目）スマホプラン</span></div>
         </div>
-        <div class="rc-day-sum">この日の報酬 <b>¥22,000</b><small>（¥4,000×4件＋¥3,000＋オプション¥1,500＋延長¥1,500）</small></div>
+        <div class="rc-day-sum">この日の報酬 <b data-count data-count-delay="900">¥22,000</b><small>（¥4,000×4件＋¥3,000＋オプション¥1,500＋延長¥1,500）</small></div>
         <div class="rc-day-note">45分のプランは、前後の準備を含めて1時間の枠を使います。写真選び・納品は撮影日から3営業日以内です。</div>
       </div>
     </div>
@@ -256,7 +355,7 @@
     <div class="rc-wrap">
       <div class="pm-eyebrow">FOR YOU</div>
       <h2 class="pm-section-title">こんな方におすすめ</h2>
-      <div class="rc-checks">
+      <div class="rc-checks" data-stagger="up">
         <div class="rc-check">本業や学業の合間に、副業として撮影の仕事をしたい</div>
         <div class="rc-check">集客や集金に時間を使わず、撮影そのものに集中したい</div>
         <div class="rc-check">人と話すのが好きで、相手の緊張をほぐすのが得意</div>
@@ -273,7 +372,7 @@
     <div class="rc-wrap">
       <div class="pm-eyebrow">REQUIREMENTS</div>
       <h2 class="pm-section-title">応募条件</h2>
-      <div class="pm-card rc-req">
+      <div class="pm-card rc-req" data-reveal>
         <dl>
           <dt>活動エリア</dt><dd>名古屋または岐阜の集合場所に通える方</dd>
           <dt>稼働</dt><dd>月2回以上、撮影できる方（日時は自分で選べます）</dd>
@@ -294,7 +393,8 @@
     <div class="rc-wrap">
       <div class="pm-eyebrow">FLOW</div>
       <h2 class="pm-section-title">応募から撮影開始までの流れ</h2>
-      <ol class="rc-flow">
+      <figure class="rc-photo rc-flow-photo" data-reveal="zoom"><div class="rc-photo-frame is-illust"><img src="assets/recruit-entry.webp" alt="応募フォーム、オンライン面談、撮影開始までの流れのイラスト" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+      <ol class="rc-flow" data-stagger="up">
         <li><b>応募フォームから応募</b><span>機材・撮影経験・作例のURLなどを入力してください。</span></li>
         <li><b>作例の審査</b><span>運営が作例を拝見し、メールでご連絡します。</span></li>
         <li><b>オンライン面談・説明</b><span>撮影の進め方、お客様とのコミュニケーション、ルールをご説明します（無料）。</span></li>
@@ -309,7 +409,7 @@
     <div class="rc-wrap">
       <div class="pm-eyebrow">FAQ</div>
       <h2 class="pm-section-title">よくある質問</h2>
-      <div class="rc-faq">
+      <div class="rc-faq" data-stagger="up">
         <details><summary>1日1件だけでも大丈夫ですか？</summary><p>大丈夫です。開けた枠にだけ予約が入るので、1日1件だけでも、1日に何件もまとめて入れても構いません。月2回以上の稼働をお願いしています。</p></details>
         <details><summary>お客様とのやり取りは必要ですか？</summary><p>撮影前のあいさつや当日の連絡は、サイト内のメッセージで行います（個人の連絡先の交換は不要です）。日程変更・キャンセル・お支払いの対応は運営が行います。</p></details>
         <details><summary>雨の日はどうなりますか？</summary><p>小雨の場合は、アーケードなど屋根のある場所で撮影します。大雨・台風などで撮影が難しい場合は、運営がお客様と日程を調整します。</p></details>
