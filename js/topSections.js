@@ -6,7 +6,7 @@ import {
   STATS, TARGET_PAINS, TARGET_PAINS_EN, TARGET_PAIN_FIXES, TARGET_PAIN_FIXES_EN, SUPPORTED_APPS, SUPPORTED_APPS_EN,
   TESTIMONIALS, PRICING_PLANS, SAFETY_POINTS, FAQS, HOW_IT_WORKS,
   SEASONS, SEASONAL_LOCATIONS, SLOT_TIMES, EVENING_START_TIME,
-  perPhotoPrice, minPerPhotoPrice, minPlanPrice, DISCOUNT_CAMPAIGN,
+  minPlanPrice, DISCOUNT_CAMPAIGN,
 } from './data.js';
 import { getLang, L, t, tf, discountLabelText } from './i18n.js';
 import { escapeHtml } from './util.js';
@@ -67,7 +67,7 @@ export const heroPerPhotoText = () => tf('top.hero.perPhoto', { price: minPlanPr
 export const stickyPriceHtml = () => `
     ${DISCOUNT_CAMPAIGN ? `<span class="pm-sticky-cta-total-label" style="color:var(--pm-warn-text);font-weight:700">${t('top.sticky.off')}</span>` : ''}
     <span class="pm-sticky-cta-total-value">¥${minPlanPrice().toLocaleString()}<small style="font:700 11px var(--pm-font-body)">〜</small></span>
-    <span class="pm-sticky-cta-total-label">${tf('top.sticky.sub', { price: minPerPhotoPrice().toLocaleString() })}</span>`;
+    <span class="pm-sticky-cta-total-label">${t('top.sticky.sub')}</span>`;
 
 // 割引キャンペーン（DISCOUNT_CAMPAIGN があるときだけ）。{ hero, pricing } または null。
 export function campaignHtml() {
@@ -88,7 +88,7 @@ export function campaignHtml() {
   };
 }
 
-// 料金プランのカード。上の色帯（撮影の種類とプラン名）、料金と1枚あたり、撮影時間・撮り方・納品枚数の3つの枠、
+// 料金プランのカード。上の色帯（撮影の種類とプラン名）、料金、撮影時間・撮り方・納品枚数の3つの枠、
 // おすすめ、予約ボタン。色はプランごと（PLAN_THEME）。一眼で撮るプランは、撮り方の枠をオーロラ色の枠＋「PRO」に（.is-pro）。
 const PLAN_ICON = {
   clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -133,7 +133,7 @@ export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURICom
         <span style="font:600 14px var(--pm-font-num);color:var(--pm-text-muted);text-decoration:line-through">¥${pl.originalPrice}</span>
         <span style="font:700 11px var(--pm-font-body);color:#fff;background:var(--pm-warn);padding:2px 8px;border-radius:100px">${discountLabelText(pl.discountLabel)}</span>
       </div>` : ''}
-      <div class="pm-plan-price"><div><b><span data-count data-count-duration="1100">¥${pl.price}</span></b><small>${t('profile.taxIncluded')}</small></div><div class="pm-plan-per2"><span>${t('top.pricing.perPhoto')}</span><strong>¥${perPhotoPrice(pl).toLocaleString()}</strong></div></div>
+      <div class="pm-plan-price"><b class="pm-plan-amount"><span class="pm-plan-yen">¥</span><span data-count data-count-duration="1100">${pl.price}</span></b><small>${t('profile.taxIncluded')}</small></div>
       <div class="pm-plan-specs">${specs.map(([ic, v, sub], k) => `<div class="pm-plan-spec${k === 1 && kind !== 'phone' ? ' is-pro' : ''}">${ic}<span>${v}</span><em>${sub}</em></div>`).join('')}</div>
       ${pl.recommend ? `<div class="pm-plan-rec-title">${t('top.pricing.recommend')}</div><ul class="pm-plan-rec2">${L(pl, 'recommend').map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''}
       <div class="pm-plan-cta">${t('profile.bookThisPlan')} <span class="pm-plan-cta-arrow" aria-hidden="true">→</span></div>

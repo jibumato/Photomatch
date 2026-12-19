@@ -1224,9 +1224,6 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-plan-price { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
 .pm-plan-price b { font: 800 30px/1 var(--pm-font-num); letter-spacing: -0.01em; }
 .pm-plan-price small { display: block; margin-top: 5px; font: 11px var(--pm-font-body); color: var(--pm-text-3); }
-.pm-plan-per2 { text-align: center; padding: 7px 11px; border-radius: 12px; background: oklch(0.96 0.03 210); color: oklch(0.38 0.1 222); }
-.pm-plan-per2 span { display: block; font: 700 10px/1 var(--pm-font-body); margin-bottom: 4px; }
-.pm-plan-per2 strong { font: 800 17px/1 var(--pm-font-num); }
 .pm-plan-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px 0; }
 .pm-plan-spec { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 4px; border-radius: 12px; background: oklch(0.975 0.01 215); font: 700 12px/1.3 var(--pm-font-body); color: oklch(0.32 0.03 240); text-align: center; }
 .pm-plan-spec svg { color: var(--plan-c2); }
@@ -1382,3 +1379,11 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 @keyframes pm-reason-in { from { scale: .7; rotate: -8deg; } to { scale: 1; rotate: 0deg; } }
 @keyframes pm-reason-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes pm-reason-flash { 0%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 4px oklch(0.88 0.05 205), 0 12px 22px -10px oklch(0.5 0.1 225 / 0.45); } 40% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px oklch(0.78 0.13 205 / 0.8), 0 12px 26px -8px oklch(0.5 0.14 222 / 0.55); } }
+
+/* 料金カード：料金を大きく、プランの色のグラデーションで。税込は数字の横に小さく、下にプランの色の短い線 */
+.pm-plan-card2 .pm-plan-price { position: relative; display: flex; align-items: baseline; justify-content: flex-start; gap: 6px; padding: 4px 0 12px; }
+.pm-plan-card2 .pm-plan-price::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--plan-c1), var(--plan-c2)); }
+.pm-plan-card2 .pm-plan-amount { display: inline-flex; align-items: baseline; font: 800 clamp(40px, 11vw, 46px)/1 var(--pm-font-num); letter-spacing: -0.025em; background: linear-gradient(120deg, var(--plan-c2), color-mix(in oklch, var(--plan-c2) 55%, oklch(0.22 0.04 250))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pm-plan-card2 .pm-plan-yen { font-size: .58em; margin-right: 2px; letter-spacing: 0; }
+.pm-plan-card2 .pm-plan-price small { display: inline; margin: 0; font: 700 12px var(--pm-font-body); color: var(--pm-text-3); }
+@media (min-width: 861px) { .pm-plan-card2 .pm-plan-amount { font-size: 40px; } }
