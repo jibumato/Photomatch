@@ -13,7 +13,7 @@
 // 公開ページ（PUBLIC_PAGES）では、data-reveal が無くても見出し・カードを自動で表示アニメ対象にする。
 // 予約・管理画面などの操作する画面は対象外。
 
-const PUBLIC_PAGES = /^(index|nagoya|gifu|column(-[\w-]+)?|article|meeting-points|monitor)$/;
+const PUBLIC_PAGES = /^(index|nagoya|gifu|column(-[\w-]+)?|article|meeting-points|monitor|recruit)$/;
 const AUTO_SELECTOR = '.pm-eyebrow, .pm-section-title, .pm-section-sub, .pm-card';
 const SKIP_INSIDE = 'header, footer, .pm-hero2, .pm-sticky-cta, [data-no-reveal]';
 const MAX_STAGGER = 6;

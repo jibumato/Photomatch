@@ -67,7 +67,7 @@
 .rc-check{background:#fff;border-radius:14px;padding:14px 16px 14px 44px;position:relative;font:700 13px/1.7 var(--pm-font-body)}
 .rc-check::before{content:"✓";position:absolute;left:16px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;font:700 12px/20px sans-serif;text-align:center}
 .rc-req{padding:8px 22px}
-.rc-req dl{margin:0;display:grid;grid-template-columns:110px 1fr}
+.rc-req dl{margin:0;display:grid;grid-template-columns:150px 1fr}
 .rc-req dt,.rc-req dd{padding:12px 0;border-bottom:1px solid var(--pm-border);font:13px/1.8 var(--pm-font-body);margin:0}
 .rc-req dt{font-weight:700}
 .rc-req dt:last-of-type,.rc-req dd:last-of-type{border-bottom:none}
@@ -164,6 +164,66 @@
 @keyframes rc-kenburns{from{scale:1.12}to{scale:1}}
 @keyframes rc-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
 @keyframes rc-drift{from{translate:0 0}to{translate:-40px 30px}}
+/* ---- アイコン ---- */
+.rc-stat{position:relative}
+.rc-stat-ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:oklch(0.95 0.04 205);color:oklch(0.48 0.13 212);margin-bottom:6px}
+.rc-merit{position:relative;overflow:hidden}
+.rc-merit::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,oklch(0.94 0.05 205),transparent 70%);pointer-events:none;transition:scale .5s ease}
+.rc-merit-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.rc-merit-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--pm-brand-grad);color:#fff;box-shadow:0 10px 20px -10px oklch(0.5 0.15 215/0.7)}
+.rc-merit .rc-num{font-size:22px;opacity:.25;letter-spacing:.04em}
+.rc-dt-ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:oklch(0.95 0.04 205);color:oklch(0.48 0.13 212);margin-right:8px;vertical-align:middle}
+.rc-req dt{display:flex;align-items:center}
+/* ---- 報酬の表 ---- */
+.rc-table td.num b{font:800 16px var(--pm-font-num);background:linear-gradient(120deg,oklch(0.55 0.14 205),oklch(0.42 0.14 230));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rc-table tbody tr{transition:background-color .25s ease}
+@media (hover:hover){.rc-table tbody tr:hover{background:oklch(0.975 0.015 205)}}
+.rc-table td.num:not(:has(b)){color:oklch(0.45 0.13 160);font-weight:700}
+/* ---- 1日の例：時刻を縦の線でつなぐ ---- */
+.rc-day-rows{position:relative;padding-left:16px}
+.rc-day-rows::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(oklch(0.75 0.12 205),oklch(0.85 0.06 210));transform-origin:top}
+.rc-day-row{position:relative}
+.rc-day-row::before{content:"";position:absolute;left:-16px;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px oklch(0.65 0.13 205)}
+.rc-day-row.rc-break::before{box-shadow:0 0 0 2px oklch(0.85 0.03 220)}
+.rc-day-sum{padding:12px 14px;border-radius:14px;background:oklch(0.97 0.02 205)}
+/* ---- よくある質問：Q と A ---- */
+.rc-faq summary{display:flex;align-items:center;gap:10px;list-style:none}
+.rc-faq summary::-webkit-details-marker{display:none}
+.rc-faq summary::before{content:"Q";flex-shrink:0;width:26px;height:26px;border-radius:9px;background:oklch(0.95 0.04 205);color:oklch(0.42 0.14 212);font:800 13px/26px var(--pm-font-num);text-align:center;transition:background .3s ease,color .3s ease}
+.rc-faq summary::after{content:"＋";margin-left:auto;flex-shrink:0;width:26px;height:26px;border-radius:50%;background:oklch(0.97 0.015 215);color:oklch(0.6 0.12 210);display:flex;align-items:center;justify-content:center;font:600 15px var(--pm-font-num);transition:rotate .35s cubic-bezier(.34,1.56,.64,1),background .3s ease,color .3s ease}
+.rc-faq details[open] summary::before{background:var(--pm-brand-grad);color:#fff}
+.rc-faq details[open] summary::after{rotate:45deg;background:var(--pm-brand-grad);color:#fff}
+.rc-faq p{position:relative;padding-left:36px}
+.rc-faq p::before{content:"A";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:9px;background:oklch(0.96 0.04 350);color:oklch(0.55 0.18 355);font:800 13px/26px var(--pm-font-num);text-align:center}
+@media (hover:hover){.rc-faq details:not([open]):hover{translate:0 -2px;box-shadow:0 10px 22px -14px oklch(0.5 0.14 220/0.4)}.rc-faq details:not([open]):hover summary::after{rotate:90deg}}
+.rc-faq details{transition:translate .3s ease,box-shadow .3s ease,border-color .3s ease}
+/* ---- 応募フォーム ---- */
+.rc-entry-badges{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.rc-entry-badges span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:100px;background:#fff;font:700 12px var(--pm-font-body);color:oklch(0.35 0.06 225);box-shadow:0 6px 14px -8px oklch(0.5 0.1 225/0.35)}
+.rc-entry-badges svg{color:oklch(0.5 0.13 210)}
+.rc-form .pm-input,.rc-form .pm-textarea{transition:border-color .25s ease,box-shadow .25s ease}
+.rc-form .pm-input:focus,.rc-form .pm-textarea:focus{border-color:oklch(0.7 0.12 205);box-shadow:0 0 0 4px oklch(0.92 0.05 205/0.8)}
+.rc-form .pm-field{transition:translate .25s ease}
+.rc-form .pm-field:focus-within>label{color:oklch(0.42 0.14 212)}
+#rc-mobile-cta{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s ease}
+#rc-mobile-cta.is-off{transform:translateY(110%);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .pm-motion .rc-stat[data-reveal]:not(.is-in) .rc-stat-ic{scale:0}
+  .pm-motion .rc-stat[data-reveal].is-in .rc-stat-ic{animation:pm-faq-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*90ms + .5s) both}
+  .pm-motion .rc-merit[data-reveal]:not(.is-in) .rc-merit-ic{scale:0;rotate:-30deg}
+  .pm-motion .rc-merit[data-reveal].is-in .rc-merit-ic{animation:pm-step-num .6s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*90ms + .2s) both}
+  .pm-motion .rc-req[data-reveal]:not(.is-in) .rc-dt-ic{scale:0}
+  .rc-req.is-in .rc-dt-ic{animation:pm-faq-pop .45s cubic-bezier(.34,1.56,.64,1) both}
+  .rc-req.is-in dt:nth-of-type(2) .rc-dt-ic{animation-delay:.08s}.rc-req.is-in dt:nth-of-type(3) .rc-dt-ic{animation-delay:.16s}.rc-req.is-in dt:nth-of-type(4) .rc-dt-ic{animation-delay:.24s}.rc-req.is-in dt:nth-of-type(5) .rc-dt-ic{animation-delay:.32s}.rc-req.is-in dt:nth-of-type(6) .rc-dt-ic{animation-delay:.4s}.rc-req.is-in dt:nth-of-type(7) .rc-dt-ic{animation-delay:.48s}.rc-req.is-in dt:nth-of-type(8) .rc-dt-ic{animation-delay:.56s}
+  .pm-motion .rc-table[data-reveal]:not(.is-in) tbody tr{opacity:0;translate:-12px 0}
+  .rc-table.is-in tbody tr{animation:pm-loc-from-left .45s cubic-bezier(.2,.7,.2,1) both}
+  .rc-table.is-in tbody tr:nth-child(2){animation-delay:.08s}.rc-table.is-in tbody tr:nth-child(3){animation-delay:.16s}.rc-table.is-in tbody tr:nth-child(4){animation-delay:.24s}.rc-table.is-in tbody tr:nth-child(5){animation-delay:.32s}.rc-table.is-in tbody tr:nth-child(6){animation-delay:.4s}
+  .pm-motion .rc-day[data-reveal]:not(.is-in) .rc-day-rows::before{scale:1 0}
+  .rc-day-rows::before{transition:scale 1s cubic-bezier(.2,.7,.2,1) .1s}
+  @media (hover:hover){.rc-merit:hover .rc-merit-ic{animation:rc-wiggle .6s ease}.rc-merit:hover::after{scale:1.6}.rc-stat:hover .rc-stat-ic{animation:rc-wiggle .6s ease}}
+  .rc-merit-ic{animation-fill-mode:both}
+}
+@keyframes rc-wiggle{0%,100%{rotate:0deg}25%{rotate:-10deg}50%{rotate:8deg}75%{rotate:-4deg}}
 </style>
 
 <!-- asset-versions:start (scripts/stamp-assets.mjs) -->
@@ -186,7 +246,7 @@
     "/js/i18n.js": "/js/i18n.js?v=67c4884cba",
     "/js/layout.js": "/js/layout.js?v=e1b384702b",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=05b738d842",
-    "/js/motion.js": "/js/motion.js?v=f0bd547016",
+    "/js/motion.js": "/js/motion.js?v=c3d3999756",
     "/js/opsCoordinate.js": "/js/opsCoordinate.js?v=e0d00216c8",
     "/js/pages/admin.js": "/js/pages/admin.js?v=92345378dc",
     "/js/pages/area.js": "/js/pages/area.js?v=5f597f14f1",
@@ -205,7 +265,7 @@
     "/js/pages/payslip.js": "/js/pages/payslip.js?v=d7460912b4",
     "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=0a28de04f0",
     "/js/pages/profile.js": "/js/pages/profile.js?v=bbcf4063f1",
-    "/js/pages/recruit.js": "/js/pages/recruit.js?v=c7fcebe2b6",
+    "/js/pages/recruit.js": "/js/pages/recruit.js?v=90ab53741f",
     "/js/pages/reset-password.js": "/js/pages/reset-password.js?v=40375debb3",
     "/js/pages/search.js": "/js/pages/search.js?v=f786ec2b5b",
     "/js/pages/staff-pick.js": "/js/pages/staff-pick.js?v=6fe6a05d1d",
@@ -253,12 +313,12 @@
       <div class="rc-hero-body">
       <p class="rc-lead">PhotoMatchは、マッチングアプリ用のプロフィール写真に特化した出張撮影サービスです。集客・決済・日程調整は運営が担当。あなたは、撮影と写真選び・納品に集中できます。</p>
       <div class="rc-stats" data-stagger="up">
-        <div class="rc-stat"><div class="rc-stat-k">撮影報酬</div><div class="rc-stat-v"><span data-count data-count-duration="1200">¥4,000</span><small>〜/件</small></div><div class="rc-stat-note">一眼の場合<br class="rc-sp">（スマホは¥3,000）</div></div>
-        <div class="rc-stat"><div class="rc-stat-k">登録料</div><div class="rc-stat-v">¥0</div></div>
-        <div class="rc-stat"><div class="rc-stat-k">働き方</div><div class="rc-stat-v"><span data-count data-count-duration="900">30</span>分<small>単位</small></div></div>
-        <div class="rc-stat"><div class="rc-stat-k">お支払い</div><div class="rc-stat-v">翌月<small>25日</small></div></div>
+        <div class="rc-stat"><span class="rc-stat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><div class="rc-stat-k">撮影報酬</div><div class="rc-stat-v"><span data-count data-count-duration="1200">¥4,000</span><small>〜/件</small></div><div class="rc-stat-note">一眼の場合<br class="rc-sp">（スマホは¥3,000）</div></div>
+        <div class="rc-stat"><span class="rc-stat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg></span><div class="rc-stat-k">登録料</div><div class="rc-stat-v">¥0</div></div>
+        <div class="rc-stat"><span class="rc-stat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="rc-stat-k">働き方</div><div class="rc-stat-v"><span data-count data-count-duration="900">30</span>分<small>単位</small></div></div>
+        <div class="rc-stat"><span class="rc-stat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div class="rc-stat-k">お支払い</div><div class="rc-stat-v">翌月<small>25日</small></div></div>
       </div>
-      <a class="pm-btn pm-btn-primary rc-cta" href="#apply">応募フォームへ</a>
+      <a class="pm-btn pm-btn-primary rc-cta" id="rc-hero-cta" href="#apply">応募フォームへ</a>
       </div>
     </div>
   </section>
@@ -284,12 +344,12 @@
       <div class="pm-eyebrow">MERITS</div>
       <h2 class="pm-section-title">PhotoMatchで働く6つのメリット</h2>
       <div class="rc-grid" data-stagger="up">
-        <div class="rc-merit"><div class="rc-num">01</div><div class="rc-merit-t">好きな時間に、30分単位で働ける</div><div class="rc-merit-d">管理画面で、撮影を受けられる枠を30分単位で自由に開け閉めできます。予約は3日後以降の日程に入るので、急な予約に振り回されません。忙しい時期は「予約受付の一時休止」もできます。</div></div>
-        <div class="rc-merit"><div class="rc-num">02</div><div class="rc-merit-t">集客・決済・日程変更は運営におまかせ</div><div class="rc-merit-d">お客様は予約時にカード・PayPayで支払い済み。料金の受け渡しや日程変更・キャンセルの手続きは運営が行います。カメラマンが営業や集金をする必要はありません。</div></div>
-        <div class="rc-merit"><div class="rc-num">03</div><div class="rc-merit-t">自分のページで「指名」される</div><div class="rc-merit-d">お客様は、カメラマンのプロフィールやレビューを見て、撮影をお願いするカメラマンを選びます。撮影後のレビューはあなたのページに載るので、撮るほどに実績と評判が積み上がります。</div></div>
-        <div class="rc-merit"><div class="rc-num">04</div><div class="rc-merit-t">事前カウンセリングで準備しやすい</div><div class="rc-merit-d">使うアプリ、なりたい印象、当日の服装などを、お客様が予約後に回答します。撮影前に内容を確認できるので、初対面でもスムーズに撮影に入れます。</div></div>
-        <div class="rc-merit"><div class="rc-num">05</div><div class="rc-merit-t">集合場所が決まっていて、移動が少ない</div><div class="rc-merit-d">撮影はエリアごとに決まった集合場所からスタート。同じ日に何件撮影しても、移動は基本的に1往復で済みます。1日に複数件まとめて入れるほど効率よく稼げます。</div></div>
-        <div class="rc-merit"><div class="rc-num">06</div><div class="rc-merit-t">オプション・延長で報酬アップ</div><div class="rc-merit-d">お客様がオプションを付けると1予約につき¥1,500、撮影延長は15分ごとに¥1,500を加算。お客様の直前のキャンセルにも、補償（前日¥1,000・当日¥2,000）をお支払いします。</div></div>
+        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="rc-num">01</div></div><div class="rc-merit-t">好きな時間に、30分単位で働ける</div><div class="rc-merit-d">管理画面で、撮影を受けられる枠を30分単位で自由に開け閉めできます。予約は3日後以降の日程に入るので、急な予約に振り回されません。忙しい時期は「予約受付の一時休止」もできます。</div></div>
+        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div class="rc-num">02</div></div><div class="rc-merit-t">集客・決済・日程変更は運営におまかせ</div><div class="rc-merit-d">お客様は予約時にカード・PayPayで支払い済み。料金の受け渡しや日程変更・キャンセルの手続きは運営が行います。カメラマンが営業や集金をする必要はありません。</div></div>
+        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 11-5.7"/><path d="M18 13l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/></svg></span><div class="rc-num">03</div></div><div class="rc-merit-t">自分のページで「指名」される</div><div class="rc-merit-d">お客様は、カメラマンのプロフィールやレビューを見て、撮影をお願いするカメラマンを選びます。撮影後のレビューはあなたのページに載るので、撮るほどに実績と評判が積み上がります。</div></div>
+        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg></span><div class="rc-num">04</div></div><div class="rc-merit-t">事前カウンセリングで準備しやすい</div><div class="rc-merit-d">使うアプリ、なりたい印象、当日の服装などを、お客様が予約後に回答します。撮影前に内容を確認できるので、初対面でもスムーズに撮影に入れます。</div></div>
+        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div class="rc-num">05</div></div><div class="rc-merit-t">集合場所が決まっていて、移動が少ない</div><div class="rc-merit-d">撮影はエリアごとに決まった集合場所からスタート。同じ日に何件撮影しても、移動は基本的に1往復で済みます。1日に複数件まとめて入れるほど効率よく稼げます。</div></div>
+        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div class="rc-num">06</div></div><div class="rc-merit-t">オプション・延長で報酬アップ</div><div class="rc-merit-d">お客様がオプションを付けると1予約につき¥1,500、撮影延長は15分ごとに¥1,500を加算。お客様の直前のキャンセルにも、補償（前日¥1,000・当日¥2,000）をお支払いします。</div></div>
       </div>
     </div>
   </section>
@@ -315,7 +375,7 @@
       <h2 class="pm-section-title">撮影報酬</h2>
       <p class="rc-p">撮影1件ごとの定額制です（税込）。インボイス（適格請求書発行事業者）の登録の有無にかかわらず、同じ金額をお支払いします。</p>
       <div class="rc-table-wrap">
-        <table class="rc-table">
+        <table class="rc-table" data-reveal>
           <thead><tr><th>内容</th><th>報酬</th></tr></thead>
           <tbody>
             <tr><td>スタンダード／スタンダードプラス／結婚相談所プラン</td><td class="num"><b>¥4,000</b></td></tr>
@@ -373,14 +433,14 @@
       <h2 class="pm-section-title">応募条件</h2>
       <div class="pm-card rc-req" data-reveal>
         <dl>
-          <dt>活動エリア</dt><dd>名古屋または岐阜の集合場所に通える方</dd>
-          <dt>稼働</dt><dd>月2回以上、撮影できる方（日時は自分で選べます）</dd>
-          <dt>カメラ</dt><dd>一眼レフまたはミラーレス一眼。ポートレートに向いたレンズ（F1.8〜2.8程度の単焦点、またはF2.8／F4通しのズームなど）</dd>
-          <dt>スマートフォン</dt><dd>スマホプランの撮影ができる、カメラ性能のよいスマートフォン</dd>
-          <dt>パソコン</dt><dd>写真の選定・補正と、Googleドライブでの納品ができること</dd>
-          <dt>経験</dt><dd>人物撮影の経験があり、作例（人物写真10〜20枚程度）をURLで提出できる方</dd>
-          <dt>契約</dt><dd>業務委託契約（18歳以上。本業がある方は、副業が可能か事前にご確認ください）</dd>
-          <dt>身だしなみ</dt><dd>お客様に安心していただける、清潔感のある服装・身だしなみ</dd>
+          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>活動エリア</dt><dd>名古屋または岐阜の集合場所に通える方</dd>
+          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>稼働</dt><dd>月2回以上、撮影できる方（日時は自分で選べます）</dd>
+          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>カメラ</dt><dd>一眼レフまたはミラーレス一眼。ポートレートに向いたレンズ（F1.8〜2.8程度の単焦点、またはF2.8／F4通しのズームなど）</dd>
+          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>スマートフォン</dt><dd>スマホプランの撮影ができる、カメラ性能のよいスマートフォン</dd>
+          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>パソコン</dt><dd>写真の選定・補正と、Googleドライブでの納品ができること</dd>
+          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>経験</dt><dd>人物撮影の経験があり、作例（人物写真10〜20枚程度）をURLで提出できる方</dd>
+          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>契約</dt><dd>業務委託契約（18歳以上。本業がある方は、副業が可能か事前にご確認ください）</dd>
+          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></span>身だしなみ</dt><dd>お客様に安心していただける、清潔感のある服装・身だしなみ</dd>
         </dl>
       </div>
       <p class="rc-p" style="margin-top:14px">登録料・研修費などの費用は一切かかりません。</p>
@@ -425,14 +485,22 @@
     <div class="rc-wrap">
       <div class="pm-eyebrow">ENTRY</div>
       <h2 class="pm-section-title">応募フォーム</h2>
+      <div class="rc-entry-badges" data-stagger="up"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>スマホから応募OK</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg>登録料・研修費 ¥0</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>結果はメールでご連絡</span></div>
       <p class="rc-p">入力いただいた内容は、カメラマンの選考とご連絡のためだけに使います（<a href="terms.html?key=privacy">プライバシーポリシー</a>）。</p>
       <div id="rc-form-root"></div>
     </div>
   </section>
 </main>
 
+<div id="rc-mobile-cta" class="pm-sticky-cta pm-mobile-only is-off" aria-hidden="true">
+  <div class="pm-sticky-cta-inner">
+    <div class="pm-sticky-cta-total"><span class="pm-sticky-cta-total-label">登録料 ¥0</span><span class="pm-sticky-cta-total-value">1件 ¥4,000〜</span></div>
+    <a class="pm-btn pm-btn-primary" href="#apply" tabindex="-1">応募フォームへ</a>
+  </div>
+</div>
+
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/recruit.js?v=c7fcebe2b6"></script>
+<script type="module" src="js/pages/recruit.js?v=90ab53741f"></script>
 </body>
 </html>
