@@ -54,12 +54,12 @@ export const flowHtml = () => HOW_IT_WORKS.map((s) => `
   <li><span class="pm-flow-num">${s.step}</span><span class="pm-flow-label">${L(s, 'flow')}<small>${L(s, 'flowSub')}</small></span></li>`).join('');
 
 export const stepsHtml = () => HOW_IT_WORKS.map((s) => `
-  <div class="pm-card" style="padding:26px 24px;position:relative">
-    ${s.img ? `<img src="${s.img}" alt="" style="width:100%;aspect-ratio:900/484;object-fit:cover;border-radius:12px;margin-bottom:16px">` : ''}
-    <div style="display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;font:800 15px var(--pm-font-num);margin-bottom:14px">${s.step}</div>
+  <div class="pm-card pm-step-card" style="padding:26px 24px;position:relative">
+    ${s.img ? `<div class="pm-step-media"><img src="${s.img}" alt="" style="width:100%;aspect-ratio:900/484;object-fit:cover;display:block"></div>` : ''}
+    <div class="pm-step-num" style="display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;font:800 15px var(--pm-font-num);margin-bottom:14px">${s.step}</div>
     <div style="font:700 16px var(--pm-font-body);margin-bottom:8px">${L(s, 'title')}</div>
     <div style="font:14px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin-bottom:14px">${L(s, 'desc')}</div>
-    <div style="font:12px/1.7 var(--pm-font-body);color:oklch(0.42 0.1 215);background:var(--pm-bg-mint);border-radius:10px;padding:10px 12px">${L(s, 'note')}</div>
+    <div class="pm-step-tip" style="font:12px/1.7 var(--pm-font-body);color:oklch(0.42 0.1 215);background:var(--pm-bg-mint);border-radius:10px;padding:10px 12px">${L(s, 'note')}</div>
   </div>`).join('');
 
 export const heroPerPhotoText = () => tf('top.hero.perPhoto', { price: minPlanPrice().toLocaleString() });
