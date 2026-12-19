@@ -1224,9 +1224,6 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 .pm-plan-price { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
 .pm-plan-price b { font: 800 30px/1 var(--pm-font-num); letter-spacing: -0.01em; }
 .pm-plan-price small { display: block; margin-top: 5px; font: 11px var(--pm-font-body); color: var(--pm-text-3); }
-.pm-plan-per2 { text-align: center; padding: 7px 11px; border-radius: 12px; background: oklch(0.96 0.03 210); color: oklch(0.38 0.1 222); }
-.pm-plan-per2 span { display: block; font: 700 10px/1 var(--pm-font-body); margin-bottom: 4px; }
-.pm-plan-per2 strong { font: 800 17px/1 var(--pm-font-num); }
 .pm-plan-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px 0; }
 .pm-plan-spec { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 4px; border-radius: 12px; background: oklch(0.975 0.01 215); font: 700 12px/1.3 var(--pm-font-body); color: oklch(0.32 0.03 240); text-align: center; }
 .pm-plan-spec svg { color: var(--plan-c2); }

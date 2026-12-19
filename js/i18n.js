@@ -343,7 +343,6 @@ const DICT = {
   'top.ctaNote.solution': { ja: '当日は手ぶらでOK・集合場所で待ち合わせ', en: 'Nothing to bring · meet at the spot' },
   'top.ctaNote.results': { ja: 'マッチング数保証つき', en: 'Backed by our match guarantee' },
   'top.ctaNote.final': { ja: '空き枠の確認は登録不要', en: 'No sign-up to check availability' },
-  'top.pricing.perPhoto': { ja: '1枚あたり', en: 'per photo' },
   'top.pricing.featured': { ja: 'おすすめ', en: 'Recommended' },
   'top.pricing.kindPhone': { ja: 'スマホで撮影', en: 'Shot on a smartphone' },
   'top.pricing.kindCamera': { ja: '一眼で撮影', en: 'Shot on a pro camera' },
