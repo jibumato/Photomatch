@@ -133,7 +133,7 @@ export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURICom
         <span style="font:600 14px var(--pm-font-num);color:var(--pm-text-muted);text-decoration:line-through">¥${pl.originalPrice}</span>
         <span style="font:700 11px var(--pm-font-body);color:#fff;background:var(--pm-warn);padding:2px 8px;border-radius:100px">${discountLabelText(pl.discountLabel)}</span>
       </div>` : ''}
-      <div class="pm-plan-price"><div><b><span data-count data-count-duration="1100">¥${pl.price}</span></b><small>${t('profile.taxIncluded')}</small></div></div>
+      <div class="pm-plan-price"><b class="pm-plan-amount"><span class="pm-plan-yen">¥</span><span data-count data-count-duration="1100">${pl.price}</span></b><small>${t('profile.taxIncluded')}</small></div>
       <div class="pm-plan-specs">${specs.map(([ic, v, sub], k) => `<div class="pm-plan-spec${k === 1 && kind !== 'phone' ? ' is-pro' : ''}">${ic}<span>${v}</span><em>${sub}</em></div>`).join('')}</div>
       ${pl.recommend ? `<div class="pm-plan-rec-title">${t('top.pricing.recommend')}</div><ul class="pm-plan-rec2">${L(pl, 'recommend').map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''}
       <div class="pm-plan-cta">${t('profile.bookThisPlan')} <span class="pm-plan-cta-arrow" aria-hidden="true">→</span></div>

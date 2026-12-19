@@ -1379,3 +1379,11 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 @keyframes pm-reason-in { from { scale: .7; rotate: -8deg; } to { scale: 1; rotate: 0deg; } }
 @keyframes pm-reason-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes pm-reason-flash { 0%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 4px oklch(0.88 0.05 205), 0 12px 22px -10px oklch(0.5 0.1 225 / 0.45); } 40% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px oklch(0.78 0.13 205 / 0.8), 0 12px 26px -8px oklch(0.5 0.14 222 / 0.55); } }
+
+/* 料金カード：料金を大きく、プランの色のグラデーションで。税込は数字の横に小さく、下にプランの色の短い線 */
+.pm-plan-card2 .pm-plan-price { position: relative; display: flex; align-items: baseline; justify-content: flex-start; gap: 6px; padding: 4px 0 12px; }
+.pm-plan-card2 .pm-plan-price::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--plan-c1), var(--plan-c2)); }
+.pm-plan-card2 .pm-plan-amount { display: inline-flex; align-items: baseline; font: 800 clamp(40px, 11vw, 46px)/1 var(--pm-font-num); letter-spacing: -0.025em; background: linear-gradient(120deg, var(--plan-c2), color-mix(in oklch, var(--plan-c2) 55%, oklch(0.22 0.04 250))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pm-plan-card2 .pm-plan-yen { font-size: .58em; margin-right: 2px; letter-spacing: 0; }
+.pm-plan-card2 .pm-plan-price small { display: inline; margin: 0; font: 700 12px var(--pm-font-body); color: var(--pm-text-3); }
+@media (min-width: 861px) { .pm-plan-card2 .pm-plan-amount { font-size: 40px; } }
