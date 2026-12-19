@@ -1478,3 +1478,35 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 @keyframes pm-loc-topline { to { background-position: -200% 0; } }
 /* 夜のカードが右から入ってくる途中で、スマホの画面が横に揺れないように */
 #locations-section { overflow-x: clip; }
+
+/* ---------- 撮影の流れ：流れの線を光が進み、ステップのカードは写真が開いて番号がポンと出る ---------- */
+.pm-step-media { position: relative; overflow: hidden; border-radius: 12px; margin-bottom: 16px; }
+.pm-step-media img { transition: scale .6s ease; }
+@media (hover: hover) { .pm-step-card:hover .pm-step-media img { scale: 1.05; } }
+/* カードとカードのあいだに矢印（PC は横、スマホは下向き） */
+.pm-step-card:not(:last-child)::after { content: ""; position: absolute; z-index: 1; width: 30px; height: 30px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2318a5c2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: 0 0 0 1px oklch(0.88 0.04 210), 0 6px 14px -6px oklch(0.5 0.12 220 / 0.45); display: none; }
+@media (max-width: 599px) { .pm-step-card:not(:last-child)::after { display: block; left: 50%; bottom: -25px; translate: -50% 0; rotate: 90deg; } }
+@media (min-width: 900px) { .pm-step-card:not(:last-child)::after { display: block; right: -25px; top: 50%; translate: 0 -50%; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* 上の流れ：線が伸びたあと、光の点が 01 → 03 へ繰り返し進み、番号が順に光る */
+  .pm-flow::after { content: ""; position: absolute; top: 18px; left: 16.7%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px oklch(0.7 0.14 205), 0 0 14px 3px oklch(0.78 0.14 200 / 0.9); opacity: 0; }
+  .pm-flow.is-in::after { animation: pm-flow-travel 3.6s cubic-bezier(.45,0,.2,1) 1.8s infinite; }
+  .pm-flow.is-in li .pm-flow-num { animation: pm-flow-ping 3.6s ease-out infinite; }
+  .pm-flow.is-in li:nth-child(1) .pm-flow-num { animation-delay: 1.8s; }
+  .pm-flow.is-in li:nth-child(2) .pm-flow-num { animation-delay: 3.25s; }
+  .pm-flow.is-in li:nth-child(3) .pm-flow-num { animation-delay: 4.7s; }
+
+  /* ステップのカード：写真が左から開き、番号がくるっと出て、ひとことが下からふわっと */
+  .pm-motion .pm-step-card[data-reveal].is-in .pm-step-media img { animation: pm-step-wipe .9s cubic-bezier(.65,0,.35,1) calc(var(--i, 0) * 150ms + .1s) both; }
+  .pm-motion .pm-step-card[data-reveal]:not(.is-in) .pm-step-num { scale: 0; }
+  .pm-motion .pm-step-card[data-reveal].is-in .pm-step-num { animation: pm-step-num .6s cubic-bezier(.34,1.56,.64,1) calc(var(--i, 0) * 150ms + .55s) both; }
+  .pm-motion .pm-step-card[data-reveal]:not(.is-in) .pm-step-tip { opacity: 0; }
+  .pm-motion .pm-step-card[data-reveal].is-in .pm-step-tip { animation: pm-faq-a-in .5s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 150ms + .8s) both; }
+  .pm-motion .pm-step-card[data-reveal]:not(.is-in)::after { opacity: 0; }
+  .pm-motion .pm-step-card[data-reveal].is-in::after { animation: pm-faq-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i, 0) * 150ms + 1s) both, pm-step-nudge 2s ease-in-out calc(var(--i, 0) * 150ms + 1.6s) infinite; }
+}
+@keyframes pm-flow-travel { 0% { opacity: 0; left: 16.7%; } 8% { opacity: 1; } 85% { opacity: 1; left: 83.3%; } 100% { opacity: 0; left: 83.3%; } }
+@keyframes pm-flow-ping { 0% { box-shadow: 0 0 0 5px var(--pm-bg), 0 0 0 5px oklch(0.75 0.13 205 / 0.7), 0 8px 18px oklch(0.55 0.14 220 / 0.3); } 30%, 100% { box-shadow: 0 0 0 5px var(--pm-bg), 0 0 0 16px oklch(0.75 0.13 205 / 0), 0 8px 18px oklch(0.55 0.14 220 / 0.3); } }
+@keyframes pm-step-wipe { from { clip-path: inset(0 100% 0 0); scale: 1.12; } to { clip-path: inset(0 0 0 0); scale: 1; } }
+@keyframes pm-step-num { from { scale: 0; rotate: -180deg; } to { scale: 1; rotate: 0deg; } }
+@keyframes pm-step-nudge { 0%, 100% { margin: 0; } 50% { margin-right: -4px; margin-bottom: -4px; } }
