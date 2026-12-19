@@ -7,6 +7,23 @@ import { RECRUIT_AREAS, RECRUIT_LIMITS } from '../data.js';
 
 mountLayout();
 
+// スマホ：下に固定の「応募フォームへ」。最初の画面のボタンか応募フォームが見えている間は隠す。
+{
+  const bar = document.getElementById('rc-mobile-cta');
+  const heroCta = document.getElementById('rc-hero-cta');
+  const apply = document.getElementById('apply');
+  if (bar && heroCta && apply && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const update = () => {
+      const off = seen.size > 0;
+      bar.classList.toggle('is-off', off);
+      bar.setAttribute('aria-hidden', String(off));
+      bar.querySelector('a').tabIndex = off ? -1 : 0;
+    };
+    [heroCta, apply].forEach((el) => new IntersectionObserver(([e]) => { e.isIntersecting ? seen.add(el) : seen.delete(el); update(); }).observe(el));
+  }
+}
+
 const root = document.getElementById('rc-form-root');
 const openedAt = Date.now();
 
