@@ -1534,3 +1534,7 @@ html[lang="en"] #pm-top-columns .pm-colcard-body::after { content: "Read →"; }
 }
 @keyframes pm-col-btn-shine { 0% { background-position: 160% 0; } 30%, 100% { background-position: -60% 0; } }
 @keyframes pm-col-img { from { scale: 1.18; filter: blur(4px) brightness(1.1); } to { scale: 1; filter: none; } }
+
+/* 季節の最後の月だけ出す、次の季節の場所の一行（枠・ラベルなし） */
+.pm-season-note { margin: 12px 0 0; font: 700 13px/1.8 var(--pm-font-body); color: oklch(0.4 0.1 215); text-align: center; }
+.pm-card .pm-season-note, .pm-evening .pm-season-note { text-align: left; margin: 0 0 12px; }

@@ -285,6 +285,7 @@ ${eveningTimeHtml(SEASONAL_LOCATIONS.find((l) => l.key === page.key).evening)}
     <div class="pm-loc-grid">
 ${spots.map(spotCard).join('\n')}
     </div>
+    <div id="pm-area-next" data-area-key="${page.key}"></div>
     <p style="font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:16px 0 0;text-align:center">※撮影場所は、撮影日の季節のロケーション（季節ごとに1か所）です。ただし、17時以降の撮影は、暗くなるため${esc(page.eveningPlace)}のみとなります。</p>
   </section>
 
@@ -322,6 +323,7 @@ ${seasonalMeetingList(mp).map((s) => `          <div style="border:1px solid var
             <iframe title="${esc(s.label)}の集合場所の地図" src="https://www.google.com/maps?q=${encodeURIComponent(s.mapQuery)}&amp;output=embed" width="100%" height="180" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>`).join('\n')}
         </div>` : `<p style="font:14px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0">${esc(mp.detail)}</p>`}
+        ${mp.seasonal ? `<div id="pm-area-meet-next" data-area-key="${page.key}"></div>` : ''}
         <p style="font:700 13px/1.8 var(--pm-font-body);color:oklch(0.4 0.1 215);margin:8px 0 0">${esc(mp.evening)}</p>
       </div>
       ${mp.seasonal ? '' : `<iframe title="${esc(mp.label)}エリアの集合場所の地図" src="https://www.google.com/maps?q=${encodeURIComponent(mp.mapQuery)}&amp;output=embed" width="100%" height="240" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`}
