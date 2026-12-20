@@ -7,11 +7,39 @@ import { RECRUIT_AREAS, RECRUIT_LIMITS } from '../data.js';
 
 mountLayout({ primaryAction: { href: '#apply', label: '応募する' } });
 
-// スマホ：下に固定の「応募フォームへ」。最初の画面のボタンか応募フォームが見えている間は隠す。
+// 目次では、読んでいるセクションのリンクを強調する。
+{
+  const jump = document.querySelector('.rc-jump');
+  const entries = [...jump.querySelectorAll('a')].map((link) => ({
+    link,
+    section: document.getElementById(link.hash.slice(1)),
+  }));
+  let activeLink;
+  let frame;
+  const update = () => {
+    frame = undefined;
+    const navBottom = jump.getBoundingClientRect().bottom;
+    const readingLine = navBottom < window.innerHeight / 2 ? Math.max(0, navBottom) + 24 : 24;
+    const current = entries.find(({ section }) => {
+      const { top, bottom } = section.getBoundingClientRect();
+      return top <= readingLine && bottom > readingLine;
+    });
+    if (current?.link === activeLink) return;
+    activeLink?.removeAttribute('aria-current');
+    activeLink = current?.link;
+    activeLink?.setAttribute('aria-current', 'location');
+  };
+  const scheduleUpdate = () => {
+    if (frame === undefined) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  scheduleUpdate();
+}
+
+// スマホ：ページ内の応募ボタンか応募フォームが見えている間は、下の固定ボタンを隠す。
 {
   const bar = document.getElementById('rc-mobile-cta');
-  const heroCta = document.getElementById('rc-hero-cta');
-  const apply = document.getElementById('apply');
   if ('IntersectionObserver' in window) {
     const visible = new Set();
     const observer = new IntersectionObserver((entries) => {
@@ -21,8 +49,7 @@ mountLayout({ primaryAction: { href: '#apply', label: '応募する' } });
       });
       bar.hidden = visible.size > 0;
     });
-    observer.observe(heroCta);
-    observer.observe(apply);
+    document.querySelectorAll('.rc-cta, #apply').forEach((element) => observer.observe(element));
   }
 }
 
@@ -99,7 +126,10 @@ $('rc-form').addEventListener('submit', async (e) => {
   if (!payload.agree) { showError('プライバシーポリシーへの同意にチェックしてください。'); return; }
 
   const btn = $('rc-submit');
+  const submitLabel = btn.textContent;
   btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = '送信中…';
   showError('');
   try {
     const res = await fetch('/api/recruit/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -113,6 +143,8 @@ $('rc-form').addEventListener('submit', async (e) => {
     root.scrollIntoView({ block: 'start' });
   } catch (err) {
     showError(err.message);
+    btn.removeAttribute('aria-busy');
+    btn.textContent = submitLabel;
     btn.disabled = false;
   }
 });
