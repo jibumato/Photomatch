@@ -7,41 +7,23 @@ import { RECRUIT_AREAS, RECRUIT_LIMITS } from '../data.js';
 
 mountLayout({ primaryAction: { href: '#apply', label: '応募する' } });
 
-// 目次では、読んでいるセクションのリンクを強調する。
-{
-  const jump = document.querySelector('.rc-jump');
-  const entries = [...jump.querySelectorAll('a')].map((link) => ({
-    link,
-    section: document.getElementById(link.hash.slice(1)),
-  }));
-  let activeLink;
-  let frame;
-  const update = () => {
-    frame = undefined;
-    const navBottom = jump.getBoundingClientRect().bottom;
-    const readingLine = navBottom < window.innerHeight / 2 ? Math.max(0, navBottom) + 24 : 24;
-    const current = entries.find(({ section }) => {
-      const { top, bottom } = section.getBoundingClientRect();
-      return top <= readingLine && bottom > readingLine;
+// 各セクションの表示に合わせて、イラストとカードを一度だけ動かす。
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add('shown');
+      observer.unobserve(target);
     });
-    if (current?.link === activeLink) return;
-    activeLink?.removeAttribute('aria-current');
-    activeLink = current?.link;
-    activeLink?.setAttribute('aria-current', 'location');
-  };
-  const scheduleUpdate = () => {
-    if (frame === undefined) frame = requestAnimationFrame(update);
-  };
-  window.addEventListener('scroll', scheduleUpdate, { passive: true });
-  window.addEventListener('resize', scheduleUpdate);
-  scheduleUpdate();
+  }, { rootMargin: '0px 0px -4% 0px' });
+  document.querySelectorAll('.row, .scene, .merit, .gear article, .steps li, .timeline li, .sheet, .rule, .label, .day, .story h3').forEach((element) => observer.observe(element));
 }
 
-// スマホ：ページ内の応募ボタンか応募フォームが見えている間は、下の固定ボタンを隠す。
+// スマホでは応募ボタンやフォームが見えている間、固定ボタンを隠す。
 {
   const bar = document.getElementById('rc-mobile-cta');
+  const visible = new Set();
   if ('IntersectionObserver' in window) {
-    const visible = new Set();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) visible.add(target);
@@ -49,7 +31,7 @@ mountLayout({ primaryAction: { href: '#apply', label: '応募する' } });
       });
       bar.hidden = visible.size > 0;
     });
-    document.querySelectorAll('.rc-cta, #apply').forEach((element) => observer.observe(element));
+    document.querySelectorAll('main .rc-cta, #apply').forEach((element) => observer.observe(element));
   }
 }
 
