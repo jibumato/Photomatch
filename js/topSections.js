@@ -6,7 +6,7 @@ import {
   STATS, TARGET_PAINS, TARGET_PAINS_EN, TARGET_PAIN_FIXES, TARGET_PAIN_FIXES_EN, SUPPORTED_APPS, SUPPORTED_APPS_EN,
   TESTIMONIALS, PRICING_PLANS, SAFETY_POINTS, FAQS, HOW_IT_WORKS,
   SEASONS, SEASONAL_LOCATIONS, SLOT_TIMES, EVENING_START_TIME,
-  minPlanPrice, DISCOUNT_CAMPAIGN,
+  minPlanPrice, DISCOUNT_CAMPAIGN, upcomingSeasonChange,
 } from './data.js';
 import { getLang, L, t, tf, discountLabelText } from './i18n.js';
 import { escapeHtml } from './util.js';
@@ -76,6 +76,7 @@ export function campaignHtml() {
   const title = escapeHtml(L(c, 'title')).replace(/([\d,]+)/, '<b>$1</b>');
   return {
     pricing: `<div class="pm-campaign">
+    <span class="pm-campaign-limited"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${t('seasonal.limited')}</span>
     ${L(c, 'label') ? `<span class="pm-campaign-label">${escapeHtml(L(c, 'label'))}</span>` : ''}
     <div class="pm-campaign-title">${title}</div>
     <div class="pm-campaign-reason">${escapeHtml(L(c, 'reason'))}</div>
@@ -163,6 +164,37 @@ export const safetyHtml = () => SAFETY_POINTS.map((s) => `
 const hm = (s) => s.replace(/^0/, '');
 // 開始時刻で撮影場所が変わることを示す時間帯バー（昼＝季節のスポット／17時以降＝固定エリア）。
 // nowSeason が null（書き出し用）のときは「今の季節」の行を出さない。
+// ---- 季節・時間帯で変わるところの共通の目印 ----
+// 「撮影日の季節で変わります」「撮影の開始時刻で変わります」のラベル。枠は .pm-seasonal（css/components.css）。
+const SEASONAL_ICON = {
+  season: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.5c1.6 0 2.5 1 2.5 2.2S13.4 18 12 18s-2.5-1-2.5-2.3 .9-2.2 2.5-2.2z"/></svg>',
+  time: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+};
+export const seasonalBadgeHtml = (kind = 'season') => `<span class="pm-seasonal-badge${kind === 'time' ? ' is-time' : ''}">${SEASONAL_ICON[kind]}<span${kind === 'time' ? ' data-i18n="seasonal.timeBadge"' : ' data-i18n="seasonal.badge"'}>${t(kind === 'time' ? 'seasonal.timeBadge' : 'seasonal.badge')}</span></span>`;
+const seasonDateText = (from) => {
+  const m = Number(from.slice(5, 7));
+  return getLang() === 'en' ? `${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1]} 1` : `${m}月1日`;
+};
+// 季節の変わり目（季節の最後の月）だけ出す「◯月1日以降の撮影は、◯のスポット／集合場所に変わります」。
+// items：[{ label: 'エリア名など（任意）', name: '次の季節の場所' }]。変わり目でなければ ''。
+export function seasonNextHtml(kind, items, todayIso) {
+  const next = upcomingSeasonChange(todayIso);
+  if (!next || !items.length) return '';
+  const key = kind === 'meeting' ? 'seasonal.nextMeeting' : 'seasonal.nextSpots';
+  return `<div class="pm-season-next" data-season="${next.season.key}">
+      <span class="pm-season-next-icon" aria-hidden="true">${next.season.icon}</span>
+      <div><b>${escapeHtml(tf(key, { date: seasonDateText(next.from), season: L(next.season, 'label') }))}</b>
+      <ul>${items.map((x) => `<li>${x.label ? `<span>${escapeHtml(x.label)}</span>` : ''}${escapeHtml(x.name)}</li>`).join('')}</ul></div>
+    </div>`;
+}
+// エリアの、次の季節のスポット（季節の変わり目のお知らせ用）。
+export function nextSeasonSpots(area, todayIso) {
+  const next = upcomingSeasonChange(todayIso);
+  if (!next) return [];
+  const spot = area.spots.find((s) => s.season === next.season.key);
+  return spot ? [{ name: L(spot, 'name') }] : [];
+}
+
 export function locTimeHtml(area, nowSeason) {
   const firstStart = SLOT_TIMES[0];
   const lastDayStart = SLOT_TIMES[SLOT_TIMES.indexOf(EVENING_START_TIME) - 1];
@@ -172,6 +204,7 @@ export function locTimeHtml(area, nowSeason) {
   const nowSpot = nowSeason ? area.spots.find((s) => s.season === nowSeason) : null;
   const ev = area.evening;
   return `
+    <div class="pm-seasonal-head">${seasonalBadgeHtml('time')}</div>
     <div class="pm-loc-time-label">${t('top.locations.time.label')}</div>
     <div class="pm-loc-time-bar" aria-hidden="true" style="--night:${(nightShare * 100).toFixed(2)}%">
       <span class="is-day"></span><span class="is-night"></span>
@@ -230,7 +263,13 @@ export const locBandHtml = (nowSeason) => `
         return spot ? `<span class="pm-loc-band-spot">${escapeHtml(L(spot, 'name'))}<small>${escapeHtml(L(a, 'label'))}</small></span>` : '';
       }).join('')}
     </span>
-    <a class="pm-loc-band-link" href="#locations-section">${t('top.locBand.link')} ↓</a>`;
+    <a class="pm-loc-band-link" href="#locations-section">${t('top.locBand.link')} ↓</a>
+    ${(() => {
+      const next = upcomingSeasonChange();
+      if (!next) return '';
+      const names = SEASONAL_LOCATIONS.map((a) => a.spots.find((s) => s.season === next.season.key)).filter(Boolean).map((s) => escapeHtml(L(s, 'name')));
+      return names.length ? `<span class="pm-loc-band-next"><span aria-hidden="true">${next.season.icon}</span>${escapeHtml(tf('seasonal.nextBand', { date: seasonDateText(next.from) }))}：${names.join('・')}</span>` : '';
+    })()}`;
 
 // ---- よくある質問 ----
 // <details>/<summary> gives keyboard (Enter/Space, Tab) and screen-reader support for free.

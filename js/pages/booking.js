@@ -5,6 +5,7 @@ import { getPhotographer, getPlans, getBooking, getTakenSlots, getOpenShifts, is
 import { mountSheetModal } from '../sheet.js';
 import { loadDailyWeather } from '../weather.js';
 import { takenIntervalsFrom, openSetFrom, isSlotTaken, canStartAt } from '../availability.js';
+import { seasonalBadgeHtml } from '../topSections.js';
 import { escapeHtml } from '../util.js';
 import {
   AREAS, optionsForPlan, bookingOptionItems, SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, weatherIconFor,
@@ -247,10 +248,10 @@ function renderAreaInfo() {
     <span class="pm-note-title">${tf('booking.slot.areaInfoTitle', { area: areaText(area.label) })}</span>
     <div style="font:12px/1.7 var(--pm-font-body);color:var(--pm-text-3);margin-bottom:6px">${L(area, 'desc')}</div>
     ${mp.seasonal
-    ? `<div style="font:13px/1.7 var(--pm-font-body);color:oklch(0.3 0.02 235)"><b>${t('booking.slot.meetingPoint')}</b>${t('booking.slot.meetingSeasonal')}</div>
+    ? `<div style="margin:2px 0 6px">${seasonalBadgeHtml('season')}</div><div style="font:13px/1.7 var(--pm-font-body);color:oklch(0.3 0.02 235)"><b>${t('booking.slot.meetingPoint')}</b>${t('booking.slot.meetingSeasonal')}</div>
       <ul style="margin:4px 0 0;padding-left:1.2em;font:12px/1.8 var(--pm-font-body);color:oklch(0.3 0.02 235)">${seasonalMeetingList(mp).map((s) => `<li>${escapeHtml(L(s, 'label'))}（${escapeHtml(L(s, 'range'))}）：${escapeHtml(L(s, 'detail'))} <a href="${mapUrlFor(s)}" target="_blank" rel="noopener noreferrer" style="color:oklch(0.45 0.14 210);font-weight:700;white-space:nowrap">${t('booking.slot.meetingMap')} ↗</a></li>`).join('')}</ul>`
     : `<div style="font:13px/1.7 var(--pm-font-body);color:oklch(0.3 0.02 235)"><b>${t('booking.slot.meetingPoint')}</b>${escapeHtml(L(mp, 'detail'))}</div>`}
-    ${mp.evening ? `<div style="font:700 12px/1.7 var(--pm-font-body);color:oklch(0.4 0.1 215);margin-top:4px">${escapeHtml(L(mp, 'evening'))}</div>` : ''}
+    ${mp.evening ? `<div class="pm-evening-note is-small">${seasonalBadgeHtml('time')}<span>${escapeHtml(L(mp, 'evening'))}</span></div>` : ''}
     <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font:700 12px var(--pm-font-body)">
       ${mp.seasonal ? '' : `<a href="${mapUrlFor(mp)}" target="_blank" rel="noopener noreferrer" style="color:oklch(0.45 0.14 210)">${t('booking.slot.meetingMap')} ↗</a>`}
       <a href="meeting-points.html" target="_blank" rel="noopener" style="color:oklch(0.45 0.14 210)">${t('booking.slot.meetingMore')} ↗</a>

@@ -3,7 +3,8 @@
 // 「そのエリアのカメラマン」はサーバー（functions/nagoya.js・gifu.js）でも入れているが、
 // ここで最新の一覧を読み直して同じカード（js/photographerHtml.js）で描き直す。
 import { mountLayout } from '../layout.js';
-import { seasonForMonth, jstDateIso, HIDDEN_AREAS } from '../data.js';
+import { seasonForMonth, jstDateIso, HIDDEN_AREAS, SEASONAL_LOCATIONS, MEETING_POINTS, seasonalMeetingList, upcomingSeasonChange } from '../data.js';
+import { seasonNextHtml, nextSeasonSpots } from '../topSections.js';
 import { listPhotographers } from '../repo.js';
 import { photographerCardHtml } from '../photographerHtml.js';
 
@@ -15,6 +16,23 @@ document.querySelectorAll(`.pm-loc-card[data-season="${now}"]`).forEach((card) =
   const row = card.querySelector('.pm-loc-season')?.parentElement;
   if (row) row.insertAdjacentHTML('beforeend', '<span class="pm-loc-now">今の季節</span>');
 });
+// 集合場所：今の季節に印を付ける。
+document.querySelectorAll(`.pm-meet-season[data-season="${now}"]`).forEach((el) => {
+  el.classList.add('is-now');
+  el.querySelector('div > div')?.insertAdjacentHTML('beforeend', ' <span class="pm-badge">今の季節</span>');
+});
+// 季節の変わり目（季節の最後の月）は、次の季節のスポット・集合場所も知らせる。
+const spotNext = document.getElementById('pm-area-next');
+const areaLoc = spotNext && SEASONAL_LOCATIONS.find((l) => l.key === spotNext.dataset.areaKey);
+if (areaLoc) spotNext.innerHTML = seasonNextHtml('spots', nextSeasonSpots(areaLoc));
+const meetNext = document.getElementById('pm-area-meet-next');
+const upcoming = upcomingSeasonChange();
+if (meetNext && upcoming) {
+  const loc = SEASONAL_LOCATIONS.find((l) => l.key === meetNext.dataset.areaKey);
+  const mp = loc && MEETING_POINTS.find((m) => m.label === loc.label && m.seasonal);
+  const next = mp && seasonalMeetingList(mp).find((s) => s.season === upcoming.season.key);
+  if (next) meetNext.innerHTML = seasonNextHtml('meeting', [{ name: next.detail }]);
+}
 
 const grid = document.getElementById('pm-area-photographers');
 if (grid) {
