@@ -4,7 +4,7 @@ import { getLang, L, t, tf } from '../i18n.js';
 import { observeReveal, slideTabIndicator } from '../motion.js';
 import {
   statsHtml, heroProofHtml, heroPairs, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, heroPerPhotoText, stickyPriceHtml,
-  campaignHtml, pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs,
+  campaignHtml, pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs, seasonNoteHtml, nextSeasonSpotNames,
 } from '../topSections.js';
 
 mountLayout({ ctaKey: 'top.cta.see' });
@@ -166,6 +166,7 @@ document.getElementById('pm-safety').innerHTML = safetyHtml();
         <div class="pm-loc-grid">${otherSpots.map(spotHtml).join('')}</div>
       </details>` : ''}`;
     timeEl.innerHTML = locTimeHtml(area, nowSeason);
+    document.getElementById('pm-loc-next').innerHTML = seasonNoteHtml('spots', nextSeasonSpotNames(area));
     observeReveal(gridEl.parentElement);
   };
   tabsEl.innerHTML = locTabsHtml();

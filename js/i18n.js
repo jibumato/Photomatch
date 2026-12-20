@@ -433,6 +433,8 @@ const DICT = {
   'top.locations.gifuPage': { ja: '岐阜エリアの撮影について詳しく見る →', en: 'More about shooting in Gifu →' },
   'top.locations.note': { ja: '※撮影場所は、撮影日の季節のロケーション（各エリア・季節ごとに1か所）です。ただし、17時以降の撮影は、暗くなるため名古屋は栄エリア、岐阜は岐阜駅周辺のみとなります。', en: '※ Your shoot takes place at the location for that season (one per season in each area). Because it gets dark, shoots that start at 5:00 pm or later are held only in the Sakae area (Nagoya) or around Gifu Station (Gifu).' },
   'top.locations.now': { ja: '今の季節', en: 'In season now' },
+  'seasonNote.spots': { ja: '※{month}月1日以降の撮影は、{season}のスポット（{names}）に変わります。', en: 'Note: shoots from {month}/1 move to the {season} spots ({names}).' },
+  'seasonNote.meeting': { ja: '※{month}月1日以降の撮影は、{season}の集合場所（{names}）に変わります。', en: 'Note: shoots from {month}/1 use the {season} meeting point ({names}).' },
   'top.locations.time.label': { ja: '撮影の開始時刻で、撮影場所が変わります', en: 'Where you shoot depends on your start time' },
   'top.locations.time.dayTitle': { ja: '{from}〜{to} 開始', en: 'Start {from}–{to}' },
   'top.locations.time.dayText': { ja: '季節のおすすめロケーションで撮影', en: 'Shot at the seasonal spot below' },
