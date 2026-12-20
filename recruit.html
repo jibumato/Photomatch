@@ -224,6 +224,59 @@
   .rc-merit-ic{animation-fill-mode:both}
 }
 @keyframes rc-wiggle{0%,100%{rotate:0deg}25%{rotate:-10deg}50%{rotate:8deg}75%{rotate:-4deg}}
+/* ---- 報酬シミュレーター ---- */
+.rc-sim{margin:0 0 18px;padding:20px 22px;border-radius:20px;background:linear-gradient(160deg,oklch(0.96 0.04 205),#fff 70%);border:1px solid oklch(0.88 0.05 205);box-shadow:0 14px 30px -18px oklch(0.5 0.12 220/0.4)}
+.rc-sim-h{display:flex;align-items:center;gap:8px;font:800 15px var(--pm-font-body);color:oklch(0.35 0.08 225);margin-bottom:14px}
+.rc-sim-h svg{color:oklch(0.5 0.13 210)}
+.rc-sim-label{display:flex;justify-content:space-between;align-items:baseline;font:700 13px var(--pm-font-body);color:oklch(0.35 0.03 235)}
+.rc-sim-label b{font:800 20px var(--pm-font-num);color:oklch(0.42 0.14 215)}
+.rc-sim-range{--p:21.4%;width:100%;margin:10px 0 2px;-webkit-appearance:none;appearance:none;height:10px;border-radius:100px;background:linear-gradient(90deg,oklch(0.75 0.13 195),oklch(0.55 0.15 230)) 0/var(--p) 100% no-repeat,oklch(0.92 0.02 215);outline:none;cursor:pointer}
+.rc-sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid oklch(0.6 0.14 210);box-shadow:0 4px 10px oklch(0.4 0.1 225/0.35);transition:scale .2s ease}
+.rc-sim-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid oklch(0.6 0.14 210);box-shadow:0 4px 10px oklch(0.4 0.1 225/0.35)}
+.rc-sim-range:active::-webkit-slider-thumb{scale:1.2}
+.rc-sim-range:focus-visible{box-shadow:0 0 0 4px oklch(0.9 0.06 205)}
+.rc-sim-scale{display:flex;justify-content:space-between;font:11px var(--pm-font-num);color:var(--pm-text-3)}
+.rc-sim-opt{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:13px var(--pm-font-body);cursor:pointer}
+.rc-sim-out{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px oklch(0.9 0.04 205)}
+.rc-sim-out span{font:700 13px var(--pm-font-body);color:oklch(0.35 0.03 235)}
+.rc-sim-out b{font:800 30px/1 var(--pm-font-num);letter-spacing:-.01em;background:linear-gradient(120deg,oklch(0.55 0.14 205),oklch(0.42 0.14 230));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.rc-sim-out b.is-bump{animation:rc-bump .35s ease}
+.rc-sim-note{margin-top:8px;font:11px/1.7 var(--pm-font-body);color:var(--pm-text-3)}
+/* ---- 見出しの下線・想いのマーカー ---- */
+.rc .pm-section-title::after{content:"";display:block;width:48px;height:4px;margin:12px auto 0;border-radius:4px;background:var(--pm-brand-grad);transform-origin:center}
+.rc-mission-text b{background:linear-gradient(transparent 60%,oklch(0.9 0.08 200/0.8) 60%,oklch(0.9 0.08 200/0.8) 92%,transparent 92%) no-repeat 0 0/100% 100%}
+/* ---- ヒーロー写真：ピントの枠 ---- */
+.rc-hero-frame{position:relative}
+.rc-hero-frame::before{content:"";position:absolute;inset:14%;z-index:1;pointer-events:none;opacity:0;background:
+  linear-gradient(#fff,#fff) 0 0/22px 3px no-repeat,linear-gradient(#fff,#fff) 0 0/3px 22px no-repeat,
+  linear-gradient(#fff,#fff) 100% 0/22px 3px no-repeat,linear-gradient(#fff,#fff) 100% 0/3px 22px no-repeat,
+  linear-gradient(#fff,#fff) 0 100%/22px 3px no-repeat,linear-gradient(#fff,#fff) 0 100%/3px 22px no-repeat,
+  linear-gradient(#fff,#fff) 100% 100%/22px 3px no-repeat,linear-gradient(#fff,#fff) 100% 100%/3px 22px no-repeat;filter:drop-shadow(0 1px 2px oklch(0 0 0/0.35))}
+.rc-hero-frame::after{content:"";position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
+/* 触れると少し傾く（PC） */
+.rc-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s ease;will-change:transform}
+.rc-tilt.is-tilting{transition:transform .08s linear}
+/* 応募完了 */
+.rc-done-ic{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;margin-bottom:12px;box-shadow:0 12px 26px -10px oklch(0.5 0.15 215/0.7)}
+@media (prefers-reduced-motion:no-preference){
+  .pm-motion .rc .pm-section-title[data-reveal]:not(.is-in)::after{scale:0 1}
+  .rc .pm-section-title[data-reveal]::after{transition:scale .7s cubic-bezier(.2,.7,.2,1) .35s}
+  .pm-motion .rc-mission-text[data-reveal]:not(.is-in) b{background-size:0% 100%}
+  .rc-mission-text[data-reveal] b{transition:background-size 1s cubic-bezier(.65,0,.35,1) .6s}
+  .rc-hero-frame::before{animation:rc-focus 1.1s cubic-bezier(.2,.7,.2,1) 1.1s both}
+  .rc-hero-frame::after{animation:rc-shutter .5s ease 1.75s both}
+  .rc-day-rows::after{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;border-radius:50%;background:oklch(0.7 0.14 205);box-shadow:0 0 0 4px oklch(0.85 0.1 200/0.5);opacity:0}
+  .rc-day.is-in .rc-day-rows::after{animation:rc-day-dot 3.6s cubic-bezier(.45,0,.2,1) 1.4s infinite}
+  .rc-sim.is-in .rc-sim-range{animation:rc-sim-hint 1.4s ease .6s both}
+  .rc-done{animation:pm-ba-badge .6s cubic-bezier(.34,1.56,.64,1) both}
+  .rc-done-ic svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:rc-draw .5s ease .45s forwards}
+}
+@keyframes rc-focus{0%{opacity:0;inset:4%}60%{opacity:1;inset:16%}100%{opacity:0;inset:16%}}
+@keyframes rc-shutter{0%{opacity:0}30%{opacity:.75}100%{opacity:0}}
+@keyframes rc-day-dot{0%{opacity:0;top:4px}10%{opacity:1}85%{opacity:1;top:calc(100% - 14px)}100%{opacity:0;top:calc(100% - 14px)}}
+@keyframes rc-sim-hint{0%,100%{background-size:var(--p) 100%,auto}40%{background-size:calc(var(--p) + 12%) 100%,auto}}
+@keyframes rc-bump{0%{scale:1}40%{scale:1.08}100%{scale:1}}
+@keyframes rc-draw{to{stroke-dashoffset:0}}
 </style>
 
 <!-- asset-versions:start (scripts/stamp-assets.mjs) -->
@@ -265,7 +318,7 @@
     "/js/pages/payslip.js": "/js/pages/payslip.js?v=d7460912b4",
     "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=0a28de04f0",
     "/js/pages/profile.js": "/js/pages/profile.js?v=bbcf4063f1",
-    "/js/pages/recruit.js": "/js/pages/recruit.js?v=90ab53741f",
+    "/js/pages/recruit.js": "/js/pages/recruit.js?v=98a26a95d0",
     "/js/pages/reset-password.js": "/js/pages/reset-password.js?v=40375debb3",
     "/js/pages/search.js": "/js/pages/search.js?v=f786ec2b5b",
     "/js/pages/staff-pick.js": "/js/pages/staff-pick.js?v=6fe6a05d1d",
@@ -393,6 +446,16 @@
         <li>報酬の見込み・明細は、カメラマン管理画面の「報酬」でいつでも確認できます。</li>
       </ul>
 
+      <div class="rc-sim" data-reveal>
+        <div class="rc-sim-h"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg>月の報酬シミュレーター</div>
+        <label class="rc-sim-label" for="rc-sim-n">月の撮影件数 <b><span id="rc-sim-nv">8</span>件</b></label>
+        <input type="range" id="rc-sim-n" class="rc-sim-range" min="2" max="30" step="1" value="8">
+        <div class="rc-sim-scale" aria-hidden="true"><span>2件</span><span>30件</span></div>
+        <label class="rc-sim-opt"><input type="checkbox" id="rc-sim-opt"> 半分の予約にオプションが付いた場合</label>
+        <div class="rc-sim-out" aria-live="polite"><span>月の報酬の目安</span><b id="rc-sim-total">¥32,000</b></div>
+        <div class="rc-sim-note">一眼のプラン（1件¥4,000）で計算した目安です。予約の件数を保証するものではありません。</div>
+      </div>
+
       <div class="rc-day" data-reveal>
         <div class="rc-day-h">繁忙期の土曜日の例（名古屋）</div>
         <div class="rc-day-rows">
@@ -501,6 +564,6 @@
 
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/recruit.js?v=90ab53741f"></script>
+<script type="module" src="js/pages/recruit.js?v=98a26a95d0"></script>
 </body>
 </html>
