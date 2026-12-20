@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
-<link rel="stylesheet" href="css/tokens.css?v=2789b74b0d">
-<link rel="stylesheet" href="css/base.css?v=05c1167596">
-<link rel="stylesheet" href="css/components.css?v=88c1b85d6b">
+<link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
+<link rel="stylesheet" href="css/base.css?v=567610d4f8">
+<link rel="stylesheet" href="css/components.css?v=7cad15d4db">
 
 <style>
 
@@ -185,68 +185,109 @@ footer{padding:40px 20px;text-align:center;font-size:12px;color:#536f7c}footer .
 .rc-form .pm-input:focus,.rc-form .pm-textarea:focus{outline:2px solid var(--teal);outline-offset:1px}.pm-footer .brand{display:none}
 @media(max-width:860px){.pm-header .pm-mobile-actions .pm-btn{min-height:44px;padding-inline:10px}}
 @media(max-width:460px){.pm-header .pm-header-inner{gap:6px;padding-inline:10px}.pm-header .pm-logo{min-width:0;flex-shrink:1;gap:4px}.pm-header .pm-logo-icon{width:23px;height:23px}.pm-header .pm-logo-type{min-width:0;height:15px;object-fit:contain}.pm-header .pm-mobile-actions{gap:5px}.pm-header .pm-lang-toggle{padding-inline:8px}}
+/* 月の報酬シミュレーター */
+.sim{margin-top:28px;padding:22px 26px}
+.sim-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sim-head h3{margin:0;font-size:17px;color:var(--ink)}
+.sim-head p{margin:2px 0 0;font-size:13px}
+.sim-body{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.sim-label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;color:var(--ink);font-size:14px}
+.sim-label b{font:800 22px var(--numbers);color:var(--teal)}
+.sim-range{--p:21.4%;width:100%;margin:12px 0 4px;-webkit-appearance:none;appearance:none;height:10px;border-radius:99px;background:var(--brand) 0/var(--p) 100% no-repeat,#e4eff2;outline:none;cursor:pointer}
+.sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 4px 10px #12485840;transition:scale .2s}
+.sim-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--teal);box-shadow:0 4px 10px #12485840}
+.sim-range:active::-webkit-slider-thumb{scale:1.2}
+.sim-range:focus-visible{box-shadow:0 0 0 4px var(--aqua)}
+.sim-scale{display:flex;justify-content:space-between;font:12px var(--numbers);color:var(--text)}
+.sim-opt{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;cursor:pointer}
+.sim-out{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px;border-radius:18px;background:linear-gradient(125deg,#e4f9f6,#edf7ff)}
+.sim-out span{font-size:13px;font-weight:700;color:var(--ink)}
+.sim-out strong{font:800 34px/1.1 var(--numbers);background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:760px){.sim{padding:18px}.sim-body{grid-template-columns:1fr;gap:16px}.sim-out strong{font-size:30px}}
+/* 最初の画面のイラスト：表示したとき一度だけ、ピントの枠が合ってシャッターのように光る */
+.art::before,.art::after{content:"";position:absolute;pointer-events:none;opacity:0;z-index:2}
+.art::before{inset:16%;background:linear-gradient(#fff,#fff) 0 0/24px 3px no-repeat,linear-gradient(#fff,#fff) 0 0/3px 24px no-repeat,linear-gradient(#fff,#fff) 100% 0/24px 3px no-repeat,linear-gradient(#fff,#fff) 100% 0/3px 24px no-repeat,linear-gradient(#fff,#fff) 0 100%/24px 3px no-repeat,linear-gradient(#fff,#fff) 0 100%/3px 24px no-repeat,linear-gradient(#fff,#fff) 100% 100%/24px 3px no-repeat,linear-gradient(#fff,#fff) 100% 100%/3px 24px no-repeat;filter:drop-shadow(0 1px 2px #0005)}
+.art::after{inset:0;background:#fff;border-radius:38% 21% 31% 18% / 35% 30% 34% 22%}
+/* PC：マウスを載せたとき、イラストとメリットのカードが少し傾く */
+.rc-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s var(--ease),box-shadow .3s}
+.rc-tilt.is-tilting{transition:transform .08s linear,box-shadow .3s}
+.merit.rc-tilt:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
+/* 応募完了のチェック */
+.rc-done-ic{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:var(--brand);color:#fff;margin-bottom:12px;box-shadow:0 12px 26px -10px #007986aa}
+@media (prefers-reduced-motion:no-preference){
+.art::before{animation:rc-focus 1s var(--ease) .75s both}
+.art::after{animation:rc-shutter .45s ease 1.35s both}
+.sim-out strong.is-bump{animation:rc-bump .35s ease}
+.rc-done{animation:rc-pop .5s var(--ease) both}
+.rc-done-ic path{stroke-dasharray:30;stroke-dashoffset:30;animation:rc-draw .5s ease .35s forwards}
+}
+@keyframes rc-focus{0%{opacity:0;inset:5%}60%{opacity:1;inset:17%}100%{opacity:0;inset:17%}}
+@keyframes rc-shutter{0%{opacity:0}30%{opacity:.7}100%{opacity:0}}
+@keyframes rc-bump{40%{scale:1.06}}
+@keyframes rc-pop{from{opacity:0;scale:.92}to{opacity:1;scale:1}}
+@keyframes rc-draw{to{stroke-dashoffset:0}}
 </style>
 <!-- asset-versions:start (scripts/stamp-assets.mjs) -->
 <script type="importmap">
 {
   "imports": {
-    "/js/addonModal.js": "/js/addonModal.js?v=f41e2ce461",
-    "/js/analytics.js": "/js/analytics.js?v=663b759a2a",
-    "/js/auth.js": "/js/auth.js?v=0c35b7f352",
-    "/js/availability.js": "/js/availability.js?v=0f62f86473",
-    "/js/chat.js": "/js/chat.js?v=5e6c88c6d6",
-    "/js/columnCards.js": "/js/columnCards.js?v=7b019cd835",
-    "/js/config.js": "/js/config.js?v=316aec0efa",
-    "/js/coordChat.js": "/js/coordChat.js?v=d986b399ef",
-    "/js/data.js": "/js/data.js?v=709db0177d",
-    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=3eef896b25",
-    "/js/i18n/columns.js": "/js/i18n/columns.js?v=084d4fd633",
-    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=6a0df5605e",
-    "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=45c0ca7d0e",
-    "/js/i18n.js": "/js/i18n.js?v=af94863c08",
-    "/js/layout.js": "/js/layout.js?v=766262d416",
-    "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=8a27a13037",
-    "/js/motion.js": "/js/motion.js?v=c226fafde4",
-    "/js/opsCoordinate.js": "/js/opsCoordinate.js?v=6f7974d2f6",
-    "/js/pages/admin.js": "/js/pages/admin.js?v=71a529b0ad",
-    "/js/pages/area.js": "/js/pages/area.js?v=c88ccbc034",
-    "/js/pages/booking.js": "/js/pages/booking.js?v=08a0d75cd0",
-    "/js/pages/column-article.js": "/js/pages/column-article.js?v=2ba2220461",
-    "/js/pages/column.js": "/js/pages/column.js?v=333855d692",
-    "/js/pages/coordinator.js": "/js/pages/coordinator.js?v=bc2b3c2a5b",
-    "/js/pages/email-confirmed.js": "/js/pages/email-confirmed.js?v=8978576cd9",
-    "/js/pages/login.js": "/js/pages/login.js?v=645935dc20",
-    "/js/pages/meeting-points.js": "/js/pages/meeting-points.js?v=fe26462da1",
-    "/js/pages/monitor.js": "/js/pages/monitor.js?v=0af207b168",
-    "/js/pages/mypage.js": "/js/pages/mypage.js?v=a40bf266f2",
-    "/js/pages/ops-login.js": "/js/pages/ops-login.js?v=4eaaf19243",
-    "/js/pages/ops-sales.js": "/js/pages/ops-sales.js?v=eb66a898e3",
-    "/js/pages/ops.js": "/js/pages/ops.js?v=aaa41f787b",
-    "/js/pages/payslip.js": "/js/pages/payslip.js?v=33032a821d",
-    "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=34425afa97",
-    "/js/pages/profile.js": "/js/pages/profile.js?v=88c0915db0",
-    "/js/pages/recruit.js": "/js/pages/recruit.js?v=6542347c85",
-    "/js/pages/reset-password.js": "/js/pages/reset-password.js?v=0ca86d22ae",
-    "/js/pages/search.js": "/js/pages/search.js?v=b38ef200c4",
-    "/js/pages/staff-pick.js": "/js/pages/staff-pick.js?v=f46c314b36",
-    "/js/pages/staff.js": "/js/pages/staff.js?v=295116b5e6",
-    "/js/pages/stylist.js": "/js/pages/stylist.js?v=d2c7c3e7e6",
-    "/js/pages/terms.js": "/js/pages/terms.js?v=fa75c8af22",
-    "/js/pages/top.js": "/js/pages/top.js?v=39e047d4bb",
-    "/js/payslip.js": "/js/payslip.js?v=3f0acfd4d4",
-    "/js/photographerHtml.js": "/js/photographerHtml.js?v=0575b7f5ef",
-    "/js/profileEditor.js": "/js/profileEditor.js?v=930a99e89b",
-    "/js/repo.js": "/js/repo.js?v=d69cc7e6ee",
-    "/js/rescheduleModal.js": "/js/rescheduleModal.js?v=d6f714f5ea",
-    "/js/reviewModal.js": "/js/reviewModal.js?v=1e7fb1ac22",
-    "/js/sales.js": "/js/sales.js?v=13b4229427",
-    "/js/sheet.js": "/js/sheet.js?v=5fc0475c78",
-    "/js/staffPick.js": "/js/staffPick.js?v=3f6b5abf94",
-    "/js/staffPickForm.js": "/js/staffPickForm.js?v=5cfe1aa1d0",
-    "/js/supabaseClient.js": "/js/supabaseClient.js?v=e31b3a57d4",
-    "/js/topSections.js": "/js/topSections.js?v=05c2cdc4ad",
-    "/js/util.js": "/js/util.js?v=fddd5932f4",
-    "/js/weather.js": "/js/weather.js?v=7d5bf674d6"
+    "/js/addonModal.js": "/js/addonModal.js?v=53e536f3e2",
+    "/js/analytics.js": "/js/analytics.js?v=dca64eb80f",
+    "/js/auth.js": "/js/auth.js?v=891d6bbc75",
+    "/js/availability.js": "/js/availability.js?v=6c98651534",
+    "/js/chat.js": "/js/chat.js?v=1b2cf4476d",
+    "/js/columnCards.js": "/js/columnCards.js?v=627edc25bd",
+    "/js/config.js": "/js/config.js?v=e841133368",
+    "/js/coordChat.js": "/js/coordChat.js?v=ee7c29fff1",
+    "/js/data.js": "/js/data.js?v=817d822108",
+    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=7789bbaab4",
+    "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
+    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e813b6716e",
+    "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=d939651089",
+    "/js/i18n.js": "/js/i18n.js?v=67c4884cba",
+    "/js/layout.js": "/js/layout.js?v=04063a4134",
+    "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=05b738d842",
+    "/js/motion.js": "/js/motion.js?v=c3d3999756",
+    "/js/opsCoordinate.js": "/js/opsCoordinate.js?v=e0d00216c8",
+    "/js/pages/admin.js": "/js/pages/admin.js?v=92345378dc",
+    "/js/pages/area.js": "/js/pages/area.js?v=5f597f14f1",
+    "/js/pages/booking.js": "/js/pages/booking.js?v=2e917d1eec",
+    "/js/pages/column-article.js": "/js/pages/column-article.js?v=4a771a2102",
+    "/js/pages/column.js": "/js/pages/column.js?v=d61b42e01c",
+    "/js/pages/coordinator.js": "/js/pages/coordinator.js?v=181ce1c448",
+    "/js/pages/email-confirmed.js": "/js/pages/email-confirmed.js?v=2b519bae27",
+    "/js/pages/login.js": "/js/pages/login.js?v=27b43e27ba",
+    "/js/pages/meeting-points.js": "/js/pages/meeting-points.js?v=270c3e6c7d",
+    "/js/pages/monitor.js": "/js/pages/monitor.js?v=9bb5e5dfba",
+    "/js/pages/mypage.js": "/js/pages/mypage.js?v=538ee8692a",
+    "/js/pages/ops-login.js": "/js/pages/ops-login.js?v=91fbd27662",
+    "/js/pages/ops-sales.js": "/js/pages/ops-sales.js?v=6e55ff2aad",
+    "/js/pages/ops.js": "/js/pages/ops.js?v=887e45d987",
+    "/js/pages/payslip.js": "/js/pages/payslip.js?v=d7460912b4",
+    "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=0a28de04f0",
+    "/js/pages/profile.js": "/js/pages/profile.js?v=bbcf4063f1",
+    "/js/pages/recruit.js": "/js/pages/recruit.js?v=265455cd16",
+    "/js/pages/reset-password.js": "/js/pages/reset-password.js?v=40375debb3",
+    "/js/pages/search.js": "/js/pages/search.js?v=f786ec2b5b",
+    "/js/pages/staff-pick.js": "/js/pages/staff-pick.js?v=6fe6a05d1d",
+    "/js/pages/staff.js": "/js/pages/staff.js?v=b3db417d7b",
+    "/js/pages/stylist.js": "/js/pages/stylist.js?v=70685679a5",
+    "/js/pages/terms.js": "/js/pages/terms.js?v=88ad4c0312",
+    "/js/pages/top.js": "/js/pages/top.js?v=16cfca53a3",
+    "/js/payslip.js": "/js/payslip.js?v=7b618722fc",
+    "/js/photographerHtml.js": "/js/photographerHtml.js?v=3548b2cf4b",
+    "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
+    "/js/repo.js": "/js/repo.js?v=b3709021d9",
+    "/js/rescheduleModal.js": "/js/rescheduleModal.js?v=5614fa8587",
+    "/js/reviewModal.js": "/js/reviewModal.js?v=1138254c6d",
+    "/js/sales.js": "/js/sales.js?v=4f773f8589",
+    "/js/sheet.js": "/js/sheet.js?v=db853ce739",
+    "/js/staffPick.js": "/js/staffPick.js?v=c5114d605d",
+    "/js/staffPickForm.js": "/js/staffPickForm.js?v=4d8c963dd3",
+    "/js/supabaseClient.js": "/js/supabaseClient.js?v=6e8b41def3",
+    "/js/topSections.js": "/js/topSections.js?v=b38856c1cb",
+    "/js/util.js": "/js/util.js?v=7532352c60",
+    "/js/weather.js": "/js/weather.js?v=308937ac5b"
   }
 }
 </script>
@@ -269,7 +310,15 @@ footer{padding:40px 20px;text-align:center;font-size:12px;color:#536f7c}footer .
 <p class="note"><b>納品月末締め・翌月25日</b>に銀行振込。振込手数料は運営が負担します。交通費などの経費は報酬に含み、個人の方は源泉徴収（10.21%）を差し引いてお振込みします。</p><p class="note">インボイス登録の有無にかかわらず報酬は同額です。見込み額と明細は管理画面で確認できます。</p></div>
 <article class="day card"><div><div><h3>1日の報酬例</h3><span class="schedule">名古屋・繁忙期の土曜日</span></div><span class="pic" aria-hidden="true" style="--x:50%;--y:100%"></span></div>
 <ol class="timeline"><li><time>10:00</time><span>一眼撮影</span><b>¥4,000</b></li><li><time>11:00</time><span>一眼撮影＋スキンレタッチ</span><b>¥5,500</b></li><li><time>12:00</time><span>休憩</span><b></b></li><li><time>13:00</time><span>一眼撮影＋15分延長</span><b>¥5,500</b></li><li><time>14:30</time><span>一眼撮影</span><b>¥4,000</b></li><li><time>15:30</time><span>スマホ撮影</span><b>¥3,000</b></li></ol>
-<div class="total"><div>5件の報酬合計<strong>¥22,000</strong></div><p>交通費などの経費と、該当する場合の源泉徴収額を差し引く前の金額です。</p></div><p class="note">一眼撮影はスタンダードプランの例です。45分の撮影には、前後の準備を含めて1時間の枠を使います。</p></article></div></div></section>
+<div class="total"><div>5件の報酬合計<strong>¥22,000</strong></div><p>交通費などの経費と、該当する場合の源泉徴収額を差し引く前の金額です。</p></div><p class="note">一眼撮影はスタンダードプランの例です。45分の撮影には、前後の準備を含めて1時間の枠を使います。</p></article></div>
+<div class="sim card"><div class="sim-head"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12q2 0 2 2v14q0 2-2 2H6q-2 0-2-2V5q0-2 2-2M8 7h8M8 11h1m3 0h1m3 0h0M8 15h1m3 0h1m3 0v3M8 18h1m3 0h1"/></svg></span><div><h3>月の報酬シミュレーター</h3><p>撮影件数を動かすと、月の報酬の目安がわかります。</p></div></div>
+<div class="sim-body"><div class="sim-inputs"><label class="sim-label" for="rc-sim-n">月の撮影件数<b><span id="rc-sim-nv">8</span>件</b></label>
+<input type="range" id="rc-sim-n" class="sim-range" min="2" max="30" step="1" value="8">
+<div class="sim-scale" aria-hidden="true"><span>2件</span><span>30件</span></div>
+<label class="sim-opt"><input type="checkbox" id="rc-sim-opt">半分の予約にオプションが付いた場合</label></div>
+<div class="sim-out" aria-live="polite"><span>月の報酬の目安</span><strong id="rc-sim-total">¥32,000</strong></div></div>
+<p class="note">一眼撮影（1件¥4,000）で計算した目安です。交通費などの経費と、該当する場合の源泉徴収額を差し引く前の金額です。予約の件数を保証するものではありません。</p></div>
+</div></section>
 <section class="tint" id="work"><div class="wrap"><div class="label">WORK</div><h2>仕事内容</h2><div class="split"><img class="scene" src="assets/recruit-work.webp" alt="撮影から写真の選定、納品まで"><ol class="steps"><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></i><b><small>01</small>撮影（45分）</b><p>集合場所でお客様と合流。会話で緊張をほぐしながら、街なかで撮影します。</p></li><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h4m4 0h6M5 17h8m4 0h2M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></i><b><small>02</small>写真選び・補正</b><p>パソコンで写真を選び、明るさ・色味などの基本的な補正をします。</p></li><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 18H6A4.5 4.5 0 0 1 5 9a7 7 0 0 1 14 1 4 4 0 0 1-1 8h-1m-5 3V11m-4 4 4-4 4 4"/></svg></i><b><small>03</small>納品</b><p>Googleドライブで、撮影日から3営業日以内に納品します。</p></li></ol></div>
 <div class="split story"><div><h3>一枚の写真で、<br>出会いのきっかけをつくる</h3><p>私たちが撮りたいのは、<strong>その人らしさが自然に伝わり、会ってみたいと思ってもらえる一枚</strong>です。撮られることに慣れていないお客様の緊張をほぐし、いちばん良い表情を引き出せるカメラマンを探しています。</p></div><img class="scene" src="assets/recruit-talk-illust.webp" alt="お客様と会話するカメラマン"></div></div></section>
 <section><div class="wrap"><div class="label">BENEFITS</div><h2>PhotoMatchで働くメリット</h2><div class="benefits"><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><h3>好きな時間に、30分単位で働ける</h3><p>管理画面で、撮影を受けられる枠を30分単位で自由に開け閉めできます。予約は3日後以降の日程に入るので、急な予約に振り回されません。忙しい時期は「予約受付の一時休止」もできます。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i><h3>集客・決済・日程変更は運営におまかせ</h3><p>お客様は予約時にカード・PayPayで支払い済み。料金の受け渡しや日程変更・キャンセルの手続きは運営が行います。カメラマンが営業や集金をする必要はありません。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 11-5.7"/><path d="M18 13l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/></svg></i><h3>自分のページで「指名」される</h3><p>お客様は、カメラマンのプロフィールやレビューを見て、撮影をお願いするカメラマンを選びます。撮影後のレビューはあなたのページに載るので、撮るほどに実績と評判が積み上がります。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg></i><h3>事前カウンセリングで準備しやすい</h3><p>使うアプリ、なりたい印象、当日の服装などを、お客様が予約後に回答します。撮影前に内容を確認できるので、初対面でもスムーズに撮影に入れます。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><h3>集合場所が決まっていて、移動が少ない</h3><p>撮影はエリアごとに決まった集合場所からスタート。同じ日に何件撮影しても、移動は基本的に1往復で済みます。1日に複数件まとめて入れるほど効率よく稼げます。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><h3>オプション・延長で報酬アップ</h3><p>お客様がオプションを付けると1予約につき¥1,500、撮影延長は15分ごとに¥1,500を加算。お客様の直前のキャンセルにも、補償（前日¥1,000・当日¥2,000）をお支払いします。</p></article></div>
@@ -286,5 +335,5 @@ footer{padding:40px 20px;text-align:center;font-size:12px;color:#536f7c}footer .
 <div id="rc-form-root"></div></div></div></section></main>
 <div id="rc-mobile-cta" class="bar" hidden><div>一眼撮影 <strong>¥4,000〜</strong> / 件<br>スマホ撮影 <strong>¥3,000</strong> / 件</div><a class="cta" href="#apply">応募フォームへ<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
 <footer class="pm-footer" id="pm-footer"></footer>
-<script type="module" src="js/pages/recruit.js?v=6542347c85"></script>
+<script type="module" src="js/pages/recruit.js?v=265455cd16"></script>
 </body></html>
