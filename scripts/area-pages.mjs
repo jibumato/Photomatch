@@ -33,8 +33,7 @@ function eveningTimeHtml(ev) {
   const first = SLOT_TIMES[0];
   const lastDay = SLOT_TIMES[SLOT_TIMES.indexOf(EVENING_START_TIME) - 1];
   const night = (((toMin('22:00') - toMin(EVENING_START_TIME)) / (toMin('22:00') - toMin(first))) * 100).toFixed(2);
-  return `    <div class="pm-loc-time pm-seasonal is-time" data-reveal>
-      <div class="pm-seasonal-head"><span class="pm-seasonal-badge is-time"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>撮影の開始時刻で変わります</span></span></div>
+  return `    <div class="pm-loc-time" data-reveal>
       <div class="pm-loc-time-label">撮影の開始時刻で、撮影場所が変わります</div>
       <div class="pm-loc-time-bar" aria-hidden="true" style="--night:${night}%"><span class="is-day"></span><span class="is-night"></span></div>
       <div class="pm-loc-time-axis" aria-hidden="true" style="--night:${night}%"><span>${hm(first)}</span><span class="is-split">${hm(EVENING_START_TIME)}</span><span>22:00</span></div>
@@ -283,12 +282,8 @@ ${voicesHtml(page)}${compareHtml(page)}  <section class="pm-wrap" style="padding
     <h2 class="pm-section-title">${esc(page.name)}の季節のおすすめロケーション</h2>
     <p class="pm-section-sub" style="margin-bottom:24px">${esc(page.spotsLead)}</p>
 ${eveningTimeHtml(SEASONAL_LOCATIONS.find((l) => l.key === page.key).evening)}
-    <div class="pm-seasonal">
-      <div class="pm-seasonal-head"><span class="pm-seasonal-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.5c1.6 0 2.5 1 2.5 2.2S13.4 18 12 18s-2.5-1-2.5-2.3 .9-2.2 2.5-2.2z"/></svg><span>撮影日の季節で変わります</span></span></div>
-      <div id="pm-area-next" data-area-key="${page.key}"></div>
-      <div class="pm-loc-grid">
+    <div class="pm-loc-grid">
 ${spots.map(spotCard).join('\n')}
-      </div>
     </div>
     <p style="font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:16px 0 0;text-align:center">※撮影場所は、撮影日の季節のロケーション（季節ごとに1か所）です。ただし、17時以降の撮影は、暗くなるため${esc(page.eveningPlace)}のみとなります。</p>
   </section>
@@ -297,7 +292,6 @@ ${photographersHtml(page, area)}  <section class="pm-wrap-mid" style="padding:cl
     <h2 class="pm-section-title">料金プラン</h2>
     <p class="pm-section-sub" style="margin-bottom:24px">表示価格はすべて税込です。</p>
     ${DISCOUNT_CAMPAIGN ? `<div class="pm-campaign" style="max-width:560px;margin:0 auto 20px">
-      <span class="pm-campaign-limited"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>期間限定</span>
       ${DISCOUNT_CAMPAIGN.label ? `<span class="pm-campaign-label">${esc(DISCOUNT_CAMPAIGN.label)}</span>` : ''}
       <div class="pm-campaign-title">${esc(DISCOUNT_CAMPAIGN.title).replace(/([\d,]+)/, '<b>$1</b>')}</div>
       <div class="pm-campaign-reason">${esc(DISCOUNT_CAMPAIGN.reason)}</div>
@@ -317,12 +311,9 @@ ${planCommonHtml({ guaranteeHref: 'index.html#guarantee' })}
     <div class="pm-card" style="overflow:hidden;margin-top:20px">
       <div style="padding:20px 24px 16px">
         <h3 style="font:700 16px var(--pm-font-body);margin:0 0 6px">${esc(mp.label)}エリアの集合場所</h3>
-        ${mp.seasonal ? `<div class="pm-seasonal pm-seasonal-inner">
-        <div class="pm-seasonal-head"><span class="pm-seasonal-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.5c1.6 0 2.5 1 2.5 2.2S13.4 18 12 18s-2.5-1-2.5-2.3 .9-2.2 2.5-2.2z"/></svg><span>撮影日の季節で変わります</span></span></div>
-        <p style="font:14px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 6px">撮影日の季節によって、集合場所が変わります。</p>
-        <div id="pm-area-meet-next" data-area-key="${page.key}"></div>
+        ${mp.seasonal ? `<p style="font:14px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 6px">撮影日の季節によって、集合場所が変わります。</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
-${seasonalMeetingList(mp).map((s) => `          <div class="pm-meet-season" data-season="${s.season}" style="border:1px solid var(--pm-border);border-radius:14px;overflow:hidden;background:#fff">
+${seasonalMeetingList(mp).map((s) => `          <div style="border:1px solid var(--pm-border);border-radius:14px;overflow:hidden;background:#fff">
             <div style="padding:12px 14px">
               <div style="font:700 14px/1.6 var(--pm-font-body);color:var(--pm-text-2)">${esc(s.label)}（${esc(s.range)}）</div>
               <div style="font:14px/1.7 var(--pm-font-body);color:var(--pm-text-2)">${esc(s.detail)}</div>
@@ -330,9 +321,8 @@ ${seasonalMeetingList(mp).map((s) => `          <div class="pm-meet-season" data
             </div>
             <iframe title="${esc(s.label)}の集合場所の地図" src="https://www.google.com/maps?q=${encodeURIComponent(s.mapQuery)}&amp;output=embed" width="100%" height="180" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>`).join('\n')}
-        </div>
         </div>` : `<p style="font:14px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0">${esc(mp.detail)}</p>`}
-        <p class="pm-evening-note"><span class="pm-seasonal-badge is-time"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>撮影の開始時刻で変わります</span></span><span>${esc(mp.evening)}</span></p>
+        <p style="font:700 13px/1.8 var(--pm-font-body);color:oklch(0.4 0.1 215);margin:8px 0 0">${esc(mp.evening)}</p>
       </div>
       ${mp.seasonal ? '' : `<iframe title="${esc(mp.label)}エリアの集合場所の地図" src="https://www.google.com/maps?q=${encodeURIComponent(mp.mapQuery)}&amp;output=embed" width="100%" height="240" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`}
     </div>

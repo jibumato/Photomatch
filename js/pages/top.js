@@ -4,7 +4,7 @@ import { getLang, L, t, tf } from '../i18n.js';
 import { observeReveal, slideTabIndicator } from '../motion.js';
 import {
   statsHtml, heroProofHtml, heroPairs, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, heroPerPhotoText, stickyPriceHtml,
-  campaignHtml, pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs, seasonNextHtml, nextSeasonSpots,
+  campaignHtml, pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs,
 } from '../topSections.js';
 
 mountLayout({ ctaKey: 'top.cta.see' });
@@ -166,8 +166,6 @@ document.getElementById('pm-safety').innerHTML = safetyHtml();
         <div class="pm-loc-grid">${otherSpots.map(spotHtml).join('')}</div>
       </details>` : ''}`;
     timeEl.innerHTML = locTimeHtml(area, nowSeason);
-    // 季節の変わり目（季節の最後の月）は、次の季節のスポットも知らせる。
-    document.getElementById('pm-loc-next').innerHTML = seasonNextHtml('spots', nextSeasonSpots(area));
     observeReveal(gridEl.parentElement);
   };
   tabsEl.innerHTML = locTabsHtml();

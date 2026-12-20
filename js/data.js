@@ -350,16 +350,6 @@ export const SEASONS = [
   { key: 'autumn', months: [9, 10, 11], label: '秋', labelEn: 'Autumn', range: '9〜11月', rangeEn: 'Sep–Nov', icon: '🌳' },
   { key: 'winter', months: [12, 1, 2], label: '冬', labelEn: 'Winter', range: '12〜2月', rangeEn: 'Dec–Feb', icon: '🚉' },
 ];
-// 季節の変わり目のお知らせ用。予約は30日先まで取れるので、季節の最後の月（2・5・8・11月）は、
-// 翌月1日から始まる次の季節を返す（{ season, from: 'YYYY-MM-DD', month }）。それ以外の月は null。
-export function upcomingSeasonChange(todayIso = jstDateIso()) {
-  const y = Number(todayIso.slice(0, 4));
-  const m = Number(todayIso.slice(5, 7));
-  const nextMonth = m === 12 ? 1 : m + 1;
-  const next = seasonForMonth(nextMonth);
-  if (next.key === seasonForMonth(m).key) return null;
-  return { season: next, month: nextMonth, from: `${m === 12 ? y + 1 : y}-${String(nextMonth).padStart(2, '0')}-01` };
-}
 // 今の季節（JST の月で判定）。
 export function seasonForMonth(month) {
   return SEASONS.find((s) => s.months.includes(month)) || SEASONS[0];
