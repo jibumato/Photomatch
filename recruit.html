@@ -26,259 +26,166 @@
 <link rel="stylesheet" href="css/components.css?v=7cad15d4db">
 
 <style>
-.rc-wrap{max-width:880px;margin:0 auto;padding:0 clamp(20px,5vw,32px)}
-.rc-hero{padding:24px 0 clamp(40px,8vw,64px);background:linear-gradient(180deg,oklch(0.95 0.035 205),oklch(0.99 0.01 210))}
-.rc-title{font:900 clamp(26px,6vw,40px)/1.4 var(--pm-font-body);margin:8px 0 16px;color:oklch(0.24 0.02 245)}
-.rc-lead{font:15px/1.9 var(--pm-font-body);color:oklch(0.36 0.02 235);margin:0 0 24px;max-width:640px}
-.rc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
-.rc-stat{background:#fff;border-radius:16px;padding:14px 12px;text-align:center;box-shadow:0 8px 22px oklch(0.7 0.08 220/0.12)}
-.rc-stat-k{font:700 12px var(--pm-font-body);color:var(--pm-text-3);margin-bottom:6px}
-.rc-stat-v{font:800 22px var(--pm-font-num);color:oklch(0.42 0.13 220)}
-.rc-stat-v small{font:700 12px var(--pm-font-body);margin-left:2px}
-.rc-stat-note{font:600 10.5px/1.4 var(--pm-font-body);color:var(--pm-text-3);margin-top:4px}
-.rc-cta{display:inline-flex}
-.rc-sp{display:none}
-.rc-sec{padding:clamp(44px,8vw,64px) 0}
-.rc-tint{background:var(--pm-bg-mint)}
-.rc-p{font:14px/1.95 var(--pm-font-body);color:oklch(0.34 0.02 235);margin:0 0 12px}
-.rc-p a{color:oklch(0.45 0.14 210)}
-.rc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
-.rc-merit{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 8px 22px oklch(0.7 0.08 220/0.1)}
-.rc-num{font:800 13px var(--pm-font-num);color:oklch(0.55 0.13 210);letter-spacing:0.1em}
-.rc-merit-t{font:700 16px/1.5 var(--pm-font-body);margin:4px 0 8px;color:oklch(0.26 0.02 245)}
-.rc-merit-d{font:13px/1.85 var(--pm-font-body);color:var(--pm-text-3)}
-.rc-table-wrap{overflow-x:auto;margin:16px 0}
-.rc-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font:13px/1.6 var(--pm-font-body)}
-.rc-table th,.rc-table td{padding:12px 14px;border-bottom:1px solid var(--pm-border);text-align:left}
-.rc-table th{background:oklch(0.96 0.02 210);font-weight:700;white-space:nowrap}
-.rc-table td.num{text-align:right;white-space:nowrap;font-family:var(--pm-font-num)}
-.rc-list{margin:0 0 24px;padding-left:20px;font:13px/1.9 var(--pm-font-body);color:oklch(0.34 0.02 235)}
-.rc-day{border:1.5px solid oklch(0.88 0.05 210);border-radius:18px;padding:20px 22px;background:linear-gradient(180deg,oklch(0.985 0.012 210),#fff)}
-.rc-day-h{font:700 15px var(--pm-font-body);margin-bottom:12px}
-.rc-day-rows{display:flex;flex-direction:column;gap:6px}
-.rc-day-row{display:flex;gap:14px;font:13px/1.6 var(--pm-font-body)}
-.rc-day-row.rc-break{color:var(--pm-text-3)}
-.rc-time{font:700 13px var(--pm-font-num);color:oklch(0.45 0.13 215);min-width:44px}
-.rc-day-sum{margin-top:14px;font:14px/1.7 var(--pm-font-body)}
-.rc-day-sum b{font:800 22px var(--pm-font-num);color:oklch(0.42 0.13 220);margin:0 4px}
-.rc-day-sum small{display:block;font-size:11px;color:var(--pm-text-3)}
-.rc-day-note{margin-top:8px;font:11px/1.7 var(--pm-font-body);color:var(--pm-text-3)}
-.rc-checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
-.rc-check{background:#fff;border-radius:14px;padding:14px 16px 14px 44px;position:relative;font:700 13px/1.7 var(--pm-font-body)}
-.rc-check::before{content:"✓";position:absolute;left:16px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;font:700 12px/20px sans-serif;text-align:center}
-.rc-req{padding:8px 22px}
-.rc-req dl{margin:0;display:grid;grid-template-columns:150px 1fr}
-.rc-req dt,.rc-req dd{padding:12px 0;border-bottom:1px solid var(--pm-border);font:13px/1.8 var(--pm-font-body);margin:0}
-.rc-req dt{font-weight:700}
-.rc-req dt:last-of-type,.rc-req dd:last-of-type{border-bottom:none}
-.rc-flow{list-style:none;counter-reset:f;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-.rc-flow li{counter-increment:f;background:#fff;border-radius:16px;padding:16px 18px 16px 62px;position:relative;font:13px/1.7 var(--pm-font-body)}
-.rc-flow li::before{content:counter(f);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;font:800 14px/30px var(--pm-font-num);text-align:center}
-.rc-flow b{display:block;font-size:15px;margin-bottom:2px}
-.rc-flow span{color:var(--pm-text-3)}
-.rc-faq{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.rc-faq details{border:1px solid var(--pm-border);border-radius:14px;padding:14px 18px;background:#fff}
-.rc-faq summary{font:700 14px/1.6 var(--pm-font-body);cursor:pointer}
-.rc-faq p{font:13px/1.85 var(--pm-font-body);color:var(--pm-text-3);margin:10px 0 0}
-.rc-form{padding:26px clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:18px}
-.rc-form .pm-field label .pm-req{margin-left:4px}
-.rc-hint{font:11px/1.6 var(--pm-font-body);color:var(--pm-text-3);margin-top:6px}
-.rc-opts{display:flex;gap:16px;flex-wrap:wrap;font:13px var(--pm-font-body)}
-.rc-opts label{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:400;margin:0}
-.rc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.rc-done{padding:32px 24px;text-align:center}
-@media (max-width:640px){
-  .rc-stats{grid-template-columns:repeat(2,1fr)}
-  .rc-grid,.rc-checks{grid-template-columns:1fr}
-  .rc-req dl{grid-template-columns:1fr}
-  .rc-req dt{border-bottom:none;padding-bottom:0}
-  .rc-sp{display:inline}
-}
-/* ---- 写真・イラスト ---- */
-.rc-photo{margin:0}
-.rc-photo-frame{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 0 0 4px #fff,0 0 0 5px oklch(0.88 0.05 205),0 22px 40px -18px oklch(0.45 0.12 225/0.45);background:var(--pm-bg-mint)}
-.rc-photo-frame img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:scale .8s ease}
-.rc-photo-frame.is-illust{box-shadow:0 18px 36px -20px oklch(0.5 0.1 225/0.35)}
-.rc-photo figcaption{margin-top:8px;font:11px var(--pm-font-body);color:var(--pm-text-3);text-align:right}
-@media (hover:hover){.rc-photo-frame:hover img{scale:1.04}}
-/* ---- ヒーロー：PC は文字の右に写真、スマホは見出しの下に写真 ---- */
-.rc-hero{position:relative;overflow:hidden}
-.rc-hero::before,.rc-hero::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);pointer-events:none;opacity:.55}
-.rc-hero::before{width:340px;height:340px;right:-80px;top:-60px;background:oklch(0.88 0.08 200)}
-.rc-hero::after{width:280px;height:280px;left:-90px;bottom:-80px;background:oklch(0.93 0.07 90)}
-.rc-hero-grid{position:relative;z-index:1;display:grid;grid-template-areas:"head" "photo" "body";gap:0 40px}
-.rc-hero-head{grid-area:head}.rc-hero-photo{grid-area:photo;position:relative;margin:4px 0 22px}.rc-hero-body{grid-area:body}
-.rc-hero-photo .rc-hero-frame{overflow:hidden;border-radius:26px;box-shadow:0 0 0 5px #fff,0 26px 48px -20px oklch(0.4 0.12 225/0.5)}
-.rc-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.rc-hero-photo figcaption{position:absolute;left:14px;bottom:10px;font:10px var(--pm-font-body);color:#fff;text-shadow:0 1px 3px oklch(0 0 0/0.5)}
-.rc-float{position:absolute;padding:8px 14px;border-radius:100px;background:#fff;font:800 12px var(--pm-font-body);color:oklch(0.3 0.06 230);box-shadow:0 10px 22px -10px oklch(0.4 0.12 225/0.5);white-space:nowrap}
-.rc-float-a{left:-6px;top:14px}
-.rc-float-b{right:-6px;bottom:-14px;color:#fff;background:var(--pm-brand-grad)}
-@media (min-width:900px){
-  .rc-hero .rc-wrap.rc-hero-grid{max-width:1120px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"head photo" "body photo";align-items:start}
-  .rc-hero-photo{margin:64px 0 0}
-  .rc-hero-grid .rc-stats{grid-template-columns:repeat(2,1fr)}
-}
-/* ---- 想い：写真と文章を横並び（PC） ---- */
-.rc-mission{display:grid;gap:22px;margin-top:8px}
-@media (min-width:760px){.rc-mission{grid-template-columns:minmax(0,.95fr) minmax(0,1fr);align-items:center;gap:32px}}
-/* ---- 仕事の流れ ---- */
-.rc-work-photo,.rc-flow-photo{margin:14px 0 22px}
-.rc-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
-@media (min-width:760px){.rc-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.rc-steps li{position:relative;background:#fff;border-radius:18px;padding:18px 18px 18px;box-shadow:0 8px 22px oklch(0.7 0.08 220/0.12);font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3)}
-.rc-steps b{display:block;font:700 16px/1.5 var(--pm-font-body);color:oklch(0.26 0.02 245);margin:8px 0 4px}
-.rc-step-n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;font:800 13px var(--pm-font-num)}
-/* ---- 流れ（応募）：番号をつなぐ線 ---- */
-.rc-flow li:not(:last-child)::after{content:"";position:absolute;left:32px;top:50px;bottom:-14px;width:2px;background:linear-gradient(oklch(0.75 0.12 205),oklch(0.85 0.06 210));transform-origin:top}
-/* ---- 動き（動きを減らす設定では動かさない） ---- */
-@media (prefers-reduced-motion:no-preference){
-  .rc-title span{display:inline-block;animation:pm-faq-a-in .7s cubic-bezier(.2,.7,.2,1) both}
-  .rc-title span:nth-of-type(2){animation-delay:.12s}.rc-title span:nth-of-type(3){animation-delay:.24s}
-  .rc-hero-photo .rc-hero-frame{animation:rc-photo-in 1.1s cubic-bezier(.65,0,.35,1) .2s both}
-  .rc-hero-photo img{animation:rc-kenburns 9s ease-out .2s both}
-  .rc-float-a{animation:pm-ba-badge .6s cubic-bezier(.34,1.56,.64,1) 1s both,rc-bob 4s ease-in-out 1.8s infinite}
-  .rc-float-b{animation:pm-ba-badge .6s cubic-bezier(.34,1.56,.64,1) 1.25s both,rc-bob 4s ease-in-out 2.6s infinite}
-  .rc-hero::before{animation:rc-drift 12s ease-in-out infinite alternate}
-  .rc-hero::after{animation:rc-drift 14s ease-in-out -4s infinite alternate-reverse}
-  .rc-cta{position:relative;overflow:hidden}
-  .rc-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,oklch(1 0 0/0.55) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:pm-col-btn-shine 4.5s ease 1.6s infinite;pointer-events:none}
-  .pm-motion .rc-photo[data-reveal].is-in .rc-photo-frame img{animation:pm-step-wipe 1s cubic-bezier(.65,0,.35,1) .1s both}
-  .pm-motion .rc-merit[data-reveal]:not(.is-in) .rc-num,.pm-motion .rc-steps li[data-reveal]:not(.is-in) .rc-step-n{scale:0}
-  .pm-motion .rc-merit[data-reveal].is-in .rc-num{display:inline-block;animation:pm-faq-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*80ms + .3s) both}
-  .pm-motion .rc-steps li[data-reveal].is-in .rc-step-n{animation:pm-step-num .6s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*150ms + .3s) both}
-  .pm-motion .rc-check[data-reveal]:not(.is-in)::before,.pm-motion .rc-flow li[data-reveal]:not(.is-in)::before{scale:0}
-  .pm-motion .rc-check[data-reveal].is-in::before,.pm-motion .rc-flow li[data-reveal].is-in::before{animation:pm-faq-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*80ms + .25s) both}
-  .pm-motion .rc-flow li[data-reveal]:not(.is-in)::after{scale:1 0}
-  .pm-motion .rc-flow li[data-reveal].is-in::after{transition:scale .6s ease calc(var(--i,0)*80ms + .5s)}
-  .pm-motion .rc-day[data-reveal]:not(.is-in) .rc-day-row{opacity:0}
-  .rc-day.is-in .rc-day-row{animation:pm-loc-from-left .45s cubic-bezier(.2,.7,.2,1) both}
-  .rc-day.is-in .rc-day-row:nth-child(2){animation-delay:.12s}.rc-day.is-in .rc-day-row:nth-child(3){animation-delay:.24s}.rc-day.is-in .rc-day-row:nth-child(4){animation-delay:.36s}.rc-day.is-in .rc-day-row:nth-child(5){animation-delay:.48s}.rc-day.is-in .rc-day-row:nth-child(6){animation-delay:.6s}
-  .rc-merit,.rc-steps li{transition:translate .3s ease,box-shadow .3s ease}
-  .rc-faq details::details-content{height:0;overflow:clip;transition:height .35s ease,content-visibility .35s allow-discrete}
-  .rc-faq details[open]::details-content{height:auto}
-}
-@media (hover:hover){.rc-merit:hover,.rc-steps li:hover{translate:0 -3px;box-shadow:0 16px 30px -14px oklch(0.5 0.12 220/0.35)}}
-.rc-faq details[open]{border-color:oklch(0.8 0.08 205);box-shadow:0 0 0 3px oklch(0.92 0.05 205/0.7)}
-@keyframes rc-photo-in{from{clip-path:inset(0 0 100% 0 round 26px);translate:0 20px}to{clip-path:inset(0 0 0 0 round 26px);translate:0 0}}
-@keyframes rc-kenburns{from{scale:1.12}to{scale:1}}
-@keyframes rc-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
-@keyframes rc-drift{from{translate:0 0}to{translate:-40px 30px}}
-/* ---- アイコン ---- */
-.rc-stat{position:relative}
-.rc-stat-ic{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:oklch(0.95 0.04 205);color:oklch(0.48 0.13 212);margin-bottom:6px}
-.rc-merit{position:relative;overflow:hidden}
-.rc-merit::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,oklch(0.94 0.05 205),transparent 70%);pointer-events:none;transition:scale .5s ease}
-.rc-merit-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.rc-merit-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--pm-brand-grad);color:#fff;box-shadow:0 10px 20px -10px oklch(0.5 0.15 215/0.7)}
-.rc-merit .rc-num{font-size:22px;opacity:.25;letter-spacing:.04em}
-.rc-dt-ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:oklch(0.95 0.04 205);color:oklch(0.48 0.13 212);margin-right:8px;vertical-align:middle}
-.rc-req dt{display:flex;align-items:center}
-/* ---- 報酬の表 ---- */
-.rc-table td.num b{font:800 16px var(--pm-font-num);background:linear-gradient(120deg,oklch(0.55 0.14 205),oklch(0.42 0.14 230));-webkit-background-clip:text;background-clip:text;color:transparent}
-.rc-table tbody tr{transition:background-color .25s ease}
-@media (hover:hover){.rc-table tbody tr:hover{background:oklch(0.975 0.015 205)}}
-.rc-table td.num:not(:has(b)){color:oklch(0.45 0.13 160);font-weight:700}
-/* ---- 1日の例：時刻を縦の線でつなぐ ---- */
-.rc-day-rows{position:relative;padding-left:16px}
-.rc-day-rows::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(oklch(0.75 0.12 205),oklch(0.85 0.06 210));transform-origin:top}
-.rc-day-row{position:relative}
-.rc-day-row::before{content:"";position:absolute;left:-16px;top:6px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px oklch(0.65 0.13 205)}
-.rc-day-row.rc-break::before{box-shadow:0 0 0 2px oklch(0.85 0.03 220)}
-.rc-day-sum{padding:12px 14px;border-radius:14px;background:oklch(0.97 0.02 205)}
-/* ---- よくある質問：Q と A ---- */
-.rc-faq summary{display:flex;align-items:center;gap:10px;list-style:none}
-.rc-faq summary::-webkit-details-marker{display:none}
-.rc-faq summary::before{content:"Q";flex-shrink:0;width:26px;height:26px;border-radius:9px;background:oklch(0.95 0.04 205);color:oklch(0.42 0.14 212);font:800 13px/26px var(--pm-font-num);text-align:center;transition:background .3s ease,color .3s ease}
-.rc-faq summary::after{content:"＋";margin-left:auto;flex-shrink:0;width:26px;height:26px;border-radius:50%;background:oklch(0.97 0.015 215);color:oklch(0.6 0.12 210);display:flex;align-items:center;justify-content:center;font:600 15px var(--pm-font-num);transition:rotate .35s cubic-bezier(.34,1.56,.64,1),background .3s ease,color .3s ease}
-.rc-faq details[open] summary::before{background:var(--pm-brand-grad);color:#fff}
-.rc-faq details[open] summary::after{rotate:45deg;background:var(--pm-brand-grad);color:#fff}
-.rc-faq p{position:relative;padding-left:36px}
-.rc-faq p::before{content:"A";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:9px;background:oklch(0.96 0.04 350);color:oklch(0.55 0.18 355);font:800 13px/26px var(--pm-font-num);text-align:center}
-@media (hover:hover){.rc-faq details:not([open]):hover{translate:0 -2px;box-shadow:0 10px 22px -14px oklch(0.5 0.14 220/0.4)}.rc-faq details:not([open]):hover summary::after{rotate:90deg}}
-.rc-faq details{transition:translate .3s ease,box-shadow .3s ease,border-color .3s ease}
-/* ---- 応募フォーム ---- */
-.rc-entry-badges{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
-.rc-entry-badges span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:100px;background:#fff;font:700 12px var(--pm-font-body);color:oklch(0.35 0.06 225);box-shadow:0 6px 14px -8px oklch(0.5 0.1 225/0.35)}
-.rc-entry-badges svg{color:oklch(0.5 0.13 210)}
-.rc-form .pm-input,.rc-form .pm-textarea{transition:border-color .25s ease,box-shadow .25s ease}
-.rc-form .pm-input:focus,.rc-form .pm-textarea:focus{border-color:oklch(0.7 0.12 205);box-shadow:0 0 0 4px oklch(0.92 0.05 205/0.8)}
-.rc-form .pm-field{transition:translate .25s ease}
-.rc-form .pm-field:focus-within>label{color:oklch(0.42 0.14 212)}
-#rc-mobile-cta{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s ease}
-#rc-mobile-cta.is-off{transform:translateY(110%);opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){
-  .pm-motion .rc-stat[data-reveal]:not(.is-in) .rc-stat-ic{scale:0}
-  .pm-motion .rc-stat[data-reveal].is-in .rc-stat-ic{animation:pm-faq-pop .5s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*90ms + .5s) both}
-  .pm-motion .rc-merit[data-reveal]:not(.is-in) .rc-merit-ic{scale:0;rotate:-30deg}
-  .pm-motion .rc-merit[data-reveal].is-in .rc-merit-ic{animation:pm-step-num .6s cubic-bezier(.34,1.56,.64,1) calc(var(--i,0)*90ms + .2s) both}
-  .pm-motion .rc-req[data-reveal]:not(.is-in) .rc-dt-ic{scale:0}
-  .rc-req.is-in .rc-dt-ic{animation:pm-faq-pop .45s cubic-bezier(.34,1.56,.64,1) both}
-  .rc-req.is-in dt:nth-of-type(2) .rc-dt-ic{animation-delay:.08s}.rc-req.is-in dt:nth-of-type(3) .rc-dt-ic{animation-delay:.16s}.rc-req.is-in dt:nth-of-type(4) .rc-dt-ic{animation-delay:.24s}.rc-req.is-in dt:nth-of-type(5) .rc-dt-ic{animation-delay:.32s}.rc-req.is-in dt:nth-of-type(6) .rc-dt-ic{animation-delay:.4s}.rc-req.is-in dt:nth-of-type(7) .rc-dt-ic{animation-delay:.48s}.rc-req.is-in dt:nth-of-type(8) .rc-dt-ic{animation-delay:.56s}
-  .pm-motion .rc-table[data-reveal]:not(.is-in) tbody tr{opacity:0;translate:-12px 0}
-  .rc-table.is-in tbody tr{animation:pm-loc-from-left .45s cubic-bezier(.2,.7,.2,1) both}
-  .rc-table.is-in tbody tr:nth-child(2){animation-delay:.08s}.rc-table.is-in tbody tr:nth-child(3){animation-delay:.16s}.rc-table.is-in tbody tr:nth-child(4){animation-delay:.24s}.rc-table.is-in tbody tr:nth-child(5){animation-delay:.32s}.rc-table.is-in tbody tr:nth-child(6){animation-delay:.4s}
-  .pm-motion .rc-day[data-reveal]:not(.is-in) .rc-day-rows::before{scale:1 0}
-  .rc-day-rows::before{transition:scale 1s cubic-bezier(.2,.7,.2,1) .1s}
-  @media (hover:hover){.rc-merit:hover .rc-merit-ic{animation:rc-wiggle .6s ease}.rc-merit:hover::after{scale:1.6}.rc-stat:hover .rc-stat-ic{animation:rc-wiggle .6s ease}}
-  .rc-merit-ic{animation-fill-mode:both}
-}
-@keyframes rc-wiggle{0%,100%{rotate:0deg}25%{rotate:-10deg}50%{rotate:8deg}75%{rotate:-4deg}}
-/* ---- 報酬シミュレーター ---- */
-.rc-sim{margin:0 0 18px;padding:20px 22px;border-radius:20px;background:linear-gradient(160deg,oklch(0.96 0.04 205),#fff 70%);border:1px solid oklch(0.88 0.05 205);box-shadow:0 14px 30px -18px oklch(0.5 0.12 220/0.4)}
-.rc-sim-h{display:flex;align-items:center;gap:8px;font:800 15px var(--pm-font-body);color:oklch(0.35 0.08 225);margin-bottom:14px}
-.rc-sim-h svg{color:oklch(0.5 0.13 210)}
-.rc-sim-label{display:flex;justify-content:space-between;align-items:baseline;font:700 13px var(--pm-font-body);color:oklch(0.35 0.03 235)}
-.rc-sim-label b{font:800 20px var(--pm-font-num);color:oklch(0.42 0.14 215)}
-.rc-sim-range{--p:21.4%;width:100%;margin:10px 0 2px;-webkit-appearance:none;appearance:none;height:10px;border-radius:100px;background:linear-gradient(90deg,oklch(0.75 0.13 195),oklch(0.55 0.15 230)) 0/var(--p) 100% no-repeat,oklch(0.92 0.02 215);outline:none;cursor:pointer}
-.rc-sim-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid oklch(0.6 0.14 210);box-shadow:0 4px 10px oklch(0.4 0.1 225/0.35);transition:scale .2s ease}
-.rc-sim-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid oklch(0.6 0.14 210);box-shadow:0 4px 10px oklch(0.4 0.1 225/0.35)}
-.rc-sim-range:active::-webkit-slider-thumb{scale:1.2}
-.rc-sim-range:focus-visible{box-shadow:0 0 0 4px oklch(0.9 0.06 205)}
-.rc-sim-scale{display:flex;justify-content:space-between;font:11px var(--pm-font-num);color:var(--pm-text-3)}
-.rc-sim-opt{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:13px var(--pm-font-body);cursor:pointer}
-.rc-sim-out{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px oklch(0.9 0.04 205)}
-.rc-sim-out span{font:700 13px var(--pm-font-body);color:oklch(0.35 0.03 235)}
-.rc-sim-out b{font:800 30px/1 var(--pm-font-num);letter-spacing:-.01em;background:linear-gradient(120deg,oklch(0.55 0.14 205),oklch(0.42 0.14 230));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
-.rc-sim-out b.is-bump{animation:rc-bump .35s ease}
-.rc-sim-note{margin-top:8px;font:11px/1.7 var(--pm-font-body);color:var(--pm-text-3)}
-/* ---- 見出しの下線・想いのマーカー ---- */
-.rc .pm-section-title::after{content:"";display:block;width:48px;height:4px;margin:12px auto 0;border-radius:4px;background:var(--pm-brand-grad);transform-origin:center}
-.rc-mission-text b{background:linear-gradient(transparent 60%,oklch(0.9 0.08 200/0.8) 60%,oklch(0.9 0.08 200/0.8) 92%,transparent 92%) no-repeat 0 0/100% 100%}
-/* ---- ヒーロー写真：ピントの枠 ---- */
-.rc-hero-frame{position:relative}
-.rc-hero-frame::before{content:"";position:absolute;inset:14%;z-index:1;pointer-events:none;opacity:0;background:
-  linear-gradient(#fff,#fff) 0 0/22px 3px no-repeat,linear-gradient(#fff,#fff) 0 0/3px 22px no-repeat,
-  linear-gradient(#fff,#fff) 100% 0/22px 3px no-repeat,linear-gradient(#fff,#fff) 100% 0/3px 22px no-repeat,
-  linear-gradient(#fff,#fff) 0 100%/22px 3px no-repeat,linear-gradient(#fff,#fff) 0 100%/3px 22px no-repeat,
-  linear-gradient(#fff,#fff) 100% 100%/22px 3px no-repeat,linear-gradient(#fff,#fff) 100% 100%/3px 22px no-repeat;filter:drop-shadow(0 1px 2px oklch(0 0 0/0.35))}
-.rc-hero-frame::after{content:"";position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
-/* 触れると少し傾く（PC） */
-.rc-tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .4s ease;will-change:transform}
-.rc-tilt.is-tilting{transition:transform .08s linear}
-/* 応募完了 */
-.rc-done-ic{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--pm-brand-grad);color:#fff;margin-bottom:12px;box-shadow:0 12px 26px -10px oklch(0.5 0.15 215/0.7)}
-@media (prefers-reduced-motion:no-preference){
-  .pm-motion .rc .pm-section-title[data-reveal]:not(.is-in)::after{scale:0 1}
-  .rc .pm-section-title[data-reveal]::after{transition:scale .7s cubic-bezier(.2,.7,.2,1) .35s}
-  .pm-motion .rc-mission-text[data-reveal]:not(.is-in) b{background-size:0% 100%}
-  .rc-mission-text[data-reveal] b{transition:background-size 1s cubic-bezier(.65,0,.35,1) .6s}
-  .rc-hero-frame::before{animation:rc-focus 1.1s cubic-bezier(.2,.7,.2,1) 1.1s both}
-  .rc-hero-frame::after{animation:rc-shutter .5s ease 1.75s both}
-  .rc-day-rows::after{content:"";position:absolute;left:0;top:4px;width:10px;height:10px;border-radius:50%;background:oklch(0.7 0.14 205);box-shadow:0 0 0 4px oklch(0.85 0.1 200/0.5);opacity:0}
-  .rc-day.is-in .rc-day-rows::after{animation:rc-day-dot 3.6s cubic-bezier(.45,0,.2,1) 1.4s infinite}
-  .rc-sim.is-in .rc-sim-range{animation:rc-sim-hint 1.4s ease .6s both}
-  .rc-done{animation:pm-ba-badge .6s cubic-bezier(.34,1.56,.64,1) both}
-  .rc-done-ic svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:rc-draw .5s ease .45s forwards}
-}
-@keyframes rc-focus{0%{opacity:0;inset:4%}60%{opacity:1;inset:16%}100%{opacity:0;inset:16%}}
-@keyframes rc-shutter{0%{opacity:0}30%{opacity:.75}100%{opacity:0}}
-@keyframes rc-day-dot{0%{opacity:0;top:4px}10%{opacity:1}85%{opacity:1;top:calc(100% - 14px)}100%{opacity:0;top:calc(100% - 14px)}}
-@keyframes rc-sim-hint{0%,100%{background-size:var(--p) 100%,auto}40%{background-size:calc(var(--p) + 12%) 100%,auto}}
-@keyframes rc-bump{0%{scale:1}40%{scale:1.08}100%{scale:1}}
-@keyframes rc-draw{to{stroke-dashoffset:0}}
-</style>
 
+:root{
+ --ink:#15344a;--text:#405768;--teal:#007986;--line:#daeaee;--aqua:#e0f8f6;--brand:linear-gradient(120deg,#008e97,#0077a5);--mint:#effbfb;
+ --shadow:0 3px 4px #12485804,0 15px 35px -17px #427b983d;--ease:cubic-bezier(.22,.77,.24,1);
+ --numbers:"Segoe UI",Arial,sans-serif;
+ font-family:"Yu Gothic Medium","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--ink);font-size:15px;
+ line-height:1.85;scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}ol,ul{list-style:none;padding:0}
+a{color:inherit;text-decoration:none}h1,h2,h3,strong,b,summary,.cta,.tag{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-weight:700}
+button{font:inherit;cursor:pointer;color:inherit}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+p{color:var(--text)}img{display:block;width:100%}svg{display:block;flex:none}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #f2b73d;outline-offset:3px}
+.wrap{width:min(1060px,90%);margin:auto}.narrow{width:min(845px,90%);margin:auto}
+section{padding:76px 0}.tint{background:linear-gradient(145deg,#eafafa,#f1f8fe)}
+nav,header .wrap,.brand,.cta,.label,.tag,.actions,.link,.fact,.row,.bar,.intro,.rate,.sheet,.jump a,.faq summary,.field,.part h3,.inline{display:flex;align-items:center}
+header{position:sticky;top:0;z-index:20;background:#fffffff5;box-shadow:0 1px 0 #cde5ea;backdrop-filter:blur(14px)}
+header .wrap{height:68px;width:min(1180px,92%);justify-content:space-between;gap:28px}
+.brand{gap:9px}.brand img:first-child{width:31px}.brand img+img{width:171px}
+nav{gap:30px;margin-left:auto;font-weight:bold;font-size:14px}
+nav a{position:relative;padding-block:8px}nav a[aria-current],nav a:hover{color:var(--teal)}
+nav a:after{position:absolute;content:"";bottom:0;left:0;right:0;height:3px;background:#24bcc0;scale:0 1;transition:scale .25s}
+nav a[aria-current]:after{scale:1}
+.cta{display:inline-flex;justify-content:center;gap:16px;min-height:54px;padding:0 27px;color:#fff;background:var(--brand);border:0;box-shadow:inset 0 -2px #00597c36,0 9px 21px -8px #007b9d88;border-radius:50px;transition:translate .24s,box-shadow .24s;white-space:nowrap}
+.cta svg,.link svg{transition:translate .24s}.cta:hover{translate:0 -2px;box-shadow:0 13px 24px -8px #007b9d99}.cta:hover svg,.link:hover svg{translate:4px 0}
+header .cta{font-size:14px;min-height:43px;padding:0 21px;gap:10px}
+#progress{position:absolute;bottom:-1px;left:0;height:3px;width:100%;transform-origin:0 0;scale:0 1;background:linear-gradient(90deg,#48dcca,#1898cb)}
+.hero{isolation:isolate;position:relative;overflow:clip;background:radial-gradient(ellipse at 1% 88%,#fff5d9,transparent 39%),radial-gradient(ellipse at 95% 5%,#b8f0f3,transparent 57%),linear-gradient(145deg,#e0faf8,#f4fbff);padding:65px 0 89px}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(#168c961f 1px,transparent 1.25px) 0 0/15px 15px;mask-image:linear-gradient(#000,transparent 90%)}
+.hero:after{content:"";position:absolute;bottom:-46px;left:-7%;width:116%;height:89px;border-radius:50% 50% 0 0;background:white;rotate:-1.8deg;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns: .92fr 1.13fr;grid-template-areas:"head art" "intro art";gap:20px 4%;width:min(1160px,90%);align-items:center}
+.head{grid-area:head;align-self:end}.intro{grid-area:intro;align-self:start;align-items:flex-start;flex-direction:column}
+.tag{display:inline-flex;gap:6px;padding:5px 14px 5px 11px;border-radius:50px;font-size:14px;line-height:1.6;color:var(--teal);background:#fff;border:1px solid #bfe6e6;box-shadow:0 5px 10px #3692920d}
+h1{font-size:clamp(40px,4.4vw,58px);letter-spacing:.028em;line-height:1.39;margin-top:15px}
+h1 small{font-size:.704em;display:block;letter-spacing:.05em}h1 span{position:relative;display:inline-block;color:#007885}
+h1 span:after{content:"";position:absolute;bottom:.04em;left:0;right:0;height:.25em;border-radius:50% 15%;background:#ffe197;rotate:-1deg;z-index:-1;transform-origin:left}
+.intro p{font-size:16px;line-height:1.95;max-width:29em;text-wrap:pretty}
+.actions{gap:26px;margin:24px 0}.link{color:var(--teal);font-weight:bold;gap:8px;font-size:14px}
+.facts{display:flex;gap:18px}.fact{gap:7px;font-size:12px;line-height:1.55;color:var(--text)}.fact b{display:block;font-size:15px;color:var(--ink)}
+.fact svg,.inline svg,.row svg{color:var(--teal)}.fact+.fact{padding-left:17px;border-left:1px solid #bbd9dc}
+.art{position:relative;grid-area:art;margin-bottom:38px;isolation:isolate}
+.art>img{aspect-ratio:1.39;object-fit:cover;border:6px solid white;border-radius:38% 21% 31% 18% / 35% 30% 34% 22%;box-shadow:0 25px 54px -23px #247c9680}
+.art:before{content:"";position:absolute;inset:-10px -11px 0 -10px;border-radius:38% 21% 31% 18% / 35% 30% 34% 22%;z-index:-1;border:2px dashed #55b7bb88;rotate:4deg}
+.spark{font:normal 48px/1 Arial;position:absolute;color:#ffbb50;text-shadow:1px 2px white;top:3%;left:4%}.spark:after{content:"✦";position:absolute;font-size:.46em;top:-.3em;right:-.4em;color:#259fa7}
+.pay{position:absolute;left:50%;bottom:-36px;translate:-50%;width:max-content;max-width:100%;background:#fff;border-radius:23px;box-shadow:0 18px 35px -14px #28648350;padding:18px 24px 12px;display:flex;align-items:center}
+.pay>strong{position:absolute;top:-14px;left:50%;translate:-50%;padding:2px 15px;border-radius:30px;background:#145364;color:white;font-size:12px;white-space:nowrap;letter-spacing:.08em}
+.pic{display:block;flex:none;width:100px;aspect-ratio:1;background-image:url("assets/recruit-spots.webp");background-size:300% 200%;background-position:var(--x) var(--y);mix-blend-mode:multiply;image-rendering:auto}
+.rate{gap:8px;font-size:13px;line-height:1.38;font-weight:bold;white-space:nowrap}.rate b{display:block;font:700 25px/1.32 var(--numbers);letter-spacing:-.035em;color:var(--teal)}.rate b small{font-size:.65em}
+.rate .pic{width:62px}.rate+.rate{border-left:1px solid var(--line);margin-left:21px;padding-left:14px}
+.jump{display:none}
+.label{justify-content:center;gap:12px;font:700 12px/1.5 var(--numbers);letter-spacing:.19em;color:var(--teal)}
+.label:before,.label:after{content:"";background:linear-gradient(to right,transparent,#22b8bb);width:28px;height:2px}.label:after{rotate:180deg}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.5;letter-spacing:.04em;text-align:center;margin:6px auto 32px;text-wrap:balance}
+h3{font-size:18px;line-height:1.6}section h2+p{text-align:center;margin:-20px auto 26px}
+#reward{padding-top:28px}
+.duo{display:grid;grid-template-columns:1.04fr 1fr;gap:36px;align-items:start}
+.card{border:1px solid var(--line);border-radius:23px;background:white;box-shadow:var(--shadow)}
+.rates{padding:0 22px}.row{padding:16px 0;gap:14px;font-size:14px}.row+.row{border-top:1px dashed #c6dde0}.row b{display:block}.row small{display:block;line-height:1.65;font-size:12px;color:var(--text)}.row strong{margin-left:auto;white-space:nowrap;font:bold 20px var(--numbers);color:var(--teal)}
+.row:nth-child(-n+2) strong{font-size:25px}.row:nth-child(-n+2) b{font-size:16px}.row .pic{width:64px;margin:0 -4px}.row .ic{margin-left:9px}
+.note{margin-top:16px;line-height:1.8;font-size:13px}.note b{color:var(--ink)}
+.day{background:linear-gradient(125deg,#e4f9f6,#edf7ff);padding:22px 26px;border-color:#cbe8e7}
+.day>div:first-child{display:flex;align-items:center;justify-content:space-between}.day .pic{width:83px;margin:-8px 0}
+.day .schedule{font-size:13px;color:var(--text)}
+.timeline{margin:17px 0}.timeline li{display:grid;grid-template-columns:55px 1fr auto;position:relative;align-items:baseline;gap:6px;font-size:14px;padding:5px 0 5px 20px}
+.timeline li:before{content:"";background:#6acac8;position:absolute;left:4px;width:2px;top:50%;height:100%;transform-origin:top}
+.timeline li:last-child:before{display:none}.timeline li:after{position:absolute;left:0;top:calc(50% - 5px);content:"";width:6px;height:6px;border:2px solid #159898;border-radius:50%;background:#fff}
+time,.timeline b{font:700 14px var(--numbers)}time{color:#05727b}.total{background:#fff;border-radius:16px;padding:13px 17px;font-size:13px}
+.total div{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:bold}.total strong{font:bold 28px var(--numbers);color:var(--teal)}
+.total p{margin-top:6px}.day .note{margin-top:10px;font-size:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:58px}.scene{border-radius:32px;box-shadow:var(--shadow);background:white}
+.steps li{display:grid;grid-template-columns:46px 1fr;gap:0 16px;position:relative;padding-bottom:23px}
+.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child):before{content:"";position:absolute;left:22px;top:46px;width:2px;bottom:0;background:repeating-linear-gradient(#7fcfce 0 4px,transparent 4px 8px);transform-origin:top}
+.steps .ic,.merit .ic,.row .ic{display:grid;place-items:center;background:#fff;color:var(--teal);border-radius:50%;height:46px;width:46px;box-shadow:var(--shadow);grid-row:span 2}
+.steps b{font-size:17px}.steps b small{font:700 12px var(--numbers);margin-right:10px;letter-spacing:.025em;color:var(--teal)}
+.steps p,.merit p,.faq p,.conditions p,.prep p{font-size:14px}
+.story{margin-top:68px}.story h3{font-size:25px;line-height:1.6;margin:0 0 16px}.story strong{background:linear-gradient(transparent 65%,#ffe8b8 65%)}.story p{line-height:2.1}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.merit{padding:22px}.merit .ic,.row .ic,#flow .ic{background:#e0f7f5;box-shadow:none}.merit h3{margin:11px 0 8px;font-size:17px}.merit:nth-child(3n+2) .ic{background:#e7f3ff;color:#2977aa}.merit:nth-child(3n) .ic{background:#fff2da;color:#a7651e}
+.fit{margin-top:36px;padding:25px 32px;border-radius:24px;background:#fff9ec}.fit ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;font-size:14px;margin-top:12px}.fit li{display:flex;align-items:flex-start;gap:9px}.fit svg{color:#008c88;margin-top:4px}
+.gear{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gear article{padding:18px 23px 23px}.gear .pic{width:125px;margin:auto}.gear h3{text-align:center;margin:4px 0 9px}
+.rules{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px 34px}.rule{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;padding:12px 0;border-bottom:1px solid #c8e7e9}.rule svg{grid-row:span 2;color:var(--teal);margin-top:4px}.rule:last-child{grid-column:1/-1}
+#flow .cta{margin-top:24px}.faq details{margin:10px 0;border:1px solid var(--line);background:white;border-radius:18px}
+.faq summary{gap:12px;padding:15px 20px;line-height:1.6}.faq summary:before,.faq p:before{content:"Q";display:inline-block;flex:none;text-align:center;font:bold 15px/28px var(--numbers);width:28px;background:#dff7f7;color:var(--teal);border-radius:9px}.faq summary:after{content:"＋";margin-left:auto;color:var(--teal);font-size:20px;transition:rotate .3s}
+.faq p{display:flex;align-items:flex-start;gap:12px;padding:0 20px 18px}.faq p:before{content:"A";background:#ffefed;color:#bf5259}.faq details[open]{border-color:#61bfbe;box-shadow:var(--shadow)}.faq details[open] summary:after{rotate:45deg}
+
+#apply{background:radial-gradient(ellipse at bottom,#effafa,white)}.applygrid{display:grid;grid-template-columns: .8fr 1.18fr;align-items:start;gap:36px}
+.prep{position:sticky;top:98px}.prep h3{margin-bottom:12px}.prep .sheet{gap:16px;border-bottom:1px dashed #c9dede;padding:14px 0}.prep .pic{width:88px}
+.prep>p{margin-top:20px;font-size:13px}.form{padding:26px 30px}.part+.part{margin-top:30px;border-top:1px solid var(--line);padding-top:30px}
+.part h3{gap:10px;color:var(--teal)}.field{margin-top:15px;gap:8px;font-weight:bold;font-size:14px}.field span{font-size:11px;font-weight:normal;color:#b34444}.field .opt{color:#597380}
+.input,.areas label{display:block;padding:11px 14px;background:#f6fafb;border:1px solid #d1e3e6;border-radius:11px;font-size:14px;margin-top:6px;color:#74878e;min-height:48px}
+.area{min-height:78px}.areas{display:flex;gap:12px}.areas label{color:#264857;cursor:pointer;background:white;padding-right:20px}.areas label:has(:checked){background:#e2fbf8;border-color:var(--teal)}
+input{accent-color:#007f88;vertical-align:middle;width:18px;height:18px}.agree{font-size:13px;display:block;margin:18px 0}.form .cta{width:100%;cursor:default}.preview{font-size:12px;color:#536f7c;text-align:center;margin-top:9px}
+footer{padding:40px 20px;text-align:center;font-size:12px;color:#536f7c}footer .brand{justify-content:center;margin-bottom:16px}.bar{display:none}
+@media(min-width:981px){.steps .ic{transition:background .25s,color .25s}.steps li:hover .ic{background:#007a88!important;color:white}.merit{transition:transform .3s,box-shadow .3s}.merit:hover{transform:translateY(-4px);box-shadow:0 14px 30px #14566a1c}}
+@media(max-width:1050px){.facts{gap:10px}.fact+.fact{padding-left:10px}.fact svg{width:20px}.fact b{font-size:14px}nav{gap:17px}.art .pic{width:48px}.pay{padding-inline:18px}.intro p{font-size:15px}.duo{gap:20px}.day{padding:19px}}
+@media(max-width:920px){
+ nav{display:none}.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(600px,92%);margin:0 auto 6px}.jump a{flex-direction:column;gap:4px;justify-content:center;color:var(--teal);font-size:13px;font-weight:bold;min-height:66px;text-align:center;background:#f0fbfb;border-radius:15px}
+ .hero .wrap{width:min(600px,90%);grid-template-areas:"head" "art" "intro";grid-template-columns:1fr;gap:18px}.hero{padding:25px 0 46px}
+ .head{text-align:center}h1{font-size:clamp(33px,7.9vw,43px);margin-top:7px}h1 small{font-size:.73em}
+ .intro{align-items:center}.intro p{max-width:38em;font-size:15px}.actions{margin:18px 0;width:100%;justify-content:center}.hero .actions .link{display:none}.hero .cta{width:100%;max-width:425px}
+ .art>img{aspect-ratio:1.9;border-width:4px}.art{margin-bottom:44px}.art:before{inset:-5px -6px 0}.spark{font-size:32px}.rate b{font-size:22px}
+ .hero:after{height:69px}.facts{width:100%;max-width:450px;justify-content:space-evenly}
+ section{padding:48px 0}.duo,.applygrid{grid-template-columns:1fr;gap:24px}.wrap{max-width:700px}#reward{padding-top:40px}.split{gap:24px}
+ .benefits{grid-template-columns:repeat(2,1fr)}.gear{gap:12px}.gear article{padding:12px}.gear .pic{width:92px}.prep{position:static}
+ .bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:9;justify-content:center;gap:22px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fffffff7;border-top:1px solid #cee9ef;box-shadow:0 -6px 18px #17466512}
+ .bar div{font-size:12px;line-height:1.6;white-space:nowrap}.bar strong{font:700 15px var(--numbers);color:var(--teal)}.bar .cta{min-height:46px;padding:0 14px;flex:1;max-width:290px;font-size:14px;gap:10px}
+}
+.bar[hidden]{display:none}
+@media(max-width:710px){
+ :root{font-size:14px;scroll-padding-top:58px}header .wrap{height:58px;gap:6px}.brand{gap:5px}.brand img:first-child{width:24px}.brand img+img{width:137px}header .cta{font-size:13px;min-height:40px;padding-inline:16px}
+ .tag{font-size:12px;padding:3px 11px}.art>img{aspect-ratio:1.66}.rate{font-size:12px;gap:4px}.rate .pic{width:47px}.rate+.rate{margin-left:12px;padding-left:7px}.rate b{font-size:20px}.pay{bottom:-36px;padding:16px 15px 9px;border-radius:18px}.pay>strong{font-size:11px;top:-10px}
+ .intro p{line-height:1.83;font-size:14px}.facts{gap:5px}.fact{font-size:11px;gap:5px}.fact+.fact{padding-left:9px}.fact svg{width:19px}.fact b{font-size:13px}
+ .actions{margin:14px 0}.cta{min-height:48px}.jump a{font-size:12px}.jump{gap:6px}.jump svg{width:22px}
+ h2{margin-bottom:23px;font-size:24px;letter-spacing:.01em}h3{font-size:17px}section h2+p{margin-top:-10px;font-size:13px}
+ .rates{padding-inline:15px}.row{gap:10px;font-size:13px;padding:13px 0}.row .pic{width:48px}.row .ic{width:34px;height:34px;margin-left:2px}.row svg{width:19px}.row strong{font-size:17px}.row:nth-child(-n+2) strong{font-size:20px}
+ .timeline li{grid-template-columns:41px 1fr auto;font-size:12px;gap:6px;padding-left:17px}.timeline time,.timeline b{font-size:12px}.day .pic{width:67px}.day{padding:16px}.total{padding:11px 13px}.total strong{font-size:24px}
+ .split,.gear,.rules,.fit ul{grid-template-columns:1fr}.story{margin-top:40px}.story h3{font-size:20px}.story img{grid-row:1}
+ .steps li{grid-template-columns:38px 1fr;gap:0 11px;padding-bottom:19px}.steps .ic{width:38px;height:38px}.steps li:not(:last-child):before{left:18px;top:38px}.steps b{font-size:16px}.steps p{font-size:14px}
+ .benefits{grid-template-columns:1fr;gap:10px}.merit{display:grid;grid-template-columns:40px 1fr;gap:5px 12px;padding:16px}.merit .ic{width:40px;height:40px;grid-row:1/3}.merit h3{font-size:16px;margin:0}.merit p{grid-column:2;font-size:13px}
+ .fit{margin-top:22px;padding:18px}.fit ul{font-size:13px}
+ .gear article{display:flex;align-items:center;gap:13px;padding:14px}.gear .pic{width:82px}.gear h3{margin:0 0 5px;text-align:left}.gear p{font-size:13px}.rules{gap:0;margin-top:12px}
+ #flow .cta{width:100%}.faq summary{padding:14px;gap:10px;font-size:14px}.faq p{font-size:13px;padding:0 14px 14px;gap:10px}
+ .prep .pic{width:65px}.prep .sheet{gap:12px}.form{padding:18px}.bar{gap:12px}.bar .cta{gap:6px}
+}
+@media(max-width:360px){.rate .pic{width:36px}.pay{padding-inline:10px}.rate+.rate{padding-left:4px;margin-left:7px}.fact svg{display:none}.bar{gap:8px;padding-inline:10px}.bar .cta{padding-inline:9px}.bar .cta svg{display:none}.brand img+img{width:123px}.row .pic{width:38px}.day .pic{width:55px}.day h3{font-size:16px}}
+@keyframes rise{from{opacity:0;translate:0 13px}to{opacity:1;translate:0}}
+@keyframes ink{from{scale:0 1}to{scale:1}}
+@keyframes grow{from{scale:1 0}to{scale:1}}
+@keyframes twinkle{from{scale:.5;rotate:-18deg}60%{scale:1.15}to{scale:1}}
+@keyframes focus{from{opacity:.6;scale:.975}to{opacity:1;scale:1}}
+@keyframes slide{from{translate:0 100%}to{translate:0}}
+@media(prefers-reduced-motion:no-preference){
+ h1,.intro{animation:rise .56s var(--ease) both}.art{animation:focus .7s var(--ease) both}.spark{animation:twinkle .7s .43s var(--ease) both}
+ h1 span:after{animation:ink .65s .35s var(--ease) both}
+ .bar:not([hidden]){animation:slide .28s var(--ease)}
+ .shown{animation:rise .52s var(--ease) var(--delay,0s) backwards}
+ .shown .pic,.shown .ic{animation:focus .6s var(--ease) var(--delay,0s) backwards}
+ .steps .shown:before,.timeline .shown:before{animation:grow .48s var(--ease) var(--delay,0s) backwards}
+ details[open] p{animation:rise .26s var(--ease)}
+}
+:root.calm,:root.calm *,:root.calm *:before,:root.calm *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){:root,*{scroll-behavior:auto!important;transition:none!important}}
+
+/* 既存の応募フォーム */
+#rc-form-root{min-width:0}.rc-form{padding:26px 30px;display:flex;flex-direction:column;gap:18px;border:1px solid var(--line);border-radius:23px;background:#fff;box-shadow:var(--shadow)}
+.rc-form .pm-field>label,.rc-area-field legend{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.rc-form .pm-input,.rc-form .pm-textarea{width:100%;font-size:16px;padding:11px 14px;background:#f6fafb;border:1px solid #d1e3e6;border-radius:11px}
+.rc-form .pm-req{color:#b34444;margin-left:5px}.rc-hint{font-size:12px;line-height:1.6;color:var(--text);margin-top:5px}
+.rc-area-field{margin:0;padding:0;border:0;min-width:0}.rc-opts{display:flex;gap:12px;flex-wrap:wrap}.rc-opts label{padding:10px 16px;border:1px solid var(--line);border-radius:10px}.rc-form input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal)}
+.rc-agree{display:flex;gap:8px;align-items:flex-start;font-size:13px}.rc-agree a{color:var(--teal);text-decoration:underline}.rc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rc-form .pm-btn{width:100%;min-height:54px;color:#fff;background:var(--brand);border:0;border-radius:50px;cursor:pointer;font-weight:700}.pm-error-text{color:#b34444}.rc-done{padding:30px;background:#fff;border-radius:20px}.rc-done .rc-p{margin:0}.rc-cta-arrow{margin-left:6px}
+@media(max-width:710px){.rc-form{padding:18px}}
+@media(prefers-reduced-motion:reduce){.pm-motion [data-reveal]{opacity:1;translate:none;scale:none}}
+
+
+.rc-form .pm-input:focus,.rc-form .pm-textarea:focus{outline:2px solid var(--teal);outline-offset:1px}.pm-footer .brand{display:none}
+@media(max-width:860px){.pm-header .pm-mobile-actions .pm-btn{min-height:44px;padding-inline:10px}}
+@media(max-width:460px){.pm-header .pm-header-inner{gap:6px;padding-inline:10px}.pm-header .pm-logo{min-width:0;flex-shrink:1;gap:4px}.pm-header .pm-logo-icon{width:23px;height:23px}.pm-header .pm-logo-type{min-width:0;height:15px;object-fit:contain}.pm-header .pm-mobile-actions{gap:5px}.pm-header .pm-lang-toggle{padding-inline:8px}}
+</style>
 <!-- asset-versions:start (scripts/stamp-assets.mjs) -->
 <script type="importmap">
 {
@@ -297,7 +204,7 @@
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e813b6716e",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=d939651089",
     "/js/i18n.js": "/js/i18n.js?v=67c4884cba",
-    "/js/layout.js": "/js/layout.js?v=e1b384702b",
+    "/js/layout.js": "/js/layout.js?v=04063a4134",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=05b738d842",
     "/js/motion.js": "/js/motion.js?v=c3d3999756",
     "/js/opsCoordinate.js": "/js/opsCoordinate.js?v=e0d00216c8",
@@ -318,7 +225,7 @@
     "/js/pages/payslip.js": "/js/pages/payslip.js?v=d7460912b4",
     "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=0a28de04f0",
     "/js/pages/profile.js": "/js/pages/profile.js?v=bbcf4063f1",
-    "/js/pages/recruit.js": "/js/pages/recruit.js?v=98a26a95d0",
+    "/js/pages/recruit.js": "/js/pages/recruit.js?v=e5439364da",
     "/js/pages/reset-password.js": "/js/pages/reset-password.js?v=40375debb3",
     "/js/pages/search.js": "/js/pages/search.js?v=f786ec2b5b",
     "/js/pages/staff-pick.js": "/js/pages/staff-pick.js?v=6fe6a05d1d",
@@ -345,225 +252,39 @@
 </script>
 <!-- asset-versions:end -->
 </head>
-<body>
-
-<header class="pm-header" id="pm-header"></header>
-
-<main class="rc">
-  <!-- ヒーロー -->
-  <section class="rc-hero">
-    <div class="rc-wrap rc-hero-grid">
-      <div class="rc-hero-head">
-      <a class="pm-back-link" href="index.html">← トップに戻る</a>
-      <div class="pm-eyebrow" style="margin-top:18px">PHOTOGRAPHER WANTED</div>
-      <h1 class="rc-title"><span>名古屋・岐阜で、</span><br><span>出会いを後押しする</span><br class="rc-sp"><span>カメラマンを募集しています</span></h1>
-      </div>
-      <figure class="rc-hero-photo">
-        <div class="rc-hero-frame"><img src="assets/recruit-hero-illust.webp" alt="名古屋の街なかで、カメラマンが男性のプロフィール写真を撮影しているイラスト" width="1200" height="800" fetchpriority="high" decoding="async"></div>
-        <span class="rc-float rc-float-a" aria-hidden="true">📍 名古屋・岐阜の街なかで</span>
-        <span class="rc-float rc-float-b" aria-hidden="true">📷 1件 ¥4,000〜</span>
-      </figure>
-      <div class="rc-hero-body">
-      <p class="rc-lead">PhotoMatchは、マッチングアプリ用のプロフィール写真に特化した出張撮影サービスです。集客・決済・日程調整は運営が担当。あなたは、撮影と写真選び・納品に集中できます。</p>
-      <div class="rc-stats" data-stagger="up">
-        <div class="rc-stat"><span class="rc-stat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7l3.5 5 3.5-5M12 12v6M9 13h6M9 16h6"/></svg></span><div class="rc-stat-k">撮影報酬</div><div class="rc-stat-v"><span data-count data-count-duration="1200">¥4,000</span><small>〜/件</small></div><div class="rc-stat-note">一眼の場合<br class="rc-sp">（スマホは¥3,000）</div></div>
-        <div class="rc-stat"><span class="rc-stat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg></span><div class="rc-stat-k">登録料</div><div class="rc-stat-v">¥0</div></div>
-        <div class="rc-stat"><span class="rc-stat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="rc-stat-k">働き方</div><div class="rc-stat-v"><span data-count data-count-duration="900">30</span>分<small>単位</small></div></div>
-        <div class="rc-stat"><span class="rc-stat-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div class="rc-stat-k">お支払い</div><div class="rc-stat-v">翌月<small>25日</small></div></div>
-      </div>
-      <a class="pm-btn pm-btn-primary rc-cta" id="rc-hero-cta" href="#apply">応募フォームへ</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 想い -->
-  <section class="rc-sec">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">OUR MISSION</div>
-      <h2 class="pm-section-title">一枚の写真で、出会いのきっかけをつくる</h2>
-      <div class="rc-mission">
-      <figure class="rc-photo rc-mission-photo" data-reveal="zoom"><div class="rc-photo-frame"><img src="assets/recruit-talk-illust.webp" alt="岐阜・長良川沿いで、カメラマンとお客様が笑顔で話しているイラスト" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
-      <div class="rc-mission-text" data-reveal>
-      <p class="rc-p">マッチングアプリでは、最初に見られるのはプロフィール写真です。人柄が良くても、写真で伝わらなければ、メッセージのやり取りまでたどり着けません。</p>
-      <p class="rc-p">私たちが撮りたいのは、作り込んだ「作品」ではなく、<b>その人らしさが自然に伝わり、会ってみたいと思ってもらえる一枚</b>です。撮られることに慣れていないお客様の緊張をほぐし、いちばん良い表情を引き出せるカメラマンを探しています。</p>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 働くメリット -->
-  <section class="rc-sec rc-tint">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">MERITS</div>
-      <h2 class="pm-section-title">PhotoMatchで働く6つのメリット</h2>
-      <div class="rc-grid" data-stagger="up">
-        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="rc-num">01</div></div><div class="rc-merit-t">好きな時間に、30分単位で働ける</div><div class="rc-merit-d">管理画面で、撮影を受けられる枠を30分単位で自由に開け閉めできます。予約は3日後以降の日程に入るので、急な予約に振り回されません。忙しい時期は「予約受付の一時休止」もできます。</div></div>
-        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div class="rc-num">02</div></div><div class="rc-merit-t">集客・決済・日程変更は運営におまかせ</div><div class="rc-merit-d">お客様は予約時にカード・PayPayで支払い済み。料金の受け渡しや日程変更・キャンセルの手続きは運営が行います。カメラマンが営業や集金をする必要はありません。</div></div>
-        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 11-5.7"/><path d="M18 13l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/></svg></span><div class="rc-num">03</div></div><div class="rc-merit-t">自分のページで「指名」される</div><div class="rc-merit-d">お客様は、カメラマンのプロフィールやレビューを見て、撮影をお願いするカメラマンを選びます。撮影後のレビューはあなたのページに載るので、撮るほどに実績と評判が積み上がります。</div></div>
-        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg></span><div class="rc-num">04</div></div><div class="rc-merit-t">事前カウンセリングで準備しやすい</div><div class="rc-merit-d">使うアプリ、なりたい印象、当日の服装などを、お客様が予約後に回答します。撮影前に内容を確認できるので、初対面でもスムーズに撮影に入れます。</div></div>
-        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div class="rc-num">05</div></div><div class="rc-merit-t">集合場所が決まっていて、移動が少ない</div><div class="rc-merit-d">撮影はエリアごとに決まった集合場所からスタート。同じ日に何件撮影しても、移動は基本的に1往復で済みます。1日に複数件まとめて入れるほど効率よく稼げます。</div></div>
-        <div class="rc-merit"><div class="rc-merit-top"><span class="rc-merit-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div class="rc-num">06</div></div><div class="rc-merit-t">オプション・延長で報酬アップ</div><div class="rc-merit-d">お客様がオプションを付けると1予約につき¥1,500、撮影延長は15分ごとに¥1,500を加算。お客様の直前のキャンセルにも、補償（前日¥1,000・当日¥2,000）をお支払いします。</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 仕事の流れ -->
-  <section class="rc-sec" id="work">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">WORK</div>
-      <h2 class="pm-section-title">撮影から納品までの、1件の流れ</h2>
-      <figure class="rc-photo rc-work-photo" data-reveal="zoom"><div class="rc-photo-frame is-illust"><img src="assets/recruit-work.webp" alt="街なかでの撮影、パソコンでの写真選び、オンラインでの納品の流れのイラスト" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
-      <ol class="rc-steps" data-stagger="up">
-        <li><span class="rc-step-n">01</span><b>撮影（45分）</b><span>集合場所でお客様と合流。会話で緊張をほぐしながら、街なかで撮影します。</span></li>
-        <li><span class="rc-step-n">02</span><b>写真選び・補正</b><span>パソコンで写真を選び、明るさ・色味などの基本的な補正をします。</span></li>
-        <li><span class="rc-step-n">03</span><b>納品</b><span>Googleドライブで納品。撮影日から3営業日以内にお届けします。</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 報酬 -->
-  <section class="rc-sec" id="reward">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">REWARD</div>
-      <h2 class="pm-section-title">撮影報酬</h2>
-      <p class="rc-p">撮影1件ごとの定額制です（税込）。インボイス（適格請求書発行事業者）の登録の有無にかかわらず、同じ金額をお支払いします。</p>
-      <div class="rc-table-wrap">
-        <table class="rc-table" data-reveal>
-          <thead><tr><th>内容</th><th>報酬</th></tr></thead>
-          <tbody>
-            <tr><td>スタンダード／スタンダードプラス／結婚相談所プラン</td><td class="num"><b>¥4,000</b></td></tr>
-            <tr><td>スマホプラン</td><td class="num"><b>¥3,000</b></td></tr>
-            <tr><td>オプション報酬（対象のオプションがある予約に、1予約1回）</td><td class="num">+¥1,500</td></tr>
-            <tr><td>撮影延長（15分ごと）</td><td class="num">+¥1,500</td></tr>
-            <tr><td>お客様の前日キャンセルの補償</td><td class="num">¥1,000</td></tr>
-            <tr><td>お客様の当日キャンセル（遅刻を含む）の補償</td><td class="num">¥2,000</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <ul class="rc-list">
-        <li>お支払いは<b>納品月末締め・翌月25日</b>に銀行振込（振込手数料は運営負担）。</li>
-        <li>交通費などの経費は報酬に含みます。個人の方は、源泉徴収（10.21%）を差し引いてお振込みします。</li>
-        <li>報酬の見込み・明細は、カメラマン管理画面の「報酬」でいつでも確認できます。</li>
-      </ul>
-
-      <div class="rc-sim" data-reveal>
-        <div class="rc-sim-h"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></svg>月の報酬シミュレーター</div>
-        <label class="rc-sim-label" for="rc-sim-n">月の撮影件数 <b><span id="rc-sim-nv">8</span>件</b></label>
-        <input type="range" id="rc-sim-n" class="rc-sim-range" min="2" max="30" step="1" value="8">
-        <div class="rc-sim-scale" aria-hidden="true"><span>2件</span><span>30件</span></div>
-        <label class="rc-sim-opt"><input type="checkbox" id="rc-sim-opt"> 半分の予約にオプションが付いた場合</label>
-        <div class="rc-sim-out" aria-live="polite"><span>月の報酬の目安</span><b id="rc-sim-total">¥32,000</b></div>
-        <div class="rc-sim-note">一眼のプラン（1件¥4,000）で計算した目安です。予約の件数を保証するものではありません。</div>
-      </div>
-
-      <div class="rc-day" data-reveal>
-        <div class="rc-day-h">繁忙期の土曜日の例（名古屋）</div>
-        <div class="rc-day-rows">
-          <div class="rc-day-row"><span class="rc-time">10:00</span><span>撮影（1件目）スタンダード</span></div>
-          <div class="rc-day-row"><span class="rc-time">11:00</span><span>撮影（2件目）スタンダード＋スキンレタッチ</span></div>
-          <div class="rc-day-row rc-break"><span class="rc-time">12:00</span><span>休憩</span></div>
-          <div class="rc-day-row"><span class="rc-time">13:00</span><span>撮影（3件目）スタンダード＋撮影延長15分</span></div>
-          <div class="rc-day-row"><span class="rc-time">14:30</span><span>撮影（4件目）スタンダード</span></div>
-          <div class="rc-day-row"><span class="rc-time">15:30</span><span>撮影（5件目）スマホプラン</span></div>
-        </div>
-        <div class="rc-day-sum">この日の報酬 <b data-count data-count-delay="900">¥22,000</b><small>（¥4,000×4件＋¥3,000＋オプション¥1,500＋延長¥1,500）</small></div>
-        <div class="rc-day-note">45分のプランは、前後の準備を含めて1時間の枠を使います。写真選び・納品は撮影日から3営業日以内です。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 向いている方 -->
-  <section class="rc-sec rc-tint">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">FOR YOU</div>
-      <h2 class="pm-section-title">こんな方におすすめ</h2>
-      <div class="rc-checks" data-stagger="up">
-        <div class="rc-check">本業や学業の合間に、副業として撮影の仕事をしたい</div>
-        <div class="rc-check">集客や集金に時間を使わず、撮影そのものに集中したい</div>
-        <div class="rc-check">人と話すのが好きで、相手の緊張をほぐすのが得意</div>
-        <div class="rc-check">自然な表情のポートレートを撮るのが好き</div>
-        <div class="rc-check">恋活・婚活をがんばる人を、写真で応援したい</div>
-        <div class="rc-check">自分の名前で実績とレビューを積み上げたい</div>
-      </div>
-      <p class="rc-p" style="margin-top:16px">お客様には男性・女性どちらもいらっしゃいます。女性カメラマンも歓迎します。</p>
-    </div>
-  </section>
-
-  <!-- 応募条件 -->
-  <section class="rc-sec">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">REQUIREMENTS</div>
-      <h2 class="pm-section-title">応募条件</h2>
-      <div class="pm-card rc-req" data-reveal>
-        <dl>
-          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>活動エリア</dt><dd>名古屋または岐阜の集合場所に通える方</dd>
-          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>稼働</dt><dd>月2回以上、撮影できる方（日時は自分で選べます）</dd>
-          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>カメラ</dt><dd>一眼レフまたはミラーレス一眼。ポートレートに向いたレンズ（F1.8〜2.8程度の単焦点、またはF2.8／F4通しのズームなど）</dd>
-          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>スマートフォン</dt><dd>スマホプランの撮影ができる、カメラ性能のよいスマートフォン</dd>
-          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>パソコン</dt><dd>写真の選定・補正と、Googleドライブでの納品ができること</dd>
-          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>経験</dt><dd>人物撮影の経験があり、作例（人物写真10〜20枚程度）をURLで提出できる方</dd>
-          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>契約</dt><dd>業務委託契約（18歳以上。本業がある方は、副業が可能か事前にご確認ください）</dd>
-          <dt><span class="rc-dt-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></span>身だしなみ</dt><dd>お客様に安心していただける、清潔感のある服装・身だしなみ</dd>
-        </dl>
-      </div>
-      <p class="rc-p" style="margin-top:14px">登録料・研修費などの費用は一切かかりません。</p>
-    </div>
-  </section>
-
-  <!-- 流れ -->
-  <section class="rc-sec rc-tint">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">FLOW</div>
-      <h2 class="pm-section-title">応募から撮影開始までの流れ</h2>
-      <figure class="rc-photo rc-flow-photo" data-reveal="zoom"><div class="rc-photo-frame is-illust"><img src="assets/recruit-entry.webp" alt="応募フォーム、オンライン面談、撮影開始までの流れのイラスト" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
-      <ol class="rc-flow" data-stagger="up">
-        <li><b>応募フォームから応募</b><span>機材・撮影経験・作例のURLなどを入力してください。</span></li>
-        <li><b>作例の審査</b><span>運営が作例を拝見し、メールでご連絡します。</span></li>
-        <li><b>オンライン面談・説明</b><span>撮影の進め方、お客様とのコミュニケーション、ルールをご説明します（無料）。</span></li>
-        <li><b>契約・プロフィール作成</b><span>業務委託契約を結び、プロフィールを登録します。</span></li>
-        <li><b>シフトを開けて掲載スタート</b><span>枠を開けると予約が入ります。予約はメールでお知らせします。</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- よくある質問 -->
-  <section class="rc-sec">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">FAQ</div>
-      <h2 class="pm-section-title">よくある質問</h2>
-      <div class="rc-faq" data-stagger="up">
-        <details><summary>1日1件だけでも大丈夫ですか？</summary><p>大丈夫です。開けた枠にだけ予約が入るので、1日1件だけでも、1日に何件もまとめて入れても構いません。月2回以上の稼働をお願いしています。</p></details>
-        <details><summary>お客様とのやり取りは必要ですか？</summary><p>撮影前のあいさつや当日の連絡は、サイト内のメッセージで行います（個人の連絡先の交換は不要です）。日程変更・キャンセル・お支払いの対応は運営が行います。</p></details>
-        <details><summary>雨の日はどうなりますか？</summary><p>小雨の場合は、アーケードなど屋根のある場所で撮影します。大雨・台風などで撮影が難しい場合は、運営がお客様と日程を調整します。</p></details>
-        <details><summary>レタッチは必要ですか？</summary><p>納品する写真の選定と、明るさ・色味などの基本的な補正をお願いしています。お客様が「スキンレタッチ」のオプションを付けた場合は、オプション報酬が加算されます。</p></details>
-        <details><summary>交通費は出ますか？</summary><p>交通費などの経費は報酬に含んでいます。撮影は決まった集合場所から始まるので、同じ日に複数件撮影しても移動は基本的に1往復です。</p></details>
-        <details><summary>インボイスに登録していなくても応募できますか？</summary><p>応募できます。報酬額は、インボイス登録の有無にかかわらず同じです。</p></details>
-        <details><summary>マッチングアプリ向けの撮影は未経験ですが、応募できますか？</summary><p>人物撮影の経験があれば応募できます。マッチングアプリで好まれる写真の撮り方は、面談・説明でお伝えします。</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- 応募フォーム -->
-  <section class="rc-sec rc-tint" id="apply">
-    <div class="rc-wrap">
-      <div class="pm-eyebrow">ENTRY</div>
-      <h2 class="pm-section-title">応募フォーム</h2>
-      <div class="rc-entry-badges" data-stagger="up"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>スマホから応募OK</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5"/></svg>登録料・研修費 ¥0</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>結果はメールでご連絡</span></div>
-      <p class="rc-p">入力いただいた内容は、カメラマンの選考とご連絡のためだけに使います（<a href="terms.html?key=privacy">プライバシーポリシー</a>）。</p>
-      <div id="rc-form-root"></div>
-    </div>
-  </section>
-</main>
-
-<div id="rc-mobile-cta" class="pm-sticky-cta pm-mobile-only is-off" aria-hidden="true">
-  <div class="pm-sticky-cta-inner">
-    <div class="pm-sticky-cta-total"><span class="pm-sticky-cta-total-label">登録料 ¥0</span><span class="pm-sticky-cta-total-value">1件 ¥4,000〜</span></div>
-    <a class="pm-btn pm-btn-primary" href="#apply" tabindex="-1">応募フォームへ</a>
-  </div>
-</div>
-
+<body><header class="pm-header" id="pm-header"></header>
+<main id="top" data-no-reveal>
+<section class="hero"><div class="wrap">
+<div class="head"><div class="tag"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>名古屋・岐阜</div><h1><small>出会いを後押しする</small><span>カメラマン募集</span></h1></div>
+<figure class="art"><img src="assets/recruit-hero-illust.webp" alt="街なかで自然な表情を引き出すカメラマン"><span class="spark" aria-hidden="true">✦</span>
+<figcaption class="pay"><strong>撮影1件の報酬</strong><div class="rate"><span class="pic" aria-hidden="true" style="--x:0%;--y:0%"></span><div>一眼撮影<b>¥4,000<small>〜</small></b></div></div><div class="rate"><span class="pic" aria-hidden="true" style="--x:50%;--y:0%"></span><div>スマホ撮影<b>¥3,000</b></div></div></figcaption></figure>
+<div class="intro"><p>マッチングアプリ用のプロフィール写真を撮影するお仕事です。集客・決済・日程調整はPhotoMatchが担当。撮影と写真選び・納品に集中できます。</p>
+<div class="actions"><a class="cta rc-cta" href="#apply">応募フォームへ<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><a class="link" href="#requirements">応募条件を見る<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+<div class="facts"><div class="fact"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8.5 7l3.5 5 3.5-5M9 12h6m-6 3h6m-3-3v5"/></svg><div>登録料<b>¥0</b></div></div><div class="fact"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"/></svg><div>シフト<b>30分単位</b></div></div><div class="fact"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4M9 15l2 2 4-4"/></svg><div>報酬振込<b>翌月25日</b></div></div></div></div>
+</div></section>
+<div class="jump rc-jump"><a href="#reward"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8.5 7l3.5 5 3.5-5M9 12h6m-6 3h6m-3-3v5"/></svg>撮影報酬</a><a href="#work"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>仕事内容</a><a href="#requirements"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5h11M9 12h11M9 19h11M2 5l2 2 3-4M2 12l2 2 3-4M2 19l2 2 3-4"/></svg>応募条件</a><a href="#flow"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h6v5H3zM15 15h6v5h-6zM6 9v8h6m-2-2 2 2-2 2M12 6h6v6"/></svg>応募の流れ</a></div>
+<section id="reward"><div class="wrap"><div class="label">REWARD</div><h2>撮影報酬</h2><p>撮影1件ごとの定額制です。金額はすべて税込です。</p>
+<div class="duo"><div><div class="rates card">
+<div class="row"><span class="pic" aria-hidden="true" style="--x:0%;--y:0%"></span><div><b>一眼撮影</b><small>スタンダード／スタンダードプラス／結婚相談所プラン</small></div><strong>¥4,000</strong></div><div class="row"><span class="pic" aria-hidden="true" style="--x:50%;--y:0%"></span><div><b>スマホ撮影</b><small>スマホプラン</small></div><strong>¥3,000</strong></div><div class="row"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12h8m-4-4v8"/></svg></span><div><b>オプション報酬</b><small>対象のオプションがある予約に、1予約1回</small></div><strong>+¥1,500</strong></div><div class="row"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2"/></svg></span><div><b>撮影延長</b><small>15分ごと</small></div><strong>+¥1,500</strong></div><div class="row"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4m-6 6 4 4m0-4-4 4"/></svg></span><div><b>前日キャンセルの補償</b><small>お客様によるキャンセル</small></div><strong>¥1,000</strong></div><div class="row"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4m-6 6 4 4m0-4-4 4"/></svg></span><div><b>当日キャンセルの補償</b><small>お客様の遅刻を含む</small></div><strong>¥2,000</strong></div></div>
+<p class="note"><b>納品月末締め・翌月25日</b>に銀行振込。振込手数料は運営が負担します。交通費などの経費は報酬に含み、個人の方は源泉徴収（10.21%）を差し引いてお振込みします。</p><p class="note">インボイス登録の有無にかかわらず報酬は同額です。見込み額と明細は管理画面で確認できます。</p></div>
+<article class="day card"><div><div><h3>1日の報酬例</h3><span class="schedule">名古屋・繁忙期の土曜日</span></div><span class="pic" aria-hidden="true" style="--x:50%;--y:100%"></span></div>
+<ol class="timeline"><li><time>10:00</time><span>一眼撮影</span><b>¥4,000</b></li><li><time>11:00</time><span>一眼撮影＋スキンレタッチ</span><b>¥5,500</b></li><li><time>12:00</time><span>休憩</span><b></b></li><li><time>13:00</time><span>一眼撮影＋15分延長</span><b>¥5,500</b></li><li><time>14:30</time><span>一眼撮影</span><b>¥4,000</b></li><li><time>15:30</time><span>スマホ撮影</span><b>¥3,000</b></li></ol>
+<div class="total"><div>5件の報酬合計<strong>¥22,000</strong></div><p>交通費などの経費と、該当する場合の源泉徴収額を差し引く前の金額です。</p></div><p class="note">一眼撮影はスタンダードプランの例です。45分の撮影には、前後の準備を含めて1時間の枠を使います。</p></article></div></div></section>
+<section class="tint" id="work"><div class="wrap"><div class="label">WORK</div><h2>仕事内容</h2><div class="split"><img class="scene" src="assets/recruit-work.webp" alt="撮影から写真の選定、納品まで"><ol class="steps"><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></i><b><small>01</small>撮影（45分）</b><p>集合場所でお客様と合流。会話で緊張をほぐしながら、街なかで撮影します。</p></li><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h4m4 0h6M5 17h8m4 0h2M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></i><b><small>02</small>写真選び・補正</b><p>パソコンで写真を選び、明るさ・色味などの基本的な補正をします。</p></li><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 18H6A4.5 4.5 0 0 1 5 9a7 7 0 0 1 14 1 4 4 0 0 1-1 8h-1m-5 3V11m-4 4 4-4 4 4"/></svg></i><b><small>03</small>納品</b><p>Googleドライブで、撮影日から3営業日以内に納品します。</p></li></ol></div>
+<div class="split story"><div><h3>一枚の写真で、<br>出会いのきっかけをつくる</h3><p>私たちが撮りたいのは、<strong>その人らしさが自然に伝わり、会ってみたいと思ってもらえる一枚</strong>です。撮られることに慣れていないお客様の緊張をほぐし、いちばん良い表情を引き出せるカメラマンを探しています。</p></div><img class="scene" src="assets/recruit-talk-illust.webp" alt="お客様と会話するカメラマン"></div></div></section>
+<section><div class="wrap"><div class="label">BENEFITS</div><h2>PhotoMatchで働くメリット</h2><div class="benefits"><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><h3>好きな時間に、30分単位で働ける</h3><p>管理画面で、撮影を受けられる枠を30分単位で自由に開け閉めできます。予約は3日後以降の日程に入るので、急な予約に振り回されません。忙しい時期は「予約受付の一時休止」もできます。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i><h3>集客・決済・日程変更は運営におまかせ</h3><p>お客様は予約時にカード・PayPayで支払い済み。料金の受け渡しや日程変更・キャンセルの手続きは運営が行います。カメラマンが営業や集金をする必要はありません。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 11-5.7"/><path d="M18 13l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/></svg></i><h3>自分のページで「指名」される</h3><p>お客様は、カメラマンのプロフィールやレビューを見て、撮影をお願いするカメラマンを選びます。撮影後のレビューはあなたのページに載るので、撮るほどに実績と評判が積み上がります。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg></i><h3>事前カウンセリングで準備しやすい</h3><p>使うアプリ、なりたい印象、当日の服装などを、お客様が予約後に回答します。撮影前に内容を確認できるので、初対面でもスムーズに撮影に入れます。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><h3>集合場所が決まっていて、移動が少ない</h3><p>撮影はエリアごとに決まった集合場所からスタート。同じ日に何件撮影しても、移動は基本的に1往復で済みます。1日に複数件まとめて入れるほど効率よく稼げます。</p></article><article class="merit card"><i class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><h3>オプション・延長で報酬アップ</h3><p>お客様がオプションを付けると1予約につき¥1,500、撮影延長は15分ごとに¥1,500を加算。お客様の直前のキャンセルにも、補償（前日¥1,000・当日¥2,000）をお支払いします。</p></article></div>
+<div class="fit"><h3>こんな方におすすめ</h3><ul><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg>本業や学業の合間に、副業として撮影の仕事をしたい</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg>集客や集金に時間を使わず、撮影そのものに集中したい</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg>人と話すのが好きで、相手の緊張をほぐすのが得意</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg>自然な表情のポートレートを撮るのが好き</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg>恋活・婚活をがんばる人を、写真で応援したい</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6"/></svg>自分の名前で実績とレビューを積み上げたい</li></ul><p class="note">お客様には男性・女性どちらもいらっしゃいます。女性カメラマンも歓迎します。</p></div></div></section>
+<section class="tint conditions" id="requirements"><div class="wrap"><div class="label">REQUIREMENTS</div><h2>応募条件</h2><div class="gear"><article class="card"><span class="pic" aria-hidden="true" style="--x:0%;--y:0%"></span><div><h3>カメラ</h3><p>一眼レフまたはミラーレス一眼。ポートレートに向いたレンズ（F1.8〜2.8程度の単焦点、またはF2.8／F4通しのズームなど）</p></div></article><article class="card"><span class="pic" aria-hidden="true" style="--x:50%;--y:0%"></span><div><h3>スマートフォン</h3><p>スマホプランの撮影ができる、カメラ性能のよいスマートフォン</p></div></article><article class="card"><span class="pic" aria-hidden="true" style="--x:100%;--y:0%"></span><div><h3>パソコン</h3><p>写真の選定・補正と、Googleドライブでの納品ができること</p></div></article></div>
+<div class="rules"><div class="rule"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><b>活動エリア</b><p>名古屋または岐阜の集合場所に通える方</p></div><div class="rule"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4M9 15l2 2 4-4"/></svg><b>稼働</b><p>月2回以上、撮影できる方（日時は自分で選べます）</p></div><div class="rule"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M17 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg><b>経験</b><p>人物撮影の経験があり、作例（人物写真10〜20枚程度）をURLで提出できる方</p></div><div class="rule"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2H5v20h14V7zM14 2v5h5M8 12h7m-7 4h5"/></svg><b>契約</b><p>業務委託契約（18歳以上。本業がある方は、副業が可能か事前にご確認ください）</p></div><div class="rule"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 6 0 0 1 16 0v2"/></svg><b>身だしなみ</b><p>お客様に安心していただける、清潔感のある服装・身だしなみ</p></div></div><p class="note">登録料・研修費などの費用は一切かかりません。</p></div></section>
+<section id="flow"><div class="wrap"><div class="label">FLOW</div><h2>応募から撮影開始までの流れ</h2><div class="split"><img class="scene" src="assets/recruit-entry.webp" alt="応募、オンライン面談、撮影開始"><div><ol class="steps"><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2H5v20h14V7zM14 2v5h5M8 12h7m-7 4h5"/></svg></i><b><small>01</small>応募フォームから応募</b><p>機材・撮影経験・作例のURLなどを入力してください。</p></li><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></i><b><small>02</small>作例の審査</b><p>運営が作例を拝見し、メールでご連絡します。</p></li><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h13v12H3ZM16 10l5-3v10l-5-3"/></svg></i><b><small>03</small>オンライン面談・説明</b><p>撮影の進め方、お客様とのコミュニケーション、ルールをご説明します（無料）。</p></li><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 6 0 0 1 16 0v2"/></svg></i><b><small>04</small>契約・プロフィール作成</b><p>業務委託契約を結び、プロフィールを登録します。</p></li><li><i class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4M9 15l2 2 4-4"/></svg></i><b><small>05</small>シフトを開けて掲載スタート</b><p>枠を開けると予約が入ります。予約はメールでお知らせします。</p></li></ol><a class="cta rc-cta" href="#apply">応募フォームへ<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div></div></div></section>
+<section id="faq" class="tint faq"><div class="narrow"><div class="label">FAQ</div><h2>よくある質問</h2><details><summary>1日1件だけでも大丈夫ですか？</summary><p>大丈夫です。開けた枠にだけ予約が入るので、1日1件だけでも、1日に何件もまとめて入れても構いません。月2回以上の稼働をお願いしています。</p></details><details><summary>お客様とのやり取りは必要ですか？</summary><p>撮影前のあいさつや当日の連絡は、サイト内のメッセージで行います（個人の連絡先の交換は不要です）。日程変更・キャンセル・お支払いの対応は運営が行います。</p></details><details><summary>雨の日はどうなりますか？</summary><p>小雨の場合は、アーケードなど屋根のある場所で撮影します。大雨・台風などで撮影が難しい場合は、運営がお客様と日程を調整します。</p></details><details><summary>レタッチは必要ですか？</summary><p>納品する写真の選定と、明るさ・色味などの基本的な補正をお願いしています。お客様が「スキンレタッチ」のオプションを付けた場合は、オプション報酬が加算されます。</p></details><details><summary>交通費は出ますか？</summary><p>交通費などの経費は報酬に含んでいます。撮影は決まった集合場所から始まるので、同じ日に複数件撮影しても移動は基本的に1往復です。</p></details><details><summary>インボイスに登録していなくても応募できますか？</summary><p>応募できます。報酬額は、インボイス登録の有無にかかわらず同じです。</p></details><details><summary>マッチングアプリ向けの撮影は未経験ですが、応募できますか？</summary><p>人物撮影の経験があれば応募できます。マッチングアプリで好まれる写真の撮り方は、面談・説明でお伝えします。</p></details></div></section>
+<section id="apply" tabindex="-1"><div class="wrap"><div class="label">ENTRY</div><h2>応募フォーム</h2><div class="applygrid"><div class="prep"><h3>応募前に用意する情報</h3>
+<div class="sheet"><span class="pic" aria-hidden="true" style="--x:0%;--y:100%"></span><div><b>撮影機材・経験・作例</b><p>カメラとレンズ、人物撮影の経験、人物写真10〜20枚程度の作例を閲覧できるURL</p></div></div>
+<div class="sheet"><span class="pic" aria-hidden="true" style="--x:50%;--y:100%"></span><div><b>活動エリアとスケジュール</b><p>撮影できるエリア、曜日、時間帯、回数の目安</p></div></div>
+<div class="sheet"><span class="pic" aria-hidden="true" style="--x:100%;--y:100%"></span><div><b>お名前と連絡先</b><p>メールアドレスと電話番号をご用意ください。作例の確認後、運営からメールで選考結果をご連絡します。</p></div></div>
+<p>ご入力いただいた内容は、カメラマンの選考とご連絡のためだけに使います。</p></div>
+<div id="rc-form-root"></div></div></div></section></main>
+<div id="rc-mobile-cta" class="bar" hidden><div>一眼撮影 <strong>¥4,000〜</strong> / 件<br>スマホ撮影 <strong>¥3,000</strong> / 件</div><a class="cta" href="#apply">応募フォームへ<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
 <footer class="pm-footer" id="pm-footer"></footer>
-
-<script type="module" src="js/pages/recruit.js?v=98a26a95d0"></script>
-</body>
-</html>
+<script type="module" src="js/pages/recruit.js?v=e5439364da"></script>
+</body></html>

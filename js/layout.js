@@ -11,12 +11,15 @@ const NAV_LINKS = [
   { key: 'nav.faq', href: 'index.html#faq-section' },
 ];
 
-function headerHtml(loginKey, loginHref, ctaKey = 'nav.cta') {
+function headerHtml(loginKey, loginHref, ctaKey = 'nav.cta', primaryAction) {
   // Built after getSession() resolves (see mountLayout below), so the
   // current language is already known — interpolate the real text directly
   // rather than leaving elements empty for a later applyI18n() pass.
   const nav = NAV_LINKS.map((l) => `<a class="pm-nav-link" href="${l.href}" data-i18n="${l.key}">${t(l.key)}</a>`).join('');
   const loginLink = `<a class="pm-nav-link" href="${loginHref}" data-i18n="${loginKey}">${t(loginKey)}</a>`;
+  const primaryLink = primaryAction
+    ? `<a class="pm-btn pm-btn-primary" href="${primaryAction.href}">${primaryAction.label}</a>`
+    : `<a class="pm-btn pm-btn-primary" href="search.html" data-i18n="${ctaKey}">${t(ctaKey)}</a>`;
   return `
   <div class="pm-header-inner">
     <a class="pm-logo" href="index.html">
@@ -28,10 +31,11 @@ function headerHtml(loginKey, loginHref, ctaKey = 'nav.cta') {
       <div class="pm-nav-actions">
         <button type="button" class="pm-lang-toggle" id="pm-lang-toggle-desktop" data-i18n="lang.toggle.label">${t('lang.toggle.label')}</button>
         ${loginLink}
-        <a class="pm-btn pm-btn-primary" href="search.html" data-i18n="${ctaKey}">${t(ctaKey)}</a>
+        ${primaryLink}
       </div>
     </div>
     <div class="pm-mobile-actions pm-mobile-only">
+      ${primaryAction ? primaryLink : ''}
       <button type="button" class="pm-lang-toggle" id="pm-lang-toggle-mobile" data-i18n="lang.toggle.label">${t('lang.toggle.label')}</button>
       <button class="pm-menu-btn" id="pm-menu-toggle" aria-controls="pm-mobile-panel" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -41,7 +45,7 @@ function headerHtml(loginKey, loginHref, ctaKey = 'nav.cta') {
   <div class="pm-mobile-panel pm-mobile-only" id="pm-mobile-panel" hidden>
     ${nav}
     ${loginLink}
-    <a class="pm-btn pm-btn-primary" style="margin-top:10px;justify-content:center" href="search.html" data-i18n="${ctaKey}">${t(ctaKey)}</a>
+    ${primaryAction ? '' : `<a class="pm-btn pm-btn-primary" style="margin-top:10px;justify-content:center" href="search.html" data-i18n="${ctaKey}">${t(ctaKey)}</a>`}
   </div>`;
 }
 
@@ -83,7 +87,7 @@ function footerHtml() {
 }
 
 // ctaKey: the header's booking button label (the top page uses 「空き枠を見てみる」).
-export async function mountLayout({ ctaKey } = {}) {
+export async function mountLayout({ ctaKey, primaryAction } = {}) {
   initAnalytics();
   // アクセス解析：空き枠（search.html）へのボタンが押された場所（ヘッダー・ファーストビュー・画面下の固定ボタンなど）。
   document.addEventListener('click', (e) => {
@@ -104,15 +108,19 @@ export async function mountLayout({ ctaKey } = {}) {
   } catch (e) { /* supabase not configured yet */ }
 
   if (headerEl) {
-    headerEl.innerHTML = headerHtml(loginKey, loginHref, ctaKey);
+    headerEl.innerHTML = headerHtml(loginKey, loginHref, ctaKey, primaryAction);
     const toggle = document.getElementById('pm-menu-toggle');
     const panel = document.getElementById('pm-mobile-panel');
     if (toggle && panel) {
       toggle.setAttribute('aria-label', t('nav.menu'));
+      const setMenuOpen = (open) => {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+      };
       toggle.addEventListener('click', () => {
-        panel.hidden = !panel.hidden;
-        toggle.setAttribute('aria-expanded', String(!panel.hidden));
+        setMenuOpen(panel.hidden);
       });
+      headerEl.querySelector('.pm-mobile-actions .pm-btn')?.addEventListener('click', () => setMenuOpen(false));
     }
     // Switching reloads the page so every page's own script re-renders its
     // (js/data.js- and DB-sourced) content in the new language too — a live
