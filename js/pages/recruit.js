@@ -7,13 +7,23 @@ import { RECRUIT_AREAS, RECRUIT_LIMITS } from '../data.js';
 
 mountLayout({ primaryAction: { href: '#apply', label: '応募する' } });
 
-// スマホ：下に固定の「応募フォームへ」。最初の画面のボタンか応募フォームが見えている間は隠す。
+// 各セクションの表示に合わせて、イラストとカードを一度だけ動かす。
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add('shown');
+      observer.unobserve(target);
+    });
+  }, { rootMargin: '0px 0px -4% 0px' });
+  document.querySelectorAll('.row, .scene, .merit, .gear article, .steps li, .timeline li, .sheet, .rule, .label, .day, .story h3').forEach((element) => observer.observe(element));
+}
+
+// スマホでは応募ボタンやフォームが見えている間、固定ボタンを隠す。
 {
   const bar = document.getElementById('rc-mobile-cta');
-  const heroCta = document.getElementById('rc-hero-cta');
-  const apply = document.getElementById('apply');
+  const visible = new Set();
   if ('IntersectionObserver' in window) {
-    const visible = new Set();
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) visible.add(target);
@@ -21,8 +31,7 @@ mountLayout({ primaryAction: { href: '#apply', label: '応募する' } });
       });
       bar.hidden = visible.size > 0;
     });
-    observer.observe(heroCta);
-    observer.observe(apply);
+    document.querySelectorAll('main .rc-cta, #apply').forEach((element) => observer.observe(element));
   }
 }
 
@@ -99,7 +108,10 @@ $('rc-form').addEventListener('submit', async (e) => {
   if (!payload.agree) { showError('プライバシーポリシーへの同意にチェックしてください。'); return; }
 
   const btn = $('rc-submit');
+  const submitLabel = btn.textContent;
   btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = '送信中…';
   showError('');
   try {
     const res = await fetch('/api/recruit/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -113,6 +125,8 @@ $('rc-form').addEventListener('submit', async (e) => {
     root.scrollIntoView({ block: 'start' });
   } catch (err) {
     showError(err.message);
+    btn.removeAttribute('aria-busy');
+    btn.textContent = submitLabel;
     btn.disabled = false;
   }
 });
