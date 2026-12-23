@@ -273,7 +273,7 @@ export const FAQS = [
     a: 'お支払い完了後、Stripeの領収書をマイページの予約の「領収書を開く」から、いつでも開いてPDFで保存できます（ご登録のメールアドレスにも、Stripeから領収書のメールが届く場合があります）。宛名（お名前・会社名）や但し書きが必要な領収書は、ご予約の注文番号を添えて、お問い合わせ先（info.photomatch@gmail.com）までご連絡ください。運営が個別に発行します。',
     aEn: 'Once you have paid, you can open the Stripe receipt any time from "Open receipt" on your booking in My Page and save it as a PDF (Stripe may also email one to the address you registered). If you need a receipt with a name or company and a note on it, email us at info.photomatch@gmail.com with your order number and we will issue one individually.' },
   { top: true, q: 'マッチング数保証とは何ですか？', qEn: 'What is the match-count guarantee?',
-    a: '事前申請のうえ納品写真をメインに設定し、1ヶ月運用してもマッチング数が増えなかった場合、同じプランで無料で撮り直します。サイト経由のご予約が対象です。',
+    a: '事前申請のうえ納品写真をメインに設定し、撮影から30日使ってもマッチング数が増えなかった場合、同じプランでもう一度無料で撮影します。サイト経由のご予約が対象です。',
     aEn: "Apply in advance, set your new photo as your main picture, and if your match count hasn't improved after a month of use, we'll reshoot the same plan for free. Only bookings made through the site qualify." },
   { q: '撮影データはいつ受け取れますか？', qEn: 'When will I receive my photos?',
     a: '撮影後、通常3営業日以内に、Googleドライブの共有リンクをメールとマイページでお届けします（Googleアカウントがなくてもご覧・保存いただけます）。スピード納品オプションをご利用の場合は、翌営業日（土日祝を除く）にお渡しします。',
@@ -1021,11 +1021,11 @@ export const EXTEND_OPTION_KEY = 'extend';
 export const EXTEND_UNIT_MIN = 15;
 export const EXTEND_MAX_COUNT = 4;
 export const EXTRA_OPTIONS = [
-  { key: 'fullData', label: '全データ納品', labelEn: 'All Photos Delivered', desc: '撮影した全カットをまとめてお渡し', descEn: 'Every shot from the session, delivered together', price: 3800 },
+  { key: 'fullData', label: '全データ納品', labelEn: 'All Photos Delivered', desc: '撮った写真を、1枚残らずすべてお渡しします', descEn: 'Every single photo from your shoot, all delivered to you', price: 3800 },
   { key: 'extend', perUnit: true, label: '撮影延長', labelEn: 'Extra Shooting Time', desc: '15分単位で撮影時間を延ばせます（最大60分）。納品枚数は変わりません。撮影した全カットを受け取れる「全データ納品」との組み合わせがおすすめです。', descEn: 'Extend your shoot in 15-minute steps (up to 60 min). The number of delivered photos stays the same — we recommend pairing it with All Photos Delivered so you receive every shot.', price: 3800 },
   { key: 'retouch', label: 'スキンレタッチ（美肌補正）', labelEn: 'Skin Retouching', desc: '肌の質感・くすみを自然に補正（20枚まで。スタンダードプラスのスマホ用写真は対象外）', descEn: 'Natural-looking skin smoothing and tone correction (up to 20 photos; not the smartphone shots in Standard Plus)', price: 3800 },
-  { key: 'speed', label: 'スピード納品', labelEn: 'Speed Delivery', desc: '撮影日から原則3営業日以内の通常納期を、撮影日の翌営業日（土日祝を除く）に早めるオプションです。', descEn: 'Moves the usual 3-business-day turnaround up to the next business day after your shoot (excluding weekends/holidays).', price: 3800 },
-  { key: 'reschedule', label: 'あんしん振替プラン', labelEn: 'Peace-of-Mind Reschedule Plan', desc: '撮影日の2日前〜当日の急な不調・急用でも、1回まで無料で日程変更できます（3日前までは、プランなしでも無料）', descEn: 'Reschedule once for free from 2 days before up to the day itself — sudden illness or an urgent conflict. (Until 3 days before, rescheduling is free without the plan.)', price: 4800 },
+  { key: 'speed', label: 'スピード納品', labelEn: 'Speed Delivery', desc: '撮影の翌営業日に写真が届きます（土日祝を除く。通常は撮影日から原則3営業日以内）。', descEn: 'Your photos arrive the next business day after your shoot (excluding weekends/holidays; usually within 3 business days).', price: 3800 },
+  { key: 'reschedule', label: 'あんしん振替プラン', labelEn: 'Peace-of-Mind Reschedule Plan', desc: '前日・当日に体調を崩したり急用ができても、1回まで日程を変えられます（2日前〜当日に対応。3日前までは、プランなしでも無料）', descEn: 'Feeling unwell or something urgent comes up the day before or on the day? Reschedule once for free (covers 2 days before to the day itself; until 3 days before, rescheduling is free without the plan).', price: 4800 },
   { key: 'oppositeSexPick', label: '異性スタッフ写真セレクト', labelEn: 'Opposite-Gender Staff Pick', desc: '異性のスタッフ目線で、マッチングアプリで好印象につながる写真を3枚選び、いちばんのおすすめにはコメントを添えてお渡しします（納品後にお届け）', descEn: "A staff member of the opposite gender picks the 3 photos most likely to land well on dating apps, with a comment on their top pick (sent after delivery).", price: 3800 },
   { key: 'coordinate', label: '服装コーディネート', labelEn: 'Outfit Coordination', desc: 'アパレル経験のあるコーディネーターが、手持ちの服の写真をもとに、撮影用のコーデをチャットで2案ご提案します（修正1回）。撮影日の5日前までにお申し込みください', descEn: 'A coordinator with apparel experience suggests 2 outfits for your shoot over chat, based on photos of your own clothes (1 revision). Book at least 5 days before the shoot. (Chat in Japanese.)', price: 6500 },
 ];

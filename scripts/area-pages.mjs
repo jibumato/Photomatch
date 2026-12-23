@@ -274,7 +274,7 @@ ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, 
       <li class="pm-badge" style="font-size:12px;padding:6px 12px">マッチング数保証</li>
     </ul>
     <div class="pm-place-strip" style="max-width:520px"><span>${esc(page.name)}</span><span>季節のスポットに集合</span><span>手ぶらでOK</span></div>
-    <div class="pm-cta-stack"><span class="pm-cta-bubble">45分で撮影完了・3営業日以内に納品</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
+    <div class="pm-cta-stack"><span class="pm-cta-bubble">昼休みや仕事帰りの45分で撮影完了・3営業日以内に納品</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
     <div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:8px">空き枠の確認は会員登録なしでできます</div>
   </section>
 
