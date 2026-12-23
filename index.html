@@ -25,7 +25,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=870f08db51">
+<link rel="stylesheet" href="css/components.css?v=63b44d6413">
 
 <!-- 店舗を持たない出張型なので areaServed で提供地域を示す。
      Googleビジネスプロフィール（サービス提供地域型）の登録内容と揃えること。 -->
@@ -142,7 +142,7 @@
       "name": "マッチング数保証とは何ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "事前申請のうえ納品写真をメインに設定し、1ヶ月運用してもマッチング数が増えなかった場合、同じプランで無料で撮り直します。サイト経由のご予約が対象です。"
+        "text": "事前申請のうえ納品写真をメインに設定し、撮影から30日使ってもマッチング数が増えなかった場合、同じプランでもう一度無料で撮影します。サイト経由のご予約が対象です。"
       }
     },
     {
@@ -276,12 +276,12 @@
     "/js/columnCards.js": "/js/columnCards.js?v=627edc25bd",
     "/js/config.js": "/js/config.js?v=e841133368",
     "/js/coordChat.js": "/js/coordChat.js?v=ee7c29fff1",
-    "/js/data.js": "/js/data.js?v=2415a4956a",
+    "/js/data.js": "/js/data.js?v=57b5d6b3cb",
     "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=7789bbaab4",
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e813b6716e",
-    "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=d939651089",
-    "/js/i18n.js": "/js/i18n.js?v=c384caf1e2",
+    "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=62c7eac75c",
+    "/js/i18n.js": "/js/i18n.js?v=e926ff36f1",
     "/js/layout.js": "/js/layout.js?v=04063a4134",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=93172170cb",
     "/js/motion.js": "/js/motion.js?v=c3d3999756",
@@ -355,6 +355,7 @@
         </div>
         <!-- 撮影できる時間（予約ボタンのすぐ下に小さく。押すと下の「朝6時から夜22時まで」へ） -->
         <a class="pm-hero2-hours" href="#hours-section"><span class="pm-hero2-hours-ic is-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><b data-i18n="top.hours.from">朝6時</b><span class="pm-hero2-hours-bar" aria-hidden="true"></span><b data-i18n="top.hours.to">夜22時</b><span class="pm-hero2-hours-ic is-moon"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></span><span class="pm-hero2-hours-txt" data-i18n="top.hours.ok">まで撮影OK</span></a>
+        <p class="pm-hero2-cancel" data-i18n="top.cancelFree">撮影3日前までキャンセル無料</p>
       </div>
 
       <div class="pm-hero2-ba" id="pm-hero-ba" role="region" aria-roledescription="carousel" aria-label="ビフォーアフター（お客様の声より）" data-i18n-aria-label="top.hero.baLabel">
@@ -508,7 +509,7 @@
         <div class="pm-reason" id="guarantee" style="scroll-margin-top:90px">
           <img src="assets/reason-02-guarantee-v2.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
           <div><div class="pm-reason-title" data-i18n="top.reason2.title">マッチング数保証</div>
-          <div class="pm-reason-desc" data-i18n="top.reason2.desc">サイト経由の予約なら、1ヶ月運用してもマッチング数が増えなかった場合、無料で再撮影します。</div></div>
+          <div class="pm-reason-desc" data-i18n="top.reason2.desc">サイト経由の予約なら、撮影から30日使ってマッチが増えなければ、もう一度無料で撮影します。</div></div>
         </div>
         <div class="pm-reason">
           <img src="assets/reason-03-pricing-v2.webp" alt="" width="600" height="600" loading="lazy" decoding="async">
@@ -657,7 +658,7 @@
 
       <div style="text-align:center;margin-top:36px">
         <div class="pm-cta-stack"><a class="pm-btn pm-btn-primary pm-btn-lg" href="search.html" data-i18n="top.cta.see">空き枠を見てみる</a></div>
-        <div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:10px" data-i18n="top.pricing.ctaNote">プランは予約画面でも選べます</div>
+        <div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:10px" data-i18n="top.pricing.ctaNote">プランは予約画面でも選べます・撮影3日前までキャンセル無料</div>
       </div>
       <!-- 使える支払い方法（Stripe の決済ページ。PayPay は STRIPE_PAYPAY_ENABLED=1 のとき） -->
       <div class="pm-paymethods" data-reveal>
@@ -883,7 +884,7 @@
       <span style="font:700 15px var(--pm-font-body);color:oklch(0.28 0.02 240)">マッチング数保証とは何ですか？</span>
       <span class="pm-faq-icon" style="font:600 18px var(--pm-font-num);color:oklch(0.6 0.12 210);flex-shrink:0"></span>
     </summary>
-    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">事前申請のうえ納品写真をメインに設定し、1ヶ月運用してもマッチング数が増えなかった場合、同じプランで無料で撮り直します。サイト経由のご予約が対象です。</div>
+    <div class="pm-faq-a" style="font:13px/1.9 var(--pm-font-body);color:var(--pm-text-3);padding:0 20px 18px">事前申請のうえ納品写真をメインに設定し、撮影から30日使ってもマッチング数が増えなかった場合、同じプランでもう一度無料で撮影します。サイト経由のご予約が対象です。</div>
   </details>
   <details class="pm-card pm-faq-item" style="border-radius:14px;overflow:hidden">
     <summary class="pm-faq-q">
@@ -1009,6 +1010,7 @@
       <p data-reveal style="--i:1;font:14px/1.9 var(--pm-font-body);color:oklch(0.38 0.04 245);margin:0 0 32px" data-i18n="top.finalCta.desc">プロのカメラマンが、あなたの魅力が伝わる一枚を撮影します。</p>
       <div class="pm-cta-stack" data-reveal="pop" style="--i:2"><span class="pm-cta-bubble" data-i18n="top.ctaNote.final">空き枠の確認は登録不要</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="search.html" data-i18n="top.cta.see">空き枠を見てみる</a></div>
       <!-- 使える支払い方法（料金プランの下の「お支払い方法」と同じロゴを小さく） -->
+      <p class="pm-final-cancel" data-reveal style="--i:3" data-i18n="top.cancelFree">撮影3日前までキャンセル無料</p>
       <div class="pm-final-pay" data-reveal style="--i:3">
         <div class="pm-final-pay-label" data-i18n="top.pay.final">カード・PayPayでお支払いいただけます</div>
         <div class="pm-final-pay-logos">
