@@ -1,3 +1,4 @@
+import { surveyAnswersHtml } from '../surveyView.js';
 import { mountLayout } from '../layout.js';
 import { requireRole, signOut, getSession } from '../auth.js';
 import {
@@ -5,7 +6,7 @@ import {
   getMonitorApplicationsForReview, reviewMonitorApplication,
   getPayoutCandidates, releasePayouts, getPendingStaffRewards, getStaffPickers, createStaffAccount, updateStaffPicker, getMonitorSlotsLeft, getBankAccountsForPhotographers,
   createPhotographerAccount, resetPhotographerPassword, markNoShow, getPhotographersForReview, setPhotographerVisibility, setPhotographerShootCount, setPhotographerInvoice, setPhotographerWithholding,
-  getReviewsForModeration, setReviewHidden,
+  getReviewsForModeration, setReviewHidden, getSurveysForOps,
   getBookingsForOps, searchBookingsForOps, getEmailLogs, getBookingsNeedingAttention, opsCancelBooking, markRefunded, setPayoutHold, sendStaffPick,
   getMessageCounts,
 } from '../repo.js';
@@ -398,6 +399,47 @@ function reviewCardHtml(rv) {
         : `<button data-id="${rv.id}" class="btn-review-hide pm-btn-danger-outline">非表示にする</button>`}
     </div>
   </div>`;
+}
+
+// 撮影後のアンケート：集計（平均・すすめたい度・30日後のマッチ数の変化）と、新しい順の回答。
+async function loadSurveys() {
+  const summaryEl = document.getElementById('pm-surveys-summary');
+  const listEl = document.getElementById('pm-surveys-admin');
+  let rows;
+  try {
+    rows = await getSurveysForOps(300);
+  } catch (err) {
+    summaryEl.innerHTML = '';
+    listEl.innerHTML = '<div class="pm-empty">アンケートの表がまだありません（supabase/schema.sql の「撮影後のアンケート」を実行してください）。</div>';
+    throw err;
+  }
+  const delivery = rows.filter((r) => r.kind === 'delivery');
+  const day30 = rows.filter((r) => r.kind === 'day30');
+  const avg = (key) => {
+    const v = delivery.map((r) => r.answers && r.answers[key]).filter((x) => typeof x === 'number');
+    return v.length ? (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) : '—';
+  };
+  // すすめたい度（NPS）：9〜10 の割合 − 0〜6 の割合。
+  const rec = delivery.map((r) => r.answers && r.answers.recommend).filter((x) => typeof x === 'number');
+  const nps = rec.length ? Math.round(((rec.filter((x) => x >= 9).length - rec.filter((x) => x <= 6).length) / rec.length) * 100) : null;
+  const up = day30.filter((r) => r.answers && ['muchUp', 'up'].includes(r.answers.matches)).length;
+  const known = day30.filter((r) => r.answers && r.answers.matches && r.answers.matches !== 'unknown').length;
+  const card = (k, v, sub) => `<div class="pm-card" style="padding:14px 16px"><div style="font:11px var(--pm-font-body);color:var(--pm-text-muted)">${k}</div><div style="font:800 22px var(--pm-font-num);margin:4px 0">${v}</div><div style="font:11px/1.6 var(--pm-font-body);color:var(--pm-text-3)">${sub}</div></div>`;
+  summaryEl.innerHTML = [
+    card('撮影全体の満足度', avg('overall'), `5点満点・${delivery.length}件の平均`),
+    card('カメラマンの対応', avg('photographer'), '5点満点の平均'),
+    card('写真の満足度', avg('photos'), '5点満点の平均'),
+    card('すすめたい度（NPS）', nps == null ? '—' : `${nps > 0 ? '+' : ''}${nps}`, '9〜10点の割合 − 0〜6点の割合'),
+    card('30日後：マッチ数が増えた', known ? `${up} / ${known}人` : '—', `「まだわからない」を除く・回答${day30.length}件`),
+  ].join('');
+  listEl.innerHTML = rows.length ? rows.slice(0, 50).map((r) => {
+    const b = r.bookings || {};
+    const who = `${escapeHtml(b.customer_name || '依頼者')} 様 ・ ${escapeHtml(b.booking_date || '')} ${String(b.start_time || '').slice(0, 5)} ・ ${escapeHtml((b.photographers && b.photographers.name) || '')}`;
+    return `<details class="pm-card" style="padding:14px 18px">
+      <summary style="cursor:pointer;font:700 13px var(--pm-font-body)">${r.kind === 'delivery' ? '納品後' : '30日後'}：${who}<span style="font:400 11px var(--pm-font-body);color:var(--pm-text-muted);margin-left:8px">${escapeHtml(String(r.submitted_at || '').slice(0, 10))}</span></summary>
+      <div style="margin-top:12px">${surveyAnswersHtml(r.kind, r)}</div>
+    </details>`;
+  }).join('') : '<div class="pm-empty">アンケートの回答はまだありません。</div>';
 }
 
 async function loadReviews() {
@@ -953,6 +995,7 @@ async function load() {
   await section('服装コーディネート', () => mountOpsCoordinate(document.getElementById('pm-coord-section')));
   await section('掲載管理', loadListings);
   await section('口コミ', loadReviews);
+  await section('アンケート', loadSurveys);
   await section('モニター', loadMonitorApplications);
   await section('送金', loadPayouts);
 

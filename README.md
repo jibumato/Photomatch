@@ -292,6 +292,15 @@ LINE通知を設定したカメラマンには、カメラマン宛ての「予�
 - チェックは Supabase の pg_cron から10分ごとに `/api/bookings/ack-check` を呼んで行う（`supabase/schema.sql` を実行すると登録される。pg_cron / pg_net 拡張は Supabase の Database → Extensions で有効にできる）。登録状況は SQL Editor で `select * from cron.job;`、実行結果は `select * from cron.job_run_details order by start_time desc limit 10;` で確認できる。
 - この機能より前の予約は、確認の対象外。
 
+## 撮影後のアンケート
+
+納品後と、撮影日から30日後の2回、マイページでアンケートに答えてもらう（質問は `js/data.js` の `SURVEYS`、回答は `surveys` テーブル）。
+
+- 納品後：納品のメール・LINE に、アンケートのリンク（`mypage.html?survey=<予約ID>&kind=delivery`）を入れている。マイページの予約カードにもボタンが出る
+- 30日後：Supabase の pg_cron から毎日10:00（日本時間）に `/api/surveys/remind` を呼び、撮影から30日（〜60日）たった納品済みの予約に、案内のメール（と LINE）を1回だけ送る（`bookings.survey30_mailed_at`）
+- 回答は、運営画面の「撮影後のアンケート」（平均・すすめたい度・30日後のマッチ数の変化と、回答の一覧）と、担当カメラマンの管理画面の予約カードで見られる。サイトには公開しない
+- 回答のあとは、評価にかかわらず全員に Google の口コミをお願いする（評価の高い人だけに頼むのは Google の口コミの規約違反）
+
 ## Stripe Webhook の設定
 
 Stripe の管理画面 → 開発者 → Webhook（イベントの送信先）で、送信先 `https://photo-match.jp/api/stripe/webhook` に、次のイベントを登録する（本番モード・テストモードそれぞれ）。

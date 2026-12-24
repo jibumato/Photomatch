@@ -27,17 +27,17 @@
     "/js/columnCards.js": "/js/columnCards.js?v=627edc25bd",
     "/js/config.js": "/js/config.js?v=e841133368",
     "/js/coordChat.js": "/js/coordChat.js?v=ee7c29fff1",
-    "/js/data.js": "/js/data.js?v=50d7fddac2",
+    "/js/data.js": "/js/data.js?v=3951c3ab65",
     "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=7789bbaab4",
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
-    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e813b6716e",
+    "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=12e52d1522",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=62c7eac75c",
     "/js/i18n.js": "/js/i18n.js?v=ad384beecb",
     "/js/layout.js": "/js/layout.js?v=04063a4134",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=93172170cb",
     "/js/motion.js": "/js/motion.js?v=c3d3999756",
     "/js/opsCoordinate.js": "/js/opsCoordinate.js?v=e0d00216c8",
-    "/js/pages/admin.js": "/js/pages/admin.js?v=92345378dc",
+    "/js/pages/admin.js": "/js/pages/admin.js?v=1c5faf3b78",
     "/js/pages/area.js": "/js/pages/area.js?v=77d584b0df",
     "/js/pages/booking.js": "/js/pages/booking.js?v=4256ea785d",
     "/js/pages/column-article.js": "/js/pages/column-article.js?v=4a771a2102",
@@ -47,10 +47,10 @@
     "/js/pages/login.js": "/js/pages/login.js?v=27b43e27ba",
     "/js/pages/meeting-points.js": "/js/pages/meeting-points.js?v=270c3e6c7d",
     "/js/pages/monitor.js": "/js/pages/monitor.js?v=9bb5e5dfba",
-    "/js/pages/mypage.js": "/js/pages/mypage.js?v=538ee8692a",
+    "/js/pages/mypage.js": "/js/pages/mypage.js?v=5ecea44aee",
     "/js/pages/ops-login.js": "/js/pages/ops-login.js?v=91fbd27662",
     "/js/pages/ops-sales.js": "/js/pages/ops-sales.js?v=0f63162089",
-    "/js/pages/ops.js": "/js/pages/ops.js?v=dfc089b822",
+    "/js/pages/ops.js": "/js/pages/ops.js?v=11c69f16b3",
     "/js/pages/payslip.js": "/js/pages/payslip.js?v=d7460912b4",
     "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=0a28de04f0",
     "/js/pages/profile.js": "/js/pages/profile.js?v=bbcf4063f1",
@@ -65,7 +65,7 @@
     "/js/payslip.js": "/js/payslip.js?v=7b618722fc",
     "/js/photographerHtml.js": "/js/photographerHtml.js?v=3548b2cf4b",
     "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
-    "/js/repo.js": "/js/repo.js?v=b3709021d9",
+    "/js/repo.js": "/js/repo.js?v=00b7abc042",
     "/js/rescheduleModal.js": "/js/rescheduleModal.js?v=5614fa8587",
     "/js/reviewModal.js": "/js/reviewModal.js?v=1138254c6d",
     "/js/sales.js": "/js/sales.js?v=4f773f8589",
@@ -73,6 +73,8 @@
     "/js/staffPick.js": "/js/staffPick.js?v=c5114d605d",
     "/js/staffPickForm.js": "/js/staffPickForm.js?v=4d8c963dd3",
     "/js/supabaseClient.js": "/js/supabaseClient.js?v=6e8b41def3",
+    "/js/surveyModal.js": "/js/surveyModal.js?v=618c2cc087",
+    "/js/surveyView.js": "/js/surveyView.js?v=24dd001ad6",
     "/js/topSections.js": "/js/topSections.js?v=8223331211",
     "/js/util.js": "/js/util.js?v=7532352c60",
     "/js/weather.js": "/js/weather.js?v=308937ac5b"
@@ -236,6 +238,14 @@
 
       <div style="border-top:1px solid var(--pm-border);padding-top:32px;margin-bottom:20px">
         <span style="background:var(--pm-pro-navy);color:#fff;font:700 11px var(--pm-font-body);padding:4px 12px;border-radius:100px;display:inline-block;margin-bottom:10px">運営管理</span>
+        <h1 style="font:700 22px var(--pm-font-body);margin:0 0 6px">撮影後のアンケート</h1>
+        <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0;max-width:560px">納品後（撮影の満足度）と、撮影から30日後（アプリでの変化）のアンケートの回答です。担当のカメラマンも、自分の予約の回答を管理画面で見られます。</p>
+      </div>
+      <div id="pm-surveys-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px"></div>
+      <div id="pm-surveys-admin" style="display:flex;flex-direction:column;gap:12px;margin-bottom:48px"></div>
+
+      <div style="border-top:1px solid var(--pm-border);padding-top:32px;margin-bottom:20px">
+        <span style="background:var(--pm-pro-navy);color:#fff;font:700 11px var(--pm-font-body);padding:4px 12px;border-radius:100px;display:inline-block;margin-bottom:10px">運営管理</span>
         <h1 style="font:700 22px var(--pm-font-body);margin:0 0 6px">マッチング数保証・再撮影補償の審査</h1>
         <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0;max-width:520px">依頼者からの再撮影申請を確認し、承認・却下してください。承認後は依頼者とのチャットで再撮影日程を調整します。</p>
       </div>
@@ -279,6 +289,6 @@
 <div id="pm-chat-mount"></div>
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/ops.js?v=dfc089b822"></script>
+<script type="module" src="js/pages/ops.js?v=11c69f16b3"></script>
 </body>
 </html>

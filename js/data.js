@@ -504,6 +504,57 @@ export const REFERRAL_SOURCES = [
   { key: 'other', label: 'その他', labelEn: 'Other' },
 ];
 export const isValidReferralSource = (k) => REFERRAL_SOURCES.some((x) => x.key === k);
+
+// ---- 撮影後のアンケート（マイページ。回答は surveys テーブル、運営と担当カメラマンが見る）----
+// delivery：納品後（撮影の満足度）。day30：撮影日から SURVEY_DAY30_DAYS 日後（アプリでの変化。メールで案内）。
+// 回答は選択肢の key で残し、表示のときに label に直す。type：rating（★1〜5）・scale10（0〜10）・single・multi・number・text。
+export const SURVEY_DAY30_DAYS = 30;
+const SURVEY_RATING = ['とても不満', '不満', 'ふつう', '満足', 'とても満足'];
+export const SURVEY_RATING_LABELS = SURVEY_RATING;
+export const SURVEYS = {
+  delivery: {
+    title: '撮影についてのアンケート', titleEn: 'About your shoot',
+    lead: '今後のサービス改善のため、撮影の感想をお聞かせください（数問・任意）。', leadEn: 'Tell us how your shoot went so we can keep improving (a few questions, optional).',
+    questions: [
+      { id: 'overall', type: 'rating', required: true, label: '撮影全体の満足度', labelEn: 'Overall satisfaction' },
+      { id: 'photographer', type: 'rating', required: true, label: 'カメラマンの対応（話しやすさ・緊張をほぐしてくれたか など）', labelEn: 'Your photographer (easy to talk to, helped you relax, etc.)' },
+      { id: 'photos', type: 'rating', required: true, label: '納品された写真の満足度', labelEn: 'The photos you received' },
+      { id: 'recommend', type: 'scale10', required: true, label: '友人や知人に、PhotoMatchをすすめたいと思いますか？', labelEn: 'How likely are you to recommend PhotoMatch to a friend?', minLabel: 'すすめたくない', minLabelEn: 'Not likely', maxLabel: 'ぜひすすめたい', maxLabelEn: 'Very likely' },
+      { id: 'good', type: 'text', label: 'よかった点（あれば）', labelEn: 'What went well (optional)', placeholder: '例：ポーズを細かく教えてくれた', placeholderEn: 'e.g. they guided my poses' },
+      { id: 'improve', type: 'text', label: 'もっとこうだったら、と思った点（あれば）', labelEn: 'What could be better (optional)', placeholder: '例：撮影場所をもう少し選びたかった', placeholderEn: 'e.g. more choice of locations' },
+    ],
+  },
+  day30: {
+    title: '写真を使ってみてのアンケート', titleEn: 'After using your photos',
+    lead: '撮影から1か月ほど経ちました。写真を使ってみての変化をお聞かせください（数問・任意）。', leadEn: 'About a month has passed since your shoot. How have things changed? (a few questions, optional)',
+    questions: [
+      { id: 'usedMain', type: 'single', required: true, label: '納品された写真を、アプリのメイン写真に使いましたか？', labelEn: 'Did you use a delivered photo as your main photo?',
+        options: [{ key: 'main', label: 'メイン写真に使った', labelEn: 'Yes, as my main photo' }, { key: 'sub', label: 'サブ写真だけに使った', labelEn: 'Only as sub photos' }, { key: 'no', label: 'まだ使っていない', labelEn: 'Not yet' }] },
+      { id: 'matches', type: 'single', required: true, label: '写真を変えてから、マッチ数はどう変わりましたか？', labelEn: 'How did your matches change after switching photos?',
+        options: [{ key: 'muchUp', label: '大きく増えた', labelEn: 'Went up a lot' }, { key: 'up', label: '少し増えた', labelEn: 'Went up a little' }, { key: 'same', label: '変わらない', labelEn: 'No change' }, { key: 'down', label: '減った', labelEn: 'Went down' }, { key: 'unknown', label: 'まだわからない', labelEn: 'Not sure yet' }] },
+      { id: 'beforeWeek', type: 'number', label: '写真を変える前の、1週間あたりのマッチ数（だいたいで大丈夫です）', labelEn: 'Matches per week before switching (a rough number is fine)' },
+      { id: 'afterWeek', type: 'number', label: '写真を変えた後の、1週間あたりのマッチ数', labelEn: 'Matches per week after switching' },
+      { id: 'progress', type: 'multi', label: '写真を変えてから、あったこと（複数選択可）', labelEn: 'What happened after switching (select all that apply)',
+        options: [{ key: 'messages', label: 'メッセージが続く人が増えた', labelEn: 'More conversations kept going' }, { key: 'date', label: '実際に会う約束ができた', labelEn: 'I set up a date' }, { key: 'none', label: '特になし', labelEn: 'Nothing in particular' }] },
+      { id: 'comment', type: 'text', label: 'ほかに感じた変化や感想（あれば）', labelEn: 'Any other changes or comments (optional)', placeholder: '例：プロフィールを見てもらえる回数が増えた', placeholderEn: 'e.g. more people viewed my profile' },
+    ],
+  },
+};
+// アンケートに答えられるか（キャンセルでない・納品済み。day30 は撮影日から30日後から）。
+export function surveyAvailable(b, kind, todayIso = jstDateIso()) {
+  if (!b || b.status === 'canceled' || b.status === 'pending_payment' || !b.delivered_at) return false;
+  if (kind === 'day30') return addDaysToIso(b.booking_date, SURVEY_DAY30_DAYS) <= todayIso;
+  return kind === 'delivery';
+}
+// 回答を表示用の文字にする（運営・カメラマンの画面）。
+export function surveyAnswerText(kind, q, value) {
+  if (value == null || value === '' || (Array.isArray(value) && !value.length)) return '';
+  if (q.type === 'rating') return `${'★'.repeat(value)}${'☆'.repeat(5 - value)}（${SURVEY_RATING[value - 1] || value}）`;
+  if (q.type === 'scale10') return `${value} / 10`;
+  if (q.type === 'single') return (q.options.find((o) => o.key === value) || {}).label || String(value);
+  if (q.type === 'multi') return value.map((v) => (q.options.find((o) => o.key === v) || {}).label || v).join('・');
+  return String(value);
+}
 export const referralSourceLabel = (k) => (REFERRAL_SOURCES.find((x) => x.key === k) || {}).label || '';
 export const OPPOSITE_SEX_OPTION_KEY = 'oppositeSexPick';
 

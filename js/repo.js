@@ -785,6 +785,35 @@ export async function hasUnusedMonitorPrice() {
   return !used.some((b) => monitorBookingCounts(b));
 }
 
+// ---- 撮影後のアンケート（surveys）----
+// { [booking_id]: { delivery: row, day30: row } }
+export async function getSurveysForBookings(bookingIds) {
+  if (!bookingIds.length) return {};
+  const { data, error } = await supabase.from('surveys').select('*').in('booking_id', bookingIds);
+  if (error) throw error;
+  const map = {};
+  for (const row of data) (map[row.booking_id] ||= {})[row.kind] = row;
+  return map;
+}
+
+export async function saveSurvey(bookingId, kind, answers) {
+  const { error } = await supabase
+    .from('surveys')
+    .upsert({ booking_id: bookingId, kind, answers, updated_at: new Date().toISOString() }, { onConflict: 'booking_id,kind' });
+  if (error) throw error;
+}
+
+// 運営画面：新しい順（予約の日付・カメラマン名つき）。
+export async function getSurveysForOps(limit = 300) {
+  const { data, error } = await supabase
+    .from('surveys')
+    .select('*, bookings(booking_date, start_time, customer_name, plan_name, photographers(name))')
+    .order('submitted_at', { ascending: false })
+    .limit(limit);
+  if (error) throw error;
+  return data;
+}
+
 // ---- counseling sheet ----
 
 export async function getCounselingSheet(bookingId) {
