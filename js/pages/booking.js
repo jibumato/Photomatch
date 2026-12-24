@@ -9,7 +9,7 @@ import { escapeHtml } from '../util.js';
 import { seasonNoteHtml } from '../topSections.js';
 import {
   AREAS, optionsForPlan, bookingOptionItems, SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, weatherIconFor,
-  MONITOR_PLAN_NAMES, monitorPriceFor, areasFor, meetingPointForArea, mapUrlFor, seasonalMeetingList, shootingSpotFor, upcomingSeasonChange,
+  REFERRAL_SOURCES, MONITOR_PLAN_NAMES, monitorPriceFor, areasFor, meetingPointForArea, mapUrlFor, seasonalMeetingList, shootingSpotFor, upcomingSeasonChange,
   CUSTOMER_GENDERS, needsGenderForOptions, normalizePhone, isValidPhone, bookingCalendarEvent, googleCalendarUrl,
   EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel, extendLabelEn, COORDINATE_OPTION_KEY, coordinateBookableFor,
 } from '../data.js';
@@ -69,7 +69,7 @@ function saveDraft() {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({
       savedAt: Date.now(),
       photographerId, planIndex: state.planIndex, dayIndex: state.dayIndex, slotIndex: state.slotIndex,
-      options: state.options, extendCount: state.extendCount, name: state.name, email: state.email, phone: state.phone, gender: state.gender,
+      options: state.options, extendCount: state.extendCount, name: state.name, email: state.email, phone: state.phone, gender: state.gender, source: state.source,
       selectedArea: state.selectedArea, resumeToPayment: state.resumeToPayment,
     }));
   } catch (e) { /* storage unavailable: the flow still works, just without restore */ }
@@ -134,6 +134,12 @@ const genderEl = document.getElementById('f-gender');
 genderEl.innerHTML = `<option value="">${t('login.gender.placeholder')}</option>`
   + CUSTOMER_GENDERS.map((g) => `<option value="${g.key}">${getLang() === 'en' ? g.labelEn : g.label}</option>`).join('');
 genderEl.addEventListener('change', () => { state.gender = genderEl.value; document.getElementById('err-gender').style.display = 'none'; });
+
+// 「PhotoMatchを何で知りましたか？」（任意）。
+const sourceEl = document.getElementById('f-source');
+sourceEl.innerHTML = `<option value="">${t('booking.contact.sourcePlaceholder')}</option>`
+  + REFERRAL_SOURCES.map((r) => `<option value="${r.key}">${getLang() === 'en' ? r.labelEn : r.label}</option>`).join('');
+sourceEl.addEventListener('change', () => { state.source = sourceEl.value; saveDraft(); });
 
 function genderRequired(session) {
   return !session || needsGenderForOptions(state.options);
@@ -357,6 +363,7 @@ function goContactStep() {
   document.getElementById('f-email').value = state.email;
   document.getElementById('f-phone').value = state.phone;
   genderEl.value = state.gender || '';
+  sourceEl.value = state.source || '';
   document.getElementById('err-gender').style.display = 'none';
   document.getElementById('f-password').value = '';
   document.getElementById('err-password').style.display = 'none';
@@ -633,6 +640,7 @@ document.getElementById('payment-submit').addEventListener('click', async () => 
       option_keys: state.options.filter((k) => k !== EXTEND_OPTION_KEY),
       extend_count: s.extendCount,
       customer_gender: state.gender || undefined,
+      referral_source: state.source || undefined,
       terms_agreed: agreeBox.checked,
     }, t('booking.payment.checkoutFailed'), t('booking.payment.checkoutFailedRetry'));
     location.href = data.url;

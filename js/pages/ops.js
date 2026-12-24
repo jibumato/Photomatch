@@ -12,7 +12,7 @@ import {
 import {
   AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, alreadyRefundedTotal, EMAIL_KIND_LABELS, jstDateIso, addDaysToIso,
   payoutBasisDate, payoutMonthClosed, cancelCompLabel, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, INVOICE_DEDUCTION_ENABLED, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
-  SLOT_TIMES, WEEKDAY_JP, meetingPointForArea, staffRewardMonthClosed, STAFF_PICK_REWARD, STAFF_GENDER_LABELS,
+  SLOT_TIMES, WEEKDAY_JP, referralSourceLabel, meetingPointForArea, staffRewardMonthClosed, STAFF_PICK_REWARD, STAFF_GENDER_LABELS,
 } from '../data.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
 import { mountChatModal } from '../chat.js';
@@ -686,7 +686,7 @@ function opsBookingCardHtml(b) {
         ${b.order_number ? `<div style="font:11px var(--pm-font-num);color:var(--pm-text-muted)">注文番号 ${escapeHtml(b.order_number)}</div>` : ''}
         <div style="font:700 14px var(--pm-font-body);color:oklch(0.3 0.02 235)">${b.booking_date} ${String(b.start_time).slice(0, 5)}〜${String(b.end_time).slice(0, 5)}　${escapeHtml(b.photographer_name)}
           <span style="${PILL};margin-left:6px;background:oklch(0.94 0.04 210);color:oklch(0.4 0.1 220)">${OPS_STATUS[b.status] || escapeHtml(b.status)}</span></div>
-        <div>依頼者：${escapeHtml(b.customer_name || '-')}（${escapeHtml(b.customer_contact || '-')}）${b.customer_gender ? ` ・ ${GENDER_LABEL[b.customer_gender] || ''}` : ''}</div>
+        <div>依頼者：${escapeHtml(b.customer_name || '-')}（${escapeHtml(b.customer_contact || '-')}）${b.customer_gender ? ` ・ ${GENDER_LABEL[b.customer_gender] || ''}` : ''}${b.referral_source ? ` ・ 知ったきっかけ：${escapeHtml(referralSourceLabel(b.referral_source))}` : ''}</div>
         <div>${escapeHtml(b.plan_name || '')}${b.monitor_application_id ? '（モニター価格）' : ''}${optionLabels.length ? ` ＋ ${optionLabels.map(escapeHtml).join('、')}` : ''} ・ 合計 ${yen(b.total_price)} ・ ${escapeHtml(b.area || '')}</div>
         ${emailLogHtml(b)}
         ${reasons.length ? `<div>${reasons.join(' ／ ')}</div>` : ''}
