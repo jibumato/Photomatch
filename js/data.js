@@ -494,6 +494,17 @@ export const CUSTOMER_GENDERS = [
   { key: 'other', label: '回答しない', labelEn: 'Prefer not to say' },
 ];
 export const isValidCustomerGender = (g) => CUSTOMER_GENDERS.some((x) => x.key === g);
+// 予約画面の「PhotoMatchを何で知りましたか？」（任意）。bookings.referral_source に key を残し、売上管理で集計する。
+export const REFERRAL_SOURCES = [
+  { key: 'ai', label: 'ChatGPTなどのAI', labelEn: 'ChatGPT or another AI' },
+  { key: 'google', label: 'Google検索・Googleマップ', labelEn: 'Google Search / Google Maps' },
+  { key: 'sns', label: 'Instagram・XなどのSNS', labelEn: 'Instagram, X or other social media' },
+  { key: 'friend', label: '友人・知人の紹介', labelEn: 'A friend or acquaintance' },
+  { key: 'agency', label: '結婚相談所の紹介', labelEn: 'My matchmaking agency' },
+  { key: 'other', label: 'その他', labelEn: 'Other' },
+];
+export const isValidReferralSource = (k) => REFERRAL_SOURCES.some((x) => x.key === k);
+export const referralSourceLabel = (k) => (REFERRAL_SOURCES.find((x) => x.key === k) || {}).label || '';
 export const OPPOSITE_SEX_OPTION_KEY = 'oppositeSexPick';
 
 // 「服装コーディネート」：撮影の前に、アパレル経験のあるコーディネーター（外部の方。profiles.role = 'coordinator'、
