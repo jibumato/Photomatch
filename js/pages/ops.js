@@ -229,6 +229,8 @@ function listingCardHtml(p) {
     p.verified_at ? `<span style="${PILL};background:oklch(0.94 0.05 200);color:oklch(0.4 0.14 200)">本人確認・研修済み</span>`
       : `<span style="${PILL};background:oklch(0.93 0.01 220);color:oklch(0.45 0.02 235)">本人確認・研修 未確認</span>`,
     p.speaks_english ? `<span style="${PILL};background:oklch(0.94 0.05 245);color:oklch(0.42 0.14 250)">英語対応</span>` : '',
+    p.bankLoaded ? (p.bank ? `<span style="${PILL};background:oklch(0.94 0.06 160);color:oklch(0.4 0.12 160)">口座 登録済み</span>`
+      : `<span style="${PILL};background:oklch(0.95 0.05 25);color:oklch(0.5 0.16 25)">口座 未登録</span>`) : '',
   ].join('');
   const action = live
     ? `<button data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name || '')}" class="btn-listing-hide pm-btn-danger-outline">掲載を停止する</button>`
@@ -266,6 +268,7 @@ function listingCardHtml(p) {
         件（一覧に「実績◯+」と表示。空欄で非表示）
         <button class="pm-btn-outline btn-shoot-count-save" data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name || '')}" style="font-size:12px;padding:6px 14px">保存</button>
       </div>
+      ${listingBankHtml(p)}
       ${!live && missing.length ? `<div class="pm-error-text" style="margin-top:8px">未入力：${missing.join('・')}（本人に入力を依頼してください）</div>` : ''}
       ${!live && !missing.length && !p.planCount ? '<div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:8px">公開すると、標準の4プランを登録します。</div>' : ''}
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
@@ -276,8 +279,44 @@ function listingCardHtml(p) {
   </div>`;
 }
 
+// 掲載管理のカード：報酬の振込先（本人が管理画面の「報酬の振込先を登録する」で入力したもの）。
+// 口座番号は、開いたときだけ見えるようにしておく（画面をのぞかれても見えないように）。
+function bankTransferText(a) {
+  const type = a.account_type === 'checking' ? '当座' : '普通';
+  return `${a.bank_name} ${a.branch_name} ${type} ${a.account_number} ${a.account_holder_name}`;
+}
+function listingBankHtml(p) {
+  if (!p.bankLoaded) return '';
+  if (!p.bank) {
+    return '<div style="font:12px/1.7 var(--pm-font-body);color:oklch(0.5 0.16 25);margin-top:10px">報酬の振込先：未登録（本人の管理画面の「報酬の振込先を登録する」から登録してもらってください）</div>';
+  }
+  const a = p.bank;
+  const row = (label, value, mono) => `<div style="display:flex;gap:10px"><span style="width:84px;flex-shrink:0;color:var(--pm-text-3)">${label}</span><span style="${mono ? 'font-family:var(--pm-font-num);letter-spacing:0.04em;' : ''}color:oklch(0.3 0.03 235);font-weight:700">${escapeHtml(value)}</span></div>`;
+  return `<details class="pm-bank-details" style="margin-top:10px;font:12px/1.9 var(--pm-font-body)">
+    <summary style="cursor:pointer;color:oklch(0.45 0.14 210);font-weight:700">報酬の振込先を見る</summary>
+    <div style="background:var(--pm-bg-mint);border-radius:10px;padding:10px 12px;margin-top:6px">
+      ${row('金融機関', a.bank_name)}
+      ${row('支店', a.branch_name)}
+      ${row('種別', a.account_type === 'checking' ? '当座' : '普通')}
+      ${row('口座番号', a.account_number, true)}
+      ${row('口座名義', a.account_holder_name)}
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button type="button" class="pm-btn-outline btn-copy-bank" data-text="${escapeHtml(bankTransferText(a))}" style="font-size:11px;padding:3px 10px">振込先をまとめてコピー</button>
+        ${a.updated_at ? `<span style="color:var(--pm-text-3)">更新 ${escapeHtml(String(a.updated_at).slice(0, 10))}</span>` : ''}
+      </div>
+    </div>
+  </details>`;
+}
+
 async function loadListings() {
   const all = await getPhotographersForReview();
+  // 振込先は別のテーブル（運営だけが読める）。読めなくても掲載管理は表示する
+  try {
+    const banks = await getBankAccountsForPhotographers(all.map((p) => p.id));
+    all.forEach((p) => { p.bank = banks[p.id] || null; p.bankLoaded = true; });
+  } catch (err) {
+    console.error('bank accounts', err);
+  }
   const pending = all.filter((p) => p.is_visible === false);
   const live = all.filter((p) => p.is_visible !== false);
 
@@ -285,6 +324,17 @@ async function loadListings() {
   pendingEl.innerHTML = pending.length ? pending.map(listingCardHtml).join('') : '<div class="pm-empty">公開待ちのカメラマンはいません。</div>';
   const liveEl = document.getElementById('pm-listing-live');
   liveEl.innerHTML = live.length ? live.map(listingCardHtml).join('') : '<div class="pm-empty">公開中のカメラマンはいません。</div>';
+
+  document.querySelectorAll('.btn-copy-bank').forEach((btn) => btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.text);
+      const label = btn.textContent;
+      btn.textContent = 'コピーしました';
+      setTimeout(() => { btn.textContent = label; }, 1500);
+    } catch (err) {
+      prompt('振込先です。コピーしてお使いください。', btn.dataset.text);
+    }
+  }));
 
   document.querySelectorAll('.btn-copy-photographer-id').forEach((btn) => btn.addEventListener('click', async () => {
     try {
