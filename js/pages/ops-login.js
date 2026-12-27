@@ -1,5 +1,5 @@
 import { mountLayout } from '../layout.js';
-import { signIn, signOut, getSession, getProfile } from '../auth.js';
+import { signIn, signOut, getSession, getProfile, authErrorMessage } from '../auth.js';
 
 mountLayout();
 
@@ -39,7 +39,7 @@ submitBtn.addEventListener('click', async () => {
     }
     location.href = 'ops.html';
   } catch (err) {
-    errorEl.textContent = err.message || 'メールアドレスまたはパスワードが正しくありません。';
+    errorEl.textContent = authErrorMessage(err);
     errorEl.style.display = 'block';
   } finally {
     submitBtn.disabled = false;

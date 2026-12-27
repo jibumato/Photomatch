@@ -103,6 +103,24 @@ export async function updatePassword(password) {
 
 // Only same-origin destinations are honored for ?next=, so a crafted link
 // can't bounce someone to another site after logging in.
+// Turns Supabase's English auth errors ("Invalid login credentials", ...) into
+// a message for the screen. `tr` is the page's translator (i18n `t`); pages
+// without one get Japanese.
+const AUTH_ERRORS = [
+  [/invalid login credentials|invalid_credentials|invalid grant/i, 'login.error.invalid', 'メールアドレスまたはパスワードが正しくありません。わからない場合は「パスワードをお忘れの方」から設定し直せます。'],
+  [/not confirmed/i, 'login.error.notConfirmed', 'メールアドレスの確認が済んでいません。登録時にお送りした確認メールのリンクを開いてください。'],
+  [/rate limit|too many|seconds/i, 'login.error.rateLimited', '試行回数が多すぎます。少し時間をおいてから、もう一度お試しください。'],
+  [/already registered|already exists/i, 'login.error.alreadyRegistered', 'このメールアドレスはすでに登録されています。ログインしてください。'],
+  [/at least 6|password should be|weak password/i, 'login.error.weakPassword', 'パスワードは6文字以上でご記入ください。'],
+  [/failed to fetch|network|load failed/i, 'login.error.network', '通信に失敗しました。電波の良い場所で、もう一度お試しください。'],
+];
+export function authErrorMessage(err, tr) {
+  const msg = (err && err.message) || '';
+  const hit = AUTH_ERRORS.find(([re]) => re.test(msg));
+  if (hit) return tr ? tr(hit[1]) : hit[2];
+  return tr ? tr('login.genericError') : 'ログインできませんでした。メールアドレスとパスワードをご確認ください。';
+}
+
 export function safeNext(raw, fallback) {
   if (!raw) return fallback;
   try {

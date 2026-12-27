@@ -94,6 +94,12 @@ const DICT = {
   'login.toggle.toLogin.link': { ja: 'ログイン', en: 'Log in' },
   'login.signupConfirmSent': { ja: '{email} に確認メールをお送りしました。メール内のリンクを開くと登録が完了します。', en: "We've sent a confirmation email to {email}. Open the link inside it to finish signing up." },
   'login.genericError': { ja: 'メールアドレスまたはパスワードが正しくありません。', en: 'Incorrect email or password.' },
+  'login.error.invalid': { ja: 'メールアドレスまたはパスワードが正しくありません。わからない場合は「パスワードをお忘れの方」から設定し直せます。', en: 'Incorrect email or password. If you are not sure, you can set a new one from "Forgot your password?".' },
+  'login.error.notConfirmed': { ja: 'メールアドレスの確認が済んでいません。登録時にお送りした確認メールのリンクを開いてください。', en: 'Your email address is not confirmed yet. Please open the link in the confirmation email we sent.' },
+  'login.error.rateLimited': { ja: '試行回数が多すぎます。少し時間をおいてから、もう一度お試しください。', en: 'Too many attempts. Please wait a moment and try again.' },
+  'login.error.alreadyRegistered': { ja: 'このメールアドレスはすでに登録されています。ログインしてください。', en: 'This email address is already registered. Please log in.' },
+  'login.error.weakPassword': { ja: 'パスワードは6文字以上でご記入ください。', en: 'Password must be at least 6 characters.' },
+  'login.error.network': { ja: '通信に失敗しました。電波の良い場所で、もう一度お試しください。', en: 'Connection failed. Please check your connection and try again.' },
 
   // -- reset-password.html --
   'reset.back': { ja: '← ログインに戻る', en: '← Back to Log In' },
