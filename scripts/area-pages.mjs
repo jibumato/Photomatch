@@ -15,8 +15,12 @@ import { join } from 'node:path';
 import {
   AREAS, AREA_PAGES, PRICING_PLANS, SEASONS, SEASONAL_LOCATIONS, MEETING_POINTS, HOW_IT_WORKS, FAQS, COLUMN_ARTICLES,
   seasonalMeetingList, SLOT_TIMES, EVENING_START_TIME, DISCOUNT_CAMPAIGN, TESTIMONIALS,
-  SAFETY_POINTS, SUPPORTED_APPS,
+  SAFETY_POINTS, SUPPORTED_APPS, SITE_THEME, SITE_THEME_CLASS,
 } from '../js/data.js';
+
+// 季節デザイン（js/data.js の SITE_THEME）。トップと同じく <html> の class で切り替える
+const THEME_CLASS = (SITE_THEME && SITE_THEME_CLASS[SITE_THEME]) || '';
+const SEASON_DECO = '<div class="pm-season-deco" aria-hidden="true"><i class="pm-sd-plum is-a"></i><i class="pm-sd-plum is-b"></i><i class="pm-sd-plum is-c"></i><i class="pm-sd-plum is-gold"></i><i class="pm-sd-star is-a"></i><i class="pm-sd-star is-b"></i><i class="pm-sd-star is-c"></i><i class="pm-sd-wave"></i></div>';
 import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
 import { pricingHtml, planCommonHtml } from '../js/topSections.js';
 
@@ -222,7 +226,7 @@ function render(page, SITE) {
   ];
 
   return `<!DOCTYPE html>
-<html lang="ja">
+<html lang="ja"${THEME_CLASS ? ` class="${THEME_CLASS}"` : ''}>
 <!-- このファイルは scripts/area-pages.mjs が生成しています。直接編集しないでください。 -->
 <head>
 <meta charset="utf-8">
@@ -261,7 +265,8 @@ ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, 
     </nav>
   </section>
 
-  <section class="pm-wrap-mid" style="padding:20px clamp(20px,5vw,32px) 8px">
+  <div class="pm-area-hero">${THEME_CLASS ? `\n  ${SEASON_DECO}` : ''}
+  <section class="pm-wrap-mid" style="padding:20px clamp(20px,5vw,32px) 8px">${THEME_CLASS ? '\n    <p class="pm-season-ribbon">2027年の出会いは、<mark>新しい写真</mark>から。</p>' : ''}
     <div class="pm-eyebrow" style="text-align:left">${esc(page.eyebrow)}</div>
     <h1 style="font:700 clamp(24px,5.5vw,34px)/1.45 var(--pm-font-body);margin:0 0 16px">${esc(page.h1)}</h1>
     <p style="font:15px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0 0 20px">${esc(page.lead)}</p>
@@ -277,6 +282,7 @@ ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, 
     <div class="pm-cta-stack"><span class="pm-cta-bubble">昼休みや仕事帰りの45分で撮影完了・3営業日以内に納品</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
     <div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:8px">空き枠の確認は会員登録なしでできます</div>
   </section>
+  </div>
 
 ${voicesHtml(page)}${compareHtml(page)}  <section class="pm-wrap" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">${esc(page.name)}の季節のおすすめロケーション</h2>
@@ -360,7 +366,7 @@ ${faqs.map((f) => `      <details class="pm-card pm-faq-item" style="border-radi
   </section>
 
   <section style="max-width:900px;margin:56px auto 0;padding:0 clamp(20px,5vw,32px) 24px">
-    <div style="background:linear-gradient(135deg, oklch(0.28 0.04 240), oklch(0.36 0.08 228));color:#fff;border-radius:20px;padding:clamp(32px,7vw,48px) clamp(24px,5vw,40px);text-align:center">
+    <div class="pm-area-cta" style="background:linear-gradient(135deg, oklch(0.28 0.04 240), oklch(0.36 0.08 228));color:#fff;border-radius:20px;padding:clamp(32px,7vw,48px) clamp(24px,5vw,40px);text-align:center">${THEME_CLASS ? `\n      ${SEASON_DECO}` : ''}
       <h2 style="font:700 clamp(20px,4.5vw,26px)/1.6 var(--pm-font-body);margin:0 0 14px">${esc(page.ctaTitle)}</h2>
       <p style="font:14px/1.9 var(--pm-font-body);color:oklch(0.85 0.01 220);margin:0 0 24px">空き枠カレンダーから、ご都合のよい日時をお選びください。</p>
       <div class="pm-cta-stack"><span class="pm-cta-bubble">マッチング数保証つき</span><a class="pm-btn pm-btn-primary pm-btn-lg" style="background:#fff;color:oklch(0.24 0.05 245)" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
