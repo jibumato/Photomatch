@@ -20,6 +20,7 @@ import {
   pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, faqHtml, topFaqs, restFaqs,
 } from '../js/topSections.js';
 import { meetingPointsHtml } from '../js/meetingPointsHtml.js';
+import { photoSurveyHtml } from '../js/surveyCharts.js';
 import { fillContainer } from '../functions/_lib/htmlFill.js';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/photomatch_form/';
@@ -89,6 +90,7 @@ export function prerenderPages(root, site) {
     'pm-hero-proof': heroProofHtml(),
     'pm-stats': statsHtml(),
     'pm-pains': painsHtml(),
+    'pm-photo-survey': photoSurveyHtml(false),
     'pm-apps': appsHtml(),
     'pm-flow': flowHtml(),
     'pm-steps': stepsHtml(),

@@ -1,4 +1,5 @@
 import { mountLayout } from '../layout.js';
+import { photoSurveyHtml } from '../surveyCharts.js';
 import { SEASONS, SEASONAL_LOCATIONS, seasonForMonth, jstDateIso, TOP_COLUMN_IDS } from '../data.js';
 import { getLang, L, t, tf } from '../i18n.js';
 import { observeReveal, slideTabIndicator } from '../motion.js';
@@ -11,6 +12,7 @@ mountLayout({ ctaKey: 'top.cta.see' });
 
 // キャッチコピーは日本語の手書き画像なので、英語表示のときだけ文字に差し替える。
 if (getLang() === 'en') {
+  document.getElementById('pm-photo-survey').innerHTML = photoSurveyHtml(false, true);
   const h1 = document.querySelector('.pm-hero2-catch');
   if (h1) {
     h1.classList.remove('pm-hero2-catch');

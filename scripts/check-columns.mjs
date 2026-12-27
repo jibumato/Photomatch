@@ -14,6 +14,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMN_ARTICLES, TOP_COLUMN_IDS, AREA_PAGES } from '../js/data.js';
 import { COLUMN_EN } from '../js/i18n/columns-en.js';
+import { SURVEY_SOURCES } from '../js/columnSurveys.js';
 import { thumbOf } from '../js/columnCards.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,6 +57,14 @@ for (const a of COLUMN_ARTICLES) {
 
   const en = COLUMN_EN[a.id];
   if (!en) { at('英語版（COLUMN_EN）がありません'); continue; }
+  if (a.survey) {
+    const { source, percent, after, finding, tip } = a.survey;
+    const ref = SURVEY_SOURCES[source];
+    if (!ref?.name || !ref.nameEn || !ref.sample || !ref.sampleEn || !/^https:\/\/.+/.test(ref.url)) at('調査の出典・対象・英訳を確認してください');
+    if (!/^\d+(\.\d+)?$/.test(percent) || Number(percent) > 100) at('アンケートの割合が不正です');
+    if (!Number.isInteger(after) || !a.sections?.[after]) at('アンケートの掲載位置が不正です');
+    if (!finding || !tip || !en.survey?.finding || !en.survey?.tip) at('アンケート本文または英訳がありません');
+  }
   if (en.sections?.length !== a.sections?.length) at(`英語版の見出し数（${en.sections?.length}）が日本語（${a.sections?.length}）と違います`);
   (a.sections || []).forEach((s, i) => {
     const table = en.sections?.[i]?.table;

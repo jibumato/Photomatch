@@ -7,6 +7,7 @@ import { mountLayout } from '../layout.js';
 import { getLang, applyI18n } from '../i18n.js';
 import { tagText, readMinText } from '../i18n/columns.js';
 import { COLUMN_EN } from '../i18n/columns-en.js';
+import { SURVEY_SOURCES } from '../columnSurveys.js';
 
 mountLayout();
 
@@ -35,6 +36,16 @@ function applyEnglish() {
     setText(art.querySelector('[data-col-title]'), en.title);
     setText(art.querySelector('[data-col-lead]'), en.lead);
     if (en.imageAlt) art.querySelector('[data-col-image]')?.setAttribute('alt', en.imageAlt);
+    const survey = art.querySelector('[data-survey]');
+    if (survey && en.survey) {
+      const source = SURVEY_SOURCES[survey.dataset.survey];
+      setText(survey.querySelector('[data-survey-label]'), 'Survey results');
+      setText(survey.querySelector('[data-survey-finding]'), en.survey.finding);
+      setText(survey.querySelector('[data-survey-sample]'), source.sampleEn);
+      setText(survey.querySelector('[data-survey-source]'), `Source · ${source.nameEn} ↗`);
+      setText(survey.querySelector('[data-survey-tip-label]'), 'PhotoMatch tip');
+      setText(survey.querySelector('[data-survey-tip]'), en.survey.tip);
+    }
     (en.sections || []).forEach((s, i) => {
       setText(art.querySelector(`[data-col-h="${i}"]`), s.h);
       setText(art.querySelector(`[data-col-b="${i}"]`), s.b);
