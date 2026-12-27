@@ -38,6 +38,11 @@ function applyEnglish() {
     (en.sections || []).forEach((s, i) => {
       setText(art.querySelector(`[data-col-h="${i}"]`), s.h);
       setText(art.querySelector(`[data-col-b="${i}"]`), s.b);
+      if (s.table) {
+        const table = art.querySelector(`[data-col-table="${i}"]`);
+        table.setAttribute('aria-label', s.h);
+        s.table.forEach((row, r) => row.forEach((value, c) => setText(table.rows[r].cells[c], value)));
+      }
       const linkText = s.link || en.links?.[i];
       setText(art.querySelector(`[data-col-link="${i}"]`), linkText && `${linkText} →`);
     });
