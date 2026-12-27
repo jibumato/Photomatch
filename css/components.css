@@ -1629,3 +1629,46 @@ html[lang="en"].pm-theme-newyear .pm-season-ribbon { letter-spacing: 0.01em; }
   .pm-hero2 .pm-sd-plum.is-gold { width: 20px; top: 132px; left: 12px; }
   .pm-hero2 .pm-sd-star.is-a { top: 210px; left: 8%; }
 }
+
+/* 季節デザイン（2027年初旬）：名古屋・岐阜ページ */
+/* 上の紹介部分：画面幅いっぱいに同じ背景と飾り（通常デザインでは .pm-area-hero は何もしない） */
+.pm-theme-newyear .pm-area-hero { position: relative; overflow: hidden; isolation: isolate; padding-bottom: 28px; background:
+  radial-gradient(80% 60% at 0% 0%, oklch(0.975 0.035 85 / 0.95), transparent 65%),
+  radial-gradient(70% 60% at 100% 100%, oklch(0.93 0.05 190 / 0.7), transparent 65%),
+  linear-gradient(160deg, oklch(0.985 0.02 85) 0%, oklch(0.97 0.025 140) 50%, oklch(0.95 0.035 195) 100%); }
+.pm-theme-newyear .pm-area-hero > section { position: relative; z-index: 1; }
+.pm-area-hero .pm-sd-plum.is-a { width: clamp(52px, 10vw, 110px); aspect-ratio: 1; top: -16px; right: -16px; }
+.pm-area-hero .pm-sd-plum.is-b { width: clamp(24px, 4.5vw, 48px); aspect-ratio: 1; top: clamp(70px, 12vw, 110px); right: clamp(8px, 5vw, 90px); opacity: 0.85; }
+.pm-area-hero .pm-sd-plum.is-c { width: clamp(50px, 9vw, 100px); aspect-ratio: 1; bottom: 24px; left: -20px; }
+.pm-area-hero .pm-sd-plum.is-gold { width: clamp(18px, 3vw, 30px); aspect-ratio: 1; bottom: clamp(90px, 14vw, 140px); right: clamp(10px, 4vw, 70px); }
+.pm-area-hero .pm-sd-star.is-a { width: 13px; aspect-ratio: 1; top: 14%; right: 30%; }
+.pm-area-hero .pm-sd-star.is-b { width: 10px; aspect-ratio: 1; top: 55%; right: 5%; }
+.pm-area-hero .pm-sd-star.is-c { width: 11px; aspect-ratio: 1; bottom: 14%; left: 22%; }
+.pm-area-hero .pm-sd-wave { bottom: 6px; }
+
+/* いちばん下の申し込みの枠：紺 → 新年の明るい背景に。文字は紺、ボタンはブランドの青緑 */
+.pm-theme-newyear .pm-area-cta { position: relative; overflow: hidden; isolation: isolate; color: oklch(0.25 0.04 245) !important;
+  border: 1px solid oklch(0.9 0.04 85); box-shadow: 0 18px 40px -24px oklch(0.55 0.08 60 / 0.45);
+  background:
+    radial-gradient(70% 60% at 0% 0%, oklch(0.975 0.035 85 / 0.95), transparent 65%),
+    radial-gradient(70% 60% at 100% 100%, oklch(0.92 0.05 190 / 0.7), transparent 65%),
+    linear-gradient(160deg, oklch(0.985 0.02 85), oklch(0.965 0.03 150) 55%, oklch(0.94 0.04 195)) !important; }
+.pm-theme-newyear .pm-area-cta > :not(.pm-season-deco) { position: relative; z-index: 1; }
+.pm-theme-newyear .pm-area-cta p { color: oklch(0.38 0.04 245) !important; }
+.pm-theme-newyear .pm-area-cta .pm-btn { background: var(--pm-brand-grad) !important; color: #fff !important; }
+.pm-area-cta .pm-sd-plum.is-a { width: clamp(48px, 9vw, 90px); aspect-ratio: 1; top: -14px; left: -14px; }
+.pm-area-cta .pm-sd-plum.is-b { width: clamp(22px, 4vw, 40px); aspect-ratio: 1; top: clamp(40px, 7vw, 64px); left: clamp(24px, 6vw, 80px); opacity: 0.85; }
+.pm-area-cta .pm-sd-plum.is-c { width: clamp(52px, 10vw, 100px); aspect-ratio: 1; bottom: -16px; right: -16px; }
+.pm-area-cta .pm-sd-plum.is-gold { width: clamp(18px, 3vw, 28px); aspect-ratio: 1; top: clamp(16px, 3vw, 30px); right: clamp(16px, 5vw, 70px); }
+.pm-area-cta .pm-sd-star.is-a { width: 12px; aspect-ratio: 1; top: 18%; right: 24%; }
+.pm-area-cta .pm-sd-star.is-b { width: 10px; aspect-ratio: 1; bottom: 26%; left: 7%; }
+.pm-area-cta .pm-sd-star.is-c { width: 10px; aspect-ratio: 1; top: 52%; right: 6%; }
+.pm-area-cta .pm-sd-wave { bottom: 6px; }
+/* 名古屋・岐阜ページ：梅が文字にかからないよう調整 */
+.pm-area-cta .pm-sd-plum.is-b { top: auto; bottom: clamp(30px, 6vw, 56px); left: clamp(10px, 3vw, 40px); }
+.pm-area-hero .pm-sd-plum.is-c { bottom: -18px; left: -24px; width: clamp(46px, 8vw, 90px); }
+@media (max-width: 600px) {
+  .pm-area-hero .pm-sd-plum.is-a { width: 44px; top: -18px; right: -18px; }
+  .pm-area-hero .pm-sd-plum.is-b { top: 74px; right: 8px; width: 22px; }
+  .pm-area-cta .pm-sd-plum.is-gold { top: 12px; right: 12px; width: 18px; }
+}
