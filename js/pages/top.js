@@ -12,6 +12,18 @@ import {
 mountLayout({ ctaKey: 'top.cta.see' });
 mountStyleGuide(document.getElementById('pm-style-guide'), getLang() === 'en');
 
+// 取得・デコードに失敗した作例は、同じ写真の JPEG で再表示する。
+document.querySelectorAll('#pm-gallery img[data-fallback]').forEach((img) => {
+  const fallback = () => {
+    const src = img.dataset.fallback;
+    if (img.getAttribute('src') === src) return;
+    img.src = src;
+  };
+  img.addEventListener('error', fallback, { once: true });
+  // キャッシュ済みのエラーがモジュールの実行前に発生した場合も拾う。
+  if (img.complete && img.naturalWidth === 0) fallback();
+});
+
 // キャッチコピーは日本語の手書き画像なので、英語表示のときだけ文字に差し替える。
 if (getLang() === 'en') {
   document.getElementById('pm-photo-survey').innerHTML = photoSurveyHtml(false, true);
