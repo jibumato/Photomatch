@@ -1,0 +1,31 @@
+.pm-survey {
+  margin: 22px 0 0;
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid #bde4e7;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #effbfb, #fbfefe);
+  color: #173947;
+  font: 400 14px/1.8 var(--pm-font-body);
+}
+.pm-survey-label, .pm-survey-tip b {
+  display: block;
+  color: #006973;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.pm-survey-result {
+  display: flex;
+  align-items: center;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.pm-survey-result [data-survey-finding] { flex: 1 1 16rem; }
+.pm-survey-result .pm-chart { margin-inline: auto; }
+.pm-survey-meta { margin: 12px 0; color: #465e68; font-size: 13px; }
+.pm-survey-meta a { color: #006973; text-decoration: underline; text-underline-offset: 3px; }
+.pm-survey-tip { margin: 0; padding-top: 12px; border-top: 1px solid #c6e5e6; }
+.pm-survey-tip b { margin-bottom: 3px; }

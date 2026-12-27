@@ -3,12 +3,15 @@
 // 「そのエリアのカメラマン」はサーバー（functions/nagoya.js・gifu.js）でも入れているが、
 // ここで最新の一覧を読み直して同じカード（js/photographerHtml.js）で描き直す。
 import { mountLayout } from '../layout.js';
+import { getLang } from '../i18n.js';
+import { photoSurveyHtml } from '../surveyCharts.js';
 import { seasonForMonth, jstDateIso, HIDDEN_AREAS, SEASONAL_LOCATIONS, MEETING_POINTS, seasonalMeetingList, upcomingSeasonChange } from '../data.js';
 import { seasonNoteHtml, nextSeasonSpotNames } from '../topSections.js';
 import { listPhotographers } from '../repo.js';
 import { photographerCardHtml } from '../photographerHtml.js';
 
 mountLayout();
+if (getLang() === 'en') document.getElementById('pm-photo-survey').innerHTML = photoSurveyHtml(true, true);
 
 const now = seasonForMonth(Number(jstDateIso().slice(5, 7))).key;
 document.querySelectorAll(`.pm-loc-card[data-season="${now}"]`).forEach((card) => {

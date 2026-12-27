@@ -14,11 +14,14 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMN_ARTICLES, TOP_COLUMN_IDS, AREA_PAGES } from '../js/data.js';
 import { COLUMN_EN } from '../js/i18n/columns-en.js';
+import { SURVEY_SOURCES } from '../js/columnSurveys.js';
 import { thumbOf } from '../js/columnCards.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TAGS = ['名古屋ローカル', '岐阜ローカル', 'ノウハウ', 'お悩み解決', 'アプリ別', '料金'];
 const STATIC_LINKS = ['search.html', 'nagoya.html', 'gifu.html', 'meeting-points.html', 'column.html', 'index.html'];
+// 名古屋の料金比較で参照する各社の公式プランページ。
+const PLAN_SOURCES = ['https://reservation.matching-photo.com/products/plan4', 'https://reservation.photojoy.jp/products/plan-495'];
 
 const errors = [];
 const warns = [];
@@ -41,7 +44,7 @@ for (const a of COLUMN_ARTICLES) {
     if (!s.h || !s.b) at(`sections[${i}] に h か b がありません`);
     if (!s.link) return;
     const cid = columnIdOf(s.link.href);
-    if (cid ? !ids.has(cid) : !STATIC_LINKS.includes(s.link.href)) at(`sections[${i}] のリンク先「${s.link.href}」が見つかりません`);
+    if (cid ? !ids.has(cid) : !STATIC_LINKS.includes(s.link.href) && !PLAN_SOURCES.includes(s.link.href)) at(`sections[${i}] のリンク先「${s.link.href}」が見つかりません`);
     if (cid === a.id) at(`sections[${i}] が自分自身にリンクしています`);
   });
 
@@ -54,8 +57,23 @@ for (const a of COLUMN_ARTICLES) {
 
   const en = COLUMN_EN[a.id];
   if (!en) { at('英語版（COLUMN_EN）がありません'); continue; }
+  if (a.survey) {
+    const { source, percent, after, finding, tip } = a.survey;
+    const ref = SURVEY_SOURCES[source];
+    if (!ref?.name || !ref.nameEn || !ref.sample || !ref.sampleEn || !/^https:\/\/.+/.test(ref.url)) at('調査の出典・対象・英訳を確認してください');
+    if (!/^\d+(\.\d+)?$/.test(percent) || Number(percent) > 100) at('アンケートの割合が不正です');
+    if (!Number.isInteger(after) || !a.sections?.[after]) at('アンケートの掲載位置が不正です');
+    if (!finding || !tip || !en.survey?.finding || !en.survey?.tip) at('アンケート本文または英訳がありません');
+  }
   if (en.sections?.length !== a.sections?.length) at(`英語版の見出し数（${en.sections?.length}）が日本語（${a.sections?.length}）と違います`);
   (a.sections || []).forEach((s, i) => {
+    const table = en.sections?.[i]?.table;
+    if (s.table || table) {
+      if (!s.table?.[0]?.length || s.table.length < 2 || s.table.length !== table?.length ||
+          [...s.table, ...table].some(row => row.length !== s.table[0].length || row.some(cell => !cell))) {
+        at(`sections[${i}] の表の行数・列数・英訳を確認してください`);
+      }
+    }
     if (s.link && !(en.sections?.[i]?.link || en.links?.[i])) at(`sections[${i}] のリンクの英訳がありません（COLUMN_EN の sections[${i}].link か links[${i}]）`);
   });
   if (a.image && !en.imageAlt) at('英語の imageAlt がありません');

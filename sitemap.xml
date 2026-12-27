@@ -206,6 +206,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://photo-match.jp/column-no-photographer</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://photo-match.jp/column-phone-vs-camera</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://photo-match.jp/column-price</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>

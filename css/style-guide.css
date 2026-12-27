@@ -1,0 +1,183 @@
+#pm-style-guide {
+  max-width: 1060px;
+  margin: clamp(40px, 6vw, 64px) auto 0;
+  padding: 0 clamp(12px, 3vw, 30px);
+  scroll-margin-top: 88px;
+}
+#pm-style-guide .pm-section-title { font-size: clamp(21px, 4.3vw, 30px); text-wrap: balance; }
+#pm-style-guide .pm-section-sub { margin-bottom: 20px; line-height: 1.7; text-wrap: balance; }
+.pm-style-panel {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(20px, 3vw, 36px);
+  padding: clamp(14px, 3vw, 30px);
+  background: #fff;
+  border: 1px solid #cbe7e9;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px #0e647616;
+}
+.pm-style-panel fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pm-style-panel fieldset + fieldset { margin-top: 20px; }
+.pm-style-panel legend { padding: 0; margin-bottom: 10px; font: 700 16px/1.5 var(--pm-font-body); }
+.pm-style-panel legend b { color: #00757b; font: 800 14px var(--pm-font-num); margin-right: 8px; }
+.pm-style-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(7px, 1vw, 12px); }
+.pm-style-options label { cursor: pointer; position: relative; }
+.pm-style-option {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+  border: 1px solid #c9dfe2;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+  font: 700 clamp(12px, 3.25vw, 14px)/1.5 var(--pm-font-body);
+  overflow-wrap: anywhere;
+}
+.pm-style-option img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 25%; }
+.pm-style-option span { padding: 9px 2px; margin: auto; }
+.pm-style-options input:checked + span {
+  background: #e8faf7;
+  color: #006469;
+  border-color: #009a97;
+  box-shadow: 0 0 0 1px #009a97;
+}
+.pm-style-options input:focus-visible + span { outline: 3px solid #e5991b; outline-offset: 3px; }
+.pm-style-options input:checked + span img + span::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: #008580;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  width: 21px;
+  line-height: 21px;
+}
+.pm-style-result {
+  --accent: #006c69;
+  --tint: #d8f7ee;
+  --edge: #b3e6dc;
+  --glow: #fff3bf;
+  padding: clamp(14px, 1.8vw, 21px);
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+  background: radial-gradient(ellipse 54% 38% at 100% 0%, var(--glow), transparent),
+              linear-gradient(155deg, var(--tint), #f4fbff 88%);
+  color: #18384b;
+  font: 500 14px/1.7 var(--pm-font-body);
+  container-type: inline-size;
+  min-width: 0;
+}
+.pm-style-result[data-theme="formal"] {
+  --accent: #17598b;
+  --tint: #deefff;
+  --edge: #bfdcf0;
+  --glow: #cfefe6;
+}
+.pm-style-result[data-theme="night"] {
+  --accent: #464c93;
+  --tint: #e3e5ff;
+  --edge: #ced2ee;
+  --glow: #ffe2bd;
+}
+.pm-style-result svg:not(.pm-style-print svg) {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pm-style-head {
+  display: grid;
+  grid-template-columns: 1fr 26%;
+  align-items: center;
+  gap: 12px;
+}
+.pm-style-badge, .pm-style-caption, .pm-style-details, .pm-style-details span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pm-style-badge {
+  width: fit-content;
+  max-width: 100%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 5px 10px;
+  border-radius: 18px;
+}
+.pm-style-result h3 {
+  font: 900 clamp(17px, 6.2cqi, 22px)/1.45 var(--pm-font-body);
+  margin: 9px 0 7px;
+  text-wrap: balance;
+}
+.pm-style-details { flex-wrap: wrap; color: var(--accent); font-size: 13px; font-weight: 700; gap: 2px 10px; }
+.pm-style-details > span:first-child { border-right: 1px solid var(--edge); padding-right: 10px; }
+.pm-style-print {
+  position: relative;
+  color: var(--accent);
+  background: white;
+  padding: 4px 4px 10px;
+  border-radius: 7px;
+  transform: rotate(5deg);
+  box-shadow: 0 3px 5px #19396512, 0 9px 18px #19396520;
+  margin: 4px 4px 4px 0;
+  max-width: 108px;
+}
+.pm-style-print > div { overflow: hidden; border-radius: 4px; }
+.pm-style-print img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 24%; }
+/* メイン写真では、各作例の顔の位置に合わせて胸元まで寄せる。 */
+.pm-style-result[data-shot="main"] .pm-style-print img { transform: scale(2.6); transform-origin: 46% 5%; }
+.pm-style-result[data-shot="main"][data-theme="formal"] img { transform: scale(2.15); transform-origin: 50% 43%; }
+.pm-style-result[data-shot="main"][data-theme="night"] img { transform: scale(1.6); transform-origin: 61% 11%; }
+@media (prefers-reduced-motion: no-preference) {
+  .pm-style-print img { transition: transform .32s ease-out; }
+}
+.pm-style-print svg { width: 35%; position: absolute; top: -8%; left: -19%; transform: rotate(-9deg); }
+.pm-style-result p { margin: 9px 0 0; }
+.pm-style-paper {
+  background: #ffffffeb;
+  border-radius: 14px;
+  padding: 13px 15px 0;
+  margin: 14px 0;
+  box-shadow: 0 2px 8px #1b40610b, 0 1px 2px #1b406112;
+}
+.pm-style-caption { color: var(--accent); font-size: 13px; }
+.pm-style-paper p { margin: 5px 0 10px; user-select: text; }
+.pm-style-result .pm-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 7px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+}
+.pm-style-paper button {
+  border-radius: 0 0 10px 10px;
+  border-top: 1px dashed var(--edge);
+  color: var(--accent);
+  background: transparent;
+}
+.pm-style-paper button:hover { background: #f2f9fc; }
+.pm-style-result .pm-btn-primary { background: linear-gradient(115deg, #008480, #0076a0); }
+@container (max-width: 270px) {
+  .pm-style-badge { font-size: 11px; padding-inline: 7px; }
+  .pm-style-details { font-size: 12px; gap: 2px 6px; }
+  .pm-style-details > span:first-child { padding-right: 6px; }
+  .pm-style-paper { padding-inline: 10px; }
+  .pm-style-result .pm-btn { font-size: 13px; }
+}
+.pm-style-note { text-align: center; font: 500 12px/1.75 var(--pm-font-body); color: #49626d; text-wrap: balance; }
+@media (max-width: 800px) {
+  #pm-style-guide { max-width: 590px; }
+  .pm-style-panel { grid-template-columns: minmax(0, 1fr); }
+}

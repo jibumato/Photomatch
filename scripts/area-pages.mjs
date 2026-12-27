@@ -23,6 +23,7 @@ const THEME_CLASS = (SITE_THEME && SITE_THEME_CLASS[SITE_THEME]) || '';
 const SEASON_DECO = '<div class="pm-season-deco" aria-hidden="true"><i class="pm-sd-plum is-a"></i><i class="pm-sd-plum is-b"></i><i class="pm-sd-plum is-c"></i><i class="pm-sd-plum is-gold"></i><i class="pm-sd-star is-a"></i><i class="pm-sd-star is-b"></i><i class="pm-sd-star is-c"></i><i class="pm-sd-wave"></i></div>';
 import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
 import { pricingHtml, planCommonHtml } from '../js/topSections.js';
+import { photoSurveyHtml } from '../js/surveyCharts.js';
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -252,6 +253,7 @@ function render(page, SITE) {
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/survey-charts.css">
 ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`).join('\n')}
 </head>
 <body>
@@ -287,6 +289,7 @@ ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, 
 ${voicesHtml(page)}${compareHtml(page)}  <section class="pm-wrap" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">${esc(page.name)}の季節のおすすめロケーション</h2>
     <p class="pm-section-sub" style="margin-bottom:24px">${esc(page.spotsLead)}</p>
+    <div id="pm-photo-survey">${photoSurveyHtml(true)}</div>
 ${eveningTimeHtml(SEASONAL_LOCATIONS.find((l) => l.key === page.key).evening)}
     <div class="pm-loc-grid">
 ${spots.map(spotCard).join('\n')}

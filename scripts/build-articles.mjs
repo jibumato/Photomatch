@@ -15,6 +15,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMN_ARTICLES, FAQS, SITE_THEME, SITE_THEME_CLASS } from '../js/data.js';
+import { SURVEY_SOURCES } from '../js/columnSurveys.js';
+import { percentChart } from '../js/surveyCharts.js';
 import { columnsByIds, columnCardsHtml, columnCardHtml, thumbOf } from '../js/columnCards.js';
 import { fillContainer } from '../functions/_lib/htmlFill.js';
 import { buildAreaPages } from './area-pages.mjs';
@@ -75,6 +77,30 @@ function heroHtml(article) {
 `;
 }
 
+// 先頭行を列見出し、各行の先頭セルを行見出しとして出力する。
+function comparisonTable(section, index) {
+  if (!section.table) return '';
+  const [header, ...rows] = section.table;
+  const cell = 'padding:10px 7px;text-align:left;overflow-wrap:anywhere';
+  return `      <table data-col-table="${index}" aria-label="${esc(section.h)}" style="width:100%;border-spacing:0;font:14px/1.6 var(--pm-font-body);font-variant-numeric:tabular-nums;margin-bottom:16px;border-radius:12px;overflow:hidden">
+        <thead style="background:oklch(0.39 0.07 220);color:#fff"><tr>${header.map(v => `<th scope="col" style="${cell}">${esc(v)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(([name, ...values], i) => `<tr style="background:${i % 2 ? '#fff' : 'oklch(0.96 0.02 210)'}"><th scope="row" style="${cell}">${esc(name)}</th>${values.map(v => `<td style="${cell}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>\n`;
+}
+
+function surveyHtml(survey) {
+  const source = SURVEY_SOURCES[survey.source];
+  return `
+      <aside class="pm-survey" data-survey="${esc(survey.source)}">
+        <div class="pm-survey-label" data-survey-label>アンケート結果</div>
+        <p class="pm-survey-result">${percentChart(survey.percent)} <span data-survey-finding>${esc(survey.finding)}</span></p>
+        <p class="pm-survey-meta"><span data-survey-sample>${esc(source.sample)}</span><br>
+          <a href="${esc(source.url)}" data-survey-source>出典　${esc(source.name)} ↗</a>
+        </p>
+        <p class="pm-survey-tip"><b data-survey-tip-label>PhotoMatchのヒント</b><span data-survey-tip>${esc(survey.tip)}</span></p>
+      </aside>`;
+}
+
 function render(article) {
   const url = canonicalUrl(pageFor(article.id));
   const desc = summarize(article.lead);
@@ -131,6 +157,8 @@ function render(article) {
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/column-article.css">
+<link rel="stylesheet" href="css/survey-charts.css">
 <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
 </script>
@@ -156,8 +184,8 @@ ${JSON.stringify(breadcrumbLd, null, 2)}
 ${heroHtml(article)}    <div data-col-lead style="font:15px/1.9 var(--pm-font-body);color:oklch(0.32 0.02 235);background:oklch(0.97 0.015 210);border-left:3px solid oklch(0.7 0.12 210);border-radius:0 12px 12px 0;padding:18px 20px;margin-bottom:36px">${esc(article.lead)}</div>
 ${article.sections.map((s, i) => `    <div style="margin-bottom:36px">
       <h2 data-col-h="${i}" style="font:700 19px var(--pm-font-body);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--pm-border-soft)">${esc(s.h)}</h2>
-      <p data-col-b="${i}" style="font:14px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0">${esc(s.b)}</p>${s.link ? `
-      <p style="margin:12px 0 0"><a data-col-link="${i}" href="${esc(s.link.href)}" style="font:700 14px var(--pm-font-body);color:oklch(0.45 0.14 210);text-decoration:underline">${esc(s.link.text)} →</a></p>` : ''}
+${comparisonTable(s, i)}      <p data-col-b="${i}" style="font:14px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0">${esc(s.b)}</p>${s.link ? `
+      <p style="margin:12px 0 0"><a data-col-link="${i}" href="${esc(s.link.href)}" style="font:700 14px var(--pm-font-body);color:oklch(0.45 0.14 210);text-decoration:underline">${esc(s.link.text)} →</a></p>` : ''}${article.survey?.after === i ? surveyHtml(article.survey) : ''}
     </div>`).join('\n')}
   </article>
 
