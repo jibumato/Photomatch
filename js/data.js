@@ -224,7 +224,7 @@ export const LEGAL_PAGES = {
       { h: '第5条（遅刻）', b: '集合時間に15分以上遅れて指定場所にお越しいただいた場合、当日キャンセルとして扱い、前条に定めるキャンセル料（返金なし）を申し受けます。15分未満の遅刻の場合も、撮影時間の短縮など提供内容を変更させていただくことがあり、この場合も返金・代金の減額は行いません。ただし、集合時間より前に当社所定の方法（マイページのメッセージ等）でご連絡があり、公共交通機関の運休・遅延（遅延証明書や運行情報等により確認できるものに限ります）により集合時間に15分以上遅れる場合は、1回に限り無料で日程を変更します。日程の調整がつかない場合は、全額を返金します。道路の渋滞、乗り遅れその他お客様のご都合による遅れは対象外です。なお、カメラマンの遅刻により撮影時間が短くなる場合は、遅れた分だけ終了時間を延ばして対応します。延長ができない場合やカメラマンが15分以上遅れた場合は、お客様のご希望により、無料での日程変更または全額返金を行います。', hEn: 'Article 5 (Lateness)', bEn: 'If you arrive at the designated place 15 minutes or more after the meeting time, it is treated as a same-day cancellation and the cancellation fee set out in the previous article applies (no refund). Even if you are less than 15 minutes late, we may have to change what we provide, for example by shortening the shoot; in that case, no refund or fee reduction is given. However, if you contact us before the meeting time by the method we specify (such as a message on My Page) and you will be 15 minutes or more late because public transport is suspended or delayed (only where this can be confirmed, for example by a delay certificate or service information), we will reschedule your shoot once free of charge. If no new date can be arranged, we will refund the full amount. Delays due to road traffic, missing a train, or other personal reasons are not covered. If your photographer is late and the shoot would be shortened, we will extend the end time by the length of the delay; if that is not possible, or if the photographer is 15 minutes or more late, we will reschedule free of charge or give a full refund, as you prefer.' },
       { h: '第6条（データの納品）', b: '撮影データは、撮影日から通常3営業日以内に、Googleドライブの共有リンクを電子メールおよびマイページにてお送りする方法で納品します。お客様はGoogleドライブの利用規約に同意のうえご使用ください。納品後のデータ保存期間は撮影月の翌々月末日までとし、それを超える保存について当社は責任を負いません。', hEn: 'Article 6 (Delivery of Photos)', bEn: 'Photos are delivered as a Google Drive share link, sent by email and shown on My Page, usually within 3 business days after the shoot date. Please use Google Drive in accordance with its terms of service. Delivered photos are kept until the last day of the second month after the month of the shoot, and we are not responsible for storage beyond that.' },
       { h: '第7条（システム障害等の免責）', b: 'Googleドライブその他当社が利用するシステムの中断・停止等、当社の責によらない事由により本サービスの提供またはデータ納品が遅延・不能となった場合、当社はその責任を負いません。', hEn: 'Article 7 (Disclaimer for System Failures)', bEn: 'We are not liable if provision of the Service or delivery of photos is delayed or becomes impossible due to causes beyond our control, such as an interruption or outage of Google Drive or another system we use.' },
-      { h: '第8条（マッチング数保証・再撮影補償）', b: '事前申請のうえ納品写真をマッチングアプリのメイン写真に設定し、1ヶ月運用してもマッチング数に改善が見られない場合、サイト経由でご予約いただいたお客様に限り、同一プランでの再撮影を無償で承ります。適用条件の詳細はサポートまでお問い合わせください。', hEn: 'Article 8 (Match-Count Guarantee and Reshoot Compensation)', bEn: 'If, after applying in advance, you set a delivered photo as your main dating-app photo, use it for one month, and see no improvement in your match count, we will reshoot with the same plan free of charge. This applies only to customers who booked through the site. Please contact support for the detailed conditions.' },
+      { h: '第8条（マッチング数保証・再撮影補償）', b: '事前申請のうえ納品写真をマッチングアプリのメイン写真に設定し、撮影から30日間運用してもマッチング数に改善が見られない場合、サイト経由でご予約いただいたお客様に限り、同一プランでの再撮影を無償で承ります。適用条件の詳細はサポートまでお問い合わせください。', hEn: 'Article 8 (Match-Count Guarantee and Reshoot Compensation)', bEn: 'If, after applying in advance, you set a delivered photo as your main dating-app photo, use it for 30 days after your shoot, and see no improvement in your match count, we will reshoot with the same plan free of charge. This applies only to customers who booked through the site. Please contact support for the detailed conditions.' },
       { h: '第9条（不可抗力・返金）', b: '天災・悪天候その他お客様および当社いずれの責にも帰さない事由により撮影が不能となった場合は、日程変更または返金にて対応します。専ら当社の責に帰すべき事由により本サービスの提供が不能となった場合は、お客様の選択により日程変更または全額返金を行います。', hEn: 'Article 9 (Force Majeure and Refunds)', bEn: 'If a shoot becomes impossible due to natural disasters, bad weather, or other causes attributable to neither you nor us, we will reschedule or refund. If the Service becomes impossible to provide due to causes solely attributable to us, we will reschedule or give a full refund, at your choice.' },
       { h: '第10条（知的財産）', b: '当社は、納品する写真データについて、第三者の権利を侵害していないことその他一切について保証するものではありません。撮影データの私的利用の範囲を超える二次利用（商用利用等）については別途ご相談ください。', hEn: 'Article 10 (Intellectual Property)', bEn: 'We do not warrant that delivered photos do not infringe third-party rights, or give any other warranty about them. Please contact us separately about any use beyond personal use (such as commercial use).' },
       { h: '第11条（個人情報の取扱い）', b: '当社は、お客様からお預かりする個人情報を、個人情報保護方針に従い適切に取り扱います。', hEn: 'Article 11 (Handling of Personal Information)', bEn: 'We handle the personal information you entrust to us appropriately, in accordance with our privacy policy.' },
@@ -273,7 +273,7 @@ export const FAQS = [
     a: 'お支払い完了後、Stripeの領収書をマイページの予約の「領収書を開く」から、いつでも開いてPDFで保存できます（ご登録のメールアドレスにも、Stripeから領収書のメールが届く場合があります）。宛名（お名前・会社名）や但し書きが必要な領収書は、ご予約の注文番号を添えて、お問い合わせ先（info.photomatch@gmail.com）までご連絡ください。運営が個別に発行します。',
     aEn: 'Once you have paid, you can open the Stripe receipt any time from "Open receipt" on your booking in My Page and save it as a PDF (Stripe may also email one to the address you registered). If you need a receipt with a name or company and a note on it, email us at info.photomatch@gmail.com with your order number and we will issue one individually.' },
   { top: true, q: 'マッチング数保証とは何ですか？', qEn: 'What is the match-count guarantee?',
-    a: '事前申請のうえ納品写真をメインに設定し、1ヶ月運用してもマッチング数が増えなかった場合、同じプランで無料で撮り直します。サイト経由のご予約が対象です。',
+    a: '事前申請のうえ納品写真をメインに設定し、撮影から30日使ってもマッチング数が増えなかった場合、同じプランでもう一度無料で撮影します。サイト経由のご予約が対象です。',
     aEn: "Apply in advance, set your new photo as your main picture, and if your match count hasn't improved after a month of use, we'll reshoot the same plan for free. Only bookings made through the site qualify." },
   { q: '撮影データはいつ受け取れますか？', qEn: 'When will I receive my photos?',
     a: '撮影後、通常3営業日以内に、Googleドライブの共有リンクをメールとマイページでお届けします（Googleアカウントがなくてもご覧・保存いただけます）。スピード納品オプションをご利用の場合は、翌営業日（土日祝を除く）にお渡しします。',
@@ -350,6 +350,16 @@ export const SEASONS = [
   { key: 'autumn', months: [9, 10, 11], label: '秋', labelEn: 'Autumn', range: '9〜11月', rangeEn: 'Sep–Nov', icon: '🌳' },
   { key: 'winter', months: [12, 1, 2], label: '冬', labelEn: 'Winter', range: '12〜2月', rangeEn: 'Dec–Feb', icon: '🚉' },
 ];
+// 予約は30日先まで取れるので、季節の最後の月（2・5・8・11月）は、翌月1日から始まる次の季節を返す。
+// それ以外の月は null。{ season, from: 'YYYY-MM-DD', month }
+export function upcomingSeasonChange(todayIso = jstDateIso()) {
+  const y = Number(todayIso.slice(0, 4));
+  const m = Number(todayIso.slice(5, 7));
+  const nextMonth = m === 12 ? 1 : m + 1;
+  const next = seasonForMonth(nextMonth);
+  if (next.key === seasonForMonth(m).key) return null;
+  return { season: next, month: nextMonth, from: `${m === 12 ? y + 1 : y}-${String(nextMonth).padStart(2, '0')}-01` };
+}
 // 今の季節（JST の月で判定）。
 export function seasonForMonth(month) {
   return SEASONS.find((s) => s.months.includes(month)) || SEASONS[0];
@@ -484,6 +494,17 @@ export const CUSTOMER_GENDERS = [
   { key: 'other', label: '回答しない', labelEn: 'Prefer not to say' },
 ];
 export const isValidCustomerGender = (g) => CUSTOMER_GENDERS.some((x) => x.key === g);
+// 予約画面の「PhotoMatchを何で知りましたか？」（任意）。bookings.referral_source に key を残し、売上管理で集計する。
+export const REFERRAL_SOURCES = [
+  { key: 'ai', label: 'ChatGPTなどのAI', labelEn: 'ChatGPT or another AI' },
+  { key: 'google', label: 'Google検索・Googleマップ', labelEn: 'Google Search / Google Maps' },
+  { key: 'sns', label: 'Instagram・XなどのSNS', labelEn: 'Instagram, X or other social media' },
+  { key: 'friend', label: '友人・知人の紹介', labelEn: 'A friend or acquaintance' },
+  { key: 'agency', label: '結婚相談所の紹介', labelEn: 'My matchmaking agency' },
+  { key: 'other', label: 'その他', labelEn: 'Other' },
+];
+export const isValidReferralSource = (k) => REFERRAL_SOURCES.some((x) => x.key === k);
+export const referralSourceLabel = (k) => (REFERRAL_SOURCES.find((x) => x.key === k) || {}).label || '';
 export const OPPOSITE_SEX_OPTION_KEY = 'oppositeSexPick';
 
 // 「服装コーディネート」：撮影の前に、アパレル経験のあるコーディネーター（外部の方。profiles.role = 'coordinator'、
@@ -1011,11 +1032,11 @@ export const EXTEND_OPTION_KEY = 'extend';
 export const EXTEND_UNIT_MIN = 15;
 export const EXTEND_MAX_COUNT = 4;
 export const EXTRA_OPTIONS = [
-  { key: 'fullData', label: '全データ納品', labelEn: 'All Photos Delivered', desc: '撮影した全カットをまとめてお渡し', descEn: 'Every shot from the session, delivered together', price: 3800 },
+  { key: 'fullData', label: '全データ納品', labelEn: 'All Photos Delivered', desc: '撮った写真を、1枚残らずすべてお渡しします', descEn: 'Every single photo from your shoot, all delivered to you', price: 3800 },
   { key: 'extend', perUnit: true, label: '撮影延長', labelEn: 'Extra Shooting Time', desc: '15分単位で撮影時間を延ばせます（最大60分）。納品枚数は変わりません。撮影した全カットを受け取れる「全データ納品」との組み合わせがおすすめです。', descEn: 'Extend your shoot in 15-minute steps (up to 60 min). The number of delivered photos stays the same — we recommend pairing it with All Photos Delivered so you receive every shot.', price: 3800 },
   { key: 'retouch', label: 'スキンレタッチ（美肌補正）', labelEn: 'Skin Retouching', desc: '肌の質感・くすみを自然に補正（20枚まで。スタンダードプラスのスマホ用写真は対象外）', descEn: 'Natural-looking skin smoothing and tone correction (up to 20 photos; not the smartphone shots in Standard Plus)', price: 3800 },
-  { key: 'speed', label: 'スピード納品', labelEn: 'Speed Delivery', desc: '撮影日から原則3営業日以内の通常納期を、撮影日の翌営業日（土日祝を除く）に早めるオプションです。', descEn: 'Moves the usual 3-business-day turnaround up to the next business day after your shoot (excluding weekends/holidays).', price: 3800 },
-  { key: 'reschedule', label: 'あんしん振替プラン', labelEn: 'Peace-of-Mind Reschedule Plan', desc: '撮影日の2日前〜当日の急な不調・急用でも、1回まで無料で日程変更できます（3日前までは、プランなしでも無料）', descEn: 'Reschedule once for free from 2 days before up to the day itself — sudden illness or an urgent conflict. (Until 3 days before, rescheduling is free without the plan.)', price: 4800 },
+  { key: 'speed', label: 'スピード納品', labelEn: 'Speed Delivery', desc: '撮影の翌営業日に写真が届きます（土日祝を除く。通常は撮影日から原則3営業日以内）。', descEn: 'Your photos arrive the next business day after your shoot (excluding weekends/holidays; usually within 3 business days).', price: 3800 },
+  { key: 'reschedule', label: 'あんしん振替プラン', labelEn: 'Peace-of-Mind Reschedule Plan', desc: '前日・当日に体調を崩したり急用ができても、1回まで日程を変えられます（2日前〜当日に対応。3日前までは、プランなしでも無料）', descEn: 'Feeling unwell or something urgent comes up the day before or on the day? Reschedule once for free (covers 2 days before to the day itself; until 3 days before, rescheduling is free without the plan).', price: 4800 },
   { key: 'oppositeSexPick', label: '異性スタッフ写真セレクト', labelEn: 'Opposite-Gender Staff Pick', desc: '異性のスタッフ目線で、マッチングアプリで好印象につながる写真を3枚選び、いちばんのおすすめにはコメントを添えてお渡しします（納品後にお届け）', descEn: "A staff member of the opposite gender picks the 3 photos most likely to land well on dating apps, with a comment on their top pick (sent after delivery).", price: 3800 },
   { key: 'coordinate', label: '服装コーディネート', labelEn: 'Outfit Coordination', desc: 'アパレル経験のあるコーディネーターが、手持ちの服の写真をもとに、撮影用のコーデをチャットで2案ご提案します（修正1回）。撮影日の5日前までにお申し込みください', descEn: 'A coordinator with apparel experience suggests 2 outfits for your shoot over chat, based on photos of your own clothes (1 revision). Book at least 5 days before the shoot. (Chat in Japanese.)', price: 6500 },
 ];

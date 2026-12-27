@@ -6,9 +6,10 @@ import { mountSheetModal } from '../sheet.js';
 import { loadDailyWeather } from '../weather.js';
 import { takenIntervalsFrom, openSetFrom, isSlotTaken, canStartAt } from '../availability.js';
 import { escapeHtml } from '../util.js';
+import { seasonNoteHtml } from '../topSections.js';
 import {
   AREAS, optionsForPlan, bookingOptionItems, SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, weatherIconFor,
-  MONITOR_PLAN_NAMES, monitorPriceFor, areasFor, meetingPointForArea, mapUrlFor, seasonalMeetingList, shootingSpotFor,
+  REFERRAL_SOURCES, MONITOR_PLAN_NAMES, monitorPriceFor, areasFor, meetingPointForArea, mapUrlFor, seasonalMeetingList, shootingSpotFor, upcomingSeasonChange,
   CUSTOMER_GENDERS, needsGenderForOptions, normalizePhone, isValidPhone, bookingCalendarEvent, googleCalendarUrl,
   EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel, extendLabelEn, COORDINATE_OPTION_KEY, coordinateBookableFor,
 } from '../data.js';
@@ -68,7 +69,7 @@ function saveDraft() {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({
       savedAt: Date.now(),
       photographerId, planIndex: state.planIndex, dayIndex: state.dayIndex, slotIndex: state.slotIndex,
-      options: state.options, extendCount: state.extendCount, name: state.name, email: state.email, phone: state.phone, gender: state.gender,
+      options: state.options, extendCount: state.extendCount, name: state.name, email: state.email, phone: state.phone, gender: state.gender, source: state.source,
       selectedArea: state.selectedArea, resumeToPayment: state.resumeToPayment,
     }));
   } catch (e) { /* storage unavailable: the flow still works, just without restore */ }
@@ -133,6 +134,12 @@ const genderEl = document.getElementById('f-gender');
 genderEl.innerHTML = `<option value="">${t('login.gender.placeholder')}</option>`
   + CUSTOMER_GENDERS.map((g) => `<option value="${g.key}">${getLang() === 'en' ? g.labelEn : g.label}</option>`).join('');
 genderEl.addEventListener('change', () => { state.gender = genderEl.value; document.getElementById('err-gender').style.display = 'none'; });
+
+// 「PhotoMatchを何で知りましたか？」（任意）。
+const sourceEl = document.getElementById('f-source');
+sourceEl.innerHTML = `<option value="">${t('booking.contact.sourcePlaceholder')}</option>`
+  + REFERRAL_SOURCES.map((r) => `<option value="${r.key}">${getLang() === 'en' ? r.labelEn : r.label}</option>`).join('');
+sourceEl.addEventListener('change', () => { state.source = sourceEl.value; saveDraft(); });
 
 function genderRequired(session) {
   return !session || needsGenderForOptions(state.options);
@@ -247,7 +254,7 @@ function renderAreaInfo() {
     <span class="pm-note-title">${tf('booking.slot.areaInfoTitle', { area: areaText(area.label) })}</span>
     <div style="font:12px/1.7 var(--pm-font-body);color:var(--pm-text-3);margin-bottom:6px">${L(area, 'desc')}</div>
     ${mp.seasonal
-    ? `<div style="font:13px/1.7 var(--pm-font-body);color:oklch(0.3 0.02 235)"><b>${t('booking.slot.meetingPoint')}</b>${t('booking.slot.meetingSeasonal')}</div>
+    ? `<div style="font:13px/1.7 var(--pm-font-body);color:oklch(0.3 0.02 235)"><b>${t('booking.slot.meetingPoint')}</b>${t('booking.slot.meetingSeasonal')}</div>${(() => { const up = upcomingSeasonChange(); const nx = up && seasonalMeetingList(mp).find((x) => x.season === up.season.key); return nx ? seasonNoteHtml('meeting', [L(nx, 'detail')]) : ''; })()}
       <ul style="margin:4px 0 0;padding-left:1.2em;font:12px/1.8 var(--pm-font-body);color:oklch(0.3 0.02 235)">${seasonalMeetingList(mp).map((s) => `<li>${escapeHtml(L(s, 'label'))}（${escapeHtml(L(s, 'range'))}）：${escapeHtml(L(s, 'detail'))} <a href="${mapUrlFor(s)}" target="_blank" rel="noopener noreferrer" style="color:oklch(0.45 0.14 210);font-weight:700;white-space:nowrap">${t('booking.slot.meetingMap')} ↗</a></li>`).join('')}</ul>`
     : `<div style="font:13px/1.7 var(--pm-font-body);color:oklch(0.3 0.02 235)"><b>${t('booking.slot.meetingPoint')}</b>${escapeHtml(L(mp, 'detail'))}</div>`}
     ${mp.evening ? `<div style="font:700 12px/1.7 var(--pm-font-body);color:oklch(0.4 0.1 215);margin-top:4px">${escapeHtml(L(mp, 'evening'))}</div>` : ''}
@@ -356,6 +363,7 @@ function goContactStep() {
   document.getElementById('f-email').value = state.email;
   document.getElementById('f-phone').value = state.phone;
   genderEl.value = state.gender || '';
+  sourceEl.value = state.source || '';
   document.getElementById('err-gender').style.display = 'none';
   document.getElementById('f-password').value = '';
   document.getElementById('err-password').style.display = 'none';
@@ -632,6 +640,7 @@ document.getElementById('payment-submit').addEventListener('click', async () => 
       option_keys: state.options.filter((k) => k !== EXTEND_OPTION_KEY),
       extend_count: s.extendCount,
       customer_gender: state.gender || undefined,
+      referral_source: state.source || undefined,
       terms_agreed: agreeBox.checked,
     }, t('booking.payment.checkoutFailed'), t('booking.payment.checkoutFailedRetry'));
     location.href = data.url;

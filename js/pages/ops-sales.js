@@ -1,7 +1,7 @@
 import { mountLayout } from '../layout.js';
 import { requireRole, signOut } from '../auth.js';
 import { getBookingsForSales, getExpenses, addExpense, deleteExpense, getStaffRewardsSince, coordOps } from '../repo.js';
-import { jstDateIso, EXPENSE_CATEGORIES } from '../data.js';
+import { jstDateIso, EXPENSE_CATEGORIES, REFERRAL_SOURCES } from '../data.js';
 import { summarize, byMonth, byPhotographer, recentMonths, monthOf, bookingFinancials, isCounted, bookingsCsv, summarizeExpenses, expenseMonthOf, expensesCsv, payoutsReleasedIn } from '../sales.js';
 
 mountLayout();
@@ -146,7 +146,25 @@ function renderExpenses() {
   }));
 }
 
-function render() { renderSummary(); renderDetail(); renderExpenses(); renderTrend(); }
+// 「PhotoMatchを何で知りましたか？」の内訳（この月の、キャンセルを除く予約）。
+function renderSources() {
+  const el = document.getElementById('sales-sources');
+  if (!el) return;
+  const rows = monthRows().filter((b) => b.status !== 'canceled' && b.status !== 'pending_payment');
+  const counts = Object.fromEntries(REFERRAL_SOURCES.map((r) => [r.key, 0]));
+  let none = 0;
+  rows.forEach((b) => { if (counts[b.referral_source] != null) counts[b.referral_source] += 1; else none += 1; });
+  const total = rows.length;
+  const bar = (label, n) => `<div style="display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font:13px var(--pm-font-body)">
+      <span>${esc(label)}</span>
+      <span style="height:10px;border-radius:100px;background:oklch(0.95 0.02 215);overflow:hidden"><span style="display:block;height:100%;width:${total ? (n / total) * 100 : 0}%;background:var(--pm-brand-grad)"></span></span>
+      <b style="font:700 13px var(--pm-font-num);text-align:right">${n}件</b></div>`;
+  el.innerHTML = total
+    ? `<div style="display:grid;gap:8px">${REFERRAL_SOURCES.map((r) => bar(r.label, counts[r.key])).join('')}${bar('未回答', none)}</div>`
+    : '<div style="font:13px var(--pm-font-body);color:var(--pm-text-3)">この月の予約はまだありません。</div>';
+}
+
+function render() { renderSummary(); renderDetail(); renderExpenses(); renderTrend(); renderSources(); }
 
 function download(text, filename) {
   const a = document.createElement('a');

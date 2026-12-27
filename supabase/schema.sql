@@ -1475,3 +1475,8 @@ revoke all on coordinate_rewards from anon, authenticated;
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('coordinate', 'coordinate', false, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- 予約画面の「PhotoMatchを何で知りましたか？」（任意）。値は js/data.js の REFERRAL_SOURCES の key。
+-- 売上管理（ops-sales）で月ごとに集計する。
+alter table bookings add column if not exists referral_source text;

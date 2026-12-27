@@ -6,7 +6,7 @@ import {
   STATS, TARGET_PAINS, TARGET_PAINS_EN, TARGET_PAIN_FIXES, TARGET_PAIN_FIXES_EN, SUPPORTED_APPS, SUPPORTED_APPS_EN,
   TESTIMONIALS, PRICING_PLANS, SAFETY_POINTS, FAQS, HOW_IT_WORKS,
   SEASONS, SEASONAL_LOCATIONS, SLOT_TIMES, EVENING_START_TIME,
-  minPlanPrice, DISCOUNT_CAMPAIGN,
+  minPlanPrice, DISCOUNT_CAMPAIGN, upcomingSeasonChange,
 } from './data.js';
 import { getLang, L, t, tf, discountLabelText } from './i18n.js';
 import { escapeHtml } from './util.js';
@@ -163,6 +163,21 @@ export const safetyHtml = () => SAFETY_POINTS.map((s) => `
 const hm = (s) => s.replace(/^0/, '');
 // 開始時刻で撮影場所が変わることを示す時間帯バー（昼＝季節のスポット／17時以降＝固定エリア）。
 // nowSeason が null（書き出し用）のときは「今の季節」の行を出さない。
+// 季節の最後の月だけ出す、文章の一行。kind: 'spots'（撮影スポット）か 'meeting'（集合場所）。
+// names：次の季節の場所の名前の配列。季節の最後の月でなければ ''。
+export function seasonNoteHtml(kind, names, todayIso) {
+  const next = upcomingSeasonChange(todayIso);
+  if (!next || !names.length) return '';
+  const text = tf(kind === 'meeting' ? 'seasonNote.meeting' : 'seasonNote.spots', { month: next.month, season: L(next.season, 'label'), names: names.join(getLang() === 'en' ? ', ' : '・') });
+  return `<p class="pm-season-note">${escapeHtml(text)}</p>`;
+}
+// エリアの、次の季節のスポット名（季節の最後の月だけ）。
+export function nextSeasonSpotNames(area, todayIso) {
+  const next = upcomingSeasonChange(todayIso);
+  const spot = next && area.spots.find((s) => s.season === next.season.key);
+  return spot ? [L(spot, 'name')] : [];
+}
+
 export function locTimeHtml(area, nowSeason) {
   const firstStart = SLOT_TIMES[0];
   const lastDayStart = SLOT_TIMES[SLOT_TIMES.indexOf(EVENING_START_TIME) - 1];

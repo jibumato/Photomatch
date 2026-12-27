@@ -5,7 +5,7 @@
 // redirect to.
 import {
   AREAS, SLOT_TIMES, MONITOR_PLAN_NAMES, monitorPriceFor, monitorBookingCounts, areasFor, HIDDEN_AREAS,
-  EXTRA_OPTIONS, COORDINATE_OPTION_KEY, COORDINATE_DEADLINE_DAYS, coordinateBookableFor, CHECKOUT_EXPIRES_MIN, isValidCustomerGender, needsGenderForOptions,
+  EXTRA_OPTIONS, COORDINATE_OPTION_KEY, COORDINATE_DEADLINE_DAYS, coordinateBookableFor, CHECKOUT_EXPIRES_MIN, isValidCustomerGender, isValidReferralSource, needsGenderForOptions,
   splitCustomerContact, isValidPhone, EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel,
 } from '../../../js/data.js';
 import { verifyUser, restSelect, restInsert, restUpdate } from '../../_lib/supabaseAdmin.js';
@@ -39,6 +39,7 @@ export async function onRequestPost({ request, env }) {
     option_keys: optionKeys,
     extend_count: requestedExtendCount,
     customer_gender: requestedGender,
+    referral_source: requestedSource,
     terms_agreed: termsAgreed,
   } = payload || {};
 
@@ -148,6 +149,7 @@ export async function onRequestPost({ request, env }) {
     plan_description: plan.description || null,
     monitor_application_id: monitorApplicationId,
     customer_gender: customerGender,
+    ...(isValidReferralSource(requestedSource) ? { referral_source: requestedSource } : {}),
     duration_min: durationMin,
     area: areaLabel,
     booking_date: bookingDate,
@@ -166,9 +168,16 @@ export async function onRequestPost({ request, env }) {
   try {
     booking = await restInsert(env, 'bookings', { ...bookingRow, terms_agreed_at: new Date().toISOString() });
   } catch (err) {
-    if (!String(err.message).includes('terms_agreed_at')) throw err;
-    console.error('bookings.terms_agreed_at is missing — run supabase/schema.sql');
-    booking = await restInsert(env, 'bookings', bookingRow);
+    const msg = String(err.message);
+    if (!msg.includes('terms_agreed_at') && !msg.includes('referral_source')) throw err;
+    console.error('bookings.terms_agreed_at / referral_source is missing — run supabase/schema.sql');
+    const { referral_source: _unused, ...row } = bookingRow;
+    try {
+      booking = await restInsert(env, 'bookings', { ...row, terms_agreed_at: new Date().toISOString() });
+    } catch (err2) {
+      if (!String(err2.message).includes('terms_agreed_at')) throw err2;
+      booking = await restInsert(env, 'bookings', row);
+    }
   }
 
   // Remember the gender on the account too (the browser can't write profiles),

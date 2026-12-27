@@ -17,8 +17,8 @@ registerDict({
   'reset.pageTitle': { ja: 'パスワード再設定 | PhotoMatch', en: 'Reset Password | PhotoMatch' },
   // -- meta descriptions (applied by setMetaDescription) --
   'monitor.metaDesc': {
-    ja: 'PhotoMatchのモニター価格プランのご案内。先着10名限定、スタンダードプランが半額¥4,400（税込）、スマホプランが半額¥3,400（税込）でご利用いただけます。',
-    en: 'Monitor pricing for PhotoMatch. Limited to the first 10 applicants: the Standard Plan at half price, ¥4,400 (tax incl.), and the Smartphone Plan at half price, ¥3,400 (tax incl.).',
+    ja: 'PhotoMatchのモニター価格プランのご案内。先着10名限定、スタンダードプランが通常¥9,800のところ¥4,400（税込）、スマホプランが通常¥7,800のところ¥3,400（税込）でご利用いただけます。',
+    en: 'Monitor pricing for PhotoMatch. Limited to the first 10 applicants: the Standard Plan for ¥4,400 instead of ¥9,800, and the Smartphone Plan for ¥3,400 instead of ¥7,800 (tax incl.).',
   },
   'meeting.metaDesc': {
     ja: '名古屋・岐阜の集合場所と、撮影当日の流れ・持ち物・服装のご案内です。予約後の詳細はサイト内チャットでもご案内します。',
@@ -37,8 +37,8 @@ registerDict({
   'monitor.badge': { ja: '先着10名限定', en: 'First 10 applicants only' },
   'monitor.title': { ja: 'モニター価格プラン募集', en: 'Monitor Pricing Plan: Now Recruiting' },
   'monitor.lead': {
-    ja: 'スタンダードプラン（45分・一眼20枚納品）を<b style="color:oklch(0.35 0.02 235)">半額の¥4,400（税込）</b>、スマホプラン（45分・スマホ20枚納品）を<b style="color:oklch(0.35 0.02 235)">半額の¥3,400（税込）</b>でご利用いただけます。マッチングアプリの写真を変えた前後の変化を教えていただく、モニター企画です。',
-    en: 'Get the Standard Plan (45 min · 20 photos delivered · shot on a pro camera) at <b style="color:oklch(0.35 0.02 235)">half price: ¥4,400 (tax incl.)</b>, or the Smartphone Plan (45 min · 20 photos delivered · shot on smartphone) at <b style="color:oklch(0.35 0.02 235)">half price: ¥3,400 (tax incl.)</b>. In return, we ask you to tell us how things change before and after you update your dating-app photos.',
+    ja: 'スタンダードプラン（45分・一眼20枚納品）を、通常<s>¥9,800</s>のところ<b style="color:oklch(0.35 0.02 235)">¥4,400（税込）</b>、スマホプラン（45分・スマホ20枚納品）を、通常<s>¥7,800</s>のところ<b style="color:oklch(0.35 0.02 235)">¥3,400（税込）</b>でご利用いただけます。マッチングアプリの写真を変えた前後の変化を教えていただく、モニター企画です。',
+    en: 'Get the Standard Plan (45 min · 20 photos delivered · shot on a pro camera) for <s>¥9,800</s> → <b style="color:oklch(0.35 0.02 235)">¥4,400 (tax incl.)</b>, or the Smartphone Plan (45 min · 20 photos delivered · shot on smartphone) for <s>¥7,800</s> → <b style="color:oklch(0.35 0.02 235)">¥3,400 (tax incl.)</b>. In return, we ask you to tell us how things change before and after you update your dating-app photos.',
   },
   'monitor.eligible.title': { ja: 'ご応募いただける方', en: 'Who Can Apply' },
   'monitor.note.title': { ja: 'モニター企画についての注意事項', en: 'Please Note About This Program' },
@@ -69,8 +69,8 @@ registerDict({
   'monitor.status.completed': { ja: '撮影完了', en: 'Shoot completed' },
   'monitor.status.appliedOn': { ja: '応募日: {date}', en: 'Applied: {date}' },
   'monitor.status.acceptedBody': {
-    ja: '当選おめでとうございます。{link}から、スタンダードまたはスマホプランをご予約ください。お支払い画面でモニター価格（半額）が自動で適用されます（1回限り）。',
-    en: "Congratulations, you've been selected! Please book the Standard or Smartphone Plan via {link}. The monitor price (half price) is applied automatically on the payment screen (one booking only).",
+    ja: '当選おめでとうございます。{link}から、スタンダードまたはスマホプランをご予約ください。お支払い画面でモニター価格が自動で適用されます（1回限り）。',
+    en: "Congratulations, you've been selected! Please book the Standard or Smartphone Plan via {link}. The monitor price is applied automatically on the payment screen (one booking only).",
   },
   'monitor.status.findLink': { ja: 'カメラマンを探す', en: 'Find a Photographer' },
   'monitor.status.rejectedBody': { ja: '今回はご希望に添えない結果となりました。ご応募ありがとうございました。', en: "Unfortunately we couldn't offer you a spot this time. Thank you for applying." },

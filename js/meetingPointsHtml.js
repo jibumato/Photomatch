@@ -1,15 +1,20 @@
 // 集合場所のページ（meeting-points.html）のカード。画面（js/pages/meeting-points.js）と、
 // 静的な HTML への書き出し（scripts/prerender.mjs）で同じものを使う。DOM には触らない。
 import { t, tf, L } from './i18n.js';
-import { MEETING_POINTS, seasonalMeetingList, mapUrlFor } from './data.js';
+import { MEETING_POINTS, seasonalMeetingList, mapUrlFor, upcomingSeasonChange } from './data.js';
+import { seasonNoteHtml } from './topSections.js';
 import { escapeHtml } from './util.js';
 
 const mapEmbed = (query, title, height) => `<iframe title="${escapeHtml(title)}" src="https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed" width="100%" height="${height}" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
 
 // 季節で集合場所が変わるエリア（名古屋・岐阜）は、季節ごとに集合場所と地図を並べ、今の季節に印を付ける。
 function seasonalHtml(mp, nowSeason) {
+  // 季節の最後の月だけ、次の季節の集合場所を一行で（nowSeason が null の静的な書き出しでは出さない）。
+  const upcoming = nowSeason ? upcomingSeasonChange() : null;
+  const next = upcoming && seasonalMeetingList(mp).find((s) => s.season === upcoming.season.key);
   return `
       <p style="font:14px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 12px">${t('meeting.seasonalLead')}</p>
+      ${next ? seasonNoteHtml('meeting', [L(next, 'detail')]) : ''}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
         ${seasonalMeetingList(mp).map((s) => `
         <div style="border:1px solid var(--pm-border);border-radius:14px;overflow:hidden;background:#fff${s.season === nowSeason ? ';box-shadow:0 0 0 2px oklch(0.75 0.11 205)' : ''}">
