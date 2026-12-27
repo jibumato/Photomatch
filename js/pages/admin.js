@@ -4,7 +4,7 @@ import { requireRole, signOut } from '../auth.js';
 import {
   getMyPhotographerRow, getOpenShifts, openShifts, closeShifts,
   getPhotographerBookings, getMessageCounts, getReadTimestamps, getStaffRewardsForPhotographer,
-  getBankAccount, saveBankAccount, getCounselingSheetsForBookings, getSurveysForBookings, deliverBooking, ackBooking, lineLink, calendarFeed,
+  getBankAccount, saveBankAccount, getCounselingSheetsForBookings, getSurveysForBookings, getCustomerHistory, saveCustomerNote, deliverBooking, ackBooking, lineLink, calendarFeed,
   sendMessage, notifyNewMessage, getBooking,
 } from '../repo.js';
 import { mountChatModal } from '../chat.js';
@@ -297,6 +297,33 @@ async function checkAddonWatch() {
 // 画面に戻ってきたら（スマホでほかのアプリを見ていた後など）、すぐに確かめる。
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Object.keys(addonWatch).length) checkAddonWatch(); });
 
+// 新規・リピートの札（同じ電話番号の予約を、キャンセルを除いて数える）
+function visitPillHtml(b, h) {
+  if (!h || !h.known || b.status === 'canceled') return '';
+  const style = 'padding:3px 10px;border-radius:100px;font:700 11px var(--pm-font-body);white-space:nowrap';
+  return h.visit > 1
+    ? `<span style="${style};background:oklch(0.94 0.06 300);color:oklch(0.45 0.15 300)">リピート（${h.visit}回目）</span>`
+    : `<span style="${style};background:oklch(0.95 0.05 140);color:oklch(0.42 0.12 150)">新規</span>`;
+}
+
+// お客様メモ（カメラマン用。お客様には見えない）。前回までのメモと、この予約のメモ。
+function customerNotesHtml(b, h) {
+  if (!h || b.status === 'canceled') return '';
+  const past = (h.notes || []).map((n) => `<li style="margin:0 0 6px"><span style="color:var(--pm-text-3)">${escapeHtml(n.date)}　${n.mine ? 'あなた' : escapeHtml(n.photographer || 'カメラマン')}</span><div style="white-space:pre-wrap;color:oklch(0.3 0.03 235)">${escapeHtml(n.note)}</div></li>`).join('');
+  const open = past || h.note ? ' open' : '';
+  return `<details class="pm-cnote"${open} style="margin-top:12px;border-top:1px dashed oklch(0.88 0.02 220);padding-top:10px;font:12px/1.7 var(--pm-font-body)">
+    <summary style="cursor:pointer;font-weight:700;color:oklch(0.4 0.08 235)">お客様メモ（カメラマン用）${past ? `<span style="font-weight:400;color:var(--pm-text-3)">　前回までのメモ ${h.notes.length}件</span>` : ''}</summary>
+    ${past ? `<div style="background:oklch(0.97 0.02 300);border-radius:10px;padding:10px 12px;margin:8px 0"><div style="font-weight:700;margin-bottom:6px;color:oklch(0.45 0.12 300)">前回までのメモ</div><ul style="list-style:none;margin:0;padding:0">${past}</ul></div>` : ''}
+    <label style="display:block;margin:8px 0 4px;color:oklch(0.4 0.02 235)">この撮影のメモ（次に撮るときの参考に）</label>
+    <textarea class="pm-input pm-cnote-text" data-booking-id="${b.id}" rows="3" maxlength="1000" placeholder="例）左側からの角度が好み／笑顔は少し控えめが好き／前回はカフェで撮影" style="width:100%;resize:vertical">${escapeHtml(h.note || '')}</textarea>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px">
+      <button type="button" class="pm-btn-outline btn-cnote-save" data-booking-id="${b.id}" style="font-size:12px;padding:6px 14px">メモを保存</button>
+      <span class="pm-cnote-status" style="color:var(--pm-text-3)"></span>
+    </div>
+    <div style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-3);margin-top:6px">お客様には表示されません。運営と、次にこのお客様（同じ電話番号）を担当するカメラマンが見られます。容姿や体型など、ご本人が見て傷つく内容は書かないでください。</div>
+  </details>`;
+}
+
 function bookingCardHtml(b, meta) {
   const statusLabel = displayStatus(b);
   const canceled = b.status === 'canceled';
@@ -350,11 +377,13 @@ function bookingCardHtml(b, meta) {
   <div class="pm-card" style="padding:18px 20px;${canceled ? 'background:var(--pm-bg)' : ''}">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
       <span style="font:700 15px var(--pm-font-body)">${escapeHtml(b.customer_name || '依頼者')}</span>
+      ${visitPillHtml(b, meta.history)}
       ${awaitingAck ? '<span style="padding:3px 10px;border-radius:100px;font:700 11px var(--pm-font-body);white-space:nowrap;background:oklch(0.95 0.06 70);color:oklch(0.45 0.13 55)">未確認</span>' : ''}
       <span style="padding:3px 10px;border-radius:100px;font:700 11px var(--pm-font-body);white-space:nowrap;${STATUS_STYLE[statusLabel] || 'background:oklch(0.94 0.04 210);color:oklch(0.4 0.1 220)'}">${escapeHtml(statusLabel)}</span>
     </div>
     <div style="font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3)">${lines.map((l, i) => `<div style="${i === 0 ? 'font:13px var(--pm-font-body);color:oklch(0.35 0.02 235)' : ''}">${l}</div>`).join('')}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${actions.join('')}</div>
+    ${customerNotesHtml(b, meta.history)}
     ${surveyDetailsHtml(meta.surveys)}
   </div>`;
 }
@@ -380,7 +409,8 @@ async function renderBookings() {
     return;
   }
   const ids = list.map((b) => b.id);
-  const [counts, reads, sheets, surveys] = await Promise.all([getMessageCounts(ids), getReadTimestamps(ids), getCounselingSheetsForBookings(ids), getSurveysForBookings(ids).catch(() => ({}))]);
+  // お客様メモは、データベースの準備（supabase/schema.sql の「お客様メモ」）前などで読めなくても、予約一覧は出す
+  const [counts, reads, sheets, surveys, history] = await Promise.all([getMessageCounts(ids), getReadTimestamps(ids), getCounselingSheetsForBookings(ids), getSurveysForBookings(ids).catch(() => ({})), getCustomerHistory(ids).catch((err) => { console.warn('customer notes', err); return {}; })]);
   sheetsByBooking = sheets;
 
   function metaFor(id) {
@@ -388,7 +418,7 @@ async function renderBookings() {
     const lastRead = (reads[id] && reads[id].pro) || '1970-01-01T00:00:00Z';
     const unread = msgs.filter((m) => m.sender_role === 'client' && m.created_at > lastRead).length;
     const sheet = sheets[id];
-    return { hasUnread: unread > 0, unreadLabel: unread > 9 ? '9+' : String(unread), sheetDone: !!(sheet && sheet.submitted_at), surveys: surveys[id] || null };
+    return { hasUnread: unread > 0, unreadLabel: unread > 9 ? '9+' : String(unread), sheetDone: !!(sheet && sheet.submitted_at), surveys: surveys[id] || null, history: history[id] || null };
   }
 
   el.innerHTML = list.map((b) => bookingCardHtml(b, metaFor(b.id))).join('');
@@ -411,6 +441,22 @@ async function renderBookings() {
     }
   }));
   el.querySelectorAll('.btn-sheet-view').forEach((btn) => btn.addEventListener('click', () => openSheetView(find(btn))));
+  el.querySelectorAll('.btn-cnote-save').forEach((btn) => btn.addEventListener('click', async () => {
+    const box = btn.closest('.pm-cnote');
+    const text = box.querySelector('.pm-cnote-text');
+    const status = box.querySelector('.pm-cnote-status');
+    btn.disabled = true;
+    status.textContent = '保存しています…';
+    try {
+      await saveCustomerNote(btn.dataset.bookingId, text.value);
+      status.textContent = '保存しました';
+      setTimeout(() => { status.textContent = ''; }, 2000);
+    } catch (err) {
+      status.textContent = err.message || 'メモを保存できませんでした。';
+    } finally {
+      btn.disabled = false;
+    }
+  }));
   el.querySelectorAll('.btn-addon-link').forEach((btn) => btn.addEventListener('click', async () => {
     const b = find(btn);
     const url = `${location.origin}/mypage.html?addon=${encodeURIComponent(b.id)}`;

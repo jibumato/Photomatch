@@ -1534,3 +1534,29 @@ begin
   end if;
 end
 $$;
+
+-- ============================================================
+-- お客様メモ（カメラマン用）と、新規・リピートの判別
+-- ============================================================
+-- 予約の連絡先（customer_contact = 「メール / 電話番号」）の電話番号から、表記ゆれをそろえた判別用の番号を自動で作る。
+-- 全角の数字を半角に、数字と + 以外を消し、+81 は 0 に（例：「０９０-1234-5678」「+81 90 1234 5678」→ 09012345678）。
+-- 同じ番号の予約（キャンセルを除く）を数えて「新規」「リピート（◯回目）」を出す（functions/api/customer-notes.js）。
+alter table bookings add column if not exists phone_key text generated always as (
+  nullif(regexp_replace(regexp_replace(
+    translate(split_part(coalesce(customer_contact, ''), ' / ', 2), '０１２３４５６７８９＋', '0123456789+'),
+    '[^0-9+]', '', 'g'), '^\+81', '0'), '')
+) stored;
+create index if not exists bookings_phone_key_idx on bookings (phone_key);
+
+-- 予約ごとのメモ。担当カメラマンが書き、同じお客様（同じ電話番号）を次に担当するカメラマンが参考に見る。
+-- お客様には見せない。ブラウザからは直接読めず、サーバー（functions/api/customer-notes.js、service role）だけが読み書きする。
+create table if not exists customer_notes (
+  booking_id uuid primary key references bookings(id) on delete cascade,
+  photographer_id text references photographers(id) on delete set null,
+  note text not null default '',
+  updated_by uuid references profiles(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table customer_notes enable row level security;
+revoke all on customer_notes from anon, authenticated;

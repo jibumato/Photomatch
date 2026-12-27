@@ -292,6 +292,14 @@ LINE通知を設定したカメラマンには、カメラマン宛ての「予�
 - チェックは Supabase の pg_cron から10分ごとに `/api/bookings/ack-check` を呼んで行う（`supabase/schema.sql` を実行すると登録される。pg_cron / pg_net 拡張は Supabase の Database → Extensions で有効にできる）。登録状況は SQL Editor で `select * from cron.job;`、実行結果は `select * from cron.job_run_details order by start_time desc limit 10;` で確認できる。
 - この機能より前の予約は、確認の対象外。
 
+## お客様メモ（カメラマン用）と新規・リピート
+
+- カメラマンの管理画面（`admin.html`）の予約カードに「新規」「リピート（◯回目）」の札と「お客様メモ（カメラマン用）」が出る。
+- お客様は**電話番号**で判別する。予約の連絡先（`customer_contact` =「メール / 電話番号」）から、表記ゆれ（全角・ハイフン・`+81`）をそろえた `bookings.phone_key` をデータベースが自動で作る。キャンセルと支払い前の予約は回数に数えない。
+- メモは予約ごと（`customer_notes`）。担当カメラマンが書き、同じお客様を次に担当するカメラマンが「前回までのメモ」として見る（最大5件）。お客様には見せない。
+- 読み書きはサーバー（`functions/api/customer-notes.js`）だけ。カメラマンは自分の予約のメモだけ書ける。
+- 使い始めるには、`supabase/schema.sql` の「お客様メモ（カメラマン用）と、新規・リピートの判別」を SQL Editor で実行する。実行前は札とメモ欄が出ないだけで、予約一覧はそのまま使える。
+
 ## 撮影後のアンケート
 
 納品後と、撮影日から30日後の2回、マイページでアンケートに答えてもらう（質問は `js/data.js` の `SURVEYS`、回答は `surveys` テーブル）。

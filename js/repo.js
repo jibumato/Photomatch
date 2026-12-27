@@ -787,6 +787,16 @@ export async function hasUnusedMonitorPrice() {
 
 // ---- 撮影後のアンケート（surveys）----
 // { [booking_id]: { delivery: row, day30: row } }
+// カメラマン：お客様メモと新規・リピート（同じ電話番号の予約を数える。functions/api/customer-notes.js）
+export async function getCustomerHistory(bookingIds) {
+  if (!bookingIds.length) return {};
+  const data = await callApi('/api/customer-notes', { action: 'list', booking_ids: bookingIds }, 'お客様メモを読み込めませんでした。');
+  return data.history || {};
+}
+export async function saveCustomerNote(bookingId, note) {
+  return callApi('/api/customer-notes', { action: 'save', booking_id: bookingId, note }, 'メモを保存できませんでした。');
+}
+
 export async function getSurveysForBookings(bookingIds) {
   if (!bookingIds.length) return {};
   const { data, error } = await supabase.from('surveys').select('*').in('booking_id', bookingIds);
