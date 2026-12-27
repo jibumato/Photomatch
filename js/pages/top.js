@@ -1,5 +1,6 @@
 import { mountLayout } from '../layout.js';
 import { photoSurveyHtml } from '../surveyCharts.js';
+import { mountStyleGuide } from '../styleGuide.js';
 import { SEASONS, SEASONAL_LOCATIONS, seasonForMonth, jstDateIso, TOP_COLUMN_IDS } from '../data.js';
 import { getLang, L, t, tf } from '../i18n.js';
 import { observeReveal, slideTabIndicator } from '../motion.js';
@@ -9,6 +10,7 @@ import {
 } from '../topSections.js';
 
 mountLayout({ ctaKey: 'top.cta.see' });
+mountStyleGuide(document.getElementById('pm-style-guide'), getLang() === 'en');
 
 // キャッチコピーは日本語の手書き画像なので、英語表示のときだけ文字に差し替える。
 if (getLang() === 'en') {
@@ -215,21 +217,27 @@ document.getElementById('pm-safety').innerHTML = safetyHtml();
 }
 
 // Mobile sticky "空き枠を見てみる" bar: visible while scrolling through the page,
-// hidden while the hero's own button or the final CTA section is on screen so
-// it never sits redundantly next to another copy of the same button.
+// Hide it while another booking action is on screen, including the style guide.
 {
   const bar = document.getElementById('pm-mobile-cta');
   const heroCta = document.getElementById('hero-cta');
   const finalCta = document.getElementById('final-cta-section');
   if (bar && heroCta && finalCta && 'IntersectionObserver' in window) {
-    const heroVisible = new Set();
-    const finalVisible = new Set();
+    const visible = new Set();
     // 出し入れは .is-off で下へすべらせる（css/components.css）
     bar.classList.add('is-off');
     bar.style.display = '';
-    const update = () => { bar.classList.toggle('is-off', Boolean(heroVisible.size || finalVisible.size)); };
-    new IntersectionObserver(([e]) => { e.isIntersecting ? heroVisible.add(1) : heroVisible.delete(1); update(); }).observe(heroCta);
-    new IntersectionObserver(([e]) => { e.isIntersecting ? finalVisible.add(1) : finalVisible.delete(1); update(); }).observe(finalCta);
+    const observer = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      bar.classList.toggle('is-off', visible.size > 0);
+      bar.inert = visible.size > 0;
+    });
+    for (const target of [heroCta, document.querySelector('.pm-style-result'), finalCta]) {
+      if (target) observer.observe(target);
+    }
   }
 }
 
