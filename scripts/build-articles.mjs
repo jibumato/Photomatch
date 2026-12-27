@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMN_ARTICLES, FAQS, SITE_THEME, SITE_THEME_CLASS } from '../js/data.js';
+import { SURVEY_SOURCES } from '../js/columnSurveys.js';
 import { columnsByIds, columnCardsHtml, columnCardHtml, thumbOf } from '../js/columnCards.js';
 import { fillContainer } from '../functions/_lib/htmlFill.js';
 import { buildAreaPages } from './area-pages.mjs';
@@ -86,6 +87,19 @@ function comparisonTable(section, index) {
       </table>\n`;
 }
 
+function surveyHtml(survey) {
+  const source = SURVEY_SOURCES[survey.source];
+  return `
+      <aside class="pm-survey" data-survey="${esc(survey.source)}">
+        <div class="pm-survey-label" data-survey-label>アンケート結果</div>
+        <p class="pm-survey-result"><strong>${esc(survey.percent)}<span>%</span></strong> <span data-survey-finding>${esc(survey.finding)}</span></p>
+        <p class="pm-survey-meta"><span data-survey-sample>${esc(source.sample)}</span><br>
+          <a href="${esc(source.url)}" data-survey-source>出典　${esc(source.name)} ↗</a>
+        </p>
+        <p class="pm-survey-tip"><b data-survey-tip-label>PhotoMatchのヒント</b><span data-survey-tip>${esc(survey.tip)}</span></p>
+      </aside>`;
+}
+
 function render(article) {
   const url = canonicalUrl(pageFor(article.id));
   const desc = summarize(article.lead);
@@ -142,6 +156,7 @@ function render(article) {
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/column-article.css">
 <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
 </script>
@@ -168,7 +183,7 @@ ${heroHtml(article)}    <div data-col-lead style="font:15px/1.9 var(--pm-font-bo
 ${article.sections.map((s, i) => `    <div style="margin-bottom:36px">
       <h2 data-col-h="${i}" style="font:700 19px var(--pm-font-body);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--pm-border-soft)">${esc(s.h)}</h2>
 ${comparisonTable(s, i)}      <p data-col-b="${i}" style="font:14px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0">${esc(s.b)}</p>${s.link ? `
-      <p style="margin:12px 0 0"><a data-col-link="${i}" href="${esc(s.link.href)}" style="font:700 14px var(--pm-font-body);color:oklch(0.45 0.14 210);text-decoration:underline">${esc(s.link.text)} →</a></p>` : ''}
+      <p style="margin:12px 0 0"><a data-col-link="${i}" href="${esc(s.link.href)}" style="font:700 14px var(--pm-font-body);color:oklch(0.45 0.14 210);text-decoration:underline">${esc(s.link.text)} →</a></p>` : ''}${article.survey?.after === i ? surveyHtml(article.survey) : ''}
     </div>`).join('\n')}
   </article>
 

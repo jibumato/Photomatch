@@ -6,6 +6,10 @@
 // falls back to the Japanese text.
 export const COLUMN_EN = {
   nagoya: {
+    survey: {
+      finding: 'named a professional photographer when asked who took their profile portrait. This survey was not specific to Nagoya.',
+      tip: 'Decide which shots you need, then budget for taking them yourself, asking a friend or booking a photographer.',
+    },
     links: { 0: "Compare three photo services in Nagoya", 1: "See the best seasonal photo spots in Nagoya", 2: "See shoots, prices and meeting points in Nagoya" },
     imageAlt: "Illustration: with Nagoya Castle in the background, a man smiles naturally in dappled sunlight as a photographer takes his picture, leaving selfies behind",
     title: 'Getting Dating-App Photos Taken in Nagoya? Time to Retire the Selfie',
@@ -13,26 +17,30 @@ export const COLUMN_EN = {
     sections: [
       {
         h: 'Three Ways to Get Photos Done in Nagoya',
-        b: '(1) Selfies: free, but they tend to look unnatural and usually get fewer matches than photos taken by someone else. (2) Studio matchmaking photos: high quality, but expensive at ¥20,000–30,000, and the backdrop often ends up looking like an ID photo. (3) On-location shoots: shot in natural light out on the street, they give you a natural, "app-style" photo, and the cost stays down.',
+        b: 'Start with your phone if you’re on a budget. Studios offer controlled lighting and backgrounds, while outdoor photographers can include the city or greenery. Ask for the total cost including digital files.',
       },
       {
         h: 'Why Outdoor Shoots Suit Dating Apps',
         b: 'What people like in a main dating-app photo is not a polished studio shot but one that looks like it was taken naturally on a day off. With the streets of Sakae or the greenery of Tsurumai Park behind you, you come across as both clean-cut and approachable.',
       },
       {
-        h: 'As Little as 45 Minutes in Nagoya and Gifu',
-        b: 'PhotoMatch is based in Nagoya and covers Gifu as well. Meet at an easy-to-reach spot such as Sakae or Osu, and the shoot is done in 45 minutes. You can fit it in after work or on a day off, and your photos are usually delivered within 3 business days.',
+        h: 'A 45-minute session in Nagoya or Gifu',
+        b: 'PhotoMatch offers 45-minute sessions in Nagoya and Gifu. Daytime meeting points in Nagoya change with the seasons. Sessions from 5 pm meet in Sakae. Delivery is usually within three business days.',
       },
     ],
   },
   'howto-men': {
+    survey: {
+      finding: 'of women named the face photo among the first things they check on a man’s profile. They could choose up to three items.',
+      tip: 'Compare thumbnails on your phone. Which one makes it easy to see your eyes and smile?',
+    },
     links: { 1: "Read how to combine main and sub photos", 2: "See photogenic spots in Nagoya" },
     imageAlt: "Illustration: a man in a white shirt smiles naturally, surrounded by three photo cards (a smiling close-up, a full-body shot and a caf\u00e9 shot) with hearts piling up as likes",
     title: 'How to Take Photos That Get Men Noticed on Dating Apps [Save This]',
-    lead: 'The same person can get several times more likes depending on the photo. This guide explains how men can take profile photos that get chosen on dating apps, split into main and sub photos.',
+    lead: 'Which picture should you put first? Start with a portrait that shows your expression, then add a glimpse of your weekend.',
     sections: [
       {
-        h: 'Your Main Photo Is 90% a Clean Look and a Natural Smile',
+        h: 'Show a natural smile and a well-groomed look',
         b: 'The main photo sets the first impression, and the rule is an upper-body, front-facing shot with a natural smile. How you lift the corners of your mouth without showing too many teeth, and how you balance looking at the camera with looking away, change the impression a lot. Avoid photos where sunglasses or a hat hide your face, and photos that are heavily edited.',
       },
       {
@@ -40,20 +48,24 @@ export const COLUMN_EN = {
         b: 'Even if your main photo makes a good impression, a set of sub photos that are all selfies leaves people uneasy. It works best to convey your personality from several angles: a full-length shot in casual clothes, a hobby or outdoor scene, a shot from behind or in profile.',
       },
       {
-        h: 'Master Light and Background, and the Likes Will Follow',
-        b: 'Soft light on an overcast day and the slanting light of late afternoon make skin look good. Choose an uncluttered background that sets you off. This is hard to do on your own, so leaving it to a pro keeps you from going wrong.',
+        h: 'Use light and background to frame your face',
+        b: 'Overcast skies give you soft light. In the evening, turn toward the light enough to keep your eyes out of shadow. A few steps to one side can take signs and passersby out of the frame.',
       },
     ],
   },
   'no-match': {
-    links: { 0: "Read why selfies work against you", 1: "Read how many photos to post and how to combine them", 2: "Read how to choose clean-cut outfits" },
+    survey: {
+      finding: 'of women said they often or sometimes ruled someone out immediately after seeing a profile photo.',
+      tip: 'Look at your first photo on its own. Can a stranger tell who you are and see your expression?',
+    },
+    links: { 0: "Compare selfies and photos taken by others", 1: "Read how many photos to post and how to combine them", 2: "Read how to choose clean-cut outfits" },
     imageAlt: "Illustration: a man puzzles over his phone on a park bench; a dark selfie, a distant shot and a group photo get an \u00d7, a smiling close-up gets a heart, and a five-point checklist floats above",
     title: 'Not Getting Matches on Dating Apps? Your Photos May Be the Cause: 5 Things to Check',
-    lead: '"I log in every day and still get no matches": in most cases, the real cause is the photos. Here are five checkpoints you can fix starting today.',
+    lead: 'Logging in every day with little luck? Here are five things you can check in your profile photos.',
     sections: [
       {
         h: '1. Is Your Main Photo a Selfie?',
-        b: 'A selfie does not show how others see you, and it tends to convey a gap with the real you or a lack of confidence. In a great many cases, simply switching to a photo taken by someone else raises the match rate.',
+        b: 'If holding your phone makes you tense up, set it farther away and use the timer. Compare your expression with a shot a friend took while you were chatting.',
       },
       {
         h: '2. Can Your Face Be Seen Clearly? / 3. Do You Have Only One Photo?',
@@ -66,14 +78,18 @@ export const COLUMN_EN = {
     ],
   },
   selfie: {
+    survey: {
+      finding: 'pointed to awkward poses or expressions as a reason to lose interest in a profile photo. The survey did not compare match rates for selfies and other shots.',
+      tip: 'Compare a shot at arm’s length with a timed shot taken from farther away. Look at how the distance changes your features.',
+    },
     links: { 1: "Take a photo when no one is around to help", 2: "Read how pro photos avoid looking overdone" },
     imageAlt: "Illustration: on the left, a stiff selfie taken from below in a dim room; on the right, the same man laughing naturally in a sunny park as someone else photographs him",
-    title: 'Why Are Selfies at a Disadvantage? Why Photos Taken by Others Raise Your Match Rate',
-    lead: 'People often say "no selfies," but few can explain why. This article explains why photos taken by someone else have the advantage, from both a psychological and a visual angle.',
+    title: 'Selfies and Photos Taken by Others | Distance, Angle and Background',
+    lead: 'If your selfie looks different from what you see in the mirror, try changing your camera position. Here are some ideas for shooting on your own or with a friend.',
     sections: [
       {
-        h: 'The 3 Impressions a Selfie Gives Off',
-        b: 'Distortion of the face from a lens held at arm\'s length, a lived-in background, and the unconscious impression that "there is no one to take a photo with you." These all work against you.',
+        h: 'Three things to check in a handheld selfie',
+        b: 'Features closer to the lens can look larger in a close selfie. A low angle can change the shape of your jawline in the photo. Place the phone at eye level and check the background for distractions.',
       },
       {
         h: 'Photos by Others Capture Your Objective Appeal',
@@ -86,6 +102,10 @@ export const COLUMN_EN = {
     ],
   },
   outfit: {
+    survey: {
+      finding: 'of women included clothing among up to three things they notice about a date’s appearance.',
+      tip: 'Try sitting down in the outfit. Check how the collar sits and whether the fabric pulls at the waist.',
+    },
     links: { 2: "Read about first-date outfits and your photos" },
     imageAlt: "Illustration: a flat-lay of a white shirt, navy knit sweater, beige chinos, white sneakers, a watch and a leather bag, with white, navy and beige swatches ticked off",
     title: 'What to Wear in Dating-App Photos: Colors and Choices That Look Clean-Cut',
@@ -106,14 +126,18 @@ export const COLUMN_EN = {
     ],
   },
   pairs: {
+    survey: {
+      finding: 'of women on Wakuwaku Mail gave profile photos some or a lot of weight.',
+      tip: 'For your Pairs profile, preview a small thumbnail and see if your face stands out from the background.',
+    },
     links: { 0: "Read which photos suit each type of app", 2: "Read how to choose sub photos and how many" },
     imageAlt: "Illustration: a woman in a caf\u00e9 scrolls a grid of profile photos on her phone; one smiling photo glows and catches her eye, with a stopwatch icon for the split-second first impression",
-    title: 'Choosing a Main Photo for Pairs Without Mistakes: What Gets You More Likes',
-    lead: 'From Pairs, one of the largest dating apps in Japan, to With and Omiai, the main photo matters just as much on every app. Here are the conditions for a main photo that gets more likes.',
+    title: 'Choosing a Main Photo for Pairs | Compare Expressions and Backgrounds',
+    lead: 'Choosing between similar photos for Pairs? Compare your options and use supporting photos to show more of your personality.',
     sections: [
       {
-        h: 'A Main Photo Is Judged in Half a Second',
-        b: 'Users swipe through a huge number of profiles, and the decision is instant. That is why the top priority is choosing a bright photo where your face is clearly visible and you are smiling naturally.',
+        h: 'Check your expression at thumbnail size',
+        b: 'Compare a few photos side by side in your phone’s gallery. Choose one where you can see your smile, then zoom in to check the focus.',
       },
       {
         h: 'Typical Main Photos to Avoid',
@@ -126,6 +150,10 @@ export const COLUMN_EN = {
     ],
   },
   price: {
+    survey: {
+      finding: 'said a friend took their profile portrait. This question did not measure how much they spent.',
+      tip: 'If a friend can take a full-length shot, you can narrow your search to quotes for the portrait you still need.',
+    },
     imageAlt: 'Illustration: a man compares a studio shoot (many coins) with an outdoor shoot (fewer coins, with a check mark) and picks the outdoor one',
     title: 'Affordable Dating Photos in Nagoya | What Fits Your Budget?',
     lead: 'Have ¥10,000 to spend on profile photos? Here’s how the numbers work out in Nagoya, from taking your own photos to booking a phone or camera shoot.',
@@ -146,6 +174,10 @@ export const COLUMN_EN = {
     ],
   },
   gifu: {
+    survey: {
+      finding: 'of women chose the overall impression as the single most important feature of a man’s profile photo.',
+      tip: 'Try including the street in Kawaramachi or walking through Shimizu Green Park. Consider how the setting works with your outfit.',
+    },
     imageAlt: "Illustration: a woman is photographed against the old townhouses of Kawaramachi and the Nagara River in Gifu, with Mt. Kinka and Gifu Castle in the distance",
     title: 'Getting Dating-App Photos Taken in Gifu? Seasonal Spots from Kawaramachi to Shimizu Ryokuchi',
     lead: 'For profile photos in Gifu, the appeal is its calm locations — the old streets of Kawaramachi, green spaces near the station — that feel different from Nagoya. Here are our seasonal picks and how a shoot works.',
@@ -158,6 +190,10 @@ export const COLUMN_EN = {
     ],
   },
   'nagoya-spots': {
+    survey: {
+      finding: 'chose the background or setting as the most important part of a profile photo. Expression or presence drew 33.4% of responses.',
+      tip: 'In Sakae, try a closer portrait with just part of the tower in the frame so your face stays easy to see.',
+    },
     links: { 0: "Read how to get photos in Nagoya, and the costs" },
     imageAlt: "Illustration: four seasonal shoots in Nagoya: spring cherry blossoms, summer waterfront, autumn ginkgo trees by the castle, and winter lights around the TV tower",
     title: 'Photogenic Spots in Nagoya: Where to Take Profile Photos, Season by Season',
@@ -171,6 +207,10 @@ export const COLUMN_EN = {
     ],
   },
   'main-sub': {
+    survey: {
+      finding: 'picked multiple photos or videos as a reason to trust someone on a dating app.',
+      tip: 'Give each photo a job. A full outfit or a favorite activity adds something a second close-up might miss.',
+    },
     links: { 0: "Compare phone and camera portraits", 3: "Read the five checks for photos that do not match" },
     imageAlt: "Illustration: photo cards on a wooden table, with a large smiling main photo in the center and four sub photos (full-body, cooking, caf\u00e9, strolling) connected by dotted lines",
     title: 'Main Photo vs. Sub Photos on Dating Apps: How Many, and Which Ones?',
@@ -184,6 +224,10 @@ export const COLUMN_EN = {
     ],
   },
   'camera-shy': {
+    survey: {
+      finding: 'chose expression or presence as the most important aspect of a profile photo.',
+      tip: 'If you feel tense, chat about your favorite food and ask the photographer to catch the smile at the end of the story.',
+    },
     links: { 0: "Get natural photos with a professional" },
     imageAlt: "Illustration: a shy woman laughs with her hand over her mouth while a friendly photographer chats with her, the tension melting away",
     title: 'Not Comfortable in Front of the Camera? What Happens on the Day, and Tips for a Natural Smile',
@@ -197,6 +241,10 @@ export const COLUMN_EN = {
     ],
   },
   'app-types': {
+    survey: {
+      finding: 'selected views on marriage as something they wanted to learn from a profile. Members could select multiple answers.',
+      tip: 'If marriage is on your mind, describe a weekend you’d like to share and add a photo that brings it to life.',
+    },
     links: { 3: "Read more about choosing photos for Tapple" },
     imageAlt: "Illustration: five smartphones show the same man in different profile photos (shirt, white tee, close-up, caf\u00e9, jacket), showing that each type of app suits a different photo",
     title: 'Dating Apps by Type: What Each Kind of App Favors, and the Profile Photos That Fit',
@@ -213,6 +261,10 @@ export const COLUMN_EN = {
     ],
   },
   'photo-gap': {
+    survey: {
+      finding: 'of women often or sometimes noticed a difference between a photo and the person they met. This includes differences in either direction.',
+      tip: 'Include a recent picture with your current haircut or glasses so your date can recognize you.',
+    },
     links: { 2: "Read how to combine main and sub photos" },
     imageAlt: 'Illustration: at a café, a woman smiles in relief as a man arrives looking just like the smiling profile photo on her phone',
     title: 'Worried You Look Different from Your Photos? How to Choose Dating-App Photos with No Gap',
@@ -225,6 +277,10 @@ export const COLUMN_EN = {
     ],
   },
   'first-date-outfit': {
+    survey: {
+      finding: 'of women named a well-groomed appearance as one reason to want a second date. Multiple answers were allowed.',
+      tip: 'Try your jacket with the hairstyle you plan to wear and see how the collar frames your face.',
+    },
     links: { 0: "Read which colors and fits look best in photos", 1: "See the best areas in Nagoya for a first date" },
     imageAlt: 'Illustration: before a first date, a man by a mirror holds up a navy knit sweater and a white shirt, deciding what to wear, with beige chinos and white sneakers on the bed',
     title: 'What to Wear on a First Dating-App Date: Clean-Cut Outfits and Their Surprising Link to Your Photos',
@@ -237,6 +293,10 @@ export const COLUMN_EN = {
     ],
   },
   'message-continue': {
+    survey: {
+      finding: 'said messaging felt enjoyable when the conversation flowed at a good pace.',
+      tip: 'Ask one question and share a small detail about yourself to give the other person an easy starting point.',
+    },
     links: { 1: "Read how to write a self-introduction that keeps conversations going", 2: "Read how to choose sub photos that spark conversation" },
     imageAlt: "Illustration: a man on a sofa looks at a chat on his phone; topic icons such as coffee, a camera, mountains, a dog and ramen spread out from the other person's profile photo",
     title: 'You Match, but the Messages Die Out: Building a Profile and Photos That Keep Conversations Going',
@@ -249,6 +309,10 @@ export const COLUMN_EN = {
     ],
   },
   'second-date': {
+    survey: {
+      finding: 'of women picked lively conversation as a reason to want a second date. They could choose multiple answers.',
+      tip: 'Follow up on a detail your date enjoyed sharing. If they mentioned a restaurant, ask which dish they liked best.',
+    },
     links: { 2: "Read how to choose photos with no gap from the real you" },
     imageAlt: "Illustration: after a first date, a man and a woman walk side by side out of a café; he points to the next place to go and she smiles and nods",
     title: 'Your First Date Does Not Lead to a Second? What to Review to Move Forward on Dating Apps',
@@ -261,6 +325,10 @@ export const COLUMN_EN = {
     ],
   },
   'pro-natural': {
+    survey: {
+      finding: 'of women chose an overly posed or self-absorbed look as the top reason to rule out a profile immediately. The question did not ask who took the photo.',
+      tip: 'Ask for both a posed portrait and a walking shot taken mid-conversation. Compare how you feel in each.',
+    },
     imageAlt: 'Illustration: a man walks along a tree-lined sidewalk, laughing with a female photographer holding a camera, a natural on-the-street shoot rather than a studio',
     title: 'Will People Know a Pro Took My Dating Photos? How to Keep Them Natural',
     lead: 'Worried that booking a photographer might look like too much effort? Picture what you’d wear and how you’d smile on a first date. Here’s what to ask for and how to talk about the photos afterward.',
@@ -273,6 +341,10 @@ export const COLUMN_EN = {
     ],
   },
   'howto-women': {
+    survey: {
+      finding: 'of men named excessive editing as their top reason for immediately ruling out a woman’s profile photo.',
+      tip: 'Compare the original and the edit side by side. Do your eyes, face shape and skin texture still look familiar?',
+    },
     imageAlt: "Illustration: a woman in a pale lavender blouse smiles brightly, with sub photos of a full-body shot, a caf\u00e9 and the seaside, photographed by a female photographer as hearts gather",
     title: 'For Women: How to Take Dating-App Photos That Get More Likes, Without Overdoing It',
     lead: '"I get likes, but I rarely match with people who suit me." This is a common worry for women. Who chooses you depends a lot on your photos. Here is how to take photos that make sincere people think, "I would like to meet her."',
@@ -285,6 +357,10 @@ export const COLUMN_EN = {
     ],
   },
   'age-30-40': {
+    survey: {
+      finding: 'of women in their twenties and thirties included hobbies or interests among up to three things they check on a man’s profile.',
+      tip: 'If you enjoy cooking, try a shot of yourself plating the dish alongside a photo of the finished meal.',
+    },
     imageAlt: 'Illustration: a man in his late 30s in a navy knit over a white shirt smiles calmly on a tree-lined street, with sub photos of cooking and reading in a café',
     title: 'Dating Photos for Men in Their 30s and 40s | Three Shots That Work Together',
     lead: 'Got a suit photo but hardly any weekend shots? Check whether your profile shows your face, your full outfit and a hobby. Try these outfit and framing ideas for men in their thirties and forties.',
@@ -297,6 +373,10 @@ export const COLUMN_EN = {
     ],
   },
   'winter-photo': {
+    survey: {
+      finding: 'of women said the overall impression mattered most in a man’s profile photo. The survey was not specific to winter.',
+      tip: 'Compare a winter portrait with your collar turned up to one with the collar open and your shoulders relaxed.',
+    },
     imageAlt: "Illustration: on a winter evening at a station plaza with warm lights, a man in a beige coat, white knit and scarf smiles holding a hot drink while being photographed",
     title: 'Winter Profile Photos: Tips for Looking Great in Coats and Knitwear, Plus Winter Spots in Nagoya and Gifu',
     lead: 'Winter has a reputation for heavy-looking clothes and dark photos, but it is actually a season when knitwear and coats bring a warm feel. Here are tips for winter profile photos that make a good impression.',
@@ -309,6 +389,10 @@ export const COLUMN_EN = {
     ],
   },
   'self-intro': {
+    survey: {
+      finding: 'picked daily life or work as the most interesting part of a bio. Another 20.2% chose stories about hobbies.',
+      tip: 'Try adding detail to “I like cafés.” For example, “On Saturday mornings I read at my neighborhood coffee shop.”',
+    },
     imageAlt: "Illustration: a woman in a caf\u00e9 smiles as she writes her self-introduction on her phone, with hobby icons (coffee, cooking, a park) and speech bubbles floating above and her caf\u00e9 photo on the screen",
     links: { 4: "Read how to build a profile that keeps messages going" },
     title: 'Writing Your Dating-App Self-Introduction: How to Pair It with Your Photos to Keep Conversations Going (with an Example)',
@@ -323,6 +407,10 @@ export const COLUMN_EN = {
     ],
   },
   grooming: {
+    survey: {
+      finding: 'of women selected untidy facial hair or eyebrows when asked what made a man look unkempt in a photo. Multiple answers were allowed.',
+      tip: 'Use daylight to check stray hairs and balance while keeping the shape of your usual beard or brows.',
+    },
     imageAlt: "Illustration: a man styles his hair in front of a bathroom mirror in the morning, with hair wax, an eyebrow comb, skincare and a razor on the counter and a pressed shirt hanging nearby",
     links: { 2: "Read about the shoot day and natural smiles", 3: "Read which colors and fits look best in photos" },
     title: 'Grooming Before Your Shoot: How Much Hair, Eyebrows and Skin Change Your Profile Photos',
@@ -336,6 +424,10 @@ export const COLUMN_EN = {
     ],
   },
   'photo-refresh': {
+    survey: {
+      finding: 'of women recalled finding it easier to match after changing photos. The survey measured personal impressions. It did not track actual match rates.',
+      tip: 'Note the date of the update and compare responses and conversation topics over similar periods.',
+    },
     imageAlt: "Illustration: a man on a sofa swaps his profile photo on his phone, from an old winter photo marked with an \u00d7 to a bright new smiling photo among fresh green leaves marked with a heart, with an arrow and a calendar icon",
     title: 'When to Change Your Dating-App Photos: Three Signs It Is Time for a Refresh',
     lead: '"I got likes when I started, but lately the response has dropped off." If that sounds familiar, it may be time to review your profile photos. Here are the signs it is time for new photos, and how to swap them efficiently.',
@@ -348,6 +440,10 @@ export const COLUMN_EN = {
     ],
   },
   tapple: {
+    survey: {
+      finding: 'welcomed a first message that mentioned a specific profile detail, such as a hobby. Multiple answers were allowed.',
+      tip: 'Give a hobby photo a little context in your bio, such as where you went or what you tried recently.',
+    },
     imageAlt: "Illustration: a large smiling profile photo of a man fills a phone screen, with full-body, caf\u00e9 and hiking sub photos stacked behind; a finger is about to swipe, and hobby icons (coffee, camera, mountain) float nearby",
     title: 'Choosing Photos for Tapple: One Shot That Speaks at a Glance on a Swipe App, and Sub Photos That Show Your Hobbies',
     lead: 'Tapple is a swipe-style app where you look at photos and decide, one person at a time, "maybe" or "not for me." Decisions happen in an instant, so photos carry a lot of weight. Here is what makes photos get chosen on Tapple.',
@@ -360,6 +456,10 @@ export const COLUMN_EN = {
     ],
   },
   'nagoya-date': {
+    survey: {
+      finding: 'of women chose a café as a place for a first date. They could pick multiple places, and the survey was not specific to Nagoya.',
+      tip: 'Meeting in Sakae? Look for a short walk near the café in case you both want to spend a little longer together.',
+    },
     imageAlt: "Illustration: on a first date, a man and a woman walk side by side with coffee along a tree-lined park promenade in Sakae, with the TV tower and a glass-roofed structure behind them and caf\u00e9, tree and map-pin icons floating nearby",
     links: { 0: "Read how to turn a first date into a second", 1: "See photo spots and meeting points in Nagoya", 3: "See Nagoya photo spots for each season" },
     title: 'The Best Areas in Nagoya for a First Date: Choosing a Place to Meet Someone from a Dating App, from Sakae and Osu to Meijo Park',
@@ -374,6 +474,10 @@ export const COLUMN_EN = {
     ],
   },
   'nagoya-compare': {
+    survey: {
+      finding: 'of men said they hired a studio or professional for a profile photo. This survey of Bridal Net members did not compare the three providers.',
+      tip: 'When comparing quotes, also check sample shots taken around the time of day you want to book.',
+    },
     imageAlt: 'A woman on a terrace overlooking Nagoya’s TV tower compares her studio portrait with an outdoor snapshot.',
     title: 'Nagoya Dating Photo Services in 2027 | Three 45-Minute Plans Compared',
     lead: 'It can be hard to compare quotes when session lengths and photo counts vary. We chose one Standard plan of about 45 minutes from each of three services in Nagoya and compared prices including tax and the number of photos delivered.',
@@ -396,6 +500,10 @@ export const COLUMN_EN = {
     ],
   },
   'no-photographer': {
+    survey: {
+      finding: 'said they took their profile portrait themselves, the most common answer to the question of who took it.',
+      tip: 'Keep your phone in one position and move just the chair to find a distance that works for you.',
+    },
     imageAlt: 'A man sits by a window facing a phone on a small tripod set for a timed portrait.',
     title: 'No One to Take Your Dating Profile Photo? Try a Timer or Ask a Friend',
     lead: 'Your camera roll is full of food and scenery, and asking a friend feels awkward. Start with a chair by a window and the timer on your phone. Aim for one clear portrait of yourself.',
@@ -408,6 +516,10 @@ export const COLUMN_EN = {
     ],
   },
   'phone-vs-camera': {
+    survey: {
+      finding: 'of women would accept edits up to brightness and color adjustments in a photo of someone they were about to meet. The survey did not ask about equipment.',
+      tip: 'For either device, look at sample portraits and check how naturally they show skin tone and texture.',
+    },
     imageAlt: 'Two illustrations of the same man compare a phone snapshot showing the street with a camera portrait against softly blurred greenery.',
     title: 'Phone or Camera for Dating Photos? Compare the Look and the Cost',
     lead: 'Consider a phone to show the street around you, or a dedicated camera for a portrait with a softly blurred background. Open your current profile and look for the shot that would add something new.',
@@ -428,6 +540,10 @@ export const COLUMN_EN = {
     ],
   },
   'omiai-with': {
+    survey: {
+      finding: 'wanted to learn about personality from a profile in a Bridal Net survey that allowed multiple answers.',
+      tip: 'When you mention a hobby on Omiai or with, include a photo showing what you enjoy about it.',
+    },
     links: { 0: "Read the trends by type of app" },
     imageAlt: "Illustration: a sincere main photo of a man in a light-blue shirt beside sub photos of cooking, reading in a caf\u00e9 and hiking, with a handshake icon and a heart icon joined by a dotted line",
     title: 'Profile Photos for Omiai and with: Showing Sincerity and Personality',
