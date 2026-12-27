@@ -1480,3 +1480,57 @@ on conflict (id) do nothing;
 -- 予約画面の「PhotoMatchを何で知りましたか？」（任意）。値は js/data.js の REFERRAL_SOURCES の key。
 -- 売上管理（ops-sales）で月ごとに集計する。
 alter table bookings add column if not exists referral_source text;
+
+-- ---------------------------------------------------------------------------
+-- 撮影後のアンケート（js/data.js の SURVEYS）。1予約につき delivery（納品後）と day30（撮影から30日後）を1件ずつ。
+-- 回答できるのは予約したお客様（納品済み・キャンセルでない予約）。読めるのはお客様・担当カメラマン・運営。
+create table if not exists surveys (
+  id uuid primary key default gen_random_uuid(),
+  booking_id uuid not null references bookings(id) on delete cascade,
+  kind text not null check (kind in ('delivery', 'day30')),
+  answers jsonb not null default '{}'::jsonb,
+  submitted_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (booking_id, kind)
+);
+alter table surveys enable row level security;
+drop policy if exists "surveys: read" on surveys;
+create policy "surveys: read" on surveys for select to authenticated using (
+  is_ops() or booking_id in (
+    select id from bookings
+    where client_id = auth.uid()
+       or photographer_id in (select id from photographers where profile_id = auth.uid())
+  )
+);
+drop policy if exists "surveys: client insert" on surveys;
+create policy "surveys: client insert" on surveys for insert to authenticated with check (
+  booking_id in (select id from bookings where client_id = auth.uid() and status not in ('canceled', 'pending_payment') and delivered_at is not null)
+);
+drop policy if exists "surveys: client update" on surveys;
+create policy "surveys: client update" on surveys for update to authenticated
+  using (booking_id in (select id from bookings where client_id = auth.uid()))
+  with check (booking_id in (select id from bookings where client_id = auth.uid()));
+grant select, insert, update on surveys to authenticated;
+
+-- 撮影から30日後のアンケートの案内メールを送った日時（1予約1回）。
+alter table bookings add column if not exists survey30_mailed_at timestamptz;
+
+-- 30日後のアンケートの案内を、毎日10:00（日本時間）に送る（/api/surveys/remind）。
+do $$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron')
+     and exists (select 1 from pg_available_extensions where name = 'pg_net') then
+    create extension if not exists pg_cron with schema pg_catalog;
+    create extension if not exists pg_net with schema extensions;
+    perform cron.schedule(
+      'photomatch-survey-remind',
+      '0 1 * * *',
+      $job$select net.http_post(
+        url := 'https://photo-match.jp/api/surveys/remind',
+        headers := '{"Content-Type": "application/json"}'::jsonb,
+        body := '{}'::jsonb
+      )$job$
+    );
+  end if;
+end
+$$;

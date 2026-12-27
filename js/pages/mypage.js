@@ -5,7 +5,7 @@ import { getSession, getProfile, signOut } from '../auth.js';
 import {
   getMyBookings, cancelBooking, getMessageCounts, getReadTimestamps, getCounselingSheetsForBookings,
   getGuaranteeClaimsForBookings, getReceiptUrl, applyGuaranteeClaim, submitGuaranteeClaim, getMyReviewsByBooking, createReshoot,
-  getPaidAddons, lineLink,
+  getPaidAddons, lineLink, getSurveysForBookings,
 } from '../repo.js';
 import { mountAddonModal } from '../addonModal.js';
 import { staffPickCardHtml } from '../staffPick.js';
@@ -13,14 +13,16 @@ import { mountChatModal } from '../chat.js';
 import { mountCoordChat } from '../coordChat.js';
 import { mountSheetModal } from '../sheet.js';
 import { mountReviewModal } from '../reviewModal.js';
+import { mountSurveyModal } from '../surveyModal.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
-import { cancellationQuote, rescheduleQuote, RESCHEDULE_DENIED_MESSAGE, RESCHEDULE_OPTION_KEY, jstDateIso, isValidDeliveryUrl, guaranteeClaimDeadline, PENDING_PAYMENT_HOLD_MIN, addDaysToIso, RESCHEDULABLE_STATUSES, bookingCalendarEvent, googleCalendarUrl, addonOptionsFor, hasCoordinate } from '../data.js';
+import { surveyAvailable, cancellationQuote, rescheduleQuote, RESCHEDULE_DENIED_MESSAGE, RESCHEDULE_OPTION_KEY, jstDateIso, isValidDeliveryUrl, guaranteeClaimDeadline, PENDING_PAYMENT_HOLD_MIN, addDaysToIso, RESCHEDULABLE_STATUSES, bookingCalendarEvent, googleCalendarUrl, addonOptionsFor, hasCoordinate } from '../data.js';
 
 mountLayout();
 
 const chatModal = mountChatModal(document.getElementById('pm-chat-mount'), { onClose: () => load() });
 const sheetModal = mountSheetModal(document.getElementById('pm-sheet-mount'));
 const reviewModal = mountReviewModal(document.getElementById('pm-review-mount'));
+const surveyModal = mountSurveyModal(document.getElementById('pm-survey-mount'));
 const reschedModal = mountRescheduleModal(document.getElementById('pm-resched-mount'));
 const addonModal = mountAddonModal(document.getElementById('pm-addon-mount'));
 const coordChat = mountCoordChat(document.getElementById('pm-coord-mount'));
@@ -126,6 +128,25 @@ function reviewBlockHtml(b, review) {
   </div>`;
 }
 
+// 撮影後のアンケート（納品後・撮影から30日後）。答えていない方は案内とボタン、答えた方は「回答を直す」。
+function surveyBlockHtml(b, surveys) {
+  const kinds = ['day30', 'delivery'].filter((k) => surveyAvailable(b, k));
+  if (!kinds.length || surveys === null) return '';
+  const wrap = 'margin-top:12px;padding-top:12px;border-top:1px solid var(--pm-border-faint)';
+  return kinds.map((k) => {
+    const done = surveys && surveys[k];
+    return done
+      ? `<div style="${wrap};display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <span style="font:12px/1.7 var(--pm-font-body);color:var(--pm-text-3)">✓ ${t('survey.done')}</span>
+          <button data-booking-id="${b.id}" data-kind="${k}" class="btn-survey" style="background:none;border:none;font:700 12px var(--pm-font-body);color:oklch(0.45 0.14 210);text-decoration:underline;cursor:pointer">${t('survey.edit')}</button>
+        </div>`
+      : `<div style="${wrap};display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <span style="font:12px/1.7 var(--pm-font-body);color:oklch(0.35 0.04 235)">${t(`survey.ask.${k}`)}</span>
+          <button data-booking-id="${b.id}" data-kind="${k}" class="btn-survey" style="background:var(--pm-brand-grad);border:none;border-radius:100px;padding:9px 16px;font:700 12px var(--pm-font-body);color:#fff;cursor:pointer">${t(`survey.open.${k}`)}</button>
+        </div>`;
+  }).join('');
+}
+
 function bookingCardHtml(b, meta, { history }) {
   const statusText = statusLabel(b.status);
   const cancellable = !history && b.status !== 'canceled' && b.status !== 'completed' && cancellationQuote(b).allowed;
@@ -180,6 +201,7 @@ function bookingCardHtml(b, meta, { history }) {
       ${actions.length ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${actions.join('')}</div>` : ''}
     </div>
     ${history ? guaranteeBlockHtml(b, meta.guarantee) : ''}
+    ${surveyBlockHtml(b, meta.surveys)}
     ${reviewBlockHtml(b, meta.review)}
   </div>`;
 }
@@ -258,6 +280,12 @@ function wireCardEvents(root, bookingsById) {
       reschedModal.open(b, () => load());
     });
   });
+  root.querySelectorAll('.btn-survey').forEach((el) => {
+    el.addEventListener('click', () => {
+      const b = bookingsById[el.dataset.bookingId];
+      surveyModal.open(b, el.dataset.kind, (surveysByBooking[b.id] || {})[el.dataset.kind] || null, () => load());
+    });
+  });
   root.querySelectorAll('.btn-review').forEach((el) => {
     el.addEventListener('click', () => {
       const b = bookingsById[el.dataset.bookingId];
@@ -298,6 +326,7 @@ function wireCardEvents(root, bookingsById) {
 }
 
 let reviewsByBooking = {};
+let surveysByBooking = {};
 
 async function load() {
   const session = await getSession();
@@ -321,18 +350,21 @@ async function load() {
   const history = bookings.filter((b) => b.booking_date < today);
   const ids = bookings.map((b) => b.id);
 
-  const [counts, reads, sheets, claims, reviews, addons] = await Promise.all([
+  const [counts, reads, sheets, claims, reviews, addons, surveys] = await Promise.all([
     getMessageCounts(ids), getReadTimestamps(ids), getCounselingSheetsForBookings(ids), getGuaranteeClaimsForBookings(ids),
     getMyReviewsByBooking(ids), getPaidAddons(ids),
+    // アンケートのテーブルがまだない（SQL の実行前）ときは、アンケートを出さずにほかを表示する。
+    getSurveysForBookings(ids).catch((err) => { console.warn('surveys unavailable', err); return null; }),
   ]);
   reviewsByBooking = reviews;
+  surveysByBooking = surveys || {};
 
   function metaFor(id) {
     const msgs = counts[id] || [];
     const lastRead = (reads[id] && reads[id].client) || '1970-01-01T00:00:00Z';
     const unread = msgs.filter((m) => m.sender_role === 'pro' && m.created_at > lastRead).length;
     const sheetDone = !!(sheets[id] && sheets[id].submitted_at);
-    return { hasUnread: unread > 0, unreadLabel: unread > 9 ? '9+' : String(unread), sheetDone, guarantee: claims[id] || null, review: reviews[id] || null, addons: addons[id] || [] };
+    return { hasUnread: unread > 0, unreadLabel: unread > 9 ? '9+' : String(unread), sheetDone, guarantee: claims[id] || null, review: reviews[id] || null, addons: addons[id] || [], surveys: surveys ? (surveys[id] || {}) : null };
   }
 
   const bookingsById = {};
@@ -350,6 +382,22 @@ async function load() {
     : `<div class="pm-empty">${t('mypage.emptyHistory')}</div>`;
   wireCardEvents(historyEl, bookingsById);
   handleAddonParams(bookingsById);
+  handleSurveyParam(bookingsById);
+}
+
+// メールの「アンケートに答える」のリンク（?survey=<予約ID>&kind=delivery|day30）。最初の読み込みのときだけ開き、URLから消す。
+let surveyParamHandled = false;
+function handleSurveyParam(bookingsById) {
+  if (surveyParamHandled) return;
+  surveyParamHandled = true;
+  const params = new URLSearchParams(location.search);
+  const id = params.get('survey');
+  if (!id) return;
+  const kind = params.get('kind') === 'day30' ? 'day30' : 'delivery';
+  params.delete('survey'); params.delete('kind');
+  history.replaceState(null, '', `${location.pathname}${params.toString() ? `?${params}` : ''}${location.hash}`);
+  const b = bookingsById[id];
+  if (b && surveyAvailable(b, kind) && surveysByBooking) surveyModal.open(b, kind, (surveysByBooking[id] || {})[kind] || null, () => load());
 }
 
 // マイページへのリンクの ?addon=<予約ID>（オプション追加を開く）、?addon_canceled=1（決済をやめて

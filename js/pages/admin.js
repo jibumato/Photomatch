@@ -1,9 +1,10 @@
+import { surveyDetailsHtml } from '../surveyView.js';
 import { mountLayout } from '../layout.js';
 import { requireRole, signOut } from '../auth.js';
 import {
   getMyPhotographerRow, getOpenShifts, openShifts, closeShifts,
   getPhotographerBookings, getMessageCounts, getReadTimestamps, getStaffRewardsForPhotographer,
-  getBankAccount, saveBankAccount, getCounselingSheetsForBookings, deliverBooking, ackBooking, lineLink, calendarFeed,
+  getBankAccount, saveBankAccount, getCounselingSheetsForBookings, getSurveysForBookings, deliverBooking, ackBooking, lineLink, calendarFeed,
   sendMessage, notifyNewMessage, getBooking,
 } from '../repo.js';
 import { mountChatModal } from '../chat.js';
@@ -354,6 +355,7 @@ function bookingCardHtml(b, meta) {
     </div>
     <div style="font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3)">${lines.map((l, i) => `<div style="${i === 0 ? 'font:13px var(--pm-font-body);color:oklch(0.35 0.02 235)' : ''}">${l}</div>`).join('')}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${actions.join('')}</div>
+    ${surveyDetailsHtml(meta.surveys)}
   </div>`;
 }
 
@@ -378,7 +380,7 @@ async function renderBookings() {
     return;
   }
   const ids = list.map((b) => b.id);
-  const [counts, reads, sheets] = await Promise.all([getMessageCounts(ids), getReadTimestamps(ids), getCounselingSheetsForBookings(ids)]);
+  const [counts, reads, sheets, surveys] = await Promise.all([getMessageCounts(ids), getReadTimestamps(ids), getCounselingSheetsForBookings(ids), getSurveysForBookings(ids).catch(() => ({}))]);
   sheetsByBooking = sheets;
 
   function metaFor(id) {
@@ -386,7 +388,7 @@ async function renderBookings() {
     const lastRead = (reads[id] && reads[id].pro) || '1970-01-01T00:00:00Z';
     const unread = msgs.filter((m) => m.sender_role === 'client' && m.created_at > lastRead).length;
     const sheet = sheets[id];
-    return { hasUnread: unread > 0, unreadLabel: unread > 9 ? '9+' : String(unread), sheetDone: !!(sheet && sheet.submitted_at) };
+    return { hasUnread: unread > 0, unreadLabel: unread > 9 ? '9+' : String(unread), sheetDone: !!(sheet && sheet.submitted_at), surveys: surveys[id] || null };
   }
 
   el.innerHTML = list.map((b) => bookingCardHtml(b, metaFor(b.id))).join('');
