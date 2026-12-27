@@ -1,5 +1,5 @@
 import { mountLayout } from '../layout.js';
-import { signIn, signUp, getSession, safeNext } from '../auth.js';
+import { signIn, signUp, getSession, safeNext, authErrorMessage } from '../auth.js';
 import { t, tf, getLang } from '../i18n.js';
 import { CUSTOMER_GENDERS } from '../data.js';
 
@@ -90,7 +90,7 @@ submitBtn.addEventListener('click', async () => {
     }
     location.href = next || 'mypage.html';
   } catch (err) {
-    errorEl.textContent = err.message || t('login.genericError');
+    errorEl.textContent = authErrorMessage(err, t);
     errorEl.style.display = 'block';
   } finally {
     submitBtn.disabled = false;
