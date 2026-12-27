@@ -50,7 +50,7 @@
     "/js/pages/mypage.js": "/js/pages/mypage.js?v=5ecea44aee",
     "/js/pages/ops-login.js": "/js/pages/ops-login.js?v=91fbd27662",
     "/js/pages/ops-sales.js": "/js/pages/ops-sales.js?v=0f63162089",
-    "/js/pages/ops.js": "/js/pages/ops.js?v=11c69f16b3",
+    "/js/pages/ops.js": "/js/pages/ops.js?v=ea53251ecf",
     "/js/pages/payslip.js": "/js/pages/payslip.js?v=d7460912b4",
     "/js/pages/pro-login.js": "/js/pages/pro-login.js?v=0a28de04f0",
     "/js/pages/profile.js": "/js/pages/profile.js?v=bbcf4063f1",
@@ -140,7 +140,7 @@
       <div style="margin:32px 0 20px">
         <span style="background:var(--pm-pro-navy);color:#fff;font:700 11px var(--pm-font-body);padding:4px 12px;border-radius:100px;display:inline-block;margin-bottom:10px">運営管理</span>
         <h1 style="font:700 22px var(--pm-font-body);margin:0 0 6px">カメラマン登録</h1>
-        <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0;max-width:520px">名前とメールアドレスを入力してログインアカウントを作成します。作成直後は非公開です。仮パスワードを本人に渡し、本人に管理画面の「プロフィール設定」で写真・エリア・紹介文などを入力してもらってください。そのあと「カメラマンの掲載管理」で内容と本人確認・接客研修を確認して公開します（料金プランは公開時に標準の4プランが登録されます）。公開後、本人がシフトを開けると予約を受け付けます。</p>
+        <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0;max-width:520px">名前とメールアドレスを入力してログインアカウントを作成します。作成直後は非公開です。本人のメールアドレスに、パスワード設定のリンクと手順を書いた案内メールが自動で届きます（届かないときは、表示される仮パスワードを本人に伝えてください）。本人に管理画面の「プロフィール設定」で写真・エリア・紹介文などを入力してもらってください。そのあと「カメラマンの掲載管理」で内容と本人確認・接客研修を確認して公開します（料金プランは公開時に標準の4プランが登録されます）。公開後、本人がシフトを開けると予約を受け付けます。</p>
       </div>
 
       <div class="pm-card" style="padding:22px;margin-bottom:48px">
@@ -157,7 +157,7 @@
           <button class="pm-btn pm-btn-primary" id="photographer-create-btn" style="align-self:flex-start">アカウントを作成</button>
         </div>
         <div id="photographer-create-result" style="display:none;margin-top:18px;padding:16px;border-radius:12px;background:var(--pm-bg-mint)">
-          <div style="font:700 13px var(--pm-font-body);color:oklch(0.4 0.02 235);margin-bottom:8px">作成しました。このパスワードは二度と表示されません。控えてカメラマン本人にお伝えください。</div>
+          <div style="font:700 13px var(--pm-font-body);color:oklch(0.4 0.02 235);margin-bottom:8px">作成しました。仮パスワードは二度と表示されません。案内メールが届かないときのために控えておいてください。</div>
           <div style="font:13px/1.9 var(--pm-font-body);color:oklch(0.35 0.02 235)" id="photographer-create-creds"></div>
         </div>
       </div>
@@ -289,6 +289,6 @@
 <div id="pm-chat-mount"></div>
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/ops.js?v=11c69f16b3"></script>
+<script type="module" src="js/pages/ops.js?v=ea53251ecf"></script>
 </body>
 </html>

@@ -106,6 +106,27 @@ export async function adminCreateUser(env, { email, password, metadata }) {
   return data; // { id, email, ... }
 }
 
+// Makes a one-time "set your password" link for an existing auth user via the
+// GoTrue Admin API (service_role only), without sending Supabase's own email.
+// It is the same kind of link as the "forgot password" email: it opens
+// redirectTo (reset-password.html) with a recovery session, where the user
+// picks a new password. It expires like Supabase's recovery emails do.
+export async function adminRecoveryLink(env, email, redirectTo) {
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/admin/generate_link`, {
+    method: 'POST',
+    headers: serviceHeaders(env, { 'Content-Type': 'application/json' }),
+    body: JSON.stringify({ type: 'recovery', email, redirect_to: redirectTo }),
+  });
+  const data = await res.json().catch(() => ({}));
+  const link = data.action_link || (data.properties && data.properties.action_link);
+  if (!res.ok || !link) {
+    const err = new Error(data.msg || data.error_description || data.error || 'パスワード設定リンクを作れませんでした。');
+    err.status = res.status;
+    throw err;
+  }
+  return link;
+}
+
 // Sets a new password on an existing auth user via the GoTrue Admin API
 // (service_role only). email_confirm is forced on so an account that was
 // never confirmed can still be handed over with the new password.

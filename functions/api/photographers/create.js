@@ -8,8 +8,15 @@
 // is immediately hidden from search/profile pages since its profile fields
 // (area/photo/bio/plans) are still empty — ops flips is_visible back on once
 // the listing is filled in, same as the "参加未定で一時非表示" pattern.
-import { verifyUser, getProfile, adminCreateUser, restUpdate } from '../../_lib/supabaseAdmin.js';
+//
+// It also emails the photographer a welcome guide with a one-time "set your
+// password" link (no password is written in the email), so ops doesn't have
+// to pass the temp password along. The temp password still works and is still
+// shown to ops, as a fallback when the email doesn't arrive. A failed email
+// never fails the account creation: the response says `emailed: false`.
+import { verifyUser, getProfile, adminCreateUser, adminRecoveryLink, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { generatePassword } from '../../_lib/tempPassword.js';
+import { sendEmail } from '../../_lib/email.js';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -48,5 +55,47 @@ export async function onRequestPost({ request, env }) {
     console.error('photographers/create: failed to hide stub row', err);
   }
 
-  return jsonResponse({ id: created.id, email, password });
+  let emailed = false;
+  try {
+    const origin = new URL(request.url).origin;
+    const link = await adminRecoveryLink(env, email, `${origin}/reset-password.html`);
+    const result = await sendEmail(env, { to: email, subject: '【PhotoMatch】カメラマン登録のご案内', text: welcomeText({ name, email, link, origin }) });
+    emailed = !(result && result.skipped);
+  } catch (err) {
+    console.error('photographers/create: welcome email failed', err);
+  }
+
+  return jsonResponse({ id: created.id, email, password, emailed });
+}
+
+function welcomeText({ name, email, link, origin }) {
+  return `${name} 様
+
+PhotoMatch のカメラマンとしてご登録いただき、ありがとうございます。
+ログイン用のアカウントを作成しました。次の順に進めてください。
+
+■ 1. パスワードを設定する
+下のリンクを開いて、ご自身でパスワードを決めてください。
+設定が終わると、カメラマン用の管理画面が開きます。
+${link}
+
+※ リンクには有効期限があり、使えるのは1回だけです。期限が切れていた場合は、ログインページの「パスワードをお忘れの方」から、このメールアドレスで再設定メールを受け取ってください。
+
+ログインページ：${origin}/pro-login.html
+ログインID（メールアドレス）：${email}
+
+■ 2. プロフィールを入力する
+管理画面の「プロフィール設定」で、写真・活動エリア・紹介文などを入力してください。
+
+■ 3. 運営の確認・掲載
+入力が終わったら、運営が内容と本人確認・接客研修を確認して、サイトに掲載します。掲載までは、お客様からは見えません。
+
+■ 4. シフトを開ける
+掲載後、管理画面でシフト（撮影できる日時）を開けると、予約を受け付けられるようになります。
+
+ご不明な点は、このメールに返信してお問い合わせください。
+
+PhotoMatch 運営
+${origin}/
+`;
 }

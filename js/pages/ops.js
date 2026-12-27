@@ -1069,7 +1069,10 @@ document.getElementById('photographer-create-btn').addEventListener('click', asy
   btn.disabled = true;
   try {
     const data = await createPhotographerAccount(name, email);
-    credsEl.innerHTML = `メール：${escapeHtml(data.email)}<br>仮パスワード：${escapeHtml(data.password)}`;
+    const notice = data.emailed
+      ? `<strong>案内メールを ${escapeHtml(data.email)} に送りました。</strong>本人がメールのリンクからパスワードを設定します。メールが届かない場合は、下の仮パスワードを本人に伝えてください。`
+      : `<strong style="color:oklch(0.5 0.17 25)">案内メールを送れませんでした。</strong>下のメールアドレスと仮パスワード、ログインページ（pro-login.html）を本人に伝えてください。`;
+    credsEl.innerHTML = `${notice}<br><br>メール：${escapeHtml(data.email)}<br>仮パスワード：${escapeHtml(data.password)}`;
     resultEl.style.display = 'block';
     loadListings().catch((err) => console.error(err));
     nameEl.value = '';
