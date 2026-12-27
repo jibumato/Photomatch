@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COLUMN_ARTICLES, FAQS } from '../js/data.js';
+import { COLUMN_ARTICLES, FAQS, SITE_THEME, SITE_THEME_CLASS } from '../js/data.js';
 import { columnsByIds, columnCardsHtml, columnCardHtml, thumbOf } from '../js/columnCards.js';
 import { fillContainer } from '../functions/_lib/htmlFill.js';
 import { buildAreaPages } from './area-pages.mjs';
@@ -268,6 +268,16 @@ if (begin === -1 || end === -1) {
 
 // トップページ・集合場所の中身と構造化データを静的なHTMLにも書き出す（AI検索・検索エンジン向け。scripts/prerender.mjs）。
 prerenderPages(ROOT, SITE);
+
+// 季節デザイン（js/data.js の SITE_THEME）：トップページの <html> に class を付け外しする。
+// HTML に直接書くので、読み込み時に通常デザインが一瞬見えることはない。
+{
+  const themeClass = (SITE_THEME && SITE_THEME_CLASS[SITE_THEME]) || '';
+  const html = readFileSync(indexPath, 'utf8');
+  const next = html.replace(/<html lang="ja"[^>]*>/, themeClass ? `<html lang="ja" class="${themeClass}">` : '<html lang="ja">');
+  if (next !== html) writeFileSync(indexPath, next);
+  console.log(themeClass ? `季節デザイン：${SITE_THEME}（${themeClass}）` : '季節デザイン：なし（通常）');
+}
 
 // 生成したページにも CSS/JS のバージョン（?v=…）と import map を付ける。
 await import('./stamp-assets.mjs');
