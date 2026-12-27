@@ -60,6 +60,27 @@ function countUp(el) {
   }, delay);
 }
 
+// グラフの長さと数値を同じ進捗で動かし、最後に元の小数桁（22.0% など）へ戻す。
+function animateChart(el) {
+  const original = el.dataset.chart;
+  const digits = original.split('.')[1]?.length || 0;
+  const number = el.querySelector('[data-chart-number]');
+  const start = performance.now();
+  function tick(now) {
+    const p = Math.max(0, (now - start) / 1050);
+    if (p >= 1 || !motionAllowed()) {
+      el.style.setProperty('--share', original);
+      number.textContent = original;
+      return;
+    }
+    const value = Number(original) * (1 - (1 - p) ** 3);
+    el.style.setProperty('--share', value);
+    number.textContent = value.toFixed(digits);
+    requestAnimationFrame(tick);
+  }
+  tick(start);
+}
+
 function onEnter(entries) {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
@@ -67,6 +88,7 @@ function onEnter(entries) {
     io.unobserve(el);
     el.classList.add('is-in');
     if (el.hasAttribute('data-count')) countUp(el);
+    if (el.hasAttribute('data-chart')) animateChart(el);
   });
 }
 
@@ -102,7 +124,7 @@ export function observeReveal(root = document) {
     });
   }
 
-  root.querySelectorAll('[data-reveal], [data-count]').forEach(watch);
+  root.querySelectorAll('[data-reveal], [data-count], [data-chart]').forEach(watch);
 }
 
 // ---- UI のマイクロインタラクション（layout.js の mountLayout() から全ページで1回呼ぶ） ----

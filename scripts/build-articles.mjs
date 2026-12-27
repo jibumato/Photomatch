@@ -16,6 +16,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COLUMN_ARTICLES, FAQS, SITE_THEME, SITE_THEME_CLASS } from '../js/data.js';
 import { SURVEY_SOURCES } from '../js/columnSurveys.js';
+import { percentChart } from '../js/surveyCharts.js';
 import { columnsByIds, columnCardsHtml, columnCardHtml, thumbOf } from '../js/columnCards.js';
 import { fillContainer } from '../functions/_lib/htmlFill.js';
 import { buildAreaPages } from './area-pages.mjs';
@@ -92,7 +93,7 @@ function surveyHtml(survey) {
   return `
       <aside class="pm-survey" data-survey="${esc(survey.source)}">
         <div class="pm-survey-label" data-survey-label>アンケート結果</div>
-        <p class="pm-survey-result"><strong>${esc(survey.percent)}<span>%</span></strong> <span data-survey-finding>${esc(survey.finding)}</span></p>
+        <p class="pm-survey-result">${percentChart(survey.percent)} <span data-survey-finding>${esc(survey.finding)}</span></p>
         <p class="pm-survey-meta"><span data-survey-sample>${esc(source.sample)}</span><br>
           <a href="${esc(source.url)}" data-survey-source>出典　${esc(source.name)} ↗</a>
         </p>
@@ -157,6 +158,7 @@ function render(article) {
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/column-article.css">
+<link rel="stylesheet" href="css/survey-charts.css">
 <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
 </script>
