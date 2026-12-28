@@ -1252,6 +1252,10 @@ export const COLUMN_ARTICLES = [
 // photographer who has no plans yet — so keep name/price/desc in step with
 // the `plans` rows in supabase/schema.sql. planNameText()/planDescText() in
 // js/i18n.js translate the same wording where it's echoed back from the DB.
+// カメラマンごとに、受け付けるプランを運営が選べる（plans.is_active。false で非表示）。
+// 列がまだない（SQL 未実行の）データベースでは undefined なので、すべて受付中として扱う。
+export const isActivePlan = (plan) => !!plan && plan.is_active !== false;
+
 export const PRICING_PLANS = [
   { name: 'スマホプラン', nameEn: 'Smartphone Plan', price: '7,800', desc: '45分・スマホ20枚納品', descEn: '45 min · 20 smartphone photos delivered', photos: 20,
     recommend: ['まずは気軽にプロの撮影を試したい', 'スマホらしい自然な写り（盛りすぎない感じ）が好み'],

@@ -68,7 +68,7 @@ function saveDraft() {
   try {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({
       savedAt: Date.now(),
-      photographerId, planIndex: state.planIndex, dayIndex: state.dayIndex, slotIndex: state.slotIndex,
+      photographerId, planIndex: state.planIndex, planName: (state.plans[state.planIndex] || {}).name || null, dayIndex: state.dayIndex, slotIndex: state.slotIndex,
       options: state.options, extendCount: state.extendCount, name: state.name, email: state.email, phone: state.phone, gender: state.gender, source: state.source,
       selectedArea: state.selectedArea, resumeToPayment: state.resumeToPayment,
     }));
@@ -86,6 +86,11 @@ function restoreDraft() {
     if (new Date(savedAt).toDateString() !== new Date().toDateString()) {
       d.dayIndex = null; d.slotIndex = null;
     }
+    // プランは名前で探し直す（運営がプランを非表示にすると、並び順の番号がずれるため）。
+    // 選んでいたプランが受付終了になっていたら、下書きは使わずプラン選びからやり直す。
+    if (d.planName) d.planIndex = state.plans.findIndex((pl) => pl.name === d.planName);
+    if (d.planIndex == null || !state.plans[d.planIndex]) { clearDraft(); return false; }
+    delete d.planName;
     Object.assign(state, d);
     return true;
   } catch (e) { return false; }

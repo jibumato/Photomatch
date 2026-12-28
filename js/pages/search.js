@@ -1,5 +1,5 @@
 import { mountLayout } from '../layout.js';
-import { listPhotographers } from '../repo.js';
+import { listPhotographers, getActivePlanNamesByPhotographer } from '../repo.js';
 import { AREAS, HIDDEN_AREAS, PRICING_PLANS } from '../data.js';
 import { getLang, t, areaText, planNameText } from '../i18n.js';
 import { escapeHtml } from '../util.js';
@@ -114,6 +114,17 @@ function render() {
   try {
     // 対応を休止しているエリア（HIDDEN_AREAS）のカメラマンは出さない。
     state.all = (await listPhotographers()).filter((p) => !HIDDEN_AREAS.includes(p.area));
+    // トップでプランを選んで来たときは、そのプランを受け付けているカメラマンだけを出す
+    // （スマホプランだけのカメラマンなど、運営がプランを絞っている人がいるため）。
+    // 読み込みに失敗したときは絞らずに出す（予約画面では受付中のプランだけが選べる）。
+    if (planParam) {
+      try {
+        const offered = await getActivePlanNamesByPhotographer();
+        state.all = state.all.filter((p) => (offered[p.id] || []).includes(planParam));
+      } catch (err) {
+        console.warn('plan filter skipped', err);
+      }
+    }
     document.getElementById('pm-loading').style.display = 'none';
 
     const params = new URLSearchParams(location.search);

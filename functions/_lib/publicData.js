@@ -2,7 +2,7 @@
 // RLS もブラウザと同じにかかるので、公開していないものは読めない。サーバーで HTML に中身を入れて返す
 // Functions（functions/profile.js・search.js・sitemap-photographers.xml.js）で使う。
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../../js/config.js';
-import { HIDDEN_AREAS } from '../../js/data.js';
+import { HIDDEN_AREAS, isActivePlan } from '../../js/data.js';
 
 async function publicSelect(table, query) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${new URLSearchParams(query)}`, {
@@ -19,7 +19,8 @@ export async function getPublicPhotographer(id) {
   return p || null;
 }
 
-export const getPublicPlans = (id) => publicSelect('plans', { photographer_id: `eq.${id}`, select: '*', order: 'sort_order' });
+// 受付中のプランだけ（運営が非表示にしたプランは出さない）。
+export const getPublicPlans = async (id) => (await publicSelect('plans', { photographer_id: `eq.${id}`, select: '*', order: 'sort_order' })).filter(isActivePlan);
 
 export const getPublicReviews = (id) => publicSelect('reviews', { photographer_id: `eq.${id}`, is_hidden: 'eq.false', select: '*', order: 'created_at.desc' });
 

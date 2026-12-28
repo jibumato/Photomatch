@@ -7,6 +7,7 @@ import {
   AREAS, SLOT_TIMES, MONITOR_PLAN_NAMES, monitorPriceFor, monitorBookingCounts, areasFor, HIDDEN_AREAS,
   EXTRA_OPTIONS, COORDINATE_OPTION_KEY, COORDINATE_DEADLINE_DAYS, coordinateBookableFor, CHECKOUT_EXPIRES_MIN, isValidCustomerGender, isValidReferralSource, needsGenderForOptions,
   splitCustomerContact, isValidPhone, EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel,
+  isActivePlan,
 } from '../../../js/data.js';
 import { verifyUser, restSelect, restInsert, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { bookingWindowError, checkSlot } from '../../_lib/slots.js';
@@ -69,6 +70,10 @@ export async function onRequestPost({ request, env }) {
   const plan = plans[0];
   if (!photographerRow) return jsonResponse({ error: 'カメラマンが見つかりません。' }, 404);
   if (!plan) return jsonResponse({ error: 'プランが見つかりません。' }, 404);
+  // 運営が「このカメラマンは受け付けない」にしたプラン（画面には出していないが、念のため決済の手前でも確認）。
+  if (!isActivePlan(plan)) {
+    return jsonResponse({ error: 'このカメラマンは、現在このプランの予約を受け付けていません。別のプランかカメラマンをお選びください。' }, 409);
+  }
   // The client already hides unavailable photographers, but re-check here
   // since this is the actual point of no return (money changes hands).
   if (photographerRow.is_visible === false || photographerRow.is_paused === true) {

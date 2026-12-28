@@ -1560,3 +1560,12 @@ create table if not exists customer_notes (
 );
 alter table customer_notes enable row level security;
 revoke all on customer_notes from anon, authenticated;
+
+-- ============================================================
+-- 受け付けるプランの表示・非表示（カメラマンごと）
+-- ============================================================
+-- 運営画面の「カメラマンの掲載管理」で、プランごとに受け付ける／受け付けないを切り替える
+-- （/api/plans/active。例：スマホプランだけを撮るカメラマン）。false のプランは、
+-- プロフィール・予約画面・空き枠一覧（プランを選んで来たとき）に出ず、決済でも断る。
+-- 既存のプランはすべて true（受付中）で始まる。書き換えは service_role（運営の API）だけ。
+alter table plans add column if not exists is_active boolean not null default true;

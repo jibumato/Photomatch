@@ -8,12 +8,12 @@ import {
   createPhotographerAccount, resetPhotographerPassword, markNoShow, getPhotographersForReview, setPhotographerVisibility, setPhotographerShootCount, setPhotographerInvoice, setPhotographerWithholding,
   getReviewsForModeration, setReviewHidden, getSurveysForOps,
   getBookingsForOps, searchBookingsForOps, getEmailLogs, getBookingsNeedingAttention, opsCancelBooking, markRefunded, setPayoutHold, sendStaffPick,
-  getMessageCounts,
+  getMessageCounts, setPlanActive,
 } from '../repo.js';
 import {
   AREAS, bookedOptionLabel, OPS_CANCEL_REASONS, RESCHEDULABLE_STATUSES, awaitingPhotographerAck, photographerPayoutFor, noShowQuote, alreadyRefundedTotal, EMAIL_KIND_LABELS, jstDateIso, addDaysToIso,
   payoutBasisDate, payoutMonthClosed, cancelCompLabel, payoutOptionCount, onceOptionPayoutCount, extendCountOf, EXTEND_UNIT_MIN, taxDeductionFor, usesFixedPayout, isInvoiceRegistered, INVOICE_DEDUCTION_ENABLED, guaranteeClaimDeadline, MONITOR_CAPACITY, OPPOSITE_SEX_OPTION_KEY, isValidDeliveryUrl, withholdingTaxFor,
-  SLOT_TIMES, WEEKDAY_JP, referralSourceLabel, meetingPointForArea, staffRewardMonthClosed, STAFF_PICK_REWARD, STAFF_GENDER_LABELS,
+  SLOT_TIMES, WEEKDAY_JP, isActivePlan, referralSourceLabel, meetingPointForArea, staffRewardMonthClosed, STAFF_PICK_REWARD, STAFF_GENDER_LABELS,
 } from '../data.js';
 import { mountRescheduleModal } from '../rescheduleModal.js';
 import { mountChatModal } from '../chat.js';
@@ -231,7 +231,10 @@ function listingCardHtml(p) {
     p.speaks_english ? `<span style="${PILL};background:oklch(0.94 0.05 245);color:oklch(0.42 0.14 250)">英語対応</span>` : '',
     p.bankLoaded ? (p.bank ? `<span style="${PILL};background:oklch(0.94 0.06 160);color:oklch(0.4 0.12 160)">口座 登録済み</span>`
       : `<span style="${PILL};background:oklch(0.95 0.05 25);color:oklch(0.5 0.16 25)">口座 未登録</span>`) : '',
+    p.plans.length && p.plans.some((pl) => !isActivePlan(pl))
+      ? `<span style="${PILL};background:oklch(0.95 0.04 300);color:oklch(0.45 0.13 300)">受付プランを限定中</span>` : '',
   ].join('');
+  const activePlanCount = p.plans.filter(isActivePlan).length;
   const action = live
     ? `<button data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name || '')}" class="btn-listing-hide pm-btn-danger-outline">掲載を停止する</button>`
     : `<button data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name || '')}" class="btn-listing-approve" ${missing.length ? 'disabled' : ''} style="background:var(--pm-brand-grad-soft);border:none;border-radius:100px;padding:9px 18px;font:700 12px var(--pm-font-body);color:#fff;cursor:pointer;${missing.length ? 'opacity:0.45;cursor:not-allowed' : ''}">承認して公開する</button>`;
@@ -249,7 +252,7 @@ function listingCardHtml(p) {
         <button type="button" class="pm-btn-outline btn-copy-photographer-id" data-id="${escapeHtml(p.id)}" style="font-size:11px;padding:3px 10px">IDをコピー</button>
         ${p.created_at ? `<span>登録 ${escapeHtml(String(p.created_at).slice(0, 10))}</span>` : ''}
       </div>
-      <div style="font:12px var(--pm-font-body);color:var(--pm-text-3)">${escapeHtml(p.area || '未設定')} ・ ${gender} ・ 料金プラン ${p.planCount}件${p.instagram ? ` ・ Instagram @${escapeHtml(p.instagram)}` : ''}</div>
+      <div style="font:12px var(--pm-font-body);color:var(--pm-text-3)">${escapeHtml(p.area || '未設定')} ・ ${gender} ・ 料金プラン ${activePlanCount === p.planCount ? `${p.planCount}件` : `受付中 ${activePlanCount}／${p.planCount}件`}${p.instagram ? ` ・ Instagram @${escapeHtml(p.instagram)}` : ''}</div>
       ${p.price_comment ? `<div style="font:12px/1.7 var(--pm-font-body);color:oklch(0.4 0.02 235);margin-top:6px">ひとこと：${escapeHtml(p.price_comment)}</div>` : ''}
       ${p.bio ? `<div style="font:12px/1.7 var(--pm-font-body);color:oklch(0.4 0.02 235);background:var(--pm-bg-mint);border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-wrap">${escapeHtml(p.bio)}</div>` : ''}
       <label style="display:flex;align-items:center;gap:6px;margin-top:10px;font:12px var(--pm-font-body);color:oklch(0.4 0.02 235);cursor:pointer">
@@ -268,6 +271,7 @@ function listingCardHtml(p) {
         件（一覧に「実績◯+」と表示。空欄で非表示）
         <button class="pm-btn-outline btn-shoot-count-save" data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name || '')}" style="font-size:12px;padding:6px 14px">保存</button>
       </div>
+      ${listingPlansHtml(p)}
       ${listingBankHtml(p)}
       ${!live && missing.length ? `<div class="pm-error-text" style="margin-top:8px">未入力：${missing.join('・')}（本人に入力を依頼してください）</div>` : ''}
       ${!live && !missing.length && !p.planCount ? '<div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:8px">公開すると、標準の4プランを登録します。</div>' : ''}
@@ -276,6 +280,22 @@ function listingCardHtml(p) {
         <a href="profile.html?id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" class="pm-btn-outline" style="text-decoration:none;display:inline-block">プロフィールを見る</a>
       </div>
     </div>
+  </div>`;
+}
+
+// 掲載管理のカード：受け付けるプラン（チェックを外したプランは、お客様の画面に出ない）。
+// スマホプランだけを撮るカメラマンなどに使う。プランの価格・内容はここでは変えない。
+function listingPlansHtml(p) {
+  if (!p.plans.length) return '';
+  const boxes = p.plans.map((pl) => `
+    <label style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:100px;cursor:pointer;border:1px solid ${isActivePlan(pl) ? 'oklch(0.8 0.08 200)' : 'var(--pm-border-faint)'};background:${isActivePlan(pl) ? 'oklch(0.97 0.03 200)' : '#fff'};color:${isActivePlan(pl) ? 'oklch(0.32 0.06 220)' : 'var(--pm-text-muted)'}">
+      <input type="checkbox" class="plan-active-toggle" data-id="${escapeHtml(p.id)}" data-name="${escapeHtml(p.name || '')}" data-plan="${escapeHtml(pl.name)}" ${isActivePlan(pl) ? 'checked' : ''}>
+      ${escapeHtml(pl.name)}<span style="font-family:var(--pm-font-num);font-size:11px">¥${Number(pl.price).toLocaleString('ja-JP')}</span>
+    </label>`).join('');
+  return `<div style="margin-top:10px;font:12px/1.7 var(--pm-font-body);color:oklch(0.4 0.02 235)">
+    受け付けるプラン
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">${boxes}</div>
+    <div style="font-size:11px;color:var(--pm-text-3);margin-top:4px">チェックを外したプランは、このカメラマンのプロフィール・予約画面に出なくなります（入っている予約はそのまま）。</div>
   </div>`;
 }
 
@@ -371,6 +391,20 @@ async function loadListings() {
       });
     });
   };
+  document.querySelectorAll('.plan-active-toggle').forEach((box) => {
+    box.addEventListener('change', async () => {
+      const on = box.checked;
+      document.querySelectorAll(`.plan-active-toggle[data-id="${CSS.escape(box.dataset.id)}"]`).forEach((b) => { b.disabled = true; });
+      try {
+        await setPlanActive(box.dataset.id, box.dataset.plan, on);
+        await loadListings();
+      } catch (err) {
+        alert(err.message || '保存に失敗しました。');
+        box.checked = !on;
+        document.querySelectorAll(`.plan-active-toggle[data-id="${CSS.escape(box.dataset.id)}"]`).forEach((b) => { b.disabled = false; });
+      }
+    });
+  });
   document.querySelectorAll('.withholding-toggle').forEach((box) => {
     box.addEventListener('change', async () => {
       const on = box.checked;
