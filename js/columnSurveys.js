@@ -1,3 +1,8 @@
+const zwei = {
+  name: '結婚相談所ツヴァイ 婚活研究所', nameEn: 'ZWEI Marriage Research Institute（結婚相談所ツヴァイ 婚活研究所）',
+  url: 'https://www.zwei.com/news/20261217-2/',
+};
+
 // 同じ調査でも集計対象が異なる場合は別のキーにする。人数は調査対象または該当する男女別の回答者数。
 export const SURVEY_SOURCES = {
   ibjWomen: {
@@ -12,41 +17,56 @@ export const SURVEY_SOURCES = {
     sampleEn: 'Sep–Oct 2026 · 921 men on Bridal Net',
     url: 'https://www.ibjapan.jp/match-lab/press-profile_photo/',
   },
-  photos: {
-    name: 'ワクワクメール調べ', nameEn: 'Wakuwaku Mail',
-    sample: '2026年1月 · ワクワクメールを利用する20〜40代の女性1,136人',
-    sampleEn: 'Jan 2026 · 1,136 women aged 20–49 using Wakuwaku Mail',
-    url: 'https://odoriba.love/survey/6063/',
+  zweiAll: {
+    ...zwei,
+    sample: '2026年4月 · 全国の結婚相談所ツヴァイ会員877人（女性323人・男性554人）',
+    sampleEn: 'Apr 2026 · 877 ZWEI marriage agency members in Japan (323 women and 554 men)',
   },
-  photosMen: {
-    name: 'ワクワクメール調べ', nameEn: 'Wakuwaku Mail',
-    sample: '2026年1月 · ワクワクメールを利用する20〜40代の男性5,845人',
-    sampleEn: 'Jan 2026 · 5,845 men aged 20–49 using Wakuwaku Mail',
-    url: 'https://odoriba.love/survey/6063/',
+  zweiWomen: {
+    ...zwei,
+    sample: '2026年4月 · 全国の結婚相談所ツヴァイの女性会員323人',
+    sampleEn: 'Apr 2026 · 323 women from ZWEI marriage agencies across Japan',
   },
-  firstDate: {
-    name: 'ワクワクメール調べ', nameEn: 'Wakuwaku Mail',
-    sample: '2026年11月 · ワクワクメールの女性会員180人',
-    sampleEn: 'Nov 2026 · 180 women on Wakuwaku Mail',
-    url: 'https://550909.com/column/enquete/15532/',
+  zweiMen: {
+    ...zwei,
+    sample: '2026年4月 · 全国の結婚相談所ツヴァイの男性会員554人',
+    sampleEn: 'Apr 2026 · 554 men from ZWEI marriage agencies across Japan',
   },
-  profile: {
-    name: 'Appliv出会い（現・出会いコンパス）', nameEn: 'Appliv Dating (Deai Compass)',
-    sample: '2023年9月 · アプリ利用経験のある20〜40代の男女608人',
-    sampleEn: 'Sep 2023 · 608 people aged 20–49 who had used dating apps',
-    url: 'https://app-liv.jp/love/archives/145257/',
+  omiai: {
+    name: 'Omiai調べ（エニトグループ）', nameEn: 'Omiai (Enito Group)',
+    sample: '2025年3月 · 過去3年以内にマッチングアプリを利用した20〜39歳の男女664人',
+    sampleEn: 'Mar 2025 · 664 people aged 20–39 who had used dating apps in the past three years',
+    url: 'https://enito.co.jp/news/%E3%80%90omiai%E3%80%91%E7%B4%849%E5%89%B2%E3%81%8C%E3%83%97%E3%83%AD%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E6%AE%B5%E9%9A%8E%E3%81%A7%E3%80%8C%E3%81%8A%E7%9B%B8%E6%89%8B%E3%81%AE%E4%BA%BA/',
   },
-  portrait: {
-    name: 'Appliv出会い（現・出会いコンパス）', nameEn: 'Appliv Dating (Deai Compass)',
-    sample: '2022年2月 · アプリを利用する20〜60代の未婚男女400人を対象に調査',
-    sampleEn: 'Feb 2022 · Survey of 400 unmarried dating app users aged 20–69',
-    url: 'https://deai.app-liv.jp/archive/135447/',
+  tinder: {
+    name: 'Tinder委託調査（Opinium）', nameEn: 'Opinium for Tinder',
+    sample: '2024年6〜7月 · 日本を含む7カ国のアプリ利用者で、18〜25歳の独身者7,000人',
+    sampleEn: 'Jun–Jul 2024 · 7,000 single dating app users aged 18–25 in seven countries including Japan',
+    url: 'https://jp.tinderpressroom.com/photo_selector',
   },
-  plus: {
-    name: 'プラスエイト調べ', nameEn: 'Plus Eight',
-    sample: '2022年10月 · アプリ利用経験のある20〜30代の女性1,005人',
-    sampleEn: 'Oct 2022 · 1,005 women aged 20–39 who had used dating apps',
-    url: 'https://prtimes.jp/main/html/rd/p/000000021.000045769.html',
+  partnerAgent: {
+    name: 'パートナーエージェント調べ', nameEn: 'Partner Agent',
+    sample: '2017年11月 · 婚活経験のある20〜50歳の独身男女200人',
+    sampleEn: 'Nov 2017 · 200 single people aged 20–50 who had looked for a marriage partner',
+    url: 'https://www.p-a.jp/research/report_99/',
+  },
+  dateOutfit: {
+    name: 'IBJ結婚みらい研究所', nameEn: 'IBJ Marriage Research Institute',
+    sample: '2026年8月 · ブライダルネットの女性会員109人',
+    sampleEn: 'Aug 2026 · 109 women on Bridal Net',
+    url: 'https://www.ibjapan.jp/mirai-lab/survey-report/1103/',
+  },
+  dateTalk: {
+    name: 'セキララゼクシィ（マクロミル調査・データ出典2）', nameEn: 'Zexy (Macromill survey 2)',
+    sample: '2026年4月 · 男女310人',
+    sampleEn: 'Apr 2026 · 310 men and women',
+    url: 'https://zexy.net/contents/lovenews/article.php?d=20241119',
+  },
+  dateSpot: {
+    name: 'マイナビウーマン調べ', nameEn: 'Mynavi Woman',
+    sample: '2023年1月 · 20〜39歳の男女300人（女性126人・男性174人）',
+    sampleEn: 'Jan 2023 · 300 people aged 20–39 (126 women and 174 men)',
+    url: 'https://woman.mynavi.jp/article/210730-8/',
   },
   marriage: {
     name: 'ブライダルネット調べ（IBJ）', nameEn: 'Bridal Net (IBJ)',
@@ -59,11 +79,5 @@ export const SURVEY_SOURCES = {
     sample: '2025年2月 · 全国のタップル利用者3,835人',
     sampleEn: 'Feb 2025 · 3,835 Tapple users in Japan',
     url: 'https://prtimes.jp/main/html/rd/p/000000168.000044116.html',
-  },
-  editWomen: {
-    name: 'LoveMA調べ', nameEn: 'LoveMA',
-    sample: '2026年11月 · 国内の20歳以上の女性294人（アプリ未経験者を含む）',
-    sampleEn: 'Nov 2026 · 294 women aged 20+ in Japan, including non-users of dating apps',
-    url: 'https://lovema.jp/matching-app/profile-photo-kakou',
   },
 };

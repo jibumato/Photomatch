@@ -28,7 +28,7 @@
 .pm-chart-ring strong { font-size: 23cqi; }
 .pm-chart-ring .pm-chart-label { transform: translateY(-13cqi); font-size: 11cqi; }
 .pm-chart-ring .pm-chart-label ~ strong { transform: translateY(5cqi); font-size: 26cqi; }
-.pm-chart-bar { grid-template-columns: 3.4em 1fr 3em; gap: 12px; }
+.pm-chart-bar { grid-template-columns: 86px 1fr 76px; gap: 12px; }
 .pm-chart-bar strong { text-align: right; font-size: 24px; }
 .pm-chart-track {
   height: 12px;
@@ -67,8 +67,9 @@
 }
 .pm-photo-question h3 { font: 900 clamp(18px, 2.2vw, 22px)/1.55 var(--pm-font-body); margin: 6px 0; text-wrap: balance; }
 .pm-photo-question p { margin: 0; font: 500 14px/1.75 var(--pm-font-body); color: var(--pm-text-2); }
-.pm-photo-charts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); justify-items: center; gap: 12px; }
-.is-area .pm-photo-charts { grid-template-columns: 1fr; justify-items: stretch; gap: 20px; }
+.pm-photo-charts { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; }
+.is-area .pm-photo-charts { justify-items: stretch; gap: 16px; }
+.is-area .pm-chart:nth-child(3) { --ink: #51568c; color: #7577bc; }
 .pm-photo-source {
   grid-column: 1/-1;
   border-top: 1px solid #dcebed;
