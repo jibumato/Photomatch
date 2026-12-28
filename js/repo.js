@@ -1,7 +1,7 @@
 // Supabase data-access layer shared by all pages.
 import { supabase } from './supabaseClient.js';
 import { getSession } from './auth.js';
-import { monitorBookingCounts } from './data.js';
+import { isActivePlan, monitorBookingCounts } from './data.js';
 
 // POST JSON to a Function with the signed-in user's token. A reply that isn't
 // JSON (e.g. an empty 404/405 from a host that isn't serving /functions, or an
@@ -91,10 +91,28 @@ export async function removeProfilePhoto(url) {
   }
 }
 
-export async function getPlans(photographerId) {
+// 受付中のプランだけを返す（運営が非表示にしたプランは、プロフィールにも予約画面にも出さない）。
+export async function getPlans(photographerId, { includeHidden = false } = {}) {
   const { data, error } = await supabase.from('plans').select('*').eq('photographer_id', photographerId).order('sort_order');
   if (error) throw error;
-  return data;
+  return includeHidden ? data : data.filter(isActivePlan);
+}
+
+// 一覧（search.html）でプランを選んで来たとき用：カメラマンごとの、受付中のプラン名。
+export async function getActivePlanNamesByPhotographer() {
+  const { data, error } = await supabase.from('plans').select('*');
+  if (error) throw error;
+  const map = {};
+  for (const pl of data) {
+    if (!isActivePlan(pl)) continue;
+    (map[pl.photographer_id] = map[pl.photographer_id] || []).push(pl.name);
+  }
+  return map;
+}
+
+// 運営：カメラマンが受け付けるプランの表示・非表示（/api/plans/active）。
+export async function setPlanActive(photographerId, planName, active) {
+  return callApi('/api/plans/active', { photographer_id: photographerId, plan_name: planName, active }, '保存に失敗しました。');
 }
 
 // Public reviews only: the author and ops can also *read* a hidden review (RLS),
@@ -667,13 +685,13 @@ export async function getStaffPickWork() {
 export async function getPhotographersForReview() {
   const [{ data: photographers, error: e1 }, { data: plans, error: e2 }] = await Promise.all([
     supabase.from('photographers').select('*').order('created_at', { ascending: false }),
-    supabase.from('plans').select('photographer_id'),
+    supabase.from('plans').select('*').order('sort_order'),
   ]);
   if (e1) throw e1;
   if (e2) throw e2;
-  const planCounts = {};
-  for (const p of plans) planCounts[p.photographer_id] = (planCounts[p.photographer_id] || 0) + 1;
-  return photographers.map((p) => ({ ...p, planCount: planCounts[p.id] || 0 }));
+  const byPhotographer = {};
+  for (const p of plans) (byPhotographer[p.photographer_id] = byPhotographer[p.photographer_id] || []).push(p);
+  return photographers.map((p) => ({ ...p, plans: byPhotographer[p.id] || [], planCount: (byPhotographer[p.id] || []).length }));
 }
 
 // ops: approve (visible = true) or take down a listing. Goes through a
