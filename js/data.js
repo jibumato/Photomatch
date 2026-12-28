@@ -346,7 +346,7 @@ export const MEETING_POINTS = [
 // 'newyear2027'：2027年初旬（梅・金のきらめき・水引の線・「2027年の出会いは、新しい写真から。」）。
 // 通常のデザインに戻すときは null にして `node scripts/build-articles.mjs` を実行する。
 // （トップページの <html> に class="pm-theme-newyear" を付け外しするだけ。装飾は css/components.css の末尾）
-export const SITE_THEME = 'newyear2027';
+export const SITE_THEME = null;
 export const SITE_THEME_CLASS = { newyear2027: 'pm-theme-newyear' };
 
 // 季節ごとのおすすめ撮影ロケーション（トップページ）。season は SEASONS の key。
