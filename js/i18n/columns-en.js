@@ -7,7 +7,7 @@
 export const COLUMN_EN = {
   nagoya: {
     survey: {
-      finding: 'named a professional photographer when asked who took their profile portrait. This survey was not specific to Nagoya.',
+      finding: 'had a marriage profile photo taken at a specialist or local studio. The survey was not specific to Nagoya.',
       tip: 'Decide which shots you need, then budget for taking them yourself, asking a friend or booking a photographer.',
     },
     links: { 0: "Compare three photo services in Nagoya", 1: "See the best seasonal photo spots in Nagoya", 2: "See shoots, prices and meeting points in Nagoya" },
@@ -55,8 +55,8 @@ export const COLUMN_EN = {
   },
   'no-match': {
     survey: {
-      finding: 'of women said they often or sometimes ruled someone out immediately after seeing a profile photo.',
-      tip: 'Look at your first photo on its own. Can a stranger tell who you are and see your expression?',
+      finding: 'of women cited unkempt hair as something they would avoid in a marriage profile photo. It was the most common answer among women.',
+      tip: 'Compare your main photo options on your phone. Check for stray tufts of hair and make sure your eyes are visible.',
     },
     links: { 0: "Compare selfies and photos taken by others", 1: "Read how many photos to post and how to combine them", 2: "Read how to choose clean-cut outfits" },
     imageAlt: "Illustration: a man puzzles over his phone on a park bench; a dark selfie, a distant shot and a group photo get an \u00d7, a smiling close-up gets a heart, and a five-point checklist floats above",
@@ -79,7 +79,7 @@ export const COLUMN_EN = {
   },
   selfie: {
     survey: {
-      finding: 'pointed to awkward poses or expressions as a reason to lose interest in a profile photo. The survey did not compare match rates for selfies and other shots.',
+      finding: 'took their own profile photo with a phone or digital camera. The question did not distinguish handheld shots from timer shots.',
       tip: 'Compare a shot at arm’s length with a timed shot taken from farther away. Look at how the distance changes your features.',
     },
     links: { 1: "Take a photo when no one is around to help", 2: "Read how pro photos avoid looking overdone" },
@@ -103,7 +103,7 @@ export const COLUMN_EN = {
   },
   outfit: {
     survey: {
-      finding: 'of women included clothing among up to three things they notice about a date’s appearance.',
+      finding: 'of women cited clothing that looked unkempt as something they would avoid in a marriage profile photo.',
       tip: 'Try sitting down in the outfit. Check how the collar sits and whether the fabric pulls at the waist.',
     },
     links: { 2: "Read about first-date outfits and your photos" },
@@ -127,7 +127,7 @@ export const COLUMN_EN = {
   },
   pairs: {
     survey: {
-      finding: 'of women on Wakuwaku Mail gave profile photos some or a lot of weight.',
+      finding: 'of women on Bridal Net selected the face photo as one of up to three things they check first on a man’s profile. This was not a Pairs survey.',
       tip: 'For your Pairs profile, preview a small thumbnail and see if your face stands out from the background.',
     },
     links: { 0: "Read which photos suit each type of app", 2: "Read how to choose sub photos and how many" },
@@ -151,7 +151,7 @@ export const COLUMN_EN = {
   },
   price: {
     survey: {
-      finding: 'said a friend took their profile portrait. This question did not measure how much they spent.',
+      finding: 'had a friend or acquaintance take their marriage profile photo with a phone or digital camera. The question did not ask whether they paid for it.',
       tip: 'If a friend can take a full-length shot, you can narrow your search to quotes for the portrait you still need.',
     },
     imageAlt: 'Illustration: a man compares a studio shoot (many coins) with an outdoor shoot (fewer coins, with a check mark) and picks the outdoor one',
@@ -175,7 +175,7 @@ export const COLUMN_EN = {
   },
   gifu: {
     survey: {
-      finding: 'of women chose the overall impression as the single most important feature of a man’s profile photo.',
+      finding: 'of women ranked a pleasant overall impression first when viewing a potential partner’s photo. It was the most common answer nationwide among women surveyed.',
       tip: 'Try including the street in Kawaramachi or walking through Shimizu Green Park. Consider how the setting works with your outfit.',
     },
     imageAlt: "Illustration: a woman is photographed against the old townhouses of Kawaramachi and the Nagara River in Gifu, with Mt. Kinka and Gifu Castle in the distance",
@@ -191,8 +191,8 @@ export const COLUMN_EN = {
   },
   'nagoya-spots': {
     survey: {
-      finding: 'chose the background or setting as the most important part of a profile photo. Expression or presence drew 33.4% of responses.',
-      tip: 'In Sakae, try a closer portrait with just part of the tower in the frame so your face stays easy to see.',
+      finding: 'wanted people to like them for their personality. The question did not ask about preferred photo locations.',
+      tip: 'If you like walks in nature, try a leafy path. If you prefer exploring the city, try a side street in Sakae.',
     },
     links: { 0: "Read how to get photos in Nagoya, and the costs" },
     imageAlt: "Illustration: four seasonal shoots in Nagoya: spring cherry blossoms, summer waterfront, autumn ginkgo trees by the castle, and winter lights around the TV tower",
@@ -208,7 +208,7 @@ export const COLUMN_EN = {
   },
   'main-sub': {
     survey: {
-      finding: 'picked multiple photos or videos as a reason to trust someone on a dating app.',
+      finding: 'said the other person’s personality mattered when deciding whether to send a like.',
       tip: 'Give each photo a job. A full outfit or a favorite activity adds something a second close-up might miss.',
     },
     links: { 0: "Compare phone and camera portraits", 3: "Read the five checks for photos that do not match" },
@@ -225,7 +225,7 @@ export const COLUMN_EN = {
   },
   'camera-shy': {
     survey: {
-      finding: 'chose expression or presence as the most important aspect of a profile photo.',
+      finding: 'of women cited a gloomy expression as something they would avoid in a marriage profile photo.',
       tip: 'If you feel tense, chat about your favorite food and ask the photographer to catch the smile at the end of the story.',
     },
     links: { 0: "Get natural photos with a professional" },
@@ -262,7 +262,7 @@ export const COLUMN_EN = {
   },
   'photo-gap': {
     survey: {
-      finding: 'of women often or sometimes noticed a difference between a photo and the person they met. This includes differences in either direction.',
+      finding: 'had met someone who made a somewhat or much worse impression in person than in their photo. The survey did not establish whether editing caused the difference.',
       tip: 'Include a recent picture with your current haircut or glasses so your date can recognize you.',
     },
     links: { 2: "Read how to combine main and sub photos" },
@@ -278,7 +278,7 @@ export const COLUMN_EN = {
   },
   'first-date-outfit': {
     survey: {
-      finding: 'of women named a well-groomed appearance as one reason to want a second date. Multiple answers were allowed.',
+      finding: 'of women cited wrinkled, stretched or stained clothes as a sign of poor grooming on a first date.',
       tip: 'Try your jacket with the hairstyle you plan to wear and see how the collar frames your face.',
     },
     links: { 0: "Read which colors and fits look best in photos", 1: "See the best areas in Nagoya for a first date" },
@@ -310,8 +310,8 @@ export const COLUMN_EN = {
   },
   'second-date': {
     survey: {
-      finding: 'of women picked lively conversation as a reason to want a second date. They could choose multiple answers.',
-      tip: 'Follow up on a detail your date enjoyed sharing. If they mentioned a restaurant, ask which dish they liked best.',
+      finding: 'chose hobbies or skills as a topic that had worked or might work well on a date before becoming a couple. It was the top choice, with multiple answers allowed.',
+      tip: 'If they light up when talking about a creative hobby, try asking what they’ve made recently.',
     },
     links: { 2: "Read how to choose photos with no gap from the real you" },
     imageAlt: "Illustration: after a first date, a man and a woman walk side by side out of a café; he points to the next place to go and she smiles and nods",
@@ -326,7 +326,7 @@ export const COLUMN_EN = {
   },
   'pro-natural': {
     survey: {
-      finding: 'of women chose an overly posed or self-absorbed look as the top reason to rule out a profile immediately. The question did not ask who took the photo.',
+      finding: 'said it was important to show their real selves on their profiles. The survey did not test whether people could spot professional photos.',
       tip: 'Ask for both a posed portrait and a walking shot taken mid-conversation. Compare how you feel in each.',
     },
     imageAlt: 'Illustration: a man walks along a tree-lined sidewalk, laughing with a female photographer holding a camera, a natural on-the-street shoot rather than a studio',
@@ -342,7 +342,7 @@ export const COLUMN_EN = {
   },
   'howto-women': {
     survey: {
-      finding: 'of men named excessive editing as their top reason for immediately ruling out a woman’s profile photo.',
+      finding: 'of men listed excessive editing among the things they would avoid in a marriage profile photo.',
       tip: 'Compare the original and the edit side by side. Do your eyes, face shape and skin texture still look familiar?',
     },
     imageAlt: "Illustration: a woman in a pale lavender blouse smiles brightly, with sub photos of a full-body shot, a caf\u00e9 and the seaside, photographed by a female photographer as hearts gather",
@@ -358,7 +358,7 @@ export const COLUMN_EN = {
   },
   'age-30-40': {
     survey: {
-      finding: 'of women in their twenties and thirties included hobbies or interests among up to three things they check on a man’s profile.',
+      finding: 'of members wanted to learn about someone’s personality from their profile. Multiple answers were allowed, and the figures cover all age groups surveyed.',
       tip: 'If you enjoy cooking, try a shot of yourself plating the dish alongside a photo of the finished meal.',
     },
     imageAlt: 'Illustration: a man in his late 30s in a navy knit over a white shirt smiles calmly on a tree-lined street, with sub photos of cooking and reading in a café',
@@ -374,8 +374,8 @@ export const COLUMN_EN = {
   },
   'winter-photo': {
     survey: {
-      finding: 'of women said the overall impression mattered most in a man’s profile photo. The survey was not specific to winter.',
-      tip: 'Compare a winter portrait with your collar turned up to one with the collar open and your shoulders relaxed.',
+      finding: 'of women said they would avoid photos showing unkempt clothing. The question was not specific to winter.',
+      tip: 'Check your coat’s collar and cuffs for lint or pilling, then open the coat and check the layer underneath for wrinkles.',
     },
     imageAlt: "Illustration: on a winter evening at a station plaza with warm lights, a man in a beige coat, white knit and scarf smiles holding a hot drink while being photographed",
     title: 'Winter Profile Photos: Tips for Looking Great in Coats and Knitwear, Plus Winter Spots in Nagoya and Gifu',
@@ -390,7 +390,7 @@ export const COLUMN_EN = {
   },
   'self-intro': {
     survey: {
-      finding: 'picked daily life or work as the most interesting part of a bio. Another 20.2% chose stories about hobbies.',
+      finding: 'had found it somewhat or very difficult to convey their personality using the information and features available in dating apps.',
       tip: 'Try adding detail to “I like cafés.” For example, “On Saturday mornings I read at my neighborhood coffee shop.”',
     },
     imageAlt: "Illustration: a woman in a caf\u00e9 smiles as she writes her self-introduction on her phone, with hobby icons (coffee, cooking, a park) and speech bubbles floating above and her caf\u00e9 photo on the screen",
@@ -408,7 +408,7 @@ export const COLUMN_EN = {
   },
   grooming: {
     survey: {
-      finding: 'of women selected untidy facial hair or eyebrows when asked what made a man look unkempt in a photo. Multiple answers were allowed.',
+      finding: 'of men said they groomed their eyebrows in preparation for their profile photo. The question was about their own preparations.',
       tip: 'Use daylight to check stray hairs and balance while keeping the shape of your usual beard or brows.',
     },
     imageAlt: "Illustration: a man styles his hair in front of a bathroom mirror in the morning, with hair wax, an eyebrow comb, skincare and a razor on the counter and a pressed shirt hanging nearby",
@@ -425,8 +425,8 @@ export const COLUMN_EN = {
   },
   'photo-refresh': {
     survey: {
-      finding: 'of women recalled finding it easier to match after changing photos. The survey measured personal impressions. It did not track actual match rates.',
-      tip: 'Note the date of the update and compare responses and conversation topics over similar periods.',
+      finding: 'found it difficult to choose profile photos. This question did not measure how updating photos affected matches.',
+      tip: 'Shortlist a photo that matches your current hair and wardrobe. Ask a friend whether they could pick you out at a meeting point.',
     },
     imageAlt: "Illustration: a man on a sofa swaps his profile photo on his phone, from an old winter photo marked with an \u00d7 to a bright new smiling photo among fresh green leaves marked with a heart, with an arrow and a calendar icon",
     title: 'When to Change Your Dating-App Photos: Three Signs It Is Time for a Refresh',
@@ -457,7 +457,7 @@ export const COLUMN_EN = {
   },
   'nagoya-date': {
     survey: {
-      finding: 'of women chose a café as a place for a first date. They could pick multiple places, and the survey was not specific to Nagoya.',
+      finding: 'selected a café or restaurant as their preferred first-date venue. It was the most popular choice in a survey not limited to Nagoya.',
       tip: 'Meeting in Sakae? Look for a short walk near the café in case you both want to spend a little longer together.',
     },
     imageAlt: "Illustration: on a first date, a man and a woman walk side by side with coffee along a tree-lined park promenade in Sakae, with the TV tower and a glass-roofed structure behind them and caf\u00e9, tree and map-pin icons floating nearby",
@@ -501,7 +501,7 @@ export const COLUMN_EN = {
   },
   'no-photographer': {
     survey: {
-      finding: 'said they took their profile portrait themselves, the most common answer to the question of who took it.',
+      finding: 'took their own marriage profile photo with a phone or digital camera. The survey did not ask about timers.',
       tip: 'Keep your phone in one position and move just the chair to find a distance that works for you.',
     },
     imageAlt: 'A man sits by a window facing a phone on a small tripod set for a timed portrait.',
@@ -517,7 +517,7 @@ export const COLUMN_EN = {
   },
   'phone-vs-camera': {
     survey: {
-      finding: 'of women would accept edits up to brightness and color adjustments in a photo of someone they were about to meet. The survey did not ask about equipment.',
+      finding: 'of women listed excessive editing among the things they would avoid in a marriage profile photo. The question did not compare phones with dedicated cameras.',
       tip: 'For either device, look at sample portraits and check how naturally they show skin tone and texture.',
     },
     imageAlt: 'Two illustrations of the same man compare a phone snapshot showing the street with a camera portrait against softly blurred greenery.',

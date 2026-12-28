@@ -17,30 +17,32 @@ export function percentChart(percent, label = '', type = 'ring') {
   </span>`;
 }
 
-// ワクワクメール「プロフィール写真に関する意識調査」Q1（2項目の合計）・Q6（単一回答）。
+// ツヴァイ会員全体の重視度と、女性会員が最も重視した項目の上位3つ。
 export function photoSurveyHtml(area, en = false) {
-  const source = SURVEY_SOURCES.photos;
-  const [women, men] = area ? [47, 49] : [69, 64];
-  const type = area ? 'bar' : 'ring';
+  const source = area ? SURVEY_SOURCES.zweiWomen : SURVEY_SOURCES.zweiAll;
   const title = area
-    ? (en ? 'What matters most in a profile photo?' : '写真で一番重視するのは？')
-    : (en ? 'How much do profile photos matter?' : 'プロフィール写真を重視する人は？');
+    ? (en ? 'What matters most to women in a profile photo?' : '女性が写真で最も重視するのは？')
+    : (en ? 'How many members value photos when looking for a spouse?' : '婚活でプロフィール写真を重視する人は？');
   const note = area
-    ? (en ? 'The overall impression was the top choice for both women and men when viewing a photo of the opposite sex.' : '異性の写真で「全体の雰囲気」を選んだ割合です。男女ともに最多でした。')
-    : (en ? 'The share of respondents who considered profile photos fairly or very important.' : '「ある程度重視する」「かなり重視する」と答えた人の割合です。');
+    ? (en ? 'The three most popular answers from women at ZWEI across Japan, ranked by what mattered most in a potential partner’s photo.' : '全国のツヴァイ女性会員が、相手の婚活写真で最も重視すると答えた項目の上位3つです。')
+    : (en ? 'ZWEI members who said a profile photo matters when choosing a potential marriage partner.' : '結婚相談所ツヴァイの会員に、相手を選ぶ際にプロフィール写真を重視するかを聞きました。');
+  const charts = area
+    ? [
+        ['31.1', en ? 'Overall feel' : '雰囲気の良さ'],
+        ['27.6', en ? 'Face I like' : '好みの顔'],
+        ['11.5', en ? 'Expression' : '表情の良さ'],
+      ].map(([value, label]) => percentChart(value, label, 'bar')).join('')
+    : percentChart('92.2');
   return `<aside class="pm-photo-survey${area ? ' is-area' : ''}">
     <div class="pm-photo-question">
       <span class="pm-photo-kicker"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15V9m6 6V3m6 12V6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-      ${en ? 'External survey of 6,981 users' : '外部アンケート調査｜回答者6,981人'}</span>
+      ${en ? 'ZWEI member survey' : 'ツヴァイ会員アンケート'}</span>
       <h3>${title}</h3><p>${note}</p>
     </div>
-    <div class="pm-photo-charts">
-      ${percentChart(women, en ? 'Women' : '女性', type)}
-      ${percentChart(men, en ? 'Men' : '男性', type)}
-    </div>
+    <div class="pm-photo-charts">${charts}</div>
     <p class="pm-photo-source">
-      ${en ? 'Jan 2026 · Wakuwaku Mail users aged 20–49 (1,136 women, 5,845 men)' : '2026年1月 · ワクワクメールを利用する20〜40代の女性1,136人・男性5,845人'}
-      <a href="${source.url}">${en ? 'Source · Wakuwaku Mail' : '出典　ワクワクメール調べ'} ↗</a>
+      ${en ? source.sampleEn : source.sample}
+      <a href="${source.url}">${en ? 'Source · ' + source.nameEn : '出典　' + source.name} ↗</a>
     </p>
   </aside>`;
 }
