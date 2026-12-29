@@ -190,6 +190,7 @@ update profiles set role = 'ops' where email = 'info.photomatch@gmail.com';
 - **返金**：完了後は、撮影日の3日前までのキャンセルでも、このオプションの料金は返金しない（`cancellationQuote`、利用規約 第4条）。完了前は、ほかのオプションと同じ。
 - **カメラマン**：報酬の対象外のオプション（`NON_PAYOUT_OPTION_KEYS`）。日程変更・キャンセルは担当のコーディネーターにもメールで知らせる。
 - **売上管理**：コーディネーターの報酬も、その予約（撮影月）の原価に入れる。
+- **募集**：`coordinator-recruit.html`（フッターの「コーディネーター募集」）。仕事内容・報酬・応募条件と応募フォーム。応募は `/api/recruit/coordinator` が運営にメールで知らせる（DBには保存しない。カメラマン募集と同じ扱い）。採用したら、運営画面の「服装コーディネート」でアカウントを作る
 - **準備**：`supabase/schema.sql` の「服装コーディネート」の部分を実行する（ロール `coordinator`、テーブル、`bookings` の列、Storage のバケット）。
 
 ## 本人確認・接客研修（「審査済」バッジ）

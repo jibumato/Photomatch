@@ -1942,6 +1942,34 @@ export const RECRUIT_LIMITS = {
   name: 60, email: 254, phone: 30, gear: 400, experience: 1200, url: 500, instagram: 100, availability: 400, message: 2000,
 };
 // 入力を整えて確かめる。OK なら { app }、だめなら { error }。
+// コーディネーター募集ページ（coordinator-recruit.html）の応募フォーム（/api/recruit/coordinator）。
+export const COORDINATOR_RECRUIT_LIMITS = {
+  name: 60, email: 254, phone: 30, experience: 1200, style: 400, url: 500, availability: 400, message: 2000,
+};
+export function normalizeCoordinatorApplication(input) {
+  const src = input && typeof input === 'object' ? input : {};
+  const L = COORDINATOR_RECRUIT_LIMITS;
+  const str = (k, max) => String(src[k] == null ? '' : src[k]).replace(/\r\n?/g, '\n').trim().slice(0, max);
+  const app = {
+    name: str('name', L.name).replace(/\s+/g, ' '),
+    email: str('email', L.email),
+    phone: str('phone', L.phone),
+    experience: str('experience', L.experience),
+    style: str('style', L.style),
+    portfolio: str('portfolio', L.url),
+    availability: str('availability', L.availability),
+    message: str('message', L.message),
+  };
+  if (!app.name || !app.email || !app.phone || !app.experience || !app.style || !app.availability) {
+    return { error: '必須の項目を入力してください。' };
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(app.email) || /[\n,;<>]/.test(app.email)) return { error: 'メールアドレスの形式を確認してください。' };
+  if (!/^[0-9０-９+\-－() ]{8,}$/.test(app.phone)) return { error: '電話番号を確認してください。' };
+  if (app.portfolio && !/^https?:\/\/[^\s]+$/i.test(app.portfolio)) return { error: 'コーデの例のURLは http:// または https:// から入力してください。' };
+  if (!src.agree) return { error: 'プライバシーポリシーへの同意が必要です。' };
+  return { app };
+}
+
 export function normalizeRecruitApplication(input) {
   const src = input && typeof input === 'object' ? input : {};
   const str = (k, max) => String(src[k] == null ? '' : src[k]).replace(/\r\n?/g, '\n').trim().slice(0, max);
