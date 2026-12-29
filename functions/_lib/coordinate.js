@@ -23,6 +23,18 @@ export async function getActiveCoordinator(env, userId) {
   return c && c.active ? c : null;
 }
 
+// 予約ごとのチャットの状態（はじめの質問の回答・運営による終了）。まだ何もなければ null。
+// テーブル（coord_chats）が未作成のあいだは { missing: true } を返し、チャットは今までどおり使えるようにする。
+export async function getCoordChat(env, bookingId) {
+  try {
+    const [row] = await restSelect(env, 'coord_chats', { booking_id: `eq.${bookingId}`, select: '*' });
+    return row || null;
+  } catch (err) {
+    if (/PGRST205|42P01/.test(String(err && err.message))) return { missing: true };
+    throw err;
+  }
+}
+
 // この予約のコーデのチャットで、このユーザーは誰か：'client' | 'coordinator' | 'ops' | null。
 export async function coordRoleFor(env, user, booking) {
   if (!booking || !hasCoordinate(booking)) return null;
@@ -69,12 +81,16 @@ export async function notifyCoordAssigned(env, booking, coordinator, origin) {
     await safely('assigned (coordinator)', () => sendEmail(env, {
       to: toCoordinator,
       subject: `【PhotoMatch】服装コーディネートの担当をお願いします（${booking.booking_date.slice(5).replace('-', '/')} 撮影）`,
-      text: `${coordinator.name} さん\n\n服装コーディネートの担当をお願いします。コーディネーターの画面からチャットを開き、依頼者の方とやり取りしてください。\n\n${order(booking)}撮影日：${when(booking)}\n依頼者：${booking.customer_name || '-'} 様\nプラン：${booking.plan_name || '-'}\n\n${origin}/coordinator.html\n\n・ご提案は、撮影用のコーデ2案（メイン写真用・サブ写真用）＋修正1回が目安です。\n・撮影日の2日前までにご提案を終えて、画面の「提案を完了にする」を押してください（報酬はこのときに付きます）。\n・お客様の写真や個人情報は、コーディネートのためだけに使ってください（保存・転送・SNSへの投稿はしないでください）。\n・サイトの外（LINE・SNSなど）での連絡先の交換はしないでください。${footer(origin)}`,
+      text: `${coordinator.name} さん\n\n服装コーディネートの担当をお願いします。コーディネーターの画面からチャットを開き、依頼者の方とやり取りしてください。\n\n${order(booking)}撮影日：${when(booking)}\n依頼者：${booking.customer_name || '-'} 様\nプラン：${booking.plan_name || '-'}\n\n${origin}/coordinator.html\n\n・依頼者の身長やなりたい雰囲気は、チャットの上の「はじめの質問の回答」で見られます（まだ答えていないこともあります）。\n・ご提案は、撮影用のコーデ2案（メイン写真用・サブ写真用）＋修正1回までです。返信は1日1回ほどで大丈夫です。\n・撮影日の2日前までにご提案を終えて、画面の「提案を完了にする」を押してください（報酬はこのときに付きます）。\n・お客様の写真や個人情報は、コーディネートのためだけに使ってください（保存・転送・SNSへの投稿はしないでください）。\n・サイトの外（LINE・SNSなど）での連絡先の交換はしないでください。\n・困ったやり取りがあったときは、無理に返信せず、${CONTACT} までご連絡ください。運営がチャットを終了できます。${footer(origin)}`,
     }));
   }
   const toCustomer = await emailOf(env, booking.client_id);
   const lead = `服装コーディネートの担当コーディネーター（${coordinator.name}）が決まりました。マイページの「コーデの相談」から、チャットでやり取りできます。`;
-  const ask = 'はじめに、次の内容を送っていただけるとスムーズです。\n・手持ちの服の写真（トップス・ボトムス・アウター・靴など、5〜10点ほど）\n・身長と、体型で気になるところ（任意）\n・なりたい雰囲気（例：清潔感・やさしい・おしゃれ）\n・お使いのマッチングアプリ';
+  let answered = false;
+  await safely('intake lookup', async () => { const c = await getCoordChat(env, booking.id); answered = !!(c && c.intake); });
+  const ask = answered
+    ? 'はじめの質問への回答は、担当のコーディネーターに届いています。ご提案まで、少しお待ちください。'
+    : 'はじめに「コーデの相談」を開いて、かんたんな質問（身長・なりたい雰囲気など）に答え、手持ちの服の写真（トップス・ボトムス・アウター・靴など、5〜10点ほど）を送ってください。';
   if (toCustomer) {
     await safely('assigned (customer)', () => sendEmail(env, {
       log: { booking_id: booking.id, kind: 'coordinate_assigned', role: 'customer' },
@@ -144,6 +160,36 @@ export async function notifyCoordDone(env, booking, name, origin) {
   await pushToCustomer(env, booking.client_id, [{ type: 'text', text: clip(`【服装コーディネートのご提案が完了しました】\n${body}\n${origin}/mypage.html`, 4900) }]);
 }
 
+// 運営がチャットを終了した・再開した：依頼者（メール・LINE）と担当のコーディネーター（メール）に知らせる。
+// message は運営が依頼者に書いたひとこと（任意）。rewarded は、終了のときに報酬を付けたか。
+export async function notifyCoordStopped(env, booking, { stopped, message = '', rewarded = false }, origin) {
+  const label = stopped ? '服装コーディネートのチャットを終了しました' : '服装コーディネートのチャットを再開しました';
+  const body = stopped
+    ? `服装コーディネートのチャットは、運営の判断で終了しました。新しいメッセージは送れませんが、これまでのやり取りはマイページの「コーデの相談」から見られます。撮影のご予約は、そのまま有効です。${message ? `\n\n運営より：\n${message}` : ''}\n\nご不明な点は、${CONTACT} までご連絡ください。`
+    : 'マイページの「コーデの相談」から、またメッセージを送れるようになりました。';
+  const to = await emailOf(env, booking.client_id).catch(() => null);
+  if (to) {
+    await safely('stopped (customer)', () => sendEmail(env, {
+      log: { booking_id: booking.id, kind: stopped ? 'coordinate_stopped' : 'coordinate_resumed', role: 'customer' },
+      to,
+      subject: `【PhotoMatch】${label}`,
+      text: `${booking.customer_name || 'お客'} 様\n\n${body}\n\n${order(booking)}撮影日：${when(booking)}\n\n${origin}/mypage.html${footer(origin)}`,
+    }));
+  }
+  await safely('stopped (customer LINE)', () => pushToCustomer(env, booking.client_id, [{ type: 'text', text: clip(`【${label}】\n${body}\n${origin}/mypage.html`, 4900) }]));
+  if (!booking.coordinator_id) return;
+  const toCoordinator = await emailOf(env, booking.coordinator_id).catch(() => null);
+  if (!toCoordinator) return;
+  const name = await coordinatorName(env, booking.coordinator_id).catch(() => '');
+  await safely('stopped (coordinator)', () => sendEmail(env, {
+    to: toCoordinator,
+    subject: `【PhotoMatch】${label}（${booking.booking_date.slice(5).replace('-', '/')} 撮影）`,
+    text: `${name} さん\n\n${stopped
+      ? `次の予約のチャットを、運営が終了しました。このあとの返信やご提案は必要ありません。${rewarded ? '\nこの件の報酬は、お支払いします（コーディネーターの画面の「報酬」に出ます）。' : ''}`
+      : '次の予約のチャットを、運営が再開しました。コーディネーターの画面から、続きのやり取りをお願いします。'}\n\n${order(booking)}依頼者：${booking.customer_name || '-'} 様\n撮影日：${when(booking)}\n\n${origin}/coordinator.html${footer(origin)}`,
+  }));
+}
+
 // 予約の日程変更・キャンセル：担当のコーディネーターに知らせる（notifyBooking から）。
 export async function notifyCoordinatorOfBookingChange(env, booking, kind, origin) {
   if (!booking.coordinator_id || !hasCoordinate(booking)) return;
@@ -153,6 +199,9 @@ export async function notifyCoordinatorOfBookingChange(env, booking, kind, origi
   const to = await emailOf(env, booking.coordinator_id);
   if (!to) return;
   const name = await coordinatorName(env, booking.coordinator_id);
+  // 提案の完了前でも、運営がチャットを終了したときに報酬を付けていることがある。
+  let rewarded = !!booking.coordinate_done_at;
+  if (!rewarded) await safely('reward lookup', async () => { rewarded = !!(await restSelect(env, 'coordinate_rewards', { booking_id: `eq.${booking.id}`, coordinator_profile_id: `eq.${booking.coordinator_id}`, select: 'id' })).length; });
   await safely('booking change (coordinator)', () => sendEmail(env, {
     to,
     subject: moved
@@ -160,6 +209,6 @@ export async function notifyCoordinatorOfBookingChange(env, booking, kind, origi
       : '【PhotoMatch】服装コーディネートの予約がキャンセルになりました',
     text: `${name} さん\n\n${moved
       ? `担当している服装コーディネートの撮影日が変わりました。新しい撮影日の2日前までにご提案を終えてください。\n\n${order(booking)}依頼者：${booking.customer_name || '-'} 様\n新しい撮影日：${when(booking)}`
-      : `担当している服装コーディネートの予約が、キャンセルになりました。この予約のやり取りは終了です${booking.coordinate_done_at ? '（ご提案は完了済みのため、報酬はそのままお支払いします）' : '（ご提案の完了前のため、報酬は発生しません）'}。\n\n${order(booking)}依頼者：${booking.customer_name || '-'} 様\n撮影日（キャンセル）：${when(booking)}`}\n\n${origin}/coordinator.html${footer(origin)}`,
+      : `担当している服装コーディネートの予約が、キャンセルになりました。この予約のやり取りは終了です${rewarded ? '（報酬は確定済みのため、そのままお支払いします）' : '（ご提案の完了前のため、報酬は発生しません）'}。\n\n${order(booking)}依頼者：${booking.customer_name || '-'} 様\n撮影日（キャンセル）：${when(booking)}`}\n\n${origin}/coordinator.html${footer(origin)}`,
   }));
 }

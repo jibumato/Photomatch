@@ -28,8 +28,9 @@ function fail(text) {
 function cardHtml(b, today) {
   const ended = b.status === 'canceled' || b.booking_date < today;
   const lm = b.last_message;
-  const waiting = !ended && lm && lm.sender_role === 'client';
+  const waiting = !ended && !b.chat_stopped && lm && lm.sender_role === 'client';
   const badge = b.status === 'canceled' ? '<b style="color:var(--pm-text-3)">キャンセル</b>'
+    : b.chat_stopped ? '<b style="color:var(--pm-warn-text)">運営がチャットを終了しました（返信は不要です）</b>'
     : b.coordinate_done_at ? `<b style="color:oklch(0.4 0.12 160)">完了（${md(jstDateIso(new Date(b.coordinate_done_at)))}）</b>`
     : waiting ? '<b style="color:oklch(0.55 0.15 40)">● 依頼者からの返信あり</b>'
     : lm ? '<span>やり取り中</span>' : '<span>まだメッセージはありません</span>';
@@ -40,7 +41,7 @@ function cardHtml(b, today) {
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="pm-btn pm-btn-primary co-chat" data-id="${escapeHtml(b.id)}" style="font-size:12px;padding:8px 16px">チャットを開く</button>
-      ${!ended && !b.coordinate_done_at ? `<button class="pm-btn-outline co-done" data-id="${escapeHtml(b.id)}" style="font-size:12px;padding:8px 14px">提案を完了にする</button>` : ''}
+      ${!ended && !b.chat_stopped && !b.coordinate_done_at ? `<button class="pm-btn-outline co-done" data-id="${escapeHtml(b.id)}" style="font-size:12px;padding:8px 14px">提案を完了にする</button>` : ''}
     </div>
   </div>`;
 }
@@ -119,7 +120,7 @@ async function load() {
   const bookings = data.bookings || [];
   document.getElementById('co-name').textContent = `${data.coordinator.name} さん`;
   document.getElementById('co-reward').innerHTML = rewardHtml(data.rewards || []);
-  const active = bookings.filter((b) => b.status !== 'canceled' && b.booking_date >= today && !b.coordinate_done_at);
+  const active = bookings.filter((b) => b.status !== 'canceled' && b.booking_date >= today && !b.coordinate_done_at && !b.chat_stopped);
   const ended = bookings.filter((b) => !active.includes(b)).sort((a, b) => (a.booking_date < b.booking_date ? 1 : -1));
   document.getElementById('co-todo').innerHTML = active.length ? active.map((b) => cardHtml(b, today)).join('') : '<div class="pm-empty" style="margin:0">いま担当の予約はありません。運営が担当を割り当てると、メールでお知らせします。</div>';
   document.getElementById('co-done').innerHTML = ended.length ? ended.map((b) => cardHtml(b, today)).join('') : '<div class="pm-empty" style="margin:0">まだありません。</div>';

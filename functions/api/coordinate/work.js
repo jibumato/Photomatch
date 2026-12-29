@@ -6,7 +6,7 @@
 //              完了後は、撮影日の3日前までのキャンセルでもこのオプションは返金しない（js/data.js の cancellationQuote）。
 import { COORDINATE_REWARD, hasCoordinate, jstDateIso, addDaysToIso } from '../../../js/data.js';
 import { verifyUser, restSelect, restUpdate, restInsert } from '../../_lib/supabaseAdmin.js';
-import { getActiveCoordinator, notifyCoordDone } from '../../_lib/coordinate.js';
+import { getActiveCoordinator, getCoordChat, notifyCoordDone } from '../../_lib/coordinate.js';
 
 const FIELDS = 'id,order_number,booking_date,start_time,status,customer_name,customer_gender,plan_name,options,coordinator_assigned_at,coordinate_done_at';
 const BANK_FIELDS = ['bank_name', 'branch_name', 'account_type', 'account_number', 'account_holder_name'];
@@ -46,6 +46,8 @@ export async function onRequestPost({ request, env }) {
     if (!b || b.coordinator_id !== user.id || !hasCoordinate(b)) return jsonResponse({ error: '予約が見つかりません。' }, 404);
     if (b.status === 'canceled') return jsonResponse({ error: 'この予約はキャンセルされています。' }, 409);
     if (b.coordinate_done_at) return jsonResponse({ ok: true, already: true });
+    const chat = await getCoordChat(env, b.id);
+    if (chat && chat.stopped_at) return jsonResponse({ error: 'このチャットは運営が終了しています。報酬については運営にお問い合わせください。' }, 409);
     const [msg] = await restSelect(env, 'coord_messages', { booking_id: `eq.${b.id}`, sender_role: 'eq.coordinator', select: 'id', limit: '1' });
     if (!msg) return jsonResponse({ error: 'チャットでご提案を送ってから、完了にしてください。' }, 409);
     const now = new Date().toISOString();
@@ -71,11 +73,19 @@ export async function onRequestPost({ request, env }) {
     const msgs = await restSelect(env, 'coord_messages', { booking_id: `in.(${ids.join(',')})`, select: 'booking_id,sender_role,created_at', order: 'created_at.desc', limit: '1000' });
     msgs.forEach((m) => { if (!last[m.booking_id]) last[m.booking_id] = { sender_role: m.sender_role, created_at: m.created_at }; });
   }
+  const stopped = {};
+  if (ids.length) {
+    try {
+      (await restSelect(env, 'coord_chats', { booking_id: `in.(${ids.join(',')})`, stopped_at: 'not.is.null', select: 'booking_id' })).forEach((c) => { stopped[c.booking_id] = true; });
+    } catch (err) {
+      console.error('coordinate/work: coord_chats read failed (has schema.sql been re-run?)', err);
+    }
+  }
   const rewards = await restSelect(env, 'coordinate_rewards', { coordinator_profile_id: `eq.${user.id}`, select: 'booking_id,order_number,amount,completed_at,payout_status,payout_released_at', order: 'completed_at.desc', limit: '300' });
   const bank = BANK_FIELDS.every((k) => me[k]) ? Object.fromEntries(BANK_FIELDS.map((k) => [k, me[k]])) : null;
   return jsonResponse({
     coordinator: { name: me.name, bank },
-    bookings: bookings.map((b) => ({ ...b, last_message: last[b.id] || null })),
+    bookings: bookings.map((b) => ({ ...b, last_message: last[b.id] || null, chat_stopped: !!stopped[b.id] })),
     rewards,
   });
 }

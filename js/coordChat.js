@@ -2,10 +2,13 @@
 // 運営（運営画面。読むだけ）で共用する。やり取りはすべて /api/coordinate/messages を通す
 // （coord_messages はブラウザから直接読めない）。新しいメッセージは、開いている間 6 秒ごとに読み直す。
 // 写真は、送る前にブラウザで長い辺 1600px の JPEG に縮めてから送る（通信量と保存容量を抑える）。
+// 依頼者が初めて開いたときは「はじめの質問」（js/coordIntake.js）を先に出す。回答はチャットの上でいつでも見られる。
 // 依頼者の画面だけ表示言語に合わせ、コーディネーター・運営の画面は日本語のまま。
 import { t, tf, getLang } from './i18n.js';
 import { jaText } from './i18n/mypage.js';
 import { coordMessages } from './repo.js';
+import { COORD_INTAKE_MESSAGE, coordIntakeRows } from './data.js';
+import { mountCoordIntake } from './coordIntake.js';
 
 const POLL_MS = 6000;
 const MAX_SIDE = 1600;
@@ -51,7 +54,9 @@ export function mountCoordChat(container, { onClose } = {}) {
         <button class="pm-modal-close" id="coord-close">×</button>
       </div>
       <div id="coord-banner" style="display:none;padding:10px 16px;font:12px/1.7 var(--pm-font-body);border-bottom:1px solid var(--pm-border-soft)"></div>
+      <details id="coord-answers" class="pm-coord-answers" style="display:none"><summary></summary><div></div></details>
       <div class="pm-chat-body" id="coord-body"></div>
+      <div id="coord-intake" class="pm-coord-intake" style="display:none"></div>
       <div class="pm-chat-input-row" id="coord-input-row">
         <label class="pm-chat-send" id="coord-photo" style="cursor:pointer;background:#fff;border:1.5px solid oklch(0.86 0.03 215);color:oklch(0.45 0.1 215)">
           <input type="file" id="coord-file" accept="image/*" style="display:none">
@@ -76,6 +81,14 @@ export function mountCoordChat(container, { onClose } = {}) {
   let timer = null;
   let lastKey = '';
   let busy = false;
+  let last = null; // 最後に受け取ったデータ
+  let asking = false; // 「はじめの質問」を出しているあいだは、チャットを隠す
+  let answersKey = '';
+
+  const intakeEl = $('coord-intake');
+  const intake = mountCoordIntake(intakeEl);
+  // 依頼者がまだ「はじめの質問」に答えていないか（ご提案が完了したあとは聞かない）。
+  const canAsk = (data) => viewer === 'client' && data.open && data.intake_available && !data.intake && !data.booking.done_at;
 
   const tr = (key) => (viewer === 'client' ? t(key) : jaText(key));
   const trf = (key, vars) => (viewer === 'client' ? tf(key, vars) : jaText(key, vars));
@@ -90,13 +103,72 @@ export function mountCoordChat(container, { onClose } = {}) {
     overlay.classList.remove('is-open');
     if (timer) { clearInterval(timer); timer = null; }
     bookingId = null;
+    asking = false;
+    intake.close();
     if (wasOpen && onClose) onClose();
   }
   $('coord-backdrop').addEventListener('click', close);
   $('coord-close').addEventListener('click', close);
 
+  function showIntake() {
+    asking = true;
+    const lang = getLang();
+    intake.open({
+      answers: last && last.intake, photos: !(last && last.intake), lang,
+      onSubmit: async (answers, photos, onProgress) => {
+        const data = await coordMessages(bookingId, 'intake', { answers });
+        last = data;
+        // 写真は1枚ずつチャットに送る。途中で失敗したら、残りの枚数を返す（回答は保存済み）。
+        for (let i = 0; i < photos.length; i++) {
+          onProgress(i + 1, photos.length);
+          try {
+            last = await coordMessages(bookingId, 'send', { image: await shrinkImage(photos[i]) });
+          } catch (err) {
+            console.error(err);
+            return photos.length - i;
+          }
+        }
+        return 0;
+      },
+      onDone: (left) => {
+        hideIntake();
+        if (left) alert(tf('coord.intake.photosLeft', { n: left }));
+      },
+      onSkip: hideIntake,
+    });
+    layout();
+  }
+  function hideIntake() {
+    asking = false;
+    intake.close();
+    if (last) render(last);
+  }
+  function layout() {
+    intakeEl.style.display = asking ? '' : 'none';
+    bodyEl.style.display = asking ? 'none' : '';
+    if (asking) { $('coord-answers').style.display = 'none'; $('coord-banner').style.display = 'none'; $('coord-input-row').style.display = 'none'; }
+  }
+
+  function renderAnswers(data) {
+    const el = $('coord-answers');
+    const canEdit = viewer === 'client' && data.open && !data.booking.done_at;
+    const rows = coordIntakeRows(data.intake, viewer === 'client' ? getLang() : 'ja');
+    const key = JSON.stringify([rows, canEdit]);
+    el.style.display = rows.length ? '' : 'none';
+    if (key === answersKey) return;
+    answersKey = key;
+    el.open = viewer === 'coordinator';
+    el.querySelector('summary').textContent = tr('coord.intake.answers');
+    el.querySelector('div').innerHTML = `<dl>${rows.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v).replace(/\n/g, '<br>')}</dd>`).join('')}</dl>${canEdit ? `<button type="button" class="pm-btn-outline" style="font-size:12px;padding:6px 12px">${escapeHtml(tr('coord.intake.edit'))}</button>` : ''}`;
+    const btn = el.querySelector('button');
+    if (btn) btn.addEventListener('click', showIntake);
+  }
+
   function render(data) {
+    last = data;
+    if (asking) return;
     const b = data.booking;
+    layout();
     $('coord-title').textContent = b.assigned ? trf('coord.partner', { name: b.coordinator_name }) : tr('coord.partnerPending');
     if (viewer !== 'client') $('coord-title').textContent = `${b.customer_name || ''} 様 ・ ${b.assigned ? `担当：${b.coordinator_name}` : '担当：未定'}`;
     const date = `${b.booking_date} ${String(b.start_time).slice(0, 5)}〜`;
@@ -106,13 +178,18 @@ export function mountCoordChat(container, { onClose } = {}) {
     const doneDate = b.done_at ? new Date(b.done_at).toLocaleDateString(viewer === 'client' && getLang() === 'en' ? 'en-US' : 'ja-JP', { timeZone: 'Asia/Tokyo' }) : '';
     const parts = [];
     if (b.done_at) parts.push(`<b style="color:oklch(0.4 0.12 155)">✓ ${escapeHtml(trf('coord.done', { date: doneDate }))}</b>`);
-    if (viewer === 'ops') parts.push(escapeHtml(tr('coord.opsView')));
+    if (viewer === 'ops') parts.push(escapeHtml(tr('coord.opsView')) + (data.stopped ? '・<b>チャット終了中</b>' : ''));
+    else if (data.stopped) parts.push(escapeHtml(tr(viewer === 'client' ? 'coord.stopped' : 'coord.stoppedCoordinator')));
     else if (!data.open) parts.push(escapeHtml(tr('coord.closed')));
-    else if (viewer === 'client' && !b.done_at && !data.messages.some((m) => m.sender_role === 'coordinator')) parts.push(escapeHtml(tr('coord.guide')));
+    else if (canAsk(data)) parts.push(`${escapeHtml(tr('coord.intake.invite'))}<br><button type="button" class="pm-btn pm-btn-primary" id="coord-ask" style="font-size:12px;padding:8px 16px;margin-top:6px">${escapeHtml(tr('coord.intake.start'))}</button>`);
+    else if (viewer === 'client' && !b.done_at && !data.messages.some((m) => m.sender_role === 'coordinator')) parts.push(escapeHtml(tr(data.intake ? 'coord.guideAnswered' : 'coord.guide')));
     banner.innerHTML = parts.join('<br>');
     banner.style.display = parts.length ? '' : 'none';
     banner.style.background = b.done_at ? 'oklch(0.97 0.03 150)' : 'oklch(0.97 0.015 210)';
     banner.style.color = 'oklch(0.35 0.02 235)';
+    const ask = $('coord-ask');
+    if (ask) ask.addEventListener('click', showIntake);
+    renderAnswers(data);
 
     $('coord-input-row').style.display = viewer !== 'ops' && data.open ? '' : 'none';
 
@@ -132,7 +209,7 @@ export function mountCoordChat(container, { onClose } = {}) {
           ? `<a href="${escapeHtml(m.image_url)}" target="_blank" rel="noopener"><img src="${escapeHtml(m.image_url)}" alt="" loading="lazy" style="display:block;max-width:100%;max-height:260px;border-radius:10px;${m.text ? 'margin-bottom:6px' : ''}"></a>`
           : `<div style="font-size:11px;opacity:.8">${escapeHtml(tr('coord.imageExpired'))}</div>`)
         : '';
-      const text = m.text ? escapeHtml(m.text).replace(/\n/g, '<br>') : '';
+      const text = m.text === COORD_INTAKE_MESSAGE ? escapeHtml(tr('coord.intake.sent')) : m.text ? escapeHtml(m.text).replace(/\n/g, '<br>') : '';
       return `<div class="pm-chat-row ${mine ? 'mine' : ''}">
         <div style="max-width:80%">
           <div class="pm-chat-bubble" style="max-width:none${m.has_image && !m.text ? ';padding:4px;background:#fff;border:1px solid var(--pm-border)' : ''}">${img}${text}</div>
@@ -206,6 +283,12 @@ export function mountCoordChat(container, { onClose } = {}) {
       bookingId = id;
       viewer = role;
       lastKey = '';
+      answersKey = '';
+      last = null;
+      asking = false;
+      intake.close();
+      layout();
+      $('coord-answers').style.display = 'none';
       draftEl.value = '';
       draftEl.placeholder = tr('chat.placeholder');
       sendBtn.setAttribute('aria-label', tr('chat.send'));
@@ -219,7 +302,10 @@ export function mountCoordChat(container, { onClose } = {}) {
       bodyEl.innerHTML = `<div class="pm-loading">${escapeHtml(tr('chat.loading'))}</div>`;
       overlay.classList.add('is-open');
       try {
-        render(await coordMessages(id, 'list'));
+        const data = await coordMessages(id, 'list');
+        if (id !== bookingId) return;
+        render(data);
+        if (canAsk(data) && !data.messages.some((m) => m.sender_role === 'client')) showIntake();
       } catch (err) {
         bodyEl.innerHTML = `<div class="pm-empty">${escapeHtml(err.message || tr('chat.loadFailed'))}</div>`;
         console.error(err);

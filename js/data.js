@@ -587,6 +587,51 @@ export function coordinateBookableFor(bookingDate, todayIso = jstDateIso()) {
 }
 // コーディネートのチャットを使える予約か（申し込み済み・キャンセルされていない）。撮影日を過ぎたら読むだけ。
 export const coordinateChatOpen = (b, todayIso = jstDateIso()) => hasCoordinate(b) && b.status !== 'canceled' && String(b.booking_date) >= todayIso;
+// 「はじめの質問」：依頼者がコーデのチャットを初めて開いたときに答える（js/coordIntake.js）。何度も聞き返さなくて済むように、
+// 身長・なりたい雰囲気などを先にまとめて受け取る。coord_chats.intake に key で保存し、チャットの上に出す。
+export const COORD_INTAKE_FIELDS = [
+  { key: 'height', type: 'number', required: true, min: 120, max: 220, ja: '身長（cm）', en: 'Height (cm)' },
+  { key: 'size', type: 'single', ja: 'ふだんの服のサイズ', en: 'Usual clothing size', short: ['服のサイズ', 'Size'], options: [['S', 'S以下', 'S or smaller'], ['M', 'M', 'M'], ['L', 'L', 'L'], ['XL', 'XL以上', 'XL or larger']] },
+  { key: 'looks', type: 'multi', required: true, maxPick: 3, ja: 'なりたい雰囲気（3つまで）', en: 'The look you want (up to 3)', options: [['clean', '清潔感', 'Clean'], ['kind', 'やさしい', 'Kind'], ['fresh', '爽やか', 'Fresh'], ['mature', '大人っぽい', 'Mature'], ['stylish', 'おしゃれ', 'Stylish'], ['natural', '自然体', 'Natural'], ['sincere', '誠実', 'Sincere'], ['any', 'おまかせ', 'Up to you']] },
+  { key: 'buy', type: 'single', required: true, ja: '服の買い足し', en: 'Buying new items', options: [['own', '手持ちの服だけで', 'Only clothes I own'], ['some', '必要なら買い足せる', 'I can buy a few if needed']] },
+  { key: 'app', type: 'text', max: 60, ja: 'お使いのマッチングアプリ', en: 'Dating app you use', short: ['アプリ', 'App'], placeholder: ['例：Pairs、結婚相談所', 'e.g. Pairs, Tinder'] },
+  { key: 'avoid', type: 'text', max: 300, ja: '苦手な服・色、体型で気になるところ', en: 'Clothes, colors or fits to avoid', short: ['苦手・気になる点', 'To avoid'], placeholder: ['例：ぴったりした服は苦手、黒が多い', 'e.g. No tight clothes, I wear a lot of black'] },
+  { key: 'note', type: 'text', max: 500, ja: 'そのほか伝えておきたいこと', en: 'Anything else', short: ['そのほか', 'Other'], placeholder: ['自由記入', 'Optional'] },
+];
+export const COORD_INTAKE_MAX_PHOTOS = 10;
+// 「はじめの質問」に答えたとき、チャットに残る1行（英語表示の依頼者には訳して出す）。
+export const COORD_INTAKE_MESSAGE = 'はじめの質問に答えました。';
+// 入力を確かめて、保存する形にする → { answers, missing: [key] }（画面とサーバーで共用）。
+export function normalizeCoordIntake(input) {
+  const src = input && typeof input === 'object' ? input : {};
+  const answers = {};
+  COORD_INTAKE_FIELDS.forEach((f) => {
+    const v = src[f.key];
+    if (f.type === 'number') {
+      const n = Math.round(Number(String(v ?? '').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))));
+      if (n >= f.min && n <= f.max) answers[f.key] = n;
+    } else if (f.type === 'single') {
+      if (f.options.some(([k]) => k === v)) answers[f.key] = v;
+    } else if (f.type === 'multi') {
+      const picked = f.options.map(([k]) => k).filter((k) => Array.isArray(v) && v.includes(k)).slice(0, f.maxPick);
+      if (picked.length) answers[f.key] = picked;
+    } else {
+      const text = String(v ?? '').trim().slice(0, f.max);
+      if (text) answers[f.key] = text;
+    }
+  });
+  return { answers, missing: COORD_INTAKE_FIELDS.filter((f) => f.required && answers[f.key] === undefined).map((f) => f.key) };
+}
+// 保存した回答 → [見出し, 答え] の一覧（チャットの上に出す）。
+export function coordIntakeRows(answers, lang = 'ja') {
+  const en = lang === 'en';
+  return COORD_INTAKE_FIELDS.filter((f) => answers && answers[f.key] !== undefined).map((f) => {
+    const v = answers[f.key];
+    const label = (k) => { const o = (f.options || []).find(([key]) => key === k); return o ? (en ? o[2] : o[1]) : k; };
+    const text = f.options ? [].concat(v).map(label).join(en ? ', ' : '・') : f.type === 'number' ? `${v}cm` : String(v);
+    return [f.short ? f.short[en ? 1 : 0] : (en ? f.en : f.ja).replace(/（3つまで）| \(up to 3\)|（cm）| \(cm\)/, ''), text];
+  });
+}
 // コーディネーターの報酬の締め：完了した日（日本時間）の月末締め・翌月25日払い。
 export const coordinateRewardBasisDate = (r) => jstDateIso(new Date(r.completed_at));
 

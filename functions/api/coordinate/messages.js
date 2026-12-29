@@ -1,13 +1,15 @@
-// POST /api/coordinate/messages  { booking_id, action: 'list' | 'send', text?, image?: { data (base64), type } }
+// POST /api/coordinate/messages  { booking_id, action: 'list' | 'send' | 'intake', text?, image?: { data (base64), type }, answers? }
 // 服装コーディネートのチャット（依頼者 ⇔ 担当コーディネーター。運営は読むだけ）。
 // coord_messages はブラウザから直接読めないので、ここで本人か確かめてから返す。
 // 画像は Storage の非公開バケット（coordinate）に置き、見せるときは1時間有効のリンクを付ける。
 //   list：予約の概要（担当の名前・完了したか）とメッセージ
 //   send：テキストか画像（またはその両方）を送る。撮影日を過ぎた・キャンセルされた予約には送れない。
+//         運営がチャットを終了した（coord_chats.stopped_at）予約にも送れない。
 //         相手にはメール（依頼者にはLINEも）で知らせる（10分に1通まで）。
-import { coordinateChatOpen } from '../../../js/data.js';
-import { verifyUser, restSelect, restInsert, storageUpload, storageSignedUrls } from '../../_lib/supabaseAdmin.js';
-import { coordRoleFor, notifyCoordMessage, COORD_BUCKET } from '../../_lib/coordinate.js';
+//   intake：依頼者が「はじめの質問」に答える（直す）。coord_chats.intake に保存し、チャットに1行残す。
+import { coordinateChatOpen, normalizeCoordIntake, COORD_INTAKE_MESSAGE } from '../../../js/data.js';
+import { verifyUser, restSelect, restInsert, restUpsert, storageUpload, storageSignedUrls } from '../../_lib/supabaseAdmin.js';
+import { coordRoleFor, getCoordChat, notifyCoordMessage, COORD_BUCKET } from '../../_lib/coordinate.js';
 
 const MAX_TEXT = 2000;
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
@@ -41,11 +43,16 @@ export async function onRequestPost({ request, env }) {
   const role = booking ? await coordRoleFor(env, user, booking) : null;
   // 「存在しない」と「関係のない予約」は同じ答えにする。
   if (!role) return jsonResponse({ error: '予約が見つかりません。' }, 404);
-  const open = coordinateChatOpen(booking);
+  let chat = await getCoordChat(env, booking.id);
+  const stopped = !!(chat && chat.stopped_at);
+  const open = coordinateChatOpen(booking) && !stopped;
+  const closedError = stopped
+    ? 'このチャットは、運営が終了しました。ご不明な点は運営（info.photomatch@gmail.com）までご連絡ください。'
+    : 'このご予約のコーデの相談は終了しました（撮影日を過ぎたか、キャンセルされています）。';
 
   if (payload.action === 'send') {
     if (role === 'ops') return jsonResponse({ error: '運営はチャットを読むだけです。' }, 403);
-    if (!open) return jsonResponse({ error: 'このご予約のコーデの相談は終了しました（撮影日を過ぎたか、キャンセルされています）。' }, 409);
+    if (!open) return jsonResponse({ error: closedError }, 409);
     const text = String(payload.text || '').trim();
     if (text.length > MAX_TEXT) return jsonResponse({ error: `メッセージは${MAX_TEXT}文字以内で送ってください。` }, 400);
     let imagePath = null;
@@ -70,6 +77,17 @@ export async function onRequestPost({ request, env }) {
     if (!text && !imagePath) return jsonResponse({ error: 'メッセージか画像を入れてください。' }, 400);
     await restInsert(env, 'coord_messages', { booking_id: booking.id, sender_role: role, sender_id: user.id, text, image_path: imagePath });
     await notifyCoordMessage(env, booking, role, text, !!imagePath, new URL(request.url).origin);
+  } else if (payload.action === 'intake') {
+    if (role !== 'client') return jsonResponse({ error: 'この質問に答えられるのは、依頼者の方だけです。' }, 403);
+    if (!open) return jsonResponse({ error: closedError }, 409);
+    if (chat && chat.missing) return jsonResponse({ error: 'いまは回答を保存できません。チャットで直接お送りください。' }, 503);
+    const { answers, missing } = normalizeCoordIntake(payload.answers);
+    if (missing.length) return jsonResponse({ error: '必須の質問にお答えください。', missing }, 400);
+    const first = !(chat && chat.intake);
+    const [saved] = await restUpsert(env, 'coord_chats', { booking_id: booking.id, intake: answers, intake_at: new Date().toISOString() });
+    chat = saved || { ...(chat || {}), intake: answers };
+    if (first) await restInsert(env, 'coord_messages', { booking_id: booking.id, sender_role: 'client', sender_id: user.id, text: COORD_INTAKE_MESSAGE, image_path: null });
+    await notifyCoordMessage(env, booking, role, first ? COORD_INTAKE_MESSAGE : 'はじめの質問の回答を直しました。', false, new URL(request.url).origin);
   } else if (payload.action !== 'list') {
     return jsonResponse({ error: '不正なリクエストです。' }, 400);
   }
@@ -89,6 +107,9 @@ export async function onRequestPost({ request, env }) {
   return jsonResponse({
     role,
     open,
+    stopped,
+    intake: (chat && chat.intake) || null,
+    intake_available: !(chat && chat.missing),
     booking: {
       id: booking.id, order_number: booking.order_number, booking_date: booking.booking_date, start_time: booking.start_time,
       customer_name: role === 'client' ? undefined : booking.customer_name, plan_name: booking.plan_name,

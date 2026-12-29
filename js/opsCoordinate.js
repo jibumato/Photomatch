@@ -1,10 +1,11 @@
 // 運営画面の「服装コーディネート」（ops.html の #pm-coord-section）。/api/coordinate/ops を使う。
 //   ・申し込みのあった予約に、担当のコーディネーターを割り当てる（変える）。チャットを読む
+//   ・困ったやり取りがあったとき、チャットを終了する（再開もできる）。終了のとき、コーディネーターに報酬を付けるか選ぶ
 //   ・報酬：締めた月（完了月の翌月から）の分を、振込先と一緒に出し、振り込んだら「振込済みにする」
 //   ・コーディネーターのアカウントを作る・停止する
 import { coordOps } from './repo.js';
 import { mountCoordChat } from './coordChat.js';
-import { COORDINATE_REWARD, jstDateIso, coordinateRewardBasisDate, WEEKDAY_JP } from './data.js';
+import { COORDINATE_REWARD, coordinateChatOpen, jstDateIso, coordinateRewardBasisDate, WEEKDAY_JP } from './data.js';
 import { escapeHtml } from './util.js';
 
 const yen = (n) => `¥${Math.round(n || 0).toLocaleString()}`;
@@ -22,7 +23,7 @@ export async function mountOpsCoordinate(el) {
     <div style="margin-bottom:20px">
       <span style="background:var(--pm-pro-navy);color:#fff;font:700 11px var(--pm-font-body);padding:4px 12px;border-radius:100px;display:inline-block;margin-bottom:10px">運営管理</span>
       <h1 style="font:700 22px var(--pm-font-body);margin:0 0 6px">服装コーディネート</h1>
-      <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0;max-width:640px">申し込みがあると運営にメールが届きます。<b>担当のコーディネーターを割り当てる</b>と、コーディネーターと依頼者にお知らせが届き、専用のチャットでやり取りが始まります。コーディネーターが「提案を完了にする」を押すと報酬（1件 ${yen(COORDINATE_REWARD)}・税込）が付き、完了月の月末締め・翌月25日に、コーディネーター本人の口座へ振り込みます。</p>
+      <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0;max-width:640px">申し込みがあると運営にメールが届きます。<b>担当のコーディネーターを割り当てる</b>と、コーディネーターと依頼者にお知らせが届き、専用のチャットでやり取りが始まります。コーディネーターが「提案を完了にする」を押すと報酬（1件 ${yen(COORDINATE_REWARD)}・税込）が付き、完了月の月末締め・翌月25日に、コーディネーター本人の口座へ振り込みます。困ったやり取りがあったときは「<b>チャットを終了する</b>」で止められます。</p>
     </div>
     <div class="pm-card" style="padding:22px;margin-bottom:48px">
       <div id="coord-ops-body"><div class="pm-loading">読み込み中…</div></div>
@@ -40,6 +41,40 @@ export async function mountOpsCoordinate(el) {
     </div>`;
 
   const body = el.querySelector('#coord-ops-body');
+
+  // チャットを終了する画面（依頼者へのひとことと、コーディネーターの報酬を選ぶ）。
+  const stopMount = document.createElement('div');
+  document.body.appendChild(stopMount);
+  function openStop(b, { canReward, coordinator }) {
+    stopMount.innerHTML = `
+    <div class="pm-modal-overlay is-open">
+      <div class="pm-modal-backdrop"></div>
+      <div class="pm-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="coord-stop-title" style="max-width:460px">
+        <div class="pm-modal-head"><div id="coord-stop-title" style="font:700 15px var(--pm-font-body)">チャットを終了する</div><button class="pm-modal-close" aria-label="閉じる">×</button></div>
+        <div style="padding:18px 20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto">
+          <div style="font:13px/1.8 var(--pm-font-body)"><b>${escapeHtml(b.customer_name || '')} 様</b>（${md(b.booking_date)} 撮影${coordinator ? `・担当：${escapeHtml(coordinator)}` : ''}）<br>どちらからもメッセージを送れなくなります。やり取りは残り、あとで再開もできます。撮影の予約はそのままです。</div>
+          <div class="pm-field"><label for="coord-stop-message">お客様へのひとこと（任意）</label><textarea class="pm-textarea" id="coord-stop-message" rows="3" maxlength="500" placeholder="例）このあとの服装のご相談は、運営がメールで承ります。"></textarea></div>
+          ${canReward ? `<label style="display:flex;gap:10px;align-items:flex-start;font:13px/1.7 var(--pm-font-body);cursor:pointer"><input type="checkbox" id="coord-stop-reward" checked style="margin-top:4px"><span>コーディネーターに報酬 ${yen(COORDINATE_REWARD)} を付ける<br><span style="${small}">提案の途中でも、対応した分として1件分を付けます。</span></span></label>` : ''}
+          <div style="${small}">お客様（メール・LINE）${coordinator ? 'とコーディネーター（メール）' : ''}にお知らせが届きます。オプション料金を返金するときは、Stripeの画面で行ってください（自動では返金されません）。</div>
+          <button class="pm-btn pm-btn-primary" id="coord-stop-go">このチャットを終了する</button>
+        </div>
+      </div>
+    </div>`;
+    const close = () => { stopMount.innerHTML = ''; };
+    stopMount.querySelector('.pm-modal-backdrop').addEventListener('click', close);
+    stopMount.querySelector('.pm-modal-close').addEventListener('click', close);
+    stopMount.querySelector('#coord-stop-go').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      const reward = stopMount.querySelector('#coord-stop-reward');
+      btn.disabled = true;
+      try {
+        const res = await coordOps('stop', { booking_id: b.id, message: stopMount.querySelector('#coord-stop-message').value, reward: !!(reward && reward.checked) });
+        close();
+        if (res.reward_failed) alert('チャットは終了しましたが、報酬を付けられませんでした。一度再開してから、もう一度終了してください。');
+        await load();
+      } catch (err) { alert(err.message); btn.disabled = false; }
+    });
+  }
 
   async function load() {
     let data;
@@ -67,11 +102,13 @@ export async function mountOpsCoordinate(el) {
     const row = (b, { assign }) => `<div class="pm-card" style="${box}${b.status === 'canceled' ? ';background:var(--pm-bg)' : ''}">
       <div style="flex:1 1 240px;min-width:0">
         <div style="font:700 13px var(--pm-font-body)">${escapeHtml(b.customer_name || '')} 様 <span style="${small}">撮影 ${md(b.booking_date)}（${dayOf(b.booking_date)}）${String(b.start_time).slice(0, 5)}〜${b.order_number ? `・${escapeHtml(b.order_number)}` : ''}</span></div>
-        <div style="${small}">${b.status === 'canceled' ? 'キャンセル' : b.coordinate_done_at ? `完了（${md(jstDateIso(new Date(b.coordinate_done_at)))}）` : b.coordinator_id ? 'やり取り中' : '<b style="color:var(--pm-warn-text)">担当が未定</b>'}${b.coordinator_id ? `・担当：${escapeHtml(nameOf[b.coordinator_id] || '（不明）')}` : ''}</div>
+        <div style="${small}">${b.chat_stopped_at ? `<b style="color:var(--pm-warn-text)">チャット終了中（${md(jstDateIso(new Date(b.chat_stopped_at)))}〜）</b>` : ''}${b.chat_stopped_at && b.status !== 'canceled' && !b.coordinate_done_at ? '' : b.chat_stopped_at ? '・' : ''}${b.status === 'canceled' ? 'キャンセル' : b.coordinate_done_at ? `完了（${md(jstDateIso(new Date(b.coordinate_done_at)))}）` : b.chat_stopped_at ? '' : b.coordinator_id ? 'やり取り中' : '<b style="color:var(--pm-warn-text)">担当が未定</b>'}${b.coordinator_id ? `・担当：${escapeHtml(nameOf[b.coordinator_id] || '（不明）')}` : ''}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        ${assign ? `${select(b)}<button class="pm-btn-outline coord-assign" data-id="${b.id}" style="font-size:12px;padding:6px 12px">${b.coordinator_id ? '担当を変える' : '割り当てる'}</button>` : ''}
+        ${assign && !b.chat_stopped_at ? `${select(b)}<button class="pm-btn-outline coord-assign" data-id="${b.id}" style="font-size:12px;padding:6px 12px">${b.coordinator_id ? '担当を変える' : '割り当てる'}</button>` : ''}
         <button class="pm-btn-outline coord-view" data-id="${b.id}" style="font-size:12px;padding:6px 12px">チャットを見る</button>
+        ${b.chat_stopped_at && coordinateChatOpen(b) ? `<button class="pm-btn-outline coord-resume" data-id="${b.id}" style="font-size:12px;padding:6px 12px">チャットを再開する</button>` : ''}
+        ${!b.chat_stopped_at && data.can_stop && coordinateChatOpen(b) ? `<button class="pm-btn-danger-outline coord-stop" data-id="${b.id}" style="font-size:12px;padding:6px 12px">チャットを終了する</button>` : ''}
       </div>
     </div>`;
     const list = (items, opts, empty) => (items.length ? items.map((b) => row(b, opts)).join('') : `<div style="${small}">${empty}</div>`);
@@ -121,6 +158,16 @@ export async function mountOpsCoordinate(el) {
       try { await coordOps('assign', { booking_id: b.id, coordinator_id: sel.value }); await load(); } catch (err) { alert(err.message); btn.disabled = false; }
     }));
     body.querySelectorAll('.coord-view').forEach((btn) => btn.addEventListener('click', () => chat.open(btn.dataset.id, 'ops')));
+    body.querySelectorAll('.coord-stop').forEach((btn) => btn.addEventListener('click', () => {
+      const b = bookings.find((x) => x.id === btn.dataset.id);
+      const paid = (data.rewards || []).some((r) => r.booking_id === b.id);
+      openStop(b, { canReward: !!b.coordinator_id && !b.coordinate_done_at && !paid, coordinator: nameOf[b.coordinator_id] || '' });
+    }));
+    body.querySelectorAll('.coord-resume').forEach((btn) => btn.addEventListener('click', async () => {
+      if (!confirm('チャットを再開します。依頼者とコーディネーターにお知らせが届き、またメッセージを送れるようになります。よろしいですか？')) return;
+      btn.disabled = true;
+      try { await coordOps('resume', { booking_id: btn.dataset.id }); await load(); } catch (err) { alert(err.message); btn.disabled = false; }
+    }));
     body.querySelectorAll('.coord-release').forEach((btn) => btn.addEventListener('click', async () => {
       if (!confirm(`${btn.dataset.label} を振り込みましたか？「振込済み」にすると、コーディネーターの画面にも振込済みと出ます。`)) return;
       btn.disabled = true;
