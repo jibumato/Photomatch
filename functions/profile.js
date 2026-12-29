@@ -33,7 +33,7 @@ export function profileLd(p, url) {
 }
 
 // 取ってきたデータで profile.html を埋める（テストしやすいように、取得とは分けてある）。
-export function renderProfilePage(html, p, plans, reviews) {
+export function renderProfilePage(html, p, plans, reviews, planName = null) {
   const url = `${SITE}/profile?id=${encodeURIComponent(p.id)}`;
   if (p.is_visible === false) {
     return html.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
@@ -53,7 +53,7 @@ export function renderProfilePage(html, p, plans, reviews) {
   out = fillContainer(out, 'pm-bio', escapeHtml(profileBioText(p)));
   out = fillContainer(out, 'pm-price-comment', escapeHtml(profilePriceCommentText(p)));
   if (hasRating(p)) out = fillContainer(out, 'pm-rating-line', profileRatingLineHtml(p));
-  out = fillContainer(out, 'pm-plans', isBookablePhotographer(p) ? profilePlansHtml(p, plans) : profilePausedHtml());
+  out = fillContainer(out, 'pm-plans', isBookablePhotographer(p) ? profilePlansHtml(p, plans, planName) : profilePausedHtml());
   if (reviews.length) {
     out = removeAttr(out, 'pm-reviews-section', 'hidden');
     out = fillContainer(out, 'pm-reviews', profileReviewsHtml(reviews));
@@ -63,7 +63,8 @@ export function renderProfilePage(html, p, plans, reviews) {
 
 export async function onRequestGet(context) {
   const res = await context.next();
-  const id = new URL(context.request.url).searchParams.get('id');
+  const query = new URL(context.request.url).searchParams;
+  const id = query.get('id');
   if (!id || res.status !== 200 || !(res.headers.get('content-type') || '').includes('text/html')) return res;
   const original = await res.text();
   const headers = new Headers(res.headers);
@@ -72,7 +73,7 @@ export async function onRequestGet(context) {
     const p = await getPublicPhotographer(id);
     if (!p) return new Response(original, { status: 200, headers });
     const [plans, reviews] = await Promise.all([getPublicPlans(id), getPublicReviews(id)]);
-    return new Response(renderProfilePage(original, p, plans, reviews), { status: 200, headers });
+    return new Response(renderProfilePage(original, p, plans, reviews, query.get('plan')), { status: 200, headers });
   } catch (err) {
     console.error('profile prerender failed', err);
     return new Response(original, { status: 200, headers });

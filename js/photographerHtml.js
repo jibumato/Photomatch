@@ -116,18 +116,42 @@ export const profileRatingLineHtml = (p) => `<span style="color:var(--pm-star)">
 
 export const profilePausedHtml = () => `<div class="pm-empty">${t('profile.paused')}</div>`;
 
-export function profilePlansHtml(p, plans) {
-  return plans.map((plan, idx) => `
-        <a href="booking.html?id=${p.id}&plan=${idx}" class="pm-card" style="display:block;border-radius:14px;padding:16px;text-decoration:none;color:inherit">
-          <div style="font:600 13px var(--pm-font-body);color:var(--pm-text-3);margin-bottom:6px">${planNameText(plan.name)}</div>
-          ${plan.original_price ? `<div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+const planPriceHtml = (plan) => `${plan.original_price ? `<div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
             <span style="font:600 12px var(--pm-font-num);color:var(--pm-text-muted);text-decoration:line-through">¥${plan.original_price.toLocaleString()}</span>
             <span style="font:700 10px var(--pm-font-body);color:#fff;background:var(--pm-warn);padding:2px 7px;border-radius:100px">${discountLabelText(plan.discount_label) || ''}</span>
           </div>` : ''}
-          <div style="font:700 18px var(--pm-font-body);margin-bottom:2px">¥${plan.price.toLocaleString()}<span style="font:11px var(--pm-font-body);color:var(--pm-text-3)">${taxIncludedSuffix()}</span></div>
+          <div style="font:700 18px var(--pm-font-body);margin-bottom:2px">¥${plan.price.toLocaleString()}<span style="font:11px var(--pm-font-body);color:var(--pm-text-3)">${taxIncludedSuffix()}</span></div>`;
+
+const planCardHtml = (p, plan, idx) => `
+        <a href="booking.html?id=${encodeURIComponent(p.id)}&plan=${idx}" class="pm-card" style="display:block;border-radius:14px;padding:16px;text-decoration:none;color:inherit">
+          <div style="font:600 13px var(--pm-font-body);color:var(--pm-text-3);margin-bottom:6px">${planNameText(plan.name)}</div>
+          ${planPriceHtml(plan)}
           <div style="font:12px/1.6 var(--pm-font-body);color:var(--pm-text-3);margin-bottom:12px">${planDescText(plan.description) || ''}</div>
           <div style="text-align:center;background:var(--pm-bg-mint);color:oklch(0.42 0.13 210);border-radius:8px;padding:9px 6px;font:700 12px/1.5 var(--pm-font-body);text-wrap:balance;word-break:auto-phrase">${t('profile.bookThisPlan')}</div>
-        </a>`).join('') || `<div class="pm-empty">${t('profile.plansEmpty')}</div>`;
+        </a>`;
+
+// planName：トップの料金カードなどで選んで来たプラン（?plan=名前）。このカメラマンが受け付けていれば、
+// そのプランだけを「選択中」として出し、ほかのプランは折りたたむ（同じプラン選びを2回させないため）。
+// 予約画面へ渡す番号（plan=）は、いつも plans の並び順。
+export function profilePlansHtml(p, plans, planName = null) {
+  const chosen = planName ? plans.findIndex((pl) => pl.name === planName) : -1;
+  if (chosen < 0) return plans.map((plan, idx) => planCardHtml(p, plan, idx)).join('') || `<div class="pm-empty">${t('profile.plansEmpty')}</div>`;
+  const plan = plans[chosen];
+  const others = plans.map((pl, idx) => (idx === chosen ? '' : planCardHtml(p, pl, idx))).join('');
+  return `
+        <a href="booking.html?id=${encodeURIComponent(p.id)}&plan=${chosen}" class="pm-card pm-plan-chosen">
+          <div>
+            <span class="pm-plan-chosen-tag">✓ ${t('profile.chosenPlan')}</span>
+            <div style="font:700 16px var(--pm-font-body);margin:8px 0 4px">${planNameText(plan.name)}</div>
+            ${planPriceHtml(plan)}
+            <div style="font:12px/1.6 var(--pm-font-body);color:var(--pm-text-3)">${planDescText(plan.description) || ''}</div>
+          </div>
+          <span class="pm-btn pm-btn-primary">${t('profile.bookThisPlan')}</span>
+        </a>${others ? `
+        <details class="pm-plan-others">
+          <summary>${t('profile.otherPlans')}</summary>
+          <div>${others}</div>
+        </details>` : ''}`;
 }
 
 export function profileReviewsHtml(reviews) {

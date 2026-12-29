@@ -1569,3 +1569,22 @@ revoke all on customer_notes from anon, authenticated;
 -- プロフィール・予約画面・空き枠一覧（プランを選んで来たとき）に出ず、決済でも断る。
 -- 既存のプランはすべて true（受付中）で始まる。書き換えは service_role（運営の API）だけ。
 alter table plans add column if not exists is_active boolean not null default true;
+
+-- ============================================================
+-- コーデのチャットの状態（はじめの質問の回答・運営による終了）
+-- ============================================================
+-- intake：依頼者が「はじめの質問」に答えた内容（js/data.js の COORD_INTAKE_FIELDS の key）。
+-- stopped_at：運営がチャットを終了した日時（入っているあいだは、どちらも送れない。再開すると null）。
+-- サーバー（functions/api/coordinate/*、service role）からだけ読み書きする。
+-- この表がまだ無いあいだは、チャットは今までどおり使える（質問と終了のボタンだけ出ない）。
+create table if not exists coord_chats (
+  booking_id uuid primary key references bookings(id) on delete cascade,
+  intake jsonb,
+  intake_at timestamptz,
+  stopped_at timestamptz,
+  stopped_by uuid references profiles(id) on delete set null,
+  stop_message text,
+  created_at timestamptz not null default now()
+);
+alter table coord_chats enable row level security;
+revoke all on coord_chats from anon, authenticated;

@@ -14,6 +14,8 @@ const params = new URLSearchParams(location.search);
 // カメラマンの指定がないときは、カメラマン一覧へ（以前はサンプルのカメラマン p1 を出していた）。
 const id = params.get('id');
 if (!id) { location.replace('search.html'); throw new Error('no photographer id'); }
+// 一覧へ戻って別のカメラマンを選んでも、選んだプランを引き継ぐ。
+if (params.get('plan')) document.querySelector('.pm-back-link').href = `search.html?plan=${encodeURIComponent(params.get('plan'))}`;
 
 // 中身はサーバー（functions/profile.js）でも入れて返している（JavaScript を実行しない AI 検索・検索エンジン向け）。
 // ここでは同じ HTML（js/photographerHtml.js）で描き直し、予約ボタンなどの動きを付ける。
@@ -58,7 +60,7 @@ if (!id) { location.replace('search.html'); throw new Error('no photographer id'
       document.getElementById('pm-book-btn').href = `booking.html?id=${photographer.id}${wanted >= 0 ? `&plan=${wanted}` : ''}`;
       // アクセス解析：予約できるカメラマンのページを見た（離脱の把握用）。
       trackEvent('view_item', { items: [{ item_id: String(photographer.id), item_category: 'photographer' }] });
-      document.getElementById('pm-plans').innerHTML = profilePlansHtml(photographer, plans);
+      document.getElementById('pm-plans').innerHTML = profilePlansHtml(photographer, plans, params.get('plan'));
     }
 
     document.getElementById('pm-reviews-section').hidden = reviews.length === 0;

@@ -574,7 +574,7 @@ function bankAccountFormHtml(account) {
   return `
     <div style="font:700 15px var(--pm-font-body);margin-bottom:6px">報酬の振込先を登録する</div>
     <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px">お客様からのお支払いは一旦PhotoMatchでお預かりし、納品月末締め・翌月25日払い（納品した月の翌月25日）で運営より銀行振込にてお支払いします。報酬（税込）は撮影1件につき、スマホプラン¥3,000、スタンダード・スタンダードプラス・結婚相談所プラン¥4,000で、オプションのある予約は1予約につき¥1,500を加算します（「あんしん振替プラン」「異性スタッフ写真セレクト」「服装コーディネート」は対象外）。撮影延長は別に、延長15分ごとに¥1,500を加算します（インボイス登録の有無にかかわらず同額です）。お客様都合のキャンセルの場合は、補償として前日¥1,000・当日¥2,000（税込）をお支払いします。</p>
-    <p style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-muted);margin:-8px 0 14px">※振込先がPayPay銀行以外の場合は、振込手数料（金融機関所定の額）を差し引いてお振込みします。</p>
+    <p style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-muted);margin:-8px 0 14px">※25日が土日・祝日の場合は、前の営業日にお振込みします。振込先がPayPay銀行以外の場合は、振込手数料（金融機関所定の額）を差し引いてお振込みします。</p>
     <div style="display:flex;flex-direction:column;gap:14px;max-width:400px">
       <div class="pm-field">
         <label>金融機関名</label>

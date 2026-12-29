@@ -28,8 +28,9 @@ function fail(text) {
 function cardHtml(b, today) {
   const ended = b.status === 'canceled' || b.booking_date < today;
   const lm = b.last_message;
-  const waiting = !ended && lm && lm.sender_role === 'client';
+  const waiting = !ended && !b.chat_stopped && lm && lm.sender_role === 'client';
   const badge = b.status === 'canceled' ? '<b style="color:var(--pm-text-3)">キャンセル</b>'
+    : b.chat_stopped ? '<b style="color:var(--pm-warn-text)">運営がチャットを終了しました（返信は不要です）</b>'
     : b.coordinate_done_at ? `<b style="color:oklch(0.4 0.12 160)">完了（${md(jstDateIso(new Date(b.coordinate_done_at)))}）</b>`
     : waiting ? '<b style="color:oklch(0.55 0.15 40)">● 依頼者からの返信あり</b>'
     : lm ? '<span>やり取り中</span>' : '<span>まだメッセージはありません</span>';
@@ -40,7 +41,7 @@ function cardHtml(b, today) {
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="pm-btn pm-btn-primary co-chat" data-id="${escapeHtml(b.id)}" style="font-size:12px;padding:8px 16px">チャットを開く</button>
-      ${!ended && !b.coordinate_done_at ? `<button class="pm-btn-outline co-done" data-id="${escapeHtml(b.id)}" style="font-size:12px;padding:8px 14px">提案を完了にする</button>` : ''}
+      ${!ended && !b.chat_stopped && !b.coordinate_done_at ? `<button class="pm-btn-outline co-done" data-id="${escapeHtml(b.id)}" style="font-size:12px;padding:8px 14px">提案を完了にする</button>` : ''}
     </div>
   </div>`;
 }
@@ -67,7 +68,7 @@ function bankHtml(bank) {
   const v = (k) => (a[k] ? escapeHtml(a[k]) : '');
   return `<div style="font:700 15px var(--pm-font-body);margin-bottom:6px">報酬の振込先${bank ? '<span style="margin-left:8px;padding:2px 10px;border-radius:100px;font:700 11px var(--pm-font-body);background:oklch(0.94 0.07 150);color:oklch(0.4 0.12 155)">登録済み</span>' : '<span style="margin-left:8px;padding:2px 10px;border-radius:100px;font:700 11px var(--pm-font-body);background:oklch(0.95 0.05 60);color:oklch(0.5 0.13 50)">未登録</span>'}</div>
     <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px">報酬は、完了した月の月末締め・翌月25日に、運営からこの口座へ振り込みます。</p>
-    <p style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-muted);margin:-8px 0 14px">※振込先がPayPay銀行以外の場合は、振込手数料（金融機関所定の額）を差し引いてお振込みします。</p>
+    <p style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-muted);margin:-8px 0 14px">※25日が土日・祝日の場合は、前の営業日にお振込みします。振込先がPayPay銀行以外の場合は、振込手数料（金融機関所定の額）を差し引いてお振込みします。</p>
     <div style="display:flex;flex-direction:column;gap:14px;max-width:400px">
       <div class="pm-field"><label for="co-bank-name">金融機関名</label><input class="pm-input" type="text" id="co-bank-name" placeholder="例）〇〇銀行" value="${v('bank_name')}"></div>
       <div class="pm-field"><label for="co-branch-name">支店名</label><input class="pm-input" type="text" id="co-branch-name" placeholder="例）〇〇支店" value="${v('branch_name')}"></div>
@@ -119,7 +120,7 @@ async function load() {
   const bookings = data.bookings || [];
   document.getElementById('co-name').textContent = `${data.coordinator.name} さん`;
   document.getElementById('co-reward').innerHTML = rewardHtml(data.rewards || []);
-  const active = bookings.filter((b) => b.status !== 'canceled' && b.booking_date >= today && !b.coordinate_done_at);
+  const active = bookings.filter((b) => b.status !== 'canceled' && b.booking_date >= today && !b.coordinate_done_at && !b.chat_stopped);
   const ended = bookings.filter((b) => !active.includes(b)).sort((a, b) => (a.booking_date < b.booking_date ? 1 : -1));
   document.getElementById('co-todo').innerHTML = active.length ? active.map((b) => cardHtml(b, today)).join('') : '<div class="pm-empty" style="margin:0">いま担当の予約はありません。運営が担当を割り当てると、メールでお知らせします。</div>';
   document.getElementById('co-done').innerHTML = ended.length ? ended.map((b) => cardHtml(b, today)).join('') : '<div class="pm-empty" style="margin:0">まだありません。</div>';
