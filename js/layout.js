@@ -61,6 +61,7 @@ function footerHtml() {
       <a href="terms.html?key=company" data-i18n="footer.company">運営会社</a>
       <a href="column.html" data-i18n="footer.column">コラム</a>
       <a href="recruit.html" data-i18n="footer.recruit">カメラマン募集</a>
+      <a href="coordinator-recruit.html" data-i18n="footer.coordinatorRecruit">コーディネーター募集</a>
       <a href="terms.html?key=tokushoho" data-i18n="footer.tokushoho">特定商取引法に基づく表記</a>
       <a href="terms.html?key=privacy" data-i18n="footer.privacy">プライバシーポリシー</a>
       <a href="terms.html?key=terms" data-i18n="footer.terms">利用規約</a>

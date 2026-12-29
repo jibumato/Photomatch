@@ -238,6 +238,7 @@ const STATIC_PAGES = [
   { path: 'search.html', priority: '0.9', changefreq: 'weekly' },
   // monitor.html は募集を非表示にしている間は載せない（noindex。README「モニター価格」）。
   { path: 'recruit.html', priority: '0.4', changefreq: 'monthly' },
+  { path: 'coordinator-recruit.html', priority: '0.4', changefreq: 'monthly' },
   { path: 'column.html', priority: '0.8', changefreq: 'weekly' },
   { path: 'meeting-points.html', priority: '0.7', changefreq: 'monthly' },
   { path: 'terms.html', priority: '0.3', changefreq: 'yearly' },

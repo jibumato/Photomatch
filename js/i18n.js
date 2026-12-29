@@ -69,6 +69,7 @@ const DICT = {
   'footer.column': { ja: 'コラム', en: 'Column' },
   'footer.monitor': { ja: 'モニター価格プラン募集', en: 'Monitor Pricing' },
   'footer.recruit': { ja: 'カメラマン募集', en: 'Join as a Photographer' },
+  'footer.coordinatorRecruit': { ja: 'コーディネーター募集', en: 'Join as a Coordinator' },
   'footer.tokushoho': { ja: '特定商取引法に基づく表記', en: 'Legal Notice' },
   'footer.privacy': { ja: 'プライバシーポリシー', en: 'Privacy Policy' },
   'footer.terms': { ja: '利用規約', en: 'Terms of Service' },

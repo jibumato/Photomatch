@@ -1,0 +1,178 @@
+// コーディネーター募集ページ（coordinator-recruit.html）。見た目と動きはカメラマン募集（recruit.js）と同じ。
+// 応募フォームを送ると /api/recruit/coordinator が運営にメールで知らせる。応募内容はDBには保存しない。
+import { mountLayout } from '../layout.js';
+import { trackEvent } from '../analytics.js';
+import { escapeHtml } from '../util.js';
+import { COORDINATOR_RECRUIT_LIMITS as LIMITS, COORDINATE_REWARD } from '../data.js';
+
+mountLayout({ primaryAction: { href: '#apply', label: '応募する' } });
+
+// 月の報酬シミュレーター：コーデ提案1件の報酬（COORDINATE_REWARD）× 件数。
+{
+  const range = document.getElementById('cr-sim-n');
+  const nv = document.getElementById('cr-sim-nv');
+  const out = document.getElementById('cr-sim-total');
+  if (range && nv && out) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let shown = 5 * COORDINATE_REWARD;
+    let raf = 0;
+    const yen = (n) => `¥${Math.round(n).toLocaleString('en-US')}`;
+    const render = (animate) => {
+      const n = Number(range.value);
+      const total = n * COORDINATE_REWARD;
+      nv.textContent = String(n);
+      range.style.setProperty('--p', `${((n - Number(range.min)) / (Number(range.max) - Number(range.min))) * 100}%`);
+      cancelAnimationFrame(raf);
+      if (calm || !animate) { shown = total; out.textContent = yen(total); return; }
+      const from = shown;
+      const start = performance.now();
+      const tick = (now) => {
+        const k = Math.min(1, (now - start) / 300);
+        shown = from + (total - from) * (1 - (1 - k) ** 3);
+        out.textContent = yen(shown);
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      out.classList.remove('is-bump'); void out.offsetWidth; out.classList.add('is-bump');
+    };
+    range.addEventListener('input', () => render(true));
+    render(false);
+  }
+}
+
+// PC：マウスを載せている間だけ、最初の画面のイラストとメリットのカードを少し傾ける。
+if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  document.querySelectorAll('.hero .art, .merit').forEach((el) => {
+    el.classList.add('rc-tilt');
+    const max = el.classList.contains('art') ? 4 : 6;
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.classList.add('is-tilting');
+      el.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * max).toFixed(2)}deg`);
+      el.style.setProperty('--rx', `${((0.5 - (e.clientY - r.top) / r.height) * max).toFixed(2)}deg`);
+    });
+    el.addEventListener('pointerleave', () => {
+      el.classList.remove('is-tilting');
+      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--rx', '0deg');
+    });
+  });
+}
+
+// 各セクションの表示に合わせて、イラストとカードを一度だけ動かす。
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.add('shown');
+      observer.unobserve(target);
+    });
+  }, { rootMargin: '0px 0px -4% 0px' });
+  document.querySelectorAll('.row, .scene, .chat, .merit, .steps li, .sheet, .rule, .label, .story h3').forEach((element) => observer.observe(element));
+}
+
+// スマホでは応募ボタンやフォームが見えている間、固定ボタンを隠す。
+{
+  const bar = document.getElementById('rc-mobile-cta');
+  const visible = new Set();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      });
+      bar.hidden = visible.size > 0;
+    });
+    document.querySelectorAll('main .rc-cta, #apply').forEach((element) => observer.observe(element));
+  }
+}
+
+const root = document.getElementById('rc-form-root');
+const openedAt = Date.now();
+
+const field = (id, label, input, { required = true, hint = '' } = {}) => `
+  <div class="pm-field">
+    <label for="${id}">${label}${required ? '<span class="pm-req">*</span>' : '<span style="font-weight:400;color:var(--pm-text-3);margin-left:6px">任意</span>'}</label>
+    ${input}
+    ${hint ? `<div class="rc-hint" id="${id}-hint">${hint}</div>` : ''}
+  </div>`;
+const fieldAttributes = ({ required = true, describedBy } = {}) => `${required ? ' required' : ''}${describedBy ? ` aria-describedby="${describedBy}"` : ''}`;
+const text = (id, { type = 'text', max, placeholder = '', auto = '', ...attributes } = {}) => `<input class="pm-input" id="${id}" type="${type}" maxlength="${max}" placeholder="${escapeHtml(placeholder)}"${auto ? ` autocomplete="${auto}"` : ''}${fieldAttributes(attributes)}>`;
+const area = (id, { max, placeholder = '', rows = 3, ...attributes } = {}) => `<textarea class="pm-textarea" id="${id}" rows="${rows}" maxlength="${max}" placeholder="${escapeHtml(placeholder)}"${fieldAttributes(attributes)}></textarea>`;
+
+root.innerHTML = `
+  <form class="pm-card rc-form" id="rc-form" novalidate>
+    ${field('rc-name', 'お名前', text('rc-name', { max: LIMITS.name, placeholder: '例）山田 花子', auto: 'name' }))}
+    ${field('rc-email', 'メールアドレス', text('rc-email', { type: 'email', max: LIMITS.email, placeholder: '例）hanako@example.com', auto: 'email', describedBy: 'rc-email-hint' }), { hint: '選考の結果は、こちらにお送りします。' })}
+    ${field('rc-phone', '電話番号', text('rc-phone', { type: 'tel', max: LIMITS.phone, placeholder: '例）090-1234-5678', auto: 'tel' }))}
+    ${field('rc-experience', 'アパレルの経験', area('rc-experience', { max: LIMITS.experience, placeholder: '例）セレクトショップで販売5年（メンズ・レディース）。店長として、お客様のコーディネート提案を担当していました。' }))}
+    ${field('rc-style', '得意なテイスト・対応できるコーデ', area('rc-style', { max: LIMITS.style, rows: 2, placeholder: '例）きれいめカジュアル、メンズ・レディースどちらも対応できます' }))}
+    ${field('rc-portfolio', 'コーデの例のURL', text('rc-portfolio', { type: 'url', max: LIMITS.url, placeholder: 'https://', required: false, describedBy: 'rc-portfolio-hint' }), { required: false, hint: 'Instagram・ブログ・WEARなど、ご自身のコーデや提案が見られるページがあれば。' })}
+    ${field('rc-availability', '返信できる時間帯・月の件数の目安', area('rc-availability', { max: LIMITS.availability, rows: 2, placeholder: '例）平日の夜と土日。月に4〜8件くらい' }))}
+    ${field('rc-message', '応募のきっかけ・自己PR', area('rc-message', { max: LIMITS.message, rows: 4, required: false }), { required: false })}
+    <div class="rc-hp" aria-hidden="true"><label>会社のWebサイト<input type="text" id="rc-website" tabindex="-1" autocomplete="off"></label></div>
+    <label class="rc-agree">
+      <input type="checkbox" id="rc-agree" required>
+      <span>18歳以上で、<a href="terms.html?key=privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します<span class="pm-req">*</span></span>
+    </label>
+    <div class="pm-error-text" id="rc-error" role="alert" tabindex="-1" hidden></div>
+    <button type="submit" class="pm-btn pm-btn-primary pm-btn-block" id="rc-submit">この内容で応募する</button>
+  </form>`;
+
+const $ = (id) => document.getElementById(id);
+const showError = (message) => {
+  const error = $('rc-error');
+  error.hidden = !message;
+  error.textContent = message;
+  if (message) error.focus();
+};
+
+$('rc-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    name: $('rc-name').value.trim(),
+    email: $('rc-email').value.trim(),
+    phone: $('rc-phone').value.trim(),
+    experience: $('rc-experience').value.trim(),
+    style: $('rc-style').value.trim(),
+    portfolio: $('rc-portfolio').value.trim(),
+    availability: $('rc-availability').value.trim(),
+    message: $('rc-message').value.trim(),
+    agree: $('rc-agree').checked,
+    website: $('rc-website').value,
+    elapsed_ms: Date.now() - openedAt,
+  };
+  const missing = [
+    [!payload.name, 'お名前'], [!payload.email, 'メールアドレス'], [!payload.phone, '電話番号'],
+    [!payload.experience, 'アパレルの経験'], [!payload.style, '得意なテイスト・対応できるコーデ'],
+    [!payload.availability, '返信できる時間帯・月の件数の目安'],
+  ].filter(([m]) => m).map(([, l]) => l);
+  if (missing.length) { showError(`次の項目を入力してください：${missing.join('、')}`); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) { showError('メールアドレスの形式を確認してください。'); return; }
+  if (payload.portfolio && !/^https?:\/\/\S+$/i.test(payload.portfolio)) { showError('コーデの例のURLは http:// または https:// から入力してください。'); return; }
+  if (!payload.agree) { showError('プライバシーポリシーへの同意にチェックしてください。'); return; }
+
+  const btn = $('rc-submit');
+  const submitLabel = btn.textContent;
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = '送信中…';
+  showError('');
+  try {
+    const res = await fetch('/api/recruit/coordinator', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || '送信に失敗しました。時間をおいて再度お試しください。');
+    trackEvent('coordinator_apply');
+    root.innerHTML = `<div class="pm-card rc-done">
+      <div class="rc-done-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <div style="font:700 18px var(--pm-font-body);margin-bottom:10px">ご応募ありがとうございます</div>
+      <p class="rc-p" style="margin:0">${escapeHtml(payload.name)} 様のご応募を受け付けました。内容を拝見のうえ、<b>${escapeHtml(payload.email)}</b> 宛てにご連絡します。<br>迷惑メールフォルダに振り分けられることがあるため、info.photomatch@gmail.com からのメールを受け取れるようにしておいてください。</p>
+    </div>`;
+    root.scrollIntoView({ block: 'start' });
+  } catch (err) {
+    showError(err.message);
+    btn.removeAttribute('aria-busy');
+    btn.textContent = submitLabel;
+    btn.disabled = false;
+  }
+});
