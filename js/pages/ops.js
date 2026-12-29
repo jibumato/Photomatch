@@ -555,6 +555,7 @@ function bankAccountLineHtml(account) {
   const typeLabel = account.account_type === 'checking' ? '当座' : '普通';
   return `<div style="font:12px/1.8 var(--pm-font-body);color:oklch(0.4 0.02 235);background:var(--pm-bg-mint);border-radius:10px;padding:10px 12px;margin:10px 0">
     振込先：${escapeHtml(account.bank_name)} ${escapeHtml(account.branch_name)} ${typeLabel} ${escapeHtml(account.account_number)}　名義：${escapeHtml(account.account_holder_name)}
+    ${/PayPay/i.test(String(account.bank_name)) ? '' : '<div style="font-size:11px;color:var(--pm-text-3)">PayPay銀行以外のため、振込手数料を差し引いて振り込みます（契約どおり）。</div>'}
   </div>`;
 }
 

@@ -7,7 +7,7 @@ import {
   AREAS, SLOT_TIMES, MONITOR_PLAN_NAMES, monitorPriceFor, monitorBookingCounts, areasFor, HIDDEN_AREAS,
   EXTRA_OPTIONS, COORDINATE_OPTION_KEY, COORDINATE_DEADLINE_DAYS, coordinateBookableFor, CHECKOUT_EXPIRES_MIN, isValidCustomerGender, isValidReferralSource, needsGenderForOptions,
   splitCustomerContact, isValidPhone, EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel,
-  isActivePlan,
+  isActivePlan, COORDINATE_OPTION_ENABLED,
 } from '../../../js/data.js';
 import { verifyUser, restSelect, restInsert, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { bookingWindowError, checkSlot } from '../../_lib/slots.js';
@@ -132,6 +132,9 @@ export async function onRequestPost({ request, env }) {
   // 撮影延長は個数（extend_count）で受け取るので、option_keys からは外す。
   const validOptionKeys = EXTRA_OPTIONS.filter((o) => !o.perUnit).map((o) => o.key).filter((k) => (Array.isArray(optionKeys) ? optionKeys : []).includes(k));
   // 服装コーディネートは、撮影日の5日前までの予約だけ。
+  if (validOptionKeys.includes(COORDINATE_OPTION_KEY) && !COORDINATE_OPTION_ENABLED) {
+    return jsonResponse({ error: '服装コーディネートは、現在お申し込みの受付を休止しています。オプションから外して、もう一度お試しください。' }, 400);
+  }
   if (validOptionKeys.includes(COORDINATE_OPTION_KEY) && !coordinateBookableFor(bookingDate)) {
     return jsonResponse({ error: `服装コーディネートは、撮影日の${COORDINATE_DEADLINE_DAYS}日前までのご予約でお申し込みいただけます。オプションを外すか、日程を選び直してください。` }, 400);
   }
