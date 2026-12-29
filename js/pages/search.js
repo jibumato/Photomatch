@@ -45,6 +45,8 @@ function applyFilters() {
 
 function syncUrl() {
   const params = new URLSearchParams();
+  // 選んだプランも残す（消すと、戻る・再読み込みのあとにプランを選び直すことになる）。
+  if (planParam) params.set('plan', planParam);
   if (state.area) params.set('area', state.area);
   if (state.femaleOnly) params.set('female', '1');
   if (state.englishOnly) params.set('english', '1');

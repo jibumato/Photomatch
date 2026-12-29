@@ -208,10 +208,21 @@ function renderPlanStep() {
 }
 
 // ---------- render: slot select ----------
+// プランを選んで来た人（?plan=）は、そのプランを選んだままプロフィールへ戻る。それ以外はプラン選びへ。
+function bindSlotBackLink() {
+  const link = document.getElementById('slot-back-link');
+  if (planParam != null) {
+    link.textContent = t('booking.plan.back');
+    link.href = `profile.html?id=${encodeURIComponent(photographerId)}&plan=${encodeURIComponent((state.plans[state.planIndex] || {}).name || '')}`;
+    return;
+  }
+  link.href = '#';
+  link.onclick = (e) => { e.preventDefault(); renderPlanStep(); showStep('plan'); };
+}
+
 async function goSlotStep() {
   showStep('slot');
-  document.getElementById('slot-back-link').href = '#';
-  document.getElementById('slot-back-link').onclick = (e) => { e.preventDefault(); planParam != null ? (location.href = `profile.html?id=${photographerId}`) : showStep('plan'); };
+  bindSlotBackLink();
   renderAreaChips();
   const plan = state.plans[state.planIndex];
   document.getElementById('slot-plan-line').textContent = tf('booking.slot.planLine', { plan: planNameText(plan.name), duration: plan.duration_min });
@@ -792,6 +803,12 @@ function renderConfirmPlace(booking) {
       const errorEl = document.getElementById('err-payment');
       errorEl.textContent = t('booking.payment.canceledNotice');
       errorEl.style.display = 'block';
+    } else if (restored && planParam != null && plans[Number(planParam)] && Number(planParam) !== state.planIndex) {
+      // 前に途中まで進めた下書きと、今回選んで来たプランが違うとき：今回のプランを優先し、日時は選び直す
+      // （ご連絡先の入力は下書きのまま使う）。
+      state.planIndex = Number(planParam);
+      state.dayIndex = null; state.slotIndex = null; state.resumeToPayment = false;
+      goSlotStep();
     } else if (restored && state.resumeToPayment && session && state.dayIndex != null && state.slotIndex != null) {
       // Back from the sign-up confirmation or password-reset link: everything
       // was already entered, so go straight to payment.
@@ -817,6 +834,7 @@ function renderConfirmPlace(booking) {
 
 async function goSlotStepFromRestore() {
   showStep('slot');
+  bindSlotBackLink();
   await Promise.all([loadAvailability(), loadWeather()]);
   renderAreaChips();
   const plan = state.plans[state.planIndex];

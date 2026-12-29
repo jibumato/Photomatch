@@ -1672,3 +1672,12 @@ html[lang="en"].pm-theme-newyear .pm-season-ribbon { letter-spacing: 0.01em; }
   .pm-area-hero .pm-sd-plum.is-b { top: 74px; right: 8px; width: 22px; }
   .pm-area-cta .pm-sd-plum.is-gold { top: 12px; right: 12px; width: 18px; }
 }
+
+/* プロフィール：トップなどで選んで来たプラン（選択中）と、折りたたんだほかのプラン */
+.pm-plan-chosen { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 20px; border: 2px solid oklch(0.62 0.13 205); border-radius: 16px; text-decoration: none; color: inherit; }
+.pm-plan-chosen > .pm-btn { flex: 0 1 auto; }
+.pm-plan-chosen-tag { display: inline-block; font: 700 12px var(--pm-font-body); color: oklch(0.42 0.13 210); background: var(--pm-bg-mint); padding: 4px 10px; border-radius: 100px; }
+.pm-plan-others { grid-column: 1 / -1; }
+.pm-plan-others > summary { cursor: pointer; width: fit-content; padding: 10px 2px; font: 600 13px var(--pm-font-body); color: oklch(0.45 0.14 210); }
+.pm-plan-others > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 8px; }
+@media (max-width: 520px) { .pm-plan-chosen > .pm-btn { flex: 1 1 100%; } }

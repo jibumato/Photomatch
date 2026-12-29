@@ -179,6 +179,8 @@ const DICT = {
   'profile.plansEmpty': { ja: 'プラン情報がありません。', en: 'No plans available.' },
   // プランが決まっている人のボタン（料金カード・プロフィールのプラン）。
   'profile.bookThisPlan': { ja: 'このプランの空き枠を見る', en: 'See open times for this plan' },
+  'profile.chosenPlan': { ja: '選択中のプラン', en: 'Your plan' },
+  'profile.otherPlans': { ja: 'ほかのプランに変更する', en: 'Choose a different plan' },
   'profile.bookCta': { ja: '空き枠を見てみる', en: 'See open times' },
   'profile.taxIncluded': { ja: '税込', en: 'tax incl.' },
   'profile.paused': { ja: '現在、こちらのカメラマンは新規のご予約受付を休止しています。', en: 'This photographer is not accepting new bookings right now.' },
