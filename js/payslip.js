@@ -18,17 +18,24 @@
 import {
   photographerPayoutFor, PHOTOGRAPHER_PAYOUT_RATE, OPTION_PAYOUT_PER_ITEM, payoutOptionCount, isPayoutOption, payoutBasisDate, deliveryDueDate, jstDateIso,
   withholdingTaxFor, allocateWithholding, bookedOptionLabel, recordedOrEstimatedTaxDeduction, usesFixedPayout, fixedPayoutParts, onceOptionPayoutCount,
-  staffRewardBasisDate,
+  staffRewardBasisDate, JP_HOLIDAYS,
 } from './data.js';
 
 export const ISSUER = 'PhotoMatch運営事務局';
 
 // 撮影月 "YYYY-MM" の翌月25日など、日付 "YYYY-MM-DD" の翌月25日。
+// 25日が金融機関の休業日（土日・祝日・12/31〜1/3）なら、その前の営業日（契約「6. 報酬」）。
 export function nextMonth25(iso) {
   let [y, m] = iso.split('-').map(Number);
   m += 1;
   if (m === 13) { m = 1; y += 1; }
-  return `${y}-${String(m).padStart(2, '0')}-25`;
+  const d = new Date(Date.UTC(y, m - 1, 25));
+  const closed = (x) => {
+    const s = x.toISOString().slice(0, 10), md = s.slice(5);
+    return [0, 6].includes(x.getUTCDay()) || JP_HOLIDAYS.includes(s) || md === '12-31' || md <= '01-03';
+  };
+  while (closed(d)) d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
 }
 
 // unregistered：インボイス未登録者の額で計算するか（定額ルールだけで使う）。

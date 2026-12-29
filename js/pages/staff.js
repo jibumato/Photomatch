@@ -56,7 +56,7 @@ function rewardHtml(staff, rewards) {
   const months = Object.keys(byMonth).sort().reverse().slice(0, 6);
   const cur = byMonth[thisMonth] || { count: 0, total: 0 };
   return `<div class="pm-card" style="padding:14px 18px">
-    <div style="font:13px/1.8 var(--pm-font-body)">今月送った件数：<b>${cur.count}件</b>　報酬 <b>${yen(cur.total)}</b><span style="color:var(--pm-text-3)">（1件 ${yen(STAFF_PICK_REWARD)}。初めて送ったときだけ付き、送り直しでは増えません。送った月の翌月25日に、カメラマンの報酬と一緒に振り込みます）</span></div>
+    <div style="font:13px/1.8 var(--pm-font-body)">今月送った件数：<b>${cur.count}件</b>　報酬 <b>${yen(cur.total)}</b><span style="color:var(--pm-text-3)">（1件 ${yen(STAFF_PICK_REWARD)}。初めて送ったときだけ付き、送り直しでは増えません。送った月の翌月25日（土日・祝日の場合は前の営業日）に、カメラマンの報酬と一緒に振り込みます）</span></div>
     ${months.length ? `<div style="margin-top:8px;font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3)">${months.map((m) => `${m.replace('-', '年')}月：${byMonth[m].count}件 ${yen(byMonth[m].total)}${byMonth[m].released === byMonth[m].total ? '（振込済み）' : byMonth[m].released ? `（うち振込済み ${yen(byMonth[m].released)}）` : ''}`).join('　／　')}</div>` : ''}
   </div>`;
 }

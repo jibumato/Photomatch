@@ -67,7 +67,7 @@ function bankHtml(bank) {
   const v = (k) => (a[k] ? escapeHtml(a[k]) : '');
   return `<div style="font:700 15px var(--pm-font-body);margin-bottom:6px">報酬の振込先${bank ? '<span style="margin-left:8px;padding:2px 10px;border-radius:100px;font:700 11px var(--pm-font-body);background:oklch(0.94 0.07 150);color:oklch(0.4 0.12 155)">登録済み</span>' : '<span style="margin-left:8px;padding:2px 10px;border-radius:100px;font:700 11px var(--pm-font-body);background:oklch(0.95 0.05 60);color:oklch(0.5 0.13 50)">未登録</span>'}</div>
     <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 14px">報酬は、完了した月の月末締め・翌月25日に、運営からこの口座へ振り込みます。</p>
-    <p style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-muted);margin:-8px 0 14px">※振込先がPayPay銀行以外の場合は、振込手数料（金融機関所定の額）を差し引いてお振込みします。</p>
+    <p style="font:11px/1.7 var(--pm-font-body);color:var(--pm-text-muted);margin:-8px 0 14px">※25日が土日・祝日の場合は、前の営業日にお振込みします。振込先がPayPay銀行以外の場合は、振込手数料（金融機関所定の額）を差し引いてお振込みします。</p>
     <div style="display:flex;flex-direction:column;gap:14px;max-width:400px">
       <div class="pm-field"><label for="co-bank-name">金融機関名</label><input class="pm-input" type="text" id="co-bank-name" placeholder="例）〇〇銀行" value="${v('bank_name')}"></div>
       <div class="pm-field"><label for="co-branch-name">支店名</label><input class="pm-input" type="text" id="co-branch-name" placeholder="例）〇〇支店" value="${v('branch_name')}"></div>
