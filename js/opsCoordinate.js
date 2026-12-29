@@ -98,6 +98,7 @@ export async function mountOpsCoordinate(el) {
       <div style="font:700 14px var(--pm-font-body);margin-bottom:10px">やり取り中（${ongoing.length}件）</div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px">${list(ongoing, { assign: true }, 'いまはありません。')}</div>
       <div style="font:700 14px var(--pm-font-body);margin-bottom:10px">報酬の振込</div>
+      <p style="${small};margin:0 0 10px">表示額は振込手数料を考慮する前の報酬額です。振込手数料は、法令上認められ、委託前に受取人負担の合意がある場合に限り、受取人の負担としてください。それ以外は運営負担です。</p>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px">${ready.length ? ready.map((g) => `<div class="pm-card" style="${box}">
         <div style="flex:1 1 260px;min-width:0"><div style="font:700 13px var(--pm-font-body)">${escapeHtml(nameOf[g.id] || '（不明）')}・${g.month.replace('-', '年')}月完了分：${g.count}件 ${yen(g.total)}</div><div style="${small}">${bankOf(g.id)}</div></div>
         <button class="pm-btn pm-btn-primary coord-release" data-id="${g.id}" data-month="${g.month}" data-label="${escapeHtml(`${nameOf[g.id] || ''} ${g.month.replace('-', '年')}月分 ${yen(g.total)}`)}" style="font-size:12px;padding:8px 14px">振込済みにする</button>
