@@ -575,9 +575,14 @@ export const OPPOSITE_SEX_OPTION_KEY = 'oppositeSexPick';
 export const COORDINATE_OPTION_KEY = 'coordinate';
 export const COORDINATE_DEADLINE_DAYS = 5;
 export const COORDINATE_REWARD = 3000; // 税込・1件
+// 受付のオン・オフ。false の間は、予約画面とマイページの「オプションを追加」に出さず、決済でも断る。
+// すでに申し込み済みの予約（チャット・担当の割り当て・報酬・返金のルール）は、そのまま動く。
+// 再開するときは true に戻す。
+export const COORDINATE_OPTION_ENABLED = false;
 export const hasCoordinate = (b) => ((b && b.options) || []).some((o) => o.key === COORDINATE_OPTION_KEY);
 // その撮影日なら申し込めるか（日本時間で、撮影日の5日前まで）。
 export function coordinateBookableFor(bookingDate, todayIso = jstDateIso()) {
+  if (!COORDINATE_OPTION_ENABLED) return false;
   return !!bookingDate && daysBetweenIso(todayIso, String(bookingDate)) >= COORDINATE_DEADLINE_DAYS;
 }
 // コーディネートのチャットを使える予約か（申し込み済み・キャンセルされていない）。撮影日を過ぎたら読むだけ。
@@ -1322,7 +1327,8 @@ export function retouchScopeFor(plan) {
 }
 // 予約画面に出すオプション。スキンレタッチだけ、プランに合わせて対象の説明を変える。
 export function optionsForPlan(plan) {
-  return EXTRA_OPTIONS.map((o) => {
+  // 受付を休止しているオプション（服装コーディネート）は、選べる一覧に出さない。
+  return EXTRA_OPTIONS.filter((o) => COORDINATE_OPTION_ENABLED || o.key !== COORDINATE_OPTION_KEY).map((o) => {
     if (o.key !== 'retouch') return o;
     const scope = retouchScopeFor(plan);
     return { ...o, desc: scope.ja, descEn: scope.en };
