@@ -1713,3 +1713,6 @@ html[lang="en"].pm-theme-newyear .pm-season-ribbon { letter-spacing: 0.01em; }
 .pm-ph-card-body { display: block; flex: 1; text-decoration: none; color: inherit; }
 .pm-ph-card-foot { display: flex; gap: 8px; padding: 0 16px 16px; }
 .pm-ph-card-foot > a { flex: 1; display: flex; align-items: center; justify-content: center; padding: 11px 8px; font-size: 12px; text-align: center; text-decoration: none; }
+
+/* カメラマンが「ひとこと」や自己紹介を書いていないときは、空の枠や余白を出さない */
+#pm-price-comment:empty, #pm-bio:empty, #pm-rating-line:empty { display: none !important; }

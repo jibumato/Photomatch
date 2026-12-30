@@ -52,9 +52,9 @@ export function photographerCardHtml(p, planParam = null) {
       ${hasRating(p) ? `<div style="display:flex;align-items:center;gap:6px;font:13px var(--pm-font-body);color:oklch(0.4 0.02 235);margin-bottom:8px">
         <span style="color:var(--pm-star)">★</span>${p.rating}<span style="color:var(--pm-text-muted)">${reviewsCountLabel(p.reviews_count)}</span>
       </div>` : ''}
-      <div style="border-top:1px solid var(--pm-border-faint);padding-top:10px">
+      ${cardBlurb(p) ? `<div style="border-top:1px solid var(--pm-border-faint);padding-top:10px">
         <div style="font:13px/1.6 var(--pm-font-body);color:oklch(0.4 0.03 220)">${escapeHtml(cardBlurb(p))}</div>
-      </div>
+      </div>` : ''}
     </div>`;
   if (!planParam) return `
   <a href="${profileHref}" class="pm-card" style="display:block;overflow:hidden;text-decoration:none;color:inherit">${body}
