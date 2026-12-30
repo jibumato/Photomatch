@@ -645,7 +645,6 @@ img.pm-img-fade.is-loaded { opacity: 1; }
 .pm-loc-time-card.is-day .pm-loc-time-sub { color: oklch(0.45 0.03 235); opacity: 1; }
 
 /* 予約のご連絡先：フォームの最後の「お支払いへ進む」（画面下の固定バーと同じボタン） */
-.pm-contact-inline-submit { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--pm-border-soft); text-align: center; }
 
 /* 予約完了ページ：撮影場所（スポットの写真）と集合場所（写真または地図） */
 .pm-confirm-place { margin-top: 20px; padding: 24px; text-align: left; }
@@ -1699,3 +1698,18 @@ html[lang="en"].pm-theme-newyear .pm-season-ribbon { letter-spacing: 0.01em; }
 .pm-coord-answers dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0; }
 .pm-coord-answers dt { max-width: 9em; color: var(--pm-text-3); }
 .pm-coord-answers dd { margin: 0; overflow-wrap: anywhere; }
+
+/* 予約：お支払いの確認（連絡先の画面の最後） */
+.pm-pay-block { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; padding-top: 22px; border-top: 1px solid var(--pm-border-soft); scroll-margin-top: 84px; }
+.pm-pay-block h2 { font: 700 18px var(--pm-font-body); margin: 0; }
+/* 予約：日時選びの上の、カメラマンとプラン */
+.pm-slot-who { display: flex; align-items: center; gap: 14px; margin-top: 12px; font: 13px/1.7 var(--pm-font-body); color: var(--pm-text-3); }
+.pm-slot-who-photo { flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background-size: cover; background-position: center; }
+.pm-slot-who-name { display: flex; flex-wrap: wrap; gap: 0 10px; font-weight: 700; font-size: 15px; color: oklch(0.28 0.02 235); }
+.pm-slot-who-name > span { font-weight: 400; font-size: 13px; }
+.pm-slot-who a { font-weight: 700; color: oklch(0.45 0.14 210); }
+/* 一覧：プランを選んで来た人のカード（プロフィールと、空き枠への2つのボタン） */
+.pm-ph-card { display: flex; flex-direction: column; overflow: hidden; }
+.pm-ph-card-body { display: block; flex: 1; text-decoration: none; color: inherit; }
+.pm-ph-card-foot { display: flex; gap: 8px; padding: 0 16px 16px; }
+.pm-ph-card-foot > a { flex: 1; display: flex; align-items: center; justify-content: center; padding: 11px 8px; font-size: 12px; text-align: center; text-decoration: none; }

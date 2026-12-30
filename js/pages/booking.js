@@ -5,7 +5,7 @@ import { getPhotographer, getPlans, getBooking, getTakenSlots, getOpenShifts, is
 import { mountSheetModal } from '../sheet.js';
 import { loadDailyWeather } from '../weather.js';
 import { takenIntervalsFrom, openSetFrom, isSlotTaken, canStartAt } from '../availability.js';
-import { escapeHtml } from '../util.js';
+import { escapeHtml, safePhotoUrl, hasRating } from '../util.js';
 import { seasonNoteHtml } from '../topSections.js';
 import {
   AREAS, optionsForPlan, bookingOptionItems, SLOT_TIMES, TOTAL_BOOKING_DAYS, buildBookingDays, addMinutes, weatherIconFor,
@@ -13,7 +13,7 @@ import {
   CUSTOMER_GENDERS, needsGenderForOptions, normalizePhone, isValidPhone, bookingCalendarEvent, googleCalendarUrl,
   EXTEND_OPTION_KEY, EXTEND_UNIT_MIN, EXTEND_MAX_COUNT, extendLabel, extendLabelEn, COORDINATE_OPTION_KEY, coordinateBookableFor,
 } from '../data.js';
-import { t, tf, L, getLang, areaText, weekdayText, planNameText, planDescText, discountLabelText, taxIncludedSuffix } from '../i18n.js';
+import { t, tf, L, getLang, areaText, weekdayText, planNameText, planDescText, discountLabelText, taxIncludedSuffix, reviewsCountLabel } from '../i18n.js';
 
 mountLayout();
 
@@ -21,10 +21,18 @@ const params = new URLSearchParams(location.search);
 // カメラマンの指定がないときは、カメラマン一覧へ（以前はサンプルのカメラマン p1 を出していた）。
 const photographerId = params.get('id');
 if (!photographerId) { location.replace('search.html'); throw new Error('no photographer id'); }
+// 選んで来たプラン。一覧からは名前、プロフィールからは並び順の番号で来る。
 const planParam = params.get('plan');
+const fromList = params.get('from') === 'list';
+function chosenPlanIndex(plans) {
+  if (planParam == null) return -1;
+  const byName = plans.findIndex((pl) => pl.name === planParam);
+  if (byName >= 0) return byName;
+  return /^\d+$/.test(planParam) && plans[Number(planParam)] ? Number(planParam) : -1;
+}
 const DRAFT_KEY = 'pm_booking_draft';
 
-const steps = ['plan', 'slot', 'contact', 'payment', 'confirm'];
+const steps = ['plan', 'slot', 'contact', 'confirm'];
 function showStep(name) {
   steps.forEach((s) => { document.getElementById('step-' + s).style.display = s === name ? '' : 'none'; });
   // アクセス解析：どのステップまで進んだか（離脱の把握用。セッションごとに各1回）。完了は purchase で数える。
@@ -70,7 +78,7 @@ function saveDraft() {
       savedAt: Date.now(),
       photographerId, planIndex: state.planIndex, planName: (state.plans[state.planIndex] || {}).name || null, dayIndex: state.dayIndex, slotIndex: state.slotIndex,
       options: state.options, extendCount: state.extendCount, name: state.name, email: state.email, phone: state.phone, gender: state.gender, source: state.source,
-      selectedArea: state.selectedArea, resumeToPayment: state.resumeToPayment,
+      selectedArea: state.selectedArea, resumeToPayment: state.resumeToPayment, agreed: agreeBox.checked,
     }));
   } catch (e) { /* storage unavailable: the flow still works, just without restore */ }
 }
@@ -209,11 +217,27 @@ function renderPlanStep() {
 
 // ---------- render: slot select ----------
 // プランを選んで来た人（?plan=）は、そのプランを選んだままプロフィールへ戻る。それ以外はプラン選びへ。
+const profileHref = () => `profile.html?id=${encodeURIComponent(photographerId)}&plan=${encodeURIComponent(state.plans[state.planIndex].name)}`;
+
+// 日時選びの上に、だれの・どのプランの予約かを出す（一覧から直接来た人は、ここで初めて確認できる）。
+function renderSlotWho() {
+  const p = state.photographer;
+  const plan = state.plans[state.planIndex];
+  const photo = safePhotoUrl(p.photo_url);
+  document.getElementById('slot-who').innerHTML = `
+    ${photo ? `<span class="pm-slot-who-photo" style="background-image:url(${photo})"></span>` : ''}
+    <div>
+      <div class="pm-slot-who-name">${escapeHtml(p.name)}${hasRating(p) ? `<span><span style="color:var(--pm-star)">★</span>${p.rating}${reviewsCountLabel(p.reviews_count)}</span>` : ''}</div>
+      <div id="slot-plan-line">${tf('booking.slot.planLine', { plan: planNameText(plan.name), duration: plan.duration_min, price: `¥${plan.price.toLocaleString()}` })}</div>
+      <a href="${escapeHtml(profileHref())}">${t('booking.slot.profileLink')}</a>
+    </div>`;
+}
+
 function bindSlotBackLink() {
   const link = document.getElementById('slot-back-link');
   if (planParam != null) {
-    link.textContent = t('booking.plan.back');
-    link.href = `profile.html?id=${encodeURIComponent(photographerId)}&plan=${encodeURIComponent((state.plans[state.planIndex] || {}).name || '')}`;
+    link.textContent = t(fromList ? 'booking.slot.backToList' : 'booking.plan.back');
+    link.href = fromList ? `search.html?plan=${encodeURIComponent(state.plans[state.planIndex].name)}` : profileHref();
     return;
   }
   link.href = '#';
@@ -223,10 +247,8 @@ function bindSlotBackLink() {
 async function goSlotStep() {
   showStep('slot');
   bindSlotBackLink();
+  renderSlotWho();
   renderAreaChips();
-  const plan = state.plans[state.planIndex];
-  document.getElementById('slot-plan-line').textContent = tf('booking.slot.planLine', { plan: planNameText(plan.name), duration: plan.duration_min });
-  document.getElementById('pm-loading-slot');
   await Promise.all([loadAvailability(), loadWeather()]);
   renderSlotGrid();
 }
@@ -367,7 +389,7 @@ function maxExtendCount() {
 function updateContactStickyTotal() {
   const total = `¥${currentSummary().grandTotal.toLocaleString()}`;
   document.getElementById('contact-sticky-total').textContent = total;
-  document.getElementById('contact-inline-total').textContent = total;
+  renderPaymentSummary();
 }
 
 function goContactStep() {
@@ -385,8 +407,24 @@ function goContactStep() {
   document.getElementById('err-password').style.display = 'none';
   showAuthNotice('');
   renderOptionTiles();
+  document.getElementById('err-payment').style.display = 'none';
+  document.getElementById('err-agree').style.display = 'none';
   updateContactStickyTotal();
-  syncAuthFields();
+  syncAuthFields().then(checkMonitorPrice).catch((err) => console.error(err));
+}
+
+// ログイン中のお客様がモニター価格を使えるなら、合計に反映する（サーバーでも自動で適用される）。
+async function checkMonitorPrice(session) {
+  if (!session) return;
+  const has = await hasUnusedMonitorPrice();
+  if (has === state.hasMonitorPrice) return;
+  state.hasMonitorPrice = has;
+  updateContactStickyTotal();
+}
+
+// 決済ページから戻ったとき・メールの確認から戻ったとき：入力は済んでいるので、お支払いの確認まで送る。
+function scrollToPayment() {
+  document.getElementById('pay-block').scrollIntoView({ block: 'start' });
 }
 
 function renderContactSummary() {
@@ -485,8 +523,15 @@ function confirmRedirectUrl() {
 // フォームの最後のボタンも、画面下の固定バーのボタンと同じ処理にする。
 document.getElementById('contact-submit-inline').addEventListener('click', () => document.getElementById('contact-submit').click());
 
+// 二度押しで、決済の呼び出しが2回起きないようにする。
+let submitting = false;
 document.getElementById('contact-submit').addEventListener('click', async () => {
-  const btn = document.getElementById('contact-submit');
+  if (submitting) return;
+  submitting = true;
+  try { await submitContact(); } finally { submitting = false; }
+});
+
+async function submitContact() {
   const name = document.getElementById('f-name').value.trim();
   const email = document.getElementById('f-email').value.trim();
   const phone = normalizePhone(document.getElementById('f-phone').value);
@@ -511,17 +556,23 @@ document.getElementById('contact-submit').addEventListener('click', async () => 
   genderErrEl.textContent = genderError;
   genderErrEl.style.display = genderError ? 'block' : 'none';
   if (genderError) { genderEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-  if (session) { goPaymentStep(); return; }
-
   const password = passwordEl.value;
-  if (password.length < 6) {
+  if (!session && password.length < 6) {
     passwordErr.textContent = t('booking.contact.passwordTooShort');
     passwordErr.style.display = 'block';
     passwordEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
     return;
   }
+  // 利用規約などへの同意（サーバーでも確かめ、同意日時を記録する）。
+  if (!agreeBox.checked) {
+    document.getElementById('err-agree').style.display = 'block';
+    document.querySelector('.pm-agree').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+  }
 
-  btn.disabled = true;
+  setSubmitting(true);
+  if (session) { await startCheckout(); return; }
+  let leaving = false; // 決済ページへ移るあいだは、ボタンを押せないままにする
   try {
     // Saved before signing up so the confirmation link (which may open in a
     // new tab) lands back here with everything still filled in.
@@ -529,7 +580,9 @@ document.getElementById('contact-submit').addEventListener('click', async () => 
     saveDraft();
     const result = await signInOrSignUp({ email, password, name, gender: state.gender, redirectTo: confirmRedirectUrl() });
     if (result.status === 'signed_in') {
-      goPaymentStep();
+      leaving = true;
+      syncAuthFields();
+      await startCheckout();
     } else if (result.status === 'wrong_password') {
       passwordErr.textContent = t('booking.contact.wrongPassword');
       passwordErr.style.display = 'block';
@@ -564,24 +617,11 @@ document.getElementById('contact-submit').addEventListener('click', async () => 
     passwordErr.style.display = 'block';
     console.error(err);
   } finally {
-    btn.disabled = false;
+    if (!leaving) setSubmitting(false);
   }
-});
-
-// ---------- render: payment ----------
-function goPaymentStep() {
-  showStep('payment');
-  document.getElementById('payment-back-link').onclick = (e) => { e.preventDefault(); goContactStep(); };
-  renderPaymentSummary();
-  // The customer is signed in by now; show the モニター価格 if they still
-  // have one. The checkout Function applies it on its own either way.
-  hasUnusedMonitorPrice().then((has) => {
-    if (has === state.hasMonitorPrice) return;
-    state.hasMonitorPrice = has;
-    renderPaymentSummary();
-  }).catch((err) => console.error(err));
 }
 
+// ---------- payment（連絡先の画面の最後） ----------
 function renderPaymentSummary() {
   const s = currentSummary();
   const optionsHtml = s.selectedOptions.map((o) => `
@@ -603,30 +643,22 @@ function renderPaymentSummary() {
     </div>
     ${s.meeting ? `<div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-bottom:4px">${tf('booking.payment.meetingLine', { detail: escapeHtml(L(s.meeting, 'detail')) })} <a href="${mapUrlFor(s.meeting)}" target="_blank" rel="noopener noreferrer" style="color:oklch(0.45 0.14 210);font-weight:700">${t('booking.slot.meetingMap')} ↗</a></div>` : ''}
     <div style="font:12px var(--pm-font-body);color:var(--pm-text-3)">${tf('booking.payment.locationLine', { name: escapeHtml(state.photographer.name), area: areaText(s.areaLabel), date: s.d.dateLabel, day: weekdayText(s.d.label), start: s.startTime, end: s.endTime })}</div>`;
-  document.getElementById('payment-submit-label').textContent = tf('booking.payment.submitLabel', { total: `¥${s.grandTotal.toLocaleString()}` });
 }
 
-// 利用規約などへの同意（チェックするまで決済に進めない。サーバーでも確かめ、同意日時を記録する）。
 const agreeBox = document.getElementById('agree-terms');
-const syncAgree = () => { document.getElementById('payment-submit').disabled = !agreeBox.checked; };
-agreeBox.addEventListener('change', () => {
-  syncAgree();
-  if (agreeBox.checked) document.getElementById('err-payment').style.display = 'none';
-});
-// ブラウザがチェック状態を復元したとき（再読み込み・戻る）にもボタンを合わせる。
-syncAgree();
-window.addEventListener('pageshow', syncAgree);
+agreeBox.addEventListener('change', () => { if (agreeBox.checked) document.getElementById('err-agree').style.display = 'none'; });
 
-document.getElementById('payment-submit').addEventListener('click', async () => {
+const submitButtons = ['contact-submit', 'contact-submit-inline'].map((id) => document.getElementById(id));
+function setSubmitting(on) { submitButtons.forEach((b) => { b.disabled = on; }); }
+// 決済ページからブラウザの「戻る」で戻ったときに、押せないままにならないようにする。
+window.addEventListener('pageshow', (e) => { if (e.persisted) setSubmitting(false); });
+
+// 予約を仮押さえして、Stripe の決済ページへ移る。
+async function startCheckout() {
   const errorEl = document.getElementById('err-payment');
   errorEl.style.display = 'none';
-  const btn = document.getElementById('payment-submit');
-  if (!agreeBox.checked) {
-    errorEl.textContent = t('booking.payment.agreeRequired');
-    errorEl.style.display = 'block';
-    return;
-  }
-  btn.disabled = true;
+  // 以前の「お支払い」画面にあたる段階（アクセス解析の数え方を変えないため、名前はそのまま）。
+  trackEventOnce('booking_step_payment', 'booking_payment');
   const s = currentSummary();
   try {
     const session = await getSession();
@@ -663,10 +695,11 @@ document.getElementById('payment-submit').addEventListener('click', async () => 
   } catch (err) {
     errorEl.textContent = err.message || t('booking.payment.checkoutFailedRetry');
     errorEl.style.display = 'block';
+    scrollToPayment();
     console.error(err);
-    btn.disabled = !agreeBox.checked;
+    setSubmitting(false);
   }
-});
+}
 
 // ---------- render: confirm ----------
 // Rendered only after returning from Stripe Checkout with `?paid_booking=`,
@@ -796,30 +829,34 @@ function renderConfirmPlace(booking) {
     }
 
     const restored = restoreDraft();
+    const chosen = chosenPlanIndex(plans);
     allowedAreas();
+    // 同意のチェックは、同じ予約の途中で戻ってきたとき（決済のキャンセル・メールの確認）だけ引き継ぐ。
     if (canceled && restored) {
+      agreeBox.checked = !!state.agreed;
       await goSlotStepFromRestore();
-      goPaymentStep();
       const errorEl = document.getElementById('err-payment');
       errorEl.textContent = t('booking.payment.canceledNotice');
       errorEl.style.display = 'block';
-    } else if (restored && planParam != null && plans[Number(planParam)] && Number(planParam) !== state.planIndex) {
+      scrollToPayment();
+    } else if (restored && chosen >= 0 && chosen !== state.planIndex) {
       // 前に途中まで進めた下書きと、今回選んで来たプランが違うとき：今回のプランを優先し、日時は選び直す
       // （ご連絡先の入力は下書きのまま使う）。
-      state.planIndex = Number(planParam);
+      state.planIndex = chosen;
       state.dayIndex = null; state.slotIndex = null; state.resumeToPayment = false;
       goSlotStep();
     } else if (restored && state.resumeToPayment && session && state.dayIndex != null && state.slotIndex != null) {
       // Back from the sign-up confirmation or password-reset link: everything
-      // was already entered, so go straight to payment.
+      // was already entered, so go straight to the payment part.
       state.resumeToPayment = false;
+      agreeBox.checked = !!state.agreed;
       saveDraft();
       await goSlotStepFromRestore();
-      goPaymentStep();
+      scrollToPayment();
     } else if (restored) {
       goSlotStepFromRestore();
-    } else if (planParam != null && plans[Number(planParam)]) {
-      state.planIndex = Number(planParam);
+    } else if (chosen >= 0) {
+      state.planIndex = chosen;
       goSlotStep();
     } else {
       renderPlanStep();
@@ -835,10 +872,9 @@ function renderConfirmPlace(booking) {
 async function goSlotStepFromRestore() {
   showStep('slot');
   bindSlotBackLink();
+  renderSlotWho();
   await Promise.all([loadAvailability(), loadWeather()]);
   renderAreaChips();
-  const plan = state.plans[state.planIndex];
-  document.getElementById('slot-plan-line').textContent = tf('booking.slot.planLine', { plan: planNameText(plan.name), duration: plan.duration_min });
   renderSlotGrid();
   if (state.dayIndex != null && state.slotIndex != null) {
     goContactStep();
