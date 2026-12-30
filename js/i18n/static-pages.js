@@ -91,8 +91,8 @@ registerDict({
   },
   'meeting.day.bring.h': { ja: '持ち物', en: 'What to Bring' },
   'meeting.day.bring.b': {
-    ja: '特別な持ち物は不要です。着替えたい服があれば他1〜2着、リップやヘアアイテムなど身だしなみを整えるものがあると安心です。',
-    en: 'No special items are needed. If you would like to change outfits, bring one or two extra tops or outfits. Grooming items such as lip balm or hair products are also handy.',
+    ja: '特別な持ち物は不要です。着替えたい服があれば、撮影当日にすべてお持ちください（1〜2着が目安です）。そのほか、リップやヘアアイテムなど身だしなみを整えるものがあると安心です。',
+    en: 'No special items are needed. If you would like to change outfits, please bring all of them with you on the day (one or two extra tops or outfits is a good guide). Grooming items such as lip balm or hair products are also handy.',
   },
   'meeting.day.wear.h': { ja: '服装アドバイス', en: 'What to Wear' },
   'meeting.day.wear.b': {
