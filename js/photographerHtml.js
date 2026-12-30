@@ -33,8 +33,9 @@ export function photographerCardHtml(p, planParam = null) {
   const photoStyle = photoUrl
     ? `aspect-ratio:4/3;background-image:url(${photoUrl});background-size:cover;background-position:center`
     : `aspect-ratio:4/3;background:${STRIPE_BG};display:flex;align-items:center;justify-content:center;text-align:center;padding:10px`;
-  return `
-  <a href="profile.html?id=${encodeURIComponent(p.id)}${planParam ? `&plan=${encodeURIComponent(planParam)}` : ''}" class="pm-card" style="display:block;overflow:hidden;text-decoration:none;color:inherit">
+  const planQuery = planParam ? `&plan=${encodeURIComponent(planParam)}` : '';
+  const profileHref = `profile.html?id=${encodeURIComponent(p.id)}${planQuery}`;
+  const body = `
     <div style="${photoStyle}">
       ${photoUrl ? '' : `<span style="font:11px ui-monospace,monospace;color:oklch(0.4 0.08 210)">PHOTO — ${escapeHtml(p.name)}</span>`}
     </div>
@@ -54,8 +55,20 @@ export function photographerCardHtml(p, planParam = null) {
       <div style="border-top:1px solid var(--pm-border-faint);padding-top:10px">
         <div style="font:13px/1.6 var(--pm-font-body);color:oklch(0.4 0.03 220)">${escapeHtml(cardBlurb(p))}</div>
       </div>
-    </div>
+    </div>`;
+  if (!planParam) return `
+  <a href="${profileHref}" class="pm-card" style="display:block;overflow:hidden;text-decoration:none;color:inherit">${body}
   </a>`;
+  // プランを選んで来た人：プロフィールを通らずに、そのまま日時選びへ進める。
+  return `
+  <div class="pm-card pm-ph-card">
+    <a href="${profileHref}" class="pm-ph-card-body">${body}
+    </a>
+    <div class="pm-ph-card-foot">
+      <a href="${profileHref}" class="pm-btn-outline">${t('search.card.profile')}</a>
+      <a href="booking.html?id=${encodeURIComponent(p.id)}${planQuery}&from=list" class="pm-btn pm-btn-primary">${t('search.card.book')}</a>
+    </div>
+  </div>`;
 }
 
 // ---- プロフィール（profile.html） ----

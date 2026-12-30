@@ -12,7 +12,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=5864fb55b2">
+<link rel="stylesheet" href="css/components.css?v=0b6933ebbe">
 
 
 <!-- asset-versions:start (scripts/stamp-assets.mjs) -->
@@ -34,14 +34,14 @@
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e90d001078",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=62c7eac75c",
-    "/js/i18n.js": "/js/i18n.js?v=d0bbdfacb7",
+    "/js/i18n.js": "/js/i18n.js?v=639a493a36",
     "/js/layout.js": "/js/layout.js?v=fc35b63f53",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=93172170cb",
     "/js/motion.js": "/js/motion.js?v=69b4d19268",
     "/js/opsCoordinate.js": "/js/opsCoordinate.js?v=956a1c6dec",
     "/js/pages/admin.js": "/js/pages/admin.js?v=856f7dbcbd",
     "/js/pages/area.js": "/js/pages/area.js?v=1cd30dbe71",
-    "/js/pages/booking.js": "/js/pages/booking.js?v=59ae0c50da",
+    "/js/pages/booking.js": "/js/pages/booking.js?v=2bbf6a88da",
     "/js/pages/column-article.js": "/js/pages/column-article.js?v=42518ecf9d",
     "/js/pages/column.js": "/js/pages/column.js?v=d61b42e01c",
     "/js/pages/coordinator-recruit.js": "/js/pages/coordinator-recruit.js?v=990750c375",
@@ -66,7 +66,7 @@
     "/js/pages/terms.js": "/js/pages/terms.js?v=88ad4c0312",
     "/js/pages/top.js": "/js/pages/top.js?v=ff345b1807",
     "/js/payslip.js": "/js/payslip.js?v=81120af943",
-    "/js/photographerHtml.js": "/js/photographerHtml.js?v=c30c0e4264",
+    "/js/photographerHtml.js": "/js/photographerHtml.js?v=5bdf4eef5f",
     "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
     "/js/repo.js": "/js/repo.js?v=d68f1fe790",
     "/js/rescheduleModal.js": "/js/rescheduleModal.js?v=5614fa8587",
@@ -111,12 +111,13 @@
 <section id="step-slot" style="display:none;max-width:1100px;margin:0 auto;padding:24px 32px 80px">
   <a class="pm-back-link" href="#" id="slot-back-link" data-i18n="booking.slot.back">← プラン選択に戻る</a>
   <h1 style="font:700 24px var(--pm-font-body);margin:16px 0 6px" data-i18n="booking.slot.title">空き枠を選ぶ</h1>
+  <div id="slot-who" class="pm-slot-who"></div>
   <div style="margin:14px 0 18px">
     <div style="font:700 13px var(--pm-font-body);color:oklch(0.35 0.02 240);margin-bottom:10px" data-i18n="booking.slot.areaHeading">撮影希望エリアを選ぶ</div>
     <div id="area-chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     <div id="area-info" class="pm-note-box" style="margin-top:12px"></div>
   </div>
-  <p id="slot-plan-line" style="font:14px var(--pm-font-body);color:var(--pm-text-3);margin:0 0 4px"></p>
+  <p style="font:14px var(--pm-font-body);color:var(--pm-text-3);margin:0 0 4px" data-i18n="booking.slot.tapHint">空いている時間をタップして、ご連絡先の入力へ進みます。</p>
   <p id="slot-weather-line" style="font:12px var(--pm-font-body);color:var(--pm-text-muted);margin:0 0 4px"></p>
   <p style="font:11px var(--pm-font-body);color:var(--pm-text-muted);margin:0 0 12px" data-i18n="booking.slot.scrollHint">→ 表がはみ出す場合は横にスクロールしてご覧ください</p>
   <div class="pm-legend">
@@ -134,7 +135,7 @@
 <!-- STEP: contact -->
 <section id="step-contact" style="display:none;max-width:560px;margin:0 auto;padding:24px 32px 110px">
   <a class="pm-back-link" href="#" id="contact-back-link" data-i18n="booking.contact.back">← 枠選択に戻る</a>
-  <h1 style="font:700 24px var(--pm-font-body);margin:16px 0 6px" data-i18n="booking.contact.title">ご連絡先を入力</h1>
+  <h1 style="font:700 24px var(--pm-font-body);margin:16px 0 6px" data-i18n="booking.contact.title">ご連絡先の入力・お支払い</h1>
   <div id="contact-summary" style="background:var(--pm-bg-mint);border-radius:14px;padding:18px;margin-bottom:24px;font:13px/1.8 var(--pm-font-body);color:oklch(0.35 0.03 220)"></div>
   <div class="pm-card" style="padding:24px;display:flex;flex-direction:column;gap:18px">
     <div class="pm-field">
@@ -178,12 +179,21 @@
     </div>
     <div class="pm-note-box"><b data-i18n="booking.contact.changeTitle">お着替えについて</b><span data-i18n="booking.contact.changeBody">撮影中に衣装を着替える場合は、お着替えの服を現地にご持参ください。なお、着替えのお時間も撮影時間（45分）に含まれます。</span></div>
     <details class="pm-note-details"><summary data-i18n="booking.contact.dayOfTitle">撮影当日について</summary><span data-i18n-html="booking.contact.dayOfBody">当日の流れ：集合場所でご挨拶・撮影イメージの確認 → 撮影 → その場で解散(データは後日メール)。<br>持ち物：特別なものは不要です。着替える場合は、お着替えの服（1〜2着）を現地にご持参ください（着替えの時間も撮影時間に含まれます）。<br>服装：白・ネイビー・ベージュなど明るめの無地がおすすめです。</span></details>
-    <details class="pm-note-details"><summary data-i18n="booking.contact.cancelTitle">キャンセルポリシー</summary><span data-i18n-html="booking.contact.cancelBody">撮影日の3日前まで：無料 ／ 2日前：プラン料金の50% ／ 前日・当日：プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません）<br>集合時間に15分以上遅れた場合、キャンセル扱いとなることがあり、その際の返金はできません。</span></details>
     <details class="pm-note-details"><summary data-i18n="booking.contact.rescheduleTitle">日程振替について</summary><span data-i18n-html="booking.contact.rescheduleBody">撮影日の3日前までは、マイページからいつでも無料で日程を変更できます。撮影日の2日前から撮影開始前までは、「あんしん振替プラン」（+¥4,800）にご加入の場合に限り、1回まで無料で日程を変更できます（当日の急な体調不良・急用にも対応）。未加入の場合、2日前以降の日程変更はできず、キャンセル（上記のキャンセル規定）となります。</span></details>
-    <!-- 画面下の固定バーを見落とした人のために、フォームの最後にも同じボタンを置く（押すと固定バーのボタンと同じ処理） -->
-    <div class="pm-contact-inline-submit">
-      <div style="font:13px var(--pm-font-body);color:var(--pm-text-3)"><span data-i18n="booking.contact.total">合計（税込）</span> <b id="contact-inline-total" style="font:800 20px var(--pm-font-num);color:oklch(0.3 0.03 240)"></b></div>
+    <!-- お支払いの確認（以前は別の画面だった。押す回数を減らすため、ここにまとめた） -->
+    <div id="pay-block" class="pm-pay-block">
+      <h2 data-i18n="booking.payment.title">お支払い</h2>
+  <p style="font:13px var(--pm-font-body);color:var(--pm-text-3);margin:0" data-i18n="booking.payment.lead">ご予約時に全額をお支払いいただきます。決済はクレジットカードに対応しています。</p>
+      <div class="pm-error-text" id="err-payment" role="alert" style="display:none"></div>
+      <div id="payment-summary" style="background:var(--pm-bg-mint);border-radius:14px;padding:18px"></div>
+    <div class="pm-note-box"><span class="pm-note-title" data-i18n="booking.payment.cancelTitle">キャンセルポリシー</span><span data-i18n="booking.payment.cancelBody">撮影日の3日前まで：無料 ／ 2日前：プラン料金の50% ／ 前日・当日：プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません）</span></div>
+    <label class="pm-agree"><input type="checkbox" id="agree-terms"><span data-i18n-html="booking.payment.agree"><a href="terms.html?key=terms" target="_blank" rel="noopener">利用規約</a>・<a href="terms.html?key=privacy" target="_blank" rel="noopener">プライバシーポリシー</a>・上記のキャンセルポリシーを確認し、同意します</span></label>
+      <div class="pm-error-text" id="err-agree" role="alert" style="display:none" data-i18n="booking.payment.agreeRequired">お支払いの前に、利用規約などへの同意にチェックを入れてください。</div>
       <button type="button" class="pm-btn pm-btn-primary pm-btn-lg pm-btn-block" id="contact-submit-inline" data-i18n="booking.contact.submit">お支払いへ進む</button>
+    <div style="display:flex;align-items:center;gap:8px;font:12px var(--pm-font-num);color:var(--pm-text-3)">
+      <span style="display:inline-flex;align-items:center;gap:6px;background:oklch(0.96 0.02 265);color:oklch(0.42 0.14 275);font-weight:700;padding:5px 10px;border-radius:6px">Stripe</span>
+      <span data-i18n="booking.payment.stripeNote">Stripeの決済ページへ移動します。カード情報はPhotoMatchのサーバーを経由しません。</span>
+    </div>
     </div>
   </div>
 </section>
@@ -198,26 +208,6 @@
     <button class="pm-btn pm-btn-primary" id="contact-submit" data-i18n="booking.contact.submit">お支払いへ進む</button>
   </div>
 </div>
-
-<!-- STEP: payment -->
-<section id="step-payment" style="display:none;max-width:560px;margin:0 auto;padding:24px 32px 100px">
-  <a class="pm-back-link" href="#" id="payment-back-link" data-i18n="booking.payment.back">← 連絡先入力に戻る</a>
-  <h1 style="font:700 24px var(--pm-font-body);margin:16px 0 6px" data-i18n="booking.payment.title">お支払い</h1>
-  <p style="font:13px var(--pm-font-body);color:var(--pm-text-3);margin:0 0 20px" data-i18n="booking.payment.lead">ご予約時に全額をお支払いいただきます。決済はクレジットカードに対応しています。</p>
-
-  <div id="payment-summary" style="background:var(--pm-bg-mint);border-radius:14px;padding:18px;margin-bottom:20px"></div>
-
-  <div class="pm-card" style="padding:24px;display:flex;flex-direction:column;gap:18px">
-    <div style="display:flex;align-items:center;gap:8px;font:12px var(--pm-font-num);color:var(--pm-text-3)">
-      <span style="display:inline-flex;align-items:center;gap:6px;background:oklch(0.96 0.02 265);color:oklch(0.42 0.14 275);font-weight:700;padding:5px 10px;border-radius:6px">Stripe</span>
-      <span data-i18n="booking.payment.stripeNote">Stripeの決済ページへ移動します。カード情報はPhotoMatchのサーバーを経由しません。</span>
-    </div>
-    <div class="pm-error-text" id="err-payment" style="display:none"></div>
-    <div class="pm-note-box"><span class="pm-note-title" data-i18n="booking.payment.cancelTitle">キャンセルポリシー</span><span data-i18n="booking.payment.cancelBody">撮影日の3日前まで：無料 ／ 2日前：プラン料金の50% ／ 前日・当日：プラン料金の100%（オプション料金は、3日前までは全額返金。2日前以降のキャンセルでは返金しません）</span></div>
-    <label class="pm-agree"><input type="checkbox" id="agree-terms"><span data-i18n-html="booking.payment.agree"><a href="terms.html?key=terms" target="_blank" rel="noopener">利用規約</a>・<a href="terms.html?key=privacy" target="_blank" rel="noopener">プライバシーポリシー</a>・上記のキャンセルポリシーを確認し、同意します</span></label>
-    <button class="pm-btn pm-btn-primary pm-btn-block" id="payment-submit" disabled><span id="payment-submit-label" data-i18n="booking.payment.submit">Stripeの決済ページへ進む</span></button>
-  </div>
-</section>
 
 <!-- STEP: confirm -->
 <section id="step-confirm" style="display:none;max-width:560px;margin:0 auto;padding:80px 32px 100px;text-align:center">
@@ -243,6 +233,6 @@
 <div id="pm-sheet-mount"></div>
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/booking.js?v=59ae0c50da"></script>
+<script type="module" src="js/pages/booking.js?v=2bbf6a88da"></script>
 </body>
 </html>
