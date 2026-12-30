@@ -179,7 +179,7 @@ const DICT = {
   'profile.plansEmpty': { ja: 'プラン情報がありません。', en: 'No plans available.' },
   // プランが決まっている人のボタン（料金カード・プロフィールのプラン）。
   'search.card.book': { ja: '空き枠を見る', en: 'See open times' },
-  'search.card.profile': { ja: 'プロフィール・レビュー', en: 'Profile & reviews' },
+  'search.card.profile': { ja: 'プロフィール', en: 'Profile' },
   'profile.bookThisPlan': { ja: 'このプランの空き枠を見る', en: 'See open times for this plan' },
   'profile.chosenPlan': { ja: '選択中のプラン', en: 'Your plan' },
   'profile.otherPlans': { ja: 'ほかのプランに変更する', en: 'Choose a different plan' },
