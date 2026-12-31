@@ -1,7 +1,8 @@
-// POST /api/notify/ops  { kind: 'guarantee_claim' | 'monitor_application', id }
+// POST /api/notify/ops  { kind: 'guarantee_claim' | 'monitor_application' | 'review', id }
 // Called by the browser right after a customer submits a マッチング数保証
-// claim or a monitor application, so ops hears about it without watching
-// ops.html. Sends once per record (ops_notified_at), only for the caller's own
+// claim, a monitor application or a review, so ops hears about it without watching
+// ops.html. Sends once per record (ops_notified_at; for reviews, the review id
+// as Resend's idempotency key), only for the caller's own
 // record and only shortly after it was submitted.
 import { verifyUser, restSelect, restUpdate } from '../../_lib/supabaseAdmin.js';
 import { notifyOps } from '../../_lib/notifications.js';
@@ -42,6 +43,18 @@ export async function onRequestPost({ request, env }) {
     if (!marked.length) return jsonResponse({ ok: true, sent: false });
     const [applicant] = await restSelect(env, 'profiles', { id: `eq.${user.id}`, select: 'name,email' });
     await notifyOps(env, 'モニター価格プランに応募がありました', `応募者：${(applicant && applicant.name) || '-'}（${(applicant && applicant.email) || '-'}）\n使用中のアプリ：${app.current_apps || '-'}\n応募理由：${app.motivation || '-'}\n\n運営画面「モニター価格プランの応募審査」から審査してください。`, origin);
+    return jsonResponse({ ok: true, sent: true });
+  }
+  if (kind === 'review') {
+    const [review] = await restSelect(env, 'reviews', { id: `eq.${id}`, select: '*' });
+    if (!review || review.client_id !== user.id) return jsonResponse({ error: '見つかりません。' }, 404);
+    if (Date.now() - new Date(review.created_at).getTime() > RECENT_MS) return jsonResponse({ ok: true, sent: false });
+    const [[booking], [photographer]] = await Promise.all([
+      restSelect(env, 'bookings', { id: `eq.${review.booking_id}`, select: 'booking_date,plan_name' }),
+      restSelect(env, 'photographers', { id: `eq.${review.photographer_id}`, select: 'name' }),
+    ]);
+    const name = (photographer && photographer.name) || '-';
+    await notifyOps(env, `口コミが投稿されました（★${review.stars}・${name}）`, `お客様から口コミが投稿されました。カメラマンのページに公開されています。\n\n評価：${'★'.repeat(review.stars)}${'☆'.repeat(5 - review.stars)}（${review.stars}）\nカメラマン：${name}\n撮影日：${(booking && booking.booking_date) || '-'}\nプラン：${(booking && booking.plan_name) || '-'}\n表示名：${review.reviewer_name}\nコメント：\n${review.comment || '（コメントなし）'}\n\n誹謗中傷や個人情報など、不適切な内容があれば、運営画面の「口コミの管理」で非表示にできます。`, origin, { idempotencyKey: `review-posted/${review.id}` });
     return jsonResponse({ ok: true, sent: true });
   }
   return jsonResponse({ error: '不正なリクエストです。' }, 400);

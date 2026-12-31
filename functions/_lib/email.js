@@ -12,7 +12,7 @@ const DEFAULT_FROM = 'PhotoMatch <no-reply@photo-match.jp>';
 const REPLY_TO = 'info.photomatch@gmail.com';
 const OPS_CONTACT = 'info.photomatch@gmail.com';
 
-async function resendSend(env, { to, subject, text, attachments, replyTo }) {
+async function resendSend(env, { to, subject, text, attachments, replyTo, idempotencyKey }) {
   if (!env.RESEND_API_KEY) {
     // Lets the site deploy before email is configured without breaking the
     // payment/cancel flows that call this.
@@ -21,7 +21,7 @@ async function resendSend(env, { to, subject, text, attachments, replyTo }) {
   }
   const res = await fetch(RESEND_ENDPOINT, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}) },
     body: JSON.stringify({
       from: env.EMAIL_FROM || DEFAULT_FROM, to: [to], reply_to: replyTo || REPLY_TO, subject, text,
       ...(attachments && attachments.length ? { attachments } : {}),
@@ -61,6 +61,7 @@ async function alertOpsCustomerEmailFailed(env, log, subject, err) {
 
 // attachments: optional [{ filename, content (base64), content_type }].
 // replyTo: optional reply-to address (default: the ops inbox).
+// idempotencyKey: optional — Resend sends one email per key within 24 hours, however often it's asked.
 // log: optional { booking_id, kind, role: 'customer' | 'photographer' } — record the outcome in email_log.
 export async function sendEmail(env, { log, ...message }) {
   try {
