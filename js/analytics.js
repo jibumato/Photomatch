@@ -12,6 +12,8 @@
 // プライバシーポリシー（js/data.js の LEGAL_PAGES.privacy の「6. アクセス解析ツールについて」）に、利用を明記している。
 
 export const GA_MEASUREMENT_ID = 'G-JMP7045LFD';
+export const GOOGLE_ADS_ID = 'AW-18669056969';
+export const GOOGLE_ADS_PURCHASE = 'AW-18669056969/ite3CO7c49kdEMnnjMZF';
 
 const EXCLUDED_PAGES = [
   'ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip', 'staff', 'coordinator',
@@ -57,6 +59,10 @@ export function initAnalytics() {
   window.gtag = function gtag() { window.dataLayer.push(arguments); }; // eslint-disable-line prefer-rest-params
   window.gtag('js', new Date());
   window.gtag('config', GA_MEASUREMENT_ID);
+  window.gtag('config', GOOGLE_ADS_ID, {
+    send_page_view: false,
+    allow_ad_personalization_signals: false,
+  });
   const s = document.createElement('script');
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
@@ -67,7 +73,17 @@ export function initAnalytics() {
 export function trackEvent(name, params = {}) {
   if (!enabled()) return;
   initAnalytics();
-  window.gtag('event', name, params);
+  window.gtag('event', name, { ...params, send_to: GA_MEASUREMENT_ID });
+  // 決済確認済みの購入イベントから、広告の効果測定に必要な項目だけを送る。
+  if (name === 'purchase' && params.transaction_id &&
+      Number.isFinite(params.value) && params.value > 0 && params.currency === 'JPY') {
+    window.gtag('event', 'conversion', {
+      send_to: GOOGLE_ADS_PURCHASE,
+      transaction_id: params.transaction_id,
+      value: params.value,
+      currency: params.currency,
+    });
+  }
 }
 
 // 1回だけ送るイベント（予約完了ページの再読み込みで二重に数えないため）。
