@@ -151,6 +151,11 @@ export async function saveReview({ existing, booking, reviewerName, stars, comme
     .insert({ ...fields, photographer_id: booking.photographer_id, booking_id: booking.id, client_id: session.user.id })
     .select().single();
   if (error) throw error;
+  // 運営へメールで知らせる。送れなくても口コミの投稿は成功のまま（長くても4秒で先へ進む）。
+  await Promise.race([
+    callApi('/api/notify/ops', { kind: 'review', id: data.id }, '').catch((err) => console.error('review notify failed', err)),
+    new Promise((resolve) => { setTimeout(resolve, 4000); }),
+  ]);
   return data;
 }
 
