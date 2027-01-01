@@ -24,7 +24,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=e2f022c361">
+<link rel="stylesheet" href="css/components.css?v=e2b5f9fe2f">
 <link rel="stylesheet" href="css/survey-charts.css?v=bcc27225b5">
 <script type="application/ld+json">
 {
@@ -228,12 +228,12 @@
     "/js/config.js": "/js/config.js?v=e841133368",
     "/js/coordChat.js": "/js/coordChat.js?v=dc90ebe24c",
     "/js/coordIntake.js": "/js/coordIntake.js?v=fc084209dc",
-    "/js/data.js": "/js/data.js?v=7fed396654",
-    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=61ed19c5ec",
+    "/js/data.js": "/js/data.js?v=e764599238",
+    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=0a57fa8787",
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e90d001078",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=1cf8337206",
-    "/js/i18n.js": "/js/i18n.js?v=5b474dedbe",
+    "/js/i18n.js": "/js/i18n.js?v=f3ec664314",
     "/js/layout.js": "/js/layout.js?v=fc35b63f53",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=93172170cb",
     "/js/motion.js": "/js/motion.js?v=69b4d19268",
@@ -279,7 +279,7 @@
     "/js/surveyCharts.js": "/js/surveyCharts.js?v=27843513f2",
     "/js/surveyModal.js": "/js/surveyModal.js?v=618c2cc087",
     "/js/surveyView.js": "/js/surveyView.js?v=24dd001ad6",
-    "/js/topSections.js": "/js/topSections.js?v=aa9690f6a8",
+    "/js/topSections.js": "/js/topSections.js?v=5ca172afd1",
     "/js/util.js": "/js/util.js?v=7532352c60",
     "/js/weather.js": "/js/weather.js?v=308937ac5b"
   }
@@ -652,11 +652,11 @@
     </div>
     <h3 class="pm-area-vs-title">専門サービスの45分プランと比べると</h3>
     <table class="pm-area-vs">
-      <thead><tr><td></td><th scope="col" class="is-ours">フォトマッチ</th><th scope="col">専門<br>サービスA</th><th scope="col">専門<br>サービスB</th></tr></thead>
-      <tbody><tr><th scope="row">料金（税込）</th><td class="is-ours"><b>¥9,800</b></td><td><b>¥14,300</b></td><td><b>¥10,800</b></td></tr><tr><th scope="row">納品枚数</th><td class="is-ours">20枚</td><td>30枚</td><td>35枚</td></tr><tr><th scope="row">時間帯</th><td class="is-ours">6〜22時</td><td>10〜18時</td><td>10〜20時</td></tr><tr><th scope="row">保証</th><td class="is-ours">30日でマッチが増えなければ、無料で撮り直し</td><td>1ヶ月でマッチが増えなければ、無料で撮り直し</td><td>1ヶ月でいいねが増えなければ、撮影代を返金</td></tr></tbody>
+      <thead><tr><th scope="col">サービス</th><th scope="col">税込料金</th><th scope="col">納品</th><th scope="col">時間帯</th><th scope="col">保証</th></tr></thead>
+      <tbody><tr class="is-ours"><th scope="row">フォトマッチ<wbr>（一眼）</th><td><b>¥9,800</b></td><td>一眼<wbr>20枚</td><td>6〜22時</td><td>無料で<wbr>撮り直し</td></tr><tr class="is-ours"><th scope="row">フォトマッチ<wbr>（スマホ）</th><td><b>¥7,800</b></td><td>スマホ<wbr>20枚</td><td>6〜22時</td><td>無料で<wbr>撮り直し</td></tr><tr><th scope="row">専門<wbr>サービスA</th><td><b>¥16,500</b><small>＋カフェ代</small></td><td>全データ</td><td>要相談</td><td>撮影代を<wbr>返金</td></tr><tr><th scope="row">専門<wbr>サービスB</th><td><b>¥14,300</b></td><td>一眼<wbr>30枚</td><td>10〜18時</td><td>無料で<wbr>撮り直し</td></tr><tr><th scope="row">専門<wbr>サービスC</th><td><b>¥10,800</b></td><td>35枚</td><td>10〜20時</td><td>撮影代を<wbr>返金</td></tr></tbody>
     </table>
-    <p class="pm-area-vs-lead">料金をおさえたい方や、早朝・夜に撮りたい方にはフォトマッチが向いています。写真をたくさん受け取りたい方は、枚数の多いサービスも候補になります。</p>
-    <p class="pm-area-vs-note">※専門サービスは、マッチングアプリ写真を専門に撮る2社のスタンダードプランです。2027年1月1日に各社の公式サイトで確認しました。保証には各社の条件があります。<a href="column-nagoya-compare.html">社名と詳しい比較を見る</a></p>
+    <p class="pm-area-vs-lead">この中で料金がいちばん低いのは、フォトマッチのスマホ撮影（¥7,800）です。写真をたくさん受け取りたい方は、枚数の多いサービスも候補になります。</p>
+    <p class="pm-area-vs-note">※専門サービスは、岐阜に対応する、マッチングアプリ写真専門の3社の定番プランです。2027年1月1日に各社の公式サイトで確認しました。保証は、マッチやいいねが増えなかったときのもので、各社の条件があります。<a href="column-nagoya-compare.html">社名と詳しい比較を見る</a></p>
     <p style="font:13px var(--pm-font-body);margin:14px 0 0;text-align:center"><a href="column-price.html" style="color:oklch(0.45 0.14 210);text-decoration:underline">岐阜での撮影方法の選び方を詳しく読む</a></p>
   </section>
 
