@@ -12,8 +12,8 @@
 // プライバシーポリシー（js/data.js の LEGAL_PAGES.privacy の「6. アクセス解析ツールについて」）に、利用を明記している。
 
 export const GA_MEASUREMENT_ID = 'G-JMP7045LFD';
-export const GOOGLE_ADS_ID = 'AW-708771470';
-export const GOOGLE_ADS_PURCHASE = 'AW-708771470/AMbbCLjD2dMdEI79-9EC';
+export const GOOGLE_ADS_ID = 'AW-18669056969';
+export const GOOGLE_ADS_PURCHASE = 'AW-18669056969/ite3CO7c49kdEMnnjMZF';
 
 const EXCLUDED_PAGES = [
   'ops', 'ops-login', 'ops-sales', 'admin', 'pro-login', 'payslip', 'staff', 'coordinator',
