@@ -13,7 +13,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  AREAS, AREA_PAGES, PRICING_PLANS, SEASONS, SEASONAL_LOCATIONS, MEETING_POINTS, HOW_IT_WORKS, FAQS, COLUMN_ARTICLES,
+  AREAS, AREA_PAGES, PRICING_PLANS, PRICE_COMPARE, SEASONS, SEASONAL_LOCATIONS, MEETING_POINTS, HOW_IT_WORKS, FAQS, COLUMN_ARTICLES,
   seasonalMeetingList, SLOT_TIMES, EVENING_START_TIME, DISCOUNT_CAMPAIGN, TESTIMONIALS,
   SAFETY_POINTS, SUPPORTED_APPS, SITE_THEME, SITE_THEME_CLASS,
 } from '../js/data.js';
@@ -22,7 +22,7 @@ import {
 const THEME_CLASS = (SITE_THEME && SITE_THEME_CLASS[SITE_THEME]) || '';
 const SEASON_DECO = '<div class="pm-season-deco" aria-hidden="true"><i class="pm-sd-plum is-a"></i><i class="pm-sd-plum is-b"></i><i class="pm-sd-plum is-c"></i><i class="pm-sd-plum is-gold"></i><i class="pm-sd-star is-a"></i><i class="pm-sd-star is-b"></i><i class="pm-sd-star is-c"></i><i class="pm-sd-wave"></i></div>';
 import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
-import { pricingHtml, heroPriceHtml, planCommonHtml } from '../js/topSections.js';
+import { pricingHtml, priceChartHtml, heroPriceHtml, planCommonHtml } from '../js/topSections.js';
 import { t } from '../js/i18n.js';
 import { photoSurveyHtml } from '../js/surveyCharts.js';
 
@@ -172,7 +172,7 @@ function areaFaqs(page) {
   return [...out, ...want.map((w) => FAQS.find((f) => f.q.includes(w))).filter(Boolean)];
 }
 
-// 「〇〇でマッチングアプリの写真を撮る方法と相場」：比べて選んでいる人向け。他社名は出さず、方法ごとの違いを書く。
+// 「〇〇でマッチングアプリの写真を撮る方法と相場」：比べて選んでいる人向け。他社名は出さず、方法ごとの違いを書く。専門サービスどうしの表は PRICE_COMPARE から（社名と出典はコラムに）。
 // スタジオの相場はコラム「婚活・プロフィール写真の相場」と同じ数字。フォトマッチの料金は PRICING_PLANS から。
 function compareHtml(page) {
   const plans = [...PRICING_PLANS].filter((p) => !/相談所/.test(p.name)).sort((a, b) => Number(a.price.replace(/,/g, '')) - Number(b.price.replace(/,/g, '')));
@@ -183,7 +183,11 @@ function compareHtml(page) {
     { h: '個人カメラマンに依頼', price: '数千円〜1万円台と幅広い', b: 'スキル販売サイトなどで気軽に頼めます。撮影の腕や納品枚数、アプリ向けの撮り方に慣れているかは人によって差があるので、実績や口コミの確認が大切です。' },
     { h: 'フォトマッチ（マッチングアプリ写真専門の出張撮影）', price: `¥${cheapest.price}〜（税込）`, b: `審査済みのカメラマンが、${page.name}の季節のロケーションで、自然光を使って撮影します。45分で${cheapest.desc.replace(/^45分・/, '')}${dslr ? `（一眼レフは¥${dslr.price}〜）` : ''}。朝6時から夜22時まで撮影できるので、出勤前や仕事帰りにも。3営業日以内に納品し、マッチング数保証もついています。`, featured: true },
   ];
-  const col = page.compareColumnId ? COLUMN_ARTICLES.find((a) => a.id === page.compareColumnId) : null;
+  const table = `    <div class="pm-price-chart" data-reveal style="margin-top:28px">${priceChartHtml()}
+    </div>
+    <p class="pm-area-vs-lead">料金をおさえて一眼で撮りたい方や、出勤前・仕事帰りに撮りたい方には、フォトマッチが向いています。</p>
+`;
+  const col = page.compareColumnId && page.compareColumnId !== PRICE_COMPARE.columnId ? COLUMN_ARTICLES.find((a) => a.id === page.compareColumnId) : null;
   return `  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">${esc(page.name)}でマッチングアプリの写真を撮る方法と相場</h2>
     <p class="pm-section-sub" style="margin-bottom:24px">プロに頼む方法は、大きく3つあります。料金だけでなく、撮影場所や納品枚数、アプリ向けの撮り方に慣れているかで選ぶのがおすすめです。</p>
@@ -194,7 +198,7 @@ ${ways.map((w) => `      <div class="pm-card" style="padding:18px 20px${w.featur
         <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0">${esc(w.b)}</p>
       </div>`).join('\n')}
     </div>
-${col ? `    <p style="font:13px var(--pm-font-body);margin:14px 0 0;text-align:center"><a href="column-${col.id}.html" style="color:oklch(0.45 0.14 210);text-decoration:underline">${esc(page.name)}での撮影方法の選び方を詳しく読む</a></p>\n` : ''}  </section>
+${table}${col ? `    <p style="font:13px var(--pm-font-body);margin:14px 0 0;text-align:center"><a href="column-${col.id}.html" style="color:oklch(0.45 0.14 210);text-decoration:underline">${esc(page.name)}での撮影方法の選び方を詳しく読む</a></p>\n` : ''}  </section>
 
 `;
 }

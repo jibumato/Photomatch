@@ -21,7 +21,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TAGS = ['名古屋ローカル', '岐阜ローカル', 'ノウハウ', 'お悩み解決', 'アプリ別', '料金'];
 const STATIC_LINKS = ['search.html', 'nagoya.html', 'gifu.html', 'meeting-points.html', 'column.html', 'index.html'];
 // 名古屋の料金比較で参照する各社の公式プランページ。
-const PLAN_SOURCES = ['https://reservation.matching-photo.com/products/plan4', 'https://reservation.photojoy.jp/products/plan-495'];
+const PLAN_SOURCES = ['https://reservation.matching-photo.com/products/plan4', 'https://reservation.photojoy.jp/products/plan-495', 'https://sakuphoto.jp/products/standard', 'https://otophee.jp/'];
 
 const errors = [];
 const warns = [];

@@ -8,11 +8,13 @@ import { photoSurveyHtml } from '../surveyCharts.js';
 import { seasonForMonth, jstDateIso, HIDDEN_AREAS, SEASONAL_LOCATIONS, MEETING_POINTS, seasonalMeetingList, upcomingSeasonChange } from '../data.js';
 import { seasonNoteHtml, nextSeasonSpotNames } from '../topSections.js';
 import { trackPricing } from '../analytics.js';
+import { initHoursCompare } from '../hoursCompare.js';
 import { listPhotographers } from '../repo.js';
 import { photographerCardHtml } from '../photographerHtml.js';
 
 mountLayout();
 trackPricing();
+initHoursCompare();
 if (getLang() === 'en') document.getElementById('pm-photo-survey').innerHTML = photoSurveyHtml(true, true);
 
 const now = seasonForMonth(Number(jstDateIso().slice(5, 7))).key;

@@ -24,7 +24,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=eb8cf9410d">
+<link rel="stylesheet" href="css/components.css?v=be3a639202">
 <link rel="stylesheet" href="css/survey-charts.css?v=bcc27225b5">
 <script type="application/ld+json">
 {
@@ -220,18 +220,19 @@
     "/js/config.js": "/js/config.js?v=e841133368",
     "/js/coordChat.js": "/js/coordChat.js?v=dc90ebe24c",
     "/js/coordIntake.js": "/js/coordIntake.js?v=fc084209dc",
-    "/js/data.js": "/js/data.js?v=79b8aca8ef",
-    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=296f332c1d",
+    "/js/data.js": "/js/data.js?v=9885fdd6f0",
+    "/js/hoursCompare.js": "/js/hoursCompare.js?v=5adda04652",
+    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=0a57fa8787",
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e90d001078",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=1cf8337206",
-    "/js/i18n.js": "/js/i18n.js?v=13828dcebf",
+    "/js/i18n.js": "/js/i18n.js?v=bfa7f45983",
     "/js/layout.js": "/js/layout.js?v=fc35b63f53",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=93172170cb",
     "/js/motion.js": "/js/motion.js?v=69b4d19268",
     "/js/opsCoordinate.js": "/js/opsCoordinate.js?v=956a1c6dec",
     "/js/pages/admin.js": "/js/pages/admin.js?v=856f7dbcbd",
-    "/js/pages/area.js": "/js/pages/area.js?v=6d5a2ca411",
+    "/js/pages/area.js": "/js/pages/area.js?v=30c5f95937",
     "/js/pages/booking.js": "/js/pages/booking.js?v=2bbf6a88da",
     "/js/pages/column-article.js": "/js/pages/column-article.js?v=42518ecf9d",
     "/js/pages/column.js": "/js/pages/column.js?v=d61b42e01c",
@@ -255,7 +256,7 @@
     "/js/pages/staff.js": "/js/pages/staff.js?v=25539683f7",
     "/js/pages/stylist.js": "/js/pages/stylist.js?v=70685679a5",
     "/js/pages/terms.js": "/js/pages/terms.js?v=88ad4c0312",
-    "/js/pages/top.js": "/js/pages/top.js?v=e3c1501a19",
+    "/js/pages/top.js": "/js/pages/top.js?v=68ad4103d5",
     "/js/payslip.js": "/js/payslip.js?v=81120af943",
     "/js/photographerHtml.js": "/js/photographerHtml.js?v=55e3ca3103",
     "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
@@ -271,7 +272,7 @@
     "/js/surveyCharts.js": "/js/surveyCharts.js?v=27843513f2",
     "/js/surveyModal.js": "/js/surveyModal.js?v=618c2cc087",
     "/js/surveyView.js": "/js/surveyView.js?v=24dd001ad6",
-    "/js/topSections.js": "/js/topSections.js?v=de09980071",
+    "/js/topSections.js": "/js/topSections.js?v=399efe07a8",
     "/js/util.js": "/js/util.js?v=7532352c60",
     "/js/weather.js": "/js/weather.js?v=308937ac5b"
   }
@@ -642,7 +643,66 @@
         <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0">審査済みのカメラマンが、名古屋の季節のロケーションで、自然光を使って撮影します。45分でスマホ20枚納品（一眼レフは¥9,800〜）。朝6時から夜22時まで撮影できるので、出勤前や仕事帰りにも。3営業日以内に納品し、マッチング数保証もついています。</p>
       </div>
     </div>
-    <p style="font:13px var(--pm-font-body);margin:14px 0 0;text-align:center"><a href="column-nagoya-compare.html" style="color:oklch(0.45 0.14 210);text-decoration:underline">名古屋での撮影方法の選び方を詳しく読む</a></p>
+    <div class="pm-price-chart" data-reveal style="margin-top:28px">
+        <div class="pm-price-chart-title">専門サービスの45分プランと比べると</div>
+        <div class="pm-price-row" style="--i:0">
+          <div class="pm-price-label">写真スタジオ（相場）<span>時間・枚数は店によります</span></div>
+          <div class="pm-price-track" style="--w:100%;--solid:66.7%"><span class="pm-price-bar is-studio"></span></div>
+          <div class="pm-price-val">¥20,000〜30,000</div>
+        </div>
+        <div class="pm-price-row" style="--i:1">
+          <div class="pm-price-label">専門サービスA<span>45分・全データ（カフェ代は別）</span></div>
+          <div class="pm-price-track" style="--w:55.0%;--same:59.4%"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val"><small class="pm-price-diff">+¥6,700</small><span data-count data-count-delay="370">¥16,500</span></div>
+        </div>
+        <div class="pm-price-row" style="--i:2">
+          <div class="pm-price-label">専門サービスB<span>45分・一眼30枚</span></div>
+          <div class="pm-price-track" style="--w:47.7%;--same:68.5%"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val"><small class="pm-price-diff">+¥4,500</small><span data-count data-count-delay="590">¥14,300</span></div>
+        </div>
+        <div class="pm-price-row" style="--i:3">
+          <div class="pm-price-label">専門サービスC<span>45分・35枚</span></div>
+          <div class="pm-price-track" style="--w:36.0%;--same:90.7%"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val"><small class="pm-price-diff">+¥1,000</small><span data-count data-count-delay="810">¥10,800</span></div>
+        </div>
+        <div class="pm-price-row is-ours" style="--i:4">
+          <div class="pm-price-label">PhotoMatch<span>45分・一眼20枚</span></div>
+          <div class="pm-price-track" style="--w:32.7%;--same:100.0%"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val"><span data-count data-count-delay="1030">¥9,800</span></div>
+        </div>
+        <div class="pm-vshours" data-sky="night" data-open="6" data-close="22" data-time="{h}時" data-in="時間内" data-out="時間外" style="--at:87.50%">
+          <div class="pm-price-chart-title">撮影できる時間帯</div>
+          <p class="pm-vshours-hint">つまみを動かして、撮りたい時間を選べます</p>
+          <div class="pm-vshours-pick">
+            <div class="pm-vshours-bubble" aria-hidden="true"><svg class="is-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="is-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="pm-vshours-time">20時</span></div>
+            <input type="range" min="6" max="21" step="1" value="20" aria-label="撮りたい時間" aria-valuetext="20時" style="--span:93.75%">
+          </div>
+          <div class="pm-vshours-rows">
+          <div class="pm-vshours-row">
+            <div class="pm-vshours-name">専門サービスA<span></span></div>
+            <div class="pm-vshours-state">要相談</div>
+            <div class="pm-vshours-track is-ask"></div>
+          </div>
+          <div class="pm-vshours-row is-out" data-from="10" data-to="18">
+            <div class="pm-vshours-name">専門サービスB<span>10〜18時</span></div>
+            <div class="pm-vshours-state">時間外</div>
+            <div class="pm-vshours-track"><span class="pm-vshours-bar" style="left:25.00%;width:50.00%"></span></div>
+          </div>
+          <div class="pm-vshours-row is-out" data-from="10" data-to="20">
+            <div class="pm-vshours-name">専門サービスC<span>10〜20時</span></div>
+            <div class="pm-vshours-state">時間外</div>
+            <div class="pm-vshours-track"><span class="pm-vshours-bar" style="left:25.00%;width:62.50%"></span></div>
+          </div>
+          <div class="pm-vshours-row is-ours" data-from="6" data-to="22">
+            <div class="pm-vshours-name">PhotoMatch<span>6〜22時</span></div>
+            <div class="pm-vshours-state">時間内</div>
+            <div class="pm-vshours-track"><span class="pm-vshours-bar" style="left:0.00%;width:100.00%"></span></div>
+          </div>
+          </div>
+        </div>
+        <p class="pm-price-note">※専門サービスは、マッチングアプリ写真専門の3社の、45分の定番プラン（税込）です。スマホ撮影だけのサービスは除いています。「+」はフォトマッチとの差額です。2027年1月1日に各社の公式サイトで確認しました。 <a href="column-nagoya-compare.html">社名と5社の詳しい比較を見る</a></p>
+    </div>
+    <p class="pm-area-vs-lead">料金をおさえて一眼で撮りたい方や、出勤前・仕事帰りに撮りたい方には、フォトマッチが向いています。</p>
   </section>
 
   <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
@@ -726,7 +786,7 @@
   <a href="column-nagoya-compare.html" data-col-card="nagoya-compare" class="pm-card pm-colcard">
     <img class="pm-colcard-img" src="assets/column-nagoya-compare-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><div class="pm-colcard-body">
       <div class="pm-colcard-meta"><span data-col-tag class="pm-colcard-tag">名古屋ローカル</span><span data-col-readmin="4">読了 約4分</span></div>
-      <div data-col-title class="pm-colcard-title">名古屋のマッチングアプリ写真撮影3社を比較【2027年版】｜45分の料金と納品枚数</div>
+      <div data-col-title class="pm-colcard-title">名古屋のマッチングアプリ写真撮影5社を比較【2027年版】｜45分の料金と納品枚数</div>
     </div>
   </a>
   <a href="column-nagoya.html" data-col-card="nagoya" class="pm-card pm-colcard">
@@ -764,6 +824,6 @@
 
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/area.js?v=6d5a2ca411"></script>
+<script type="module" src="js/pages/area.js?v=30c5f95937"></script>
 </body>
 </html>
