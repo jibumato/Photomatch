@@ -22,7 +22,7 @@ import {
 const THEME_CLASS = (SITE_THEME && SITE_THEME_CLASS[SITE_THEME]) || '';
 const SEASON_DECO = '<div class="pm-season-deco" aria-hidden="true"><i class="pm-sd-plum is-a"></i><i class="pm-sd-plum is-b"></i><i class="pm-sd-plum is-c"></i><i class="pm-sd-plum is-gold"></i><i class="pm-sd-star is-a"></i><i class="pm-sd-star is-b"></i><i class="pm-sd-star is-c"></i><i class="pm-sd-wave"></i></div>';
 import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
-import { pricingHtml, mainPlans, otherPlansHtml, heroPriceHtml, planCommonHtml } from '../js/topSections.js';
+import { pricingHtml, heroPriceHtml, planCommonHtml } from '../js/topSections.js';
 import { t } from '../js/i18n.js';
 import { photoSurveyHtml } from '../js/surveyCharts.js';
 
@@ -313,17 +313,16 @@ ${SHOTS.map((g, k) => `      <figure><img src="${g.src}" alt="${esc(g.alt)}" wid
   <section id="pricing-section" class="pm-sec-glow" style="padding:clamp(40px,8vw,64px) clamp(20px,5vw,32px)">
     <div class="pm-wrap">
     <h2 class="pm-section-title">${esc(page.name)}での撮影料金</h2>
-    <p class="pm-section-sub" style="margin-bottom:24px;word-break:auto-phrase;text-wrap:balance">${esc(t('top.pricing.lead'))}<br>表示価格はすべて税込です。</p>
+    <p class="pm-section-sub" style="margin-bottom:24px;word-break:auto-phrase;text-wrap:balance">${esc(t('top.pricing.lead'))}</p>
     ${DISCOUNT_CAMPAIGN ? `<div class="pm-campaign" style="max-width:560px;margin:0 auto 20px">
       ${DISCOUNT_CAMPAIGN.label ? `<span class="pm-campaign-label">${esc(DISCOUNT_CAMPAIGN.label)}</span>` : ''}
       <div class="pm-campaign-title">${esc(DISCOUNT_CAMPAIGN.title).replace(/([\d,]+)/, '<b>$1</b>')}</div>
       <div class="pm-campaign-reason">${esc(DISCOUNT_CAMPAIGN.reason)}</div>
       ${DISCOUNT_CAMPAIGN.until ? `<div class="pm-campaign-until">${esc(DISCOUNT_CAMPAIGN.until)}</div>` : ''}
     </div>` : ''}
-    <div class="pm-plans-main">
-${pricingHtml({ hrefFor: planHref, nameTag: 'h3', plans: mainPlans() })}
+    <div class="pm-plans-grid">
+${pricingHtml({ hrefFor: planHref, nameTag: 'h3' })}
     </div>
-    <div class="pm-plans-sub">${otherPlansHtml({ hrefFor: planHref })}</div>
 ${planCommonHtml()}
     <div style="text-align:center;margin-top:24px">
       <div class="pm-cta-stack"><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>

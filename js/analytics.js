@@ -99,7 +99,7 @@ export function trackEventOnce(key, name, params = {}) {
 // view_pricing：料金カードが見えたとき（1回だけ）。select_plan：プランを押したとき。
 export function trackPricing() {
   const section = document.getElementById('pricing-section');
-  const cards = section && section.querySelector('.pm-plans-main');
+  const cards = section && section.querySelector('.pm-plans-grid');
   if (!cards) return;
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {

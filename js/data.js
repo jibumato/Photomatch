@@ -1309,10 +1309,10 @@ export const COLUMN_ARTICLES = [
 export const isActivePlan = (plan) => !!plan && plan.is_active !== false;
 
 export const PRICING_PLANS = [
-  { name: 'スマホプラン', main: true, nameEn: 'Smartphone Plan', price: '7,800', desc: '45分・スマホ20枚納品', descEn: '45 min · 20 smartphone photos delivered', photos: 20,
+  { name: 'スマホプラン', nameEn: 'Smartphone Plan', price: '7,800', desc: '45分・スマホ20枚納品', descEn: '45 min · 20 smartphone photos delivered', photos: 20,
     recommend: ['まずは気軽にプロの撮影を試したい', 'スマホらしい自然な写り（盛りすぎない感じ）が好み'],
     recommendEn: ['You want to try a pro shoot without a big commitment', 'You like the natural look of smartphone photos'] },
-  { name: 'スタンダード', main: true, nameEn: 'Standard', price: '9,800', desc: '45分・一眼20枚納品', descEn: '45 min · 20 photos delivered · shot on a pro camera', photos: 20, featured: true,
+  { name: 'スタンダード', nameEn: 'Standard', price: '9,800', desc: '45分・一眼20枚納品', descEn: '45 min · 20 photos delivered · shot on a pro camera', photos: 20, featured: true,
     recommend: ['アプリのメイン写真を本気で変えたい', '背景がきれいにぼける、一眼ならではの写真がほしい'],
     recommendEn: ['You want to seriously upgrade your main profile photo', 'You want the soft, blurred background only a pro camera gives'] },
   { name: 'スタンダードプラス', nameEn: 'Standard Plus', price: '11,800', desc: '45分・一眼20枚納品＋スマホ用5枚', descEn: '45 min · 20 photos delivered · shot on a pro camera + 5 smartphone crops', photos: 20,
