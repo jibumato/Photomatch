@@ -156,10 +156,10 @@ export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURICom
 
 // トップの料金：中心の2プラン（main）は大きなカード、ほかのプランは1行ずつ。
 export const mainPlans = () => PRICING_PLANS.filter((pl) => pl.main);
-export const otherPlansHtml = (plans = PRICING_PLANS.filter((pl) => !pl.main)) => (plans.length ? `
+export const otherPlansHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURIComponent(pl.name)}`, plans = PRICING_PLANS.filter((pl) => !pl.main) } = {}) => (plans.length ? `
   <div class="pm-plans-sub-title">${t('top.pricing.others')}</div>
   <div class="pm-plans-sub-list">${plans.map((pl) => `
-    <a class="pm-plan-row" data-plan="${escapeHtml(pl.name)}" href="search.html?plan=${encodeURIComponent(pl.name)}">
+    <a class="pm-plan-row" data-plan="${escapeHtml(pl.name)}" href="${hrefFor(pl)}">
       <span class="pm-plan-row-main"><b>${L(pl, 'name')}</b><span>${L(pl, 'desc')}</span></span>
       <span class="pm-plan-row-price">¥${pl.price}<small>${t('profile.taxIncluded')}</small></span>
       <span class="pm-plan-row-arrow" aria-hidden="true">›</span>

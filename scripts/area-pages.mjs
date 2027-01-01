@@ -22,8 +22,17 @@ import {
 const THEME_CLASS = (SITE_THEME && SITE_THEME_CLASS[SITE_THEME]) || '';
 const SEASON_DECO = '<div class="pm-season-deco" aria-hidden="true"><i class="pm-sd-plum is-a"></i><i class="pm-sd-plum is-b"></i><i class="pm-sd-plum is-c"></i><i class="pm-sd-plum is-gold"></i><i class="pm-sd-star is-a"></i><i class="pm-sd-star is-b"></i><i class="pm-sd-star is-c"></i><i class="pm-sd-wave"></i></div>';
 import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
-import { pricingHtml, planCommonHtml } from '../js/topSections.js';
+import { pricingHtml, mainPlans, otherPlansHtml, heroPriceHtml, planCommonHtml } from '../js/topSections.js';
+import { t } from '../js/i18n.js';
 import { photoSurveyHtml } from '../js/surveyCharts.js';
+
+// 撮影例：トップの「スタイル別の撮影例」と同じ4枚
+const SHOTS = [
+  { src: 'assets/shot-hero-natural.webp', alt: t('top.gallery.alt1'), label: t('top.gallery.shot1'), w: 720, h: 960 },
+  { src: 'assets/shot-natural-snap.webp', alt: t('top.gallery.alt2'), label: t('top.gallery.shot2'), w: 900, h: 1352 },
+  { src: 'assets/shot-casual-fullbody.webp', alt: t('top.gallery.alt3'), label: t('top.gallery.shot3'), w: 900, h: 599 },
+  { src: 'assets/shot-hero-night.webp', alt: t('top.gallery.alt4'), label: t('top.gallery.shot4'), w: 720, h: 960 },
+];
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -71,10 +80,10 @@ function voicesHtml(page) {
   const list = TESTIMONIALS.filter((t) => t.before && t.after && t.comment)
     .sort((a, b) => (b.area === page.key) - (a.area === page.key));
   if (!list.length) return '';
-  return `  <section class="pm-wrap" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
+  return `  <section id="voices-section" class="pm-wrap" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">お客様の声（名古屋・岐阜で撮影）</h2>
     <p class="pm-section-sub" style="margin-bottom:24px">自撮りの写真から、プロが撮ったプロフィール写真へ。実際にご利用いただいたお客様のビフォーアフターです。</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <div class="pm-area-voices" tabindex="0" role="group" aria-label="お客様のビフォーアフター">
 ${list.map((t) => `      <figure class="pm-card" style="margin:0;padding:14px;display:flex;flex-direction:column;gap:12px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <div style="position:relative"><img src="${esc(t.before.src)}" alt="${esc(t.before.alt)}" width="720" height="960" loading="lazy" decoding="async" style="width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block"><span style="position:absolute;left:6px;top:6px;font:800 10px var(--pm-font-num);letter-spacing:.1em;color:#fff;background:rgba(30,35,45,.7);border-radius:100px;padding:3px 8px">BEFORE</span></div>
@@ -102,18 +111,29 @@ function photographersHtml(page, area) {
 `;
 }
 
-// 安心して撮影していただくための取り組み（トップと同じ SAFETY_POINTS）と、対応しているマッチングアプリ。
+// マッチング数保証と、安心して撮影していただくための取り組み（トップと同じ文言・SAFETY_POINTS）。
 function trustHtml(page) {
   return `  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">${esc(page.name)}で安心して撮影していただくために</h2>
     <ul style="list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+      <li class="pm-card pm-area-guarantee" id="guarantee">
+        <h3>${esc(t('top.reason2.title'))}</h3>
+        <p>${esc(t('top.reason2.desc'))}</p>
+      </li>
 ${SAFETY_POINTS.map((sp) => `      <li class="pm-card" style="padding:16px 18px">
         <h3 style="font:700 15px var(--pm-font-body);margin:0 0 6px">${esc(sp.title)}</h3>
         <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0">${esc(sp.desc)}</p>
       </li>`).join('\n')}
     </ul>
-    <h3 style="font:700 16px var(--pm-font-body);margin:32px 0 10px">対応しているマッチングアプリ</h3>
-    <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:0 0 12px">メイン写真とサブ写真をまとめて撮影するので、複数のアプリにそのまま使えます。結婚相談所のプロフィール写真にも対応しています。</p>
+  </section>
+`;
+}
+
+// 対応しているマッチングアプリ（補足なので、ページの下のほうに置く）。
+function appsSectionHtml() {
+  return `  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
+    <h2 class="pm-section-title">対応しているマッチングアプリ</h2>
+    <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:12px 0">メイン写真とサブ写真をまとめて撮影するので、複数のアプリにそのまま使えます。結婚相談所のプロフィール写真にも対応しています。</p>
     <ul style="list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px">
 ${SUPPORTED_APPS.map((a) => `      <li style="padding:7px 14px;border-radius:100px;background:oklch(0.97 0.012 215);border:1px solid var(--pm-border);font:700 13px var(--pm-font-num);color:oklch(0.38 0.03 235)">${esc(a)}</li>`).join('\n')}
     </ul>
@@ -186,6 +206,7 @@ function render(page, SITE) {
   // 正規URLは拡張子なし（Cloudflare Pages が /xxx.html を /xxx へ転送するため。build-articles.mjs の canonicalUrl と同じ）。
   const url = `${SITE}/${page.key}`;
   const searchUrl = `search.html?area=${encodeURIComponent(area.label)}`;
+  const planHref = (p) => `${searchUrl}&amp;plan=${encodeURIComponent(p.name)}`;
   const others = AREA_PAGES.filter((p) => p.key !== page.key);
   const faqs = areaFaqs(page);
   // 関連コラム：エリアごとに選んだ記事（columnIds）。なければそのエリアのコラムを先に、残りは一覧の順で4本。
@@ -194,7 +215,6 @@ function render(page, SITE) {
     : [...COLUMN_ARTICLES]
       .sort((a, b) => (b.tag === page.columnTag) - (a.tag === page.columnTag) || a.priority - b.priority)
       .slice(0, 4);
-  const minPrice = Math.min(...PRICING_PLANS.map((p) => Number(p.price.replace(/,/g, ''))));
 
   const jsonLd = [
     {
@@ -261,34 +281,60 @@ ${jsonLd.map((ld) => `<script type="application/ld+json">\n${JSON.stringify(ld, 
 <header class="pm-header" id="pm-header"></header>
 
 <main>
-  <section class="pm-wrap-mid" style="padding:20px clamp(20px,5vw,32px) 0">
+  <section class="pm-wrap" style="padding:20px clamp(20px,5vw,32px) 0">
     <nav aria-label="パンくずリスト" style="font:12px var(--pm-font-body);color:var(--pm-text-3)">
       <a href="./" style="text-decoration:underline">トップ</a> ＞ <span aria-current="page">${esc(page.name)}エリア</span>
     </nav>
   </section>
 
   <div class="pm-area-hero">${THEME_CLASS ? `\n  ${SEASON_DECO}` : ''}
-  <section class="pm-wrap-mid" style="padding:20px clamp(20px,5vw,32px) 8px">${THEME_CLASS ? '\n    <p class="pm-season-ribbon">2027年の出会いは、<mark>新しい写真</mark>から。</p>' : ''}
-    <div class="pm-eyebrow" style="text-align:left">${esc(page.eyebrow)}</div>
-    <h1 style="font:700 clamp(24px,5.5vw,34px)/1.45 var(--pm-font-body);margin:0 0 16px">${esc(page.h1)}</h1>
-    <p style="font:15px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0 0 20px">${esc(page.lead)}</p>
-    <ul style="list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px">
-      <li class="pm-badge" style="font-size:12px;padding:6px 12px;background:linear-gradient(90deg, oklch(0.93 0.08 85), oklch(0.9 0.05 215) 55%, oklch(0.82 0.07 272));color:oklch(0.24 0.04 250);border:0;font-weight:800">☀ 朝6時〜夜22時まで撮影OK 🌙</li>
-      <li class="pm-badge" style="font-size:12px;padding:6px 12px">撮影45分</li>
-      <li class="pm-badge" style="font-size:12px;padding:6px 12px">¥${minPrice.toLocaleString()}〜（税込）</li>
-      <li class="pm-badge" style="font-size:12px;padding:6px 12px">通常3営業日以内に納品</li>
-      <li class="pm-badge" style="font-size:12px;padding:6px 12px">審査済みカメラマン</li>
-      <li class="pm-badge" style="font-size:12px;padding:6px 12px">マッチング数保証</li>
-    </ul>
-    <div class="pm-place-strip" style="max-width:520px"><span>${esc(page.name)}</span><span>季節のスポットに集合</span><span>手ぶらでOK</span></div>
-    <div class="pm-cta-stack"><span class="pm-cta-bubble">昼休みや仕事帰りの45分で撮影完了・3営業日以内に納品</span><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
-    <div style="font:12px var(--pm-font-body);color:var(--pm-text-3);margin-top:8px">空き枠の確認は会員登録なしでできます</div>
+  <section class="pm-wrap pm-area-hero-grid">
+    <div class="pm-area-hero-text">${THEME_CLASS ? '\n      <p class="pm-season-ribbon">2027年の出会いは、<mark>新しい写真</mark>から。</p>' : ''}
+      <div class="pm-eyebrow" style="text-align:left">${esc(page.eyebrow)}</div>
+      <h1>${esc(page.h1)}</h1>
+      <p class="pm-area-lead">${esc(page.lead)}</p>
+      <div class="pm-hero2-price">${heroPriceHtml()}</div>
+      <div class="pm-area-cta-row">
+        <a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a>
+        <div class="pm-hero2-sublinks"><a class="pm-hero2-sublink" href="#pricing-section">料金を見る</a><a class="pm-hero2-sublink" href="#voices-section">お客様の声</a></div>
+      </div>
+      <ul class="pm-area-points">
+        <li>朝6時〜夜22時まで撮影OK</li>
+        <li>撮影3日前までキャンセル無料</li>
+        <li>空き枠の確認は会員登録なし</li>
+      </ul>
+    </div>
+    <div class="pm-gallery pm-area-shots" role="group" aria-label="撮影例" tabindex="0">
+${SHOTS.map((g, k) => `      <figure><img src="${g.src}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" ${k < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption>${esc(g.label)}</figcaption></figure>`).join('\n')}
+    </div>
   </section>
   </div>
 
-${voicesHtml(page)}${compareHtml(page)}  <section class="pm-wrap" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
+  <section id="pricing-section" class="pm-sec-glow" style="padding:clamp(40px,8vw,64px) clamp(20px,5vw,32px)">
+    <div class="pm-wrap">
+    <h2 class="pm-section-title">${esc(page.name)}での撮影料金</h2>
+    <p class="pm-section-sub" style="margin-bottom:24px;word-break:auto-phrase;text-wrap:balance">${esc(t('top.pricing.lead'))}<br>表示価格はすべて税込です。</p>
+    ${DISCOUNT_CAMPAIGN ? `<div class="pm-campaign" style="max-width:560px;margin:0 auto 20px">
+      ${DISCOUNT_CAMPAIGN.label ? `<span class="pm-campaign-label">${esc(DISCOUNT_CAMPAIGN.label)}</span>` : ''}
+      <div class="pm-campaign-title">${esc(DISCOUNT_CAMPAIGN.title).replace(/([\d,]+)/, '<b>$1</b>')}</div>
+      <div class="pm-campaign-reason">${esc(DISCOUNT_CAMPAIGN.reason)}</div>
+      ${DISCOUNT_CAMPAIGN.until ? `<div class="pm-campaign-until">${esc(DISCOUNT_CAMPAIGN.until)}</div>` : ''}
+    </div>` : ''}
+    <div class="pm-plans-main">
+${pricingHtml({ hrefFor: planHref, nameTag: 'h3', plans: mainPlans() })}
+    </div>
+    <div class="pm-plans-sub">${otherPlansHtml({ hrefFor: planHref })}</div>
+${planCommonHtml()}
+    <div style="text-align:center;margin-top:24px">
+      <div class="pm-cta-stack"><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
+    </div>
+    </div>
+  </section>
+
+${trustHtml(page)}${voicesHtml(page)}${photographersHtml(page, area)}  <section class="pm-wrap" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">${esc(page.name)}の季節のおすすめロケーション</h2>
-    <p class="pm-section-sub" style="margin-bottom:24px">${esc(page.spotsLead)}</p>
+    <p class="pm-section-sub" style="margin-bottom:8px">${esc(page.spotsLead)}</p>
+    <p style="font:14px/1.9 var(--pm-font-body);color:var(--pm-text-2);margin:0 auto 24px;max-width:640px;text-align:center">${esc(page.howTo)}</p>
     <div id="pm-photo-survey">${photoSurveyHtml(true)}</div>
 ${eveningTimeHtml(SEASONAL_LOCATIONS.find((l) => l.key === page.key).evening)}
     <div class="pm-loc-grid">
@@ -296,24 +342,7 @@ ${spots.map(spotCard).join('\n')}
     </div>
     <div id="pm-area-next" data-area-key="${page.key}"></div>
     <p style="font:12px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:16px 0 0;text-align:center">※撮影場所は、撮影日の季節のロケーション（季節ごとに1か所）です。ただし、17時以降の撮影は、暗くなるため${esc(page.eveningPlace)}のみとなります。</p>
-  </section>
-
-${photographersHtml(page, area)}  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
-    <h2 class="pm-section-title">料金プラン</h2>
-    <p class="pm-section-sub" style="margin-bottom:24px">表示価格はすべて税込です。</p>
-    ${DISCOUNT_CAMPAIGN ? `<div class="pm-campaign" style="max-width:560px;margin:0 auto 20px">
-      ${DISCOUNT_CAMPAIGN.label ? `<span class="pm-campaign-label">${esc(DISCOUNT_CAMPAIGN.label)}</span>` : ''}
-      <div class="pm-campaign-title">${esc(DISCOUNT_CAMPAIGN.title).replace(/([\d,]+)/, '<b>$1</b>')}</div>
-      <div class="pm-campaign-reason">${esc(DISCOUNT_CAMPAIGN.reason)}</div>
-      ${DISCOUNT_CAMPAIGN.until ? `<div class="pm-campaign-until">${esc(DISCOUNT_CAMPAIGN.until)}</div>` : ''}
-    </div>` : ''}
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:stretch">
-${pricingHtml({ hrefFor: (p) => `search.html?area=${encodeURIComponent(area.label)}&amp;plan=${encodeURIComponent(p.name)}`, nameTag: 'h3' })}
-    </div>
-${planCommonHtml({ guaranteeHref: 'index.html#guarantee' })}
-    <div style="text-align:center;margin-top:24px">
-      <div class="pm-cta-stack"><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
-    </div>
+    <div style="text-align:center;margin-top:24px"><a class="pm-btn pm-btn-primary pm-btn-lg" href="${searchUrl}">${esc(page.name)}の空き枠を見てみる</a></div>
   </section>
 
   <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
@@ -340,7 +369,7 @@ ${seasonalMeetingList(mp).map((s) => `          <div style="border:1px solid var
     <p style="font:13px/1.8 var(--pm-font-body);color:var(--pm-text-3);margin:12px 0 0">当日の流れ・持ち物・服装は<a href="meeting-points.html" style="color:oklch(0.45 0.14 210);text-decoration:underline">集合場所・撮影当日の案内</a>をご覧ください。</p>
   </section>
 
-${trustHtml(page)}  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
+  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">予約から納品までの流れ</h2>
     <ol style="list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px">
 ${HOW_IT_WORKS.map((s) => `      <li class="pm-card" style="padding:18px 20px">
@@ -350,6 +379,7 @@ ${HOW_IT_WORKS.map((s) => `      <li class="pm-card" style="padding:18px 20px">
     </ol>
   </section>
 
+${compareHtml(page)}${appsSectionHtml()}
   <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">
     <h2 class="pm-section-title">よくある質問</h2>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">

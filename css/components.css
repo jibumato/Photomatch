@@ -1743,3 +1743,34 @@ html[lang="en"].pm-theme-newyear .pm-season-ribbon { letter-spacing: 0.01em; }
 }
 /* ファーストビューのリンクで移動したとき、見出しが上のメニューに隠れないように */
 #gallery-section, #pricing-section, #results-section, #hours-section { scroll-margin-top: 40px; }
+
+/* ---------- 名古屋・岐阜のページ：最初の画面（左に料金とボタン、右に撮影例）とお客様の声 ---------- */
+.pm-area-hero-grid { display: grid; gap: 20px; padding: 16px clamp(20px, 5vw, 32px) 28px; }
+.pm-area-hero-text { min-width: 0; }
+.pm-area-hero-text h1 { margin: 0 0 10px; font: 700 clamp(24px, 5.5vw, 34px)/1.45 var(--pm-font-body); word-break: auto-phrase; }
+.pm-area-lead { margin: 0 0 14px; font: 15px/1.8 var(--pm-font-body); color: var(--pm-text-2); }
+.pm-area-hero .pm-hero2-price { margin-top: 0; }
+.pm-area-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.pm-area-points { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 14px; font: 700 12px/1.7 var(--pm-font-body); color: oklch(0.42 0.1 160); }
+.pm-area-points li::before { content: "✓"; margin-right: 5px; font-weight: 800; }
+.pm-area-voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.pm-area-guarantee { padding: 16px 18px; border: 2px solid oklch(0.7 0.12 210); scroll-margin-top: 90px; }
+.pm-area-guarantee h3 { margin: 0 0 6px; font: 700 15px var(--pm-font-body); color: oklch(0.42 0.14 215); }
+.pm-area-guarantee p { margin: 0; font: 13px/1.8 var(--pm-font-body); color: var(--pm-text-2); }
+#voices-section { scroll-margin-top: 40px; }
+@media (max-width: 860px) {
+  .pm-area-cta-row { flex-direction: column; }
+  .pm-area-cta-row > .pm-btn { width: 100%; box-sizing: border-box; }
+  .pm-area-points { justify-content: center; }
+  /* 写真は横にスワイプ。次の1枚が少し見えるようにして、続きがあると分かるように */
+  .pm-area-shots, .pm-area-voices { display: flex; gap: 12px; margin-inline: calc(-1 * clamp(20px, 5vw, 32px)); margin-bottom: -12px; padding: 4px clamp(20px, 5vw, 32px) 32px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(20px, 5vw, 32px); scrollbar-width: none; }
+  .pm-area-shots::-webkit-scrollbar, .pm-area-voices::-webkit-scrollbar { display: none; }
+  .pm-area-shots > figure { flex: 0 0 min(44%, 220px); scroll-snap-align: start; }
+  .pm-area-voices > figure { flex: 0 0 min(84%, 360px); box-sizing: border-box; scroll-snap-align: start; }
+}
+@media (min-width: 861px) {
+  .pm-area-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 28px 52px; }
+  .pm-area-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 440px; justify-self: end; width: 100%; }
+  .pm-area-shots figure { aspect-ratio: 1; }
+  .pm-area-shots img { object-position: 50% 10%; } /* 正方形に切り抜いても、頭が切れないように */
+}
