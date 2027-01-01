@@ -7,7 +7,7 @@ import { observeReveal, slideTabIndicator } from '../motion.js';
 import { trackPricing } from '../analytics.js';
 import {
   statsHtml, heroProofHtml, heroPairs, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, heroPriceHtml, stickyPriceHtml,
-  campaignHtml, pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs, seasonNoteHtml, nextSeasonSpotNames,
+  campaignHtml, pricingHtml, priceChartHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs, seasonNoteHtml, nextSeasonSpotNames,
 } from '../topSections.js';
 
 mountLayout({ ctaKey: 'top.cta.see' });
@@ -151,6 +151,7 @@ document.getElementById('pm-sticky-price').innerHTML = stickyPriceHtml();
 }
 
 document.getElementById('pm-pricing').innerHTML = pricingHtml();
+document.getElementById('pm-price-chart').innerHTML = priceChartHtml();
 
 trackPricing();
 

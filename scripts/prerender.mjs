@@ -17,7 +17,7 @@ import { PRICING_PLANS, SEASONAL_LOCATIONS, MEETING_POINTS, seasonalMeetingList,
 import { columnsByIds, columnCardsHtml } from '../js/columnCards.js';
 import {
   statsHtml, heroProofHtml, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, stickyPriceHtml, campaignHtml,
-  pricingHtml, heroPriceHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, faqHtml, topFaqs, restFaqs,
+  pricingHtml, priceChartHtml, heroPriceHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, faqHtml, topFaqs, restFaqs,
 } from '../js/topSections.js';
 import { meetingPointsHtml } from '../js/meetingPointsHtml.js';
 import { photoSurveyHtml } from '../js/surveyCharts.js';
@@ -96,6 +96,7 @@ export function prerenderPages(root, site) {
     'pm-steps': stepsHtml(),
     'pm-hero-price': heroPriceHtml(),
     'pm-pricing': pricingHtml(),
+    'pm-price-chart': priceChartHtml(),
     'pm-safety': safetyHtml(),
     'pm-location-tabs': locTabsHtml(),
     'pm-locations': area.spots.map((s) => locSpotHtml(s, null)).join(''),

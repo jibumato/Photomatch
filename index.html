@@ -25,7 +25,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=eb8cf9410d">
+<link rel="stylesheet" href="css/components.css?v=e2f022c361">
 <link rel="stylesheet" href="css/survey-charts.css?v=bcc27225b5">
 <link rel="stylesheet" href="css/style-guide.css?v=b0bc94168d">
 
@@ -280,12 +280,12 @@
     "/js/config.js": "/js/config.js?v=e841133368",
     "/js/coordChat.js": "/js/coordChat.js?v=dc90ebe24c",
     "/js/coordIntake.js": "/js/coordIntake.js?v=fc084209dc",
-    "/js/data.js": "/js/data.js?v=79b8aca8ef",
-    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=296f332c1d",
+    "/js/data.js": "/js/data.js?v=7fed396654",
+    "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=61ed19c5ec",
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e90d001078",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=1cf8337206",
-    "/js/i18n.js": "/js/i18n.js?v=13828dcebf",
+    "/js/i18n.js": "/js/i18n.js?v=5b474dedbe",
     "/js/layout.js": "/js/layout.js?v=fc35b63f53",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=93172170cb",
     "/js/motion.js": "/js/motion.js?v=69b4d19268",
@@ -315,7 +315,7 @@
     "/js/pages/staff.js": "/js/pages/staff.js?v=25539683f7",
     "/js/pages/stylist.js": "/js/pages/stylist.js?v=70685679a5",
     "/js/pages/terms.js": "/js/pages/terms.js?v=88ad4c0312",
-    "/js/pages/top.js": "/js/pages/top.js?v=e3c1501a19",
+    "/js/pages/top.js": "/js/pages/top.js?v=697980c158",
     "/js/payslip.js": "/js/payslip.js?v=81120af943",
     "/js/photographerHtml.js": "/js/photographerHtml.js?v=55e3ca3103",
     "/js/profileEditor.js": "/js/profileEditor.js?v=56cd2d2c43",
@@ -331,7 +331,7 @@
     "/js/surveyCharts.js": "/js/surveyCharts.js?v=27843513f2",
     "/js/surveyModal.js": "/js/surveyModal.js?v=618c2cc087",
     "/js/surveyView.js": "/js/surveyView.js?v=24dd001ad6",
-    "/js/topSections.js": "/js/topSections.js?v=de09980071",
+    "/js/topSections.js": "/js/topSections.js?v=aa9690f6a8",
     "/js/util.js": "/js/util.js?v=7532352c60",
     "/js/weather.js": "/js/weather.js?v=308937ac5b"
   }
@@ -505,19 +505,30 @@
   </a><!--/prerender--></div>
 
 
-      <!-- 比較グラフ：横棒は ¥30,000 を 100% とした長さ（スタジオは ¥20,000 まで濃い色、〜¥30,000 は斜線） -->
-      <div class="pm-price-chart" data-reveal>
+      <!-- 比較グラフ：同じ45分のスタンダードプランどうしで比べる（data.js の PRICE_COMPARE） -->
+      <div id="pm-price-chart" class="pm-price-chart" data-reveal><!--prerender-->
+        <div class="pm-price-chart-title">専門サービスの45分プランと比べると</div>
         <div class="pm-price-row">
-          <div class="pm-price-label" data-i18n="top.pricing.chart.studio">スタジオの婚活・プロフィール写真（相場）</div>
-          <div class="pm-price-track"><span class="pm-price-bar is-studio" style="--w:100%;--solid:66.7%"></span></div>
-          <div class="pm-price-val" data-i18n="top.pricing.studioPrice">¥20,000〜30,000</div>
+          <div class="pm-price-label">写真スタジオ（相場）<span>時間・枚数は店によります</span></div>
+          <div class="pm-price-track" style="--w:100%;--solid:66.7%"><span class="pm-price-bar is-studio"></span></div>
+          <div class="pm-price-val">¥20,000〜30,000</div>
+        </div>
+        <div class="pm-price-row">
+          <div class="pm-price-label">専門サービスA<span>45分・一眼30枚</span></div>
+          <div class="pm-price-track" style="--w:47.7%"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val">¥14,300</div>
+        </div>
+        <div class="pm-price-row">
+          <div class="pm-price-label">専門サービスB<span>45分・35枚</span></div>
+          <div class="pm-price-track" style="--w:36.0%"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val">¥10,800</div>
         </div>
         <div class="pm-price-row is-ours">
-          <div class="pm-price-label">PhotoMatch</div>
-          <div class="pm-price-track"><span class="pm-price-bar" style="--w:26%"></span></div>
-          <div class="pm-price-val"><span data-count data-count-delay="500">¥7,800</span><small data-i18n="top.pricing.chart.from">〜</small></div>
+          <div class="pm-price-label">PhotoMatch<span>45分・一眼20枚</span></div>
+          <div class="pm-price-track" style="--w:32.7%"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val"><span data-count data-count-delay="500">¥9,800</span></div>
         </div>
-      </div>
+        <p class="pm-price-note">※専門サービスは、マッチングアプリ写真を専門に撮る2社のスタンダードプラン（税込）です。2027年1月1日に各社の公式サイトで確認しました。 <a href="column-nagoya-compare.html">社名と詳しい比較を見る</a></p><!--/prerender--></div>
 
       <!-- 全プラン共通（どのプランでも受けられる内容） -->
       <div class="pm-plan-common" data-reveal>
@@ -1079,6 +1090,6 @@
 
 <footer class="pm-footer" id="pm-footer"></footer>
 
-<script type="module" src="js/pages/top.js?v=e3c1501a19"></script>
+<script type="module" src="js/pages/top.js?v=697980c158"></script>
 </body>
 </html>

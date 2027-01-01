@@ -81,10 +81,13 @@ function heroHtml(article) {
 function comparisonTable(section, index) {
   if (!section.table) return '';
   const [header, ...rows] = section.table;
-  const cell = 'padding:10px 7px;text-align:left;overflow-wrap:anywhere';
-  return `      <table data-col-table="${index}" aria-label="${esc(section.h)}" style="width:100%;border-spacing:0;font:14px/1.6 var(--pm-font-body);font-variant-numeric:tabular-nums;margin-bottom:16px;border-radius:12px;overflow:hidden">
+  const head = 'padding:10px 7px;text-align:left;overflow-wrap:anywhere;word-break:auto-phrase';
+  // 4列以上の表は、スマホで「10,800／円」のように数字が途中で折り返さないようにする。
+  const wide = header.length >= 4;
+  const cell = wide ? 'padding:10px 6px;text-align:left;white-space:nowrap' : 'padding:10px 7px;text-align:left;overflow-wrap:anywhere';
+  return `      <table data-col-table="${index}" aria-label="${esc(section.h)}" style="width:100%;border-spacing:0;font:${wide ? 13 : 14}px/1.6 var(--pm-font-body);font-variant-numeric:tabular-nums;margin-bottom:16px;border-radius:12px;overflow:hidden">
         <thead style="background:oklch(0.39 0.07 220);color:#fff"><tr>${header.map(v => `<th scope="col" style="${cell}">${esc(v)}</th>`).join('')}</tr></thead>
-        <tbody>${rows.map(([name, ...values], i) => `<tr style="background:${i % 2 ? '#fff' : 'oklch(0.96 0.02 210)'}"><th scope="row" style="${cell}">${esc(name)}</th>${values.map(v => `<td style="${cell}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${rows.map(([name, ...values], i) => `<tr style="background:${i % 2 ? '#fff' : 'oklch(0.96 0.02 210)'}"><th scope="row" style="${head}">${esc(name)}</th>${values.map(v => `<td style="${cell}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody>
       </table>\n`;
 }
 

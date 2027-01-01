@@ -4,7 +4,7 @@
 // ここには DOM に触る処理を書かない（Node でも動くように）。
 import {
   STATS, TARGET_PAINS, TARGET_PAINS_EN, TARGET_PAIN_FIXES, TARGET_PAIN_FIXES_EN, SUPPORTED_APPS, SUPPORTED_APPS_EN,
-  TESTIMONIALS, PRICING_PLANS, SAFETY_POINTS, FAQS, HOW_IT_WORKS,
+  TESTIMONIALS, PRICING_PLANS, PRICE_COMPARE, SAFETY_POINTS, FAQS, HOW_IT_WORKS,
   SEASONS, SEASONAL_LOCATIONS, SLOT_TIMES, EVENING_START_TIME,
   minPlanPrice, DISCOUNT_CAMPAIGN, upcomingSeasonChange,
 } from './data.js';
@@ -153,6 +153,27 @@ export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURICom
     </div>
   </a>`;
 }).join('');
+
+// 料金カードの下の比較グラフ：同じ45分のスタンダードプランどうしで比べる（PRICE_COMPARE）。
+// 横棒は ¥30,000 を 100% とした長さ。スタジオは ¥20,000 まで濃い色、〜¥30,000 は斜線。
+export const priceChartHtml = () => {
+  const ours = PRICING_PLANS.find((p) => p.name === PRICE_COMPARE.ours.plan);
+  const width = (price) => `${(Number(price.replace(/,/g, '')) / 300).toFixed(1)}%`;
+  const row = (name, spec, price, cls = '') => `
+        <div class="pm-price-row${cls}">
+          <div class="pm-price-label">${name}<span>${spec}</span></div>
+          <div class="pm-price-track" style="--w:${width(price)}"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val">${cls ? `<span data-count data-count-delay="500">¥${price}</span>` : `¥${price}`}</div>
+        </div>`;
+  return `
+        <div class="pm-price-chart-title">${t('top.pricing.chart.title')}</div>
+        <div class="pm-price-row">
+          <div class="pm-price-label">${t('top.pricing.chart.studio')}<span>${t('top.pricing.chart.studioSpec')}</span></div>
+          <div class="pm-price-track" style="--w:100%;--solid:66.7%"><span class="pm-price-bar is-studio"></span></div>
+          <div class="pm-price-val">${t('top.pricing.studioPrice')}</div>
+        </div>${PRICE_COMPARE.services.map((s) => row(L(s, 'name'), L(s, 'spec'), s.price)).join('')}${row('PhotoMatch', tf('top.pricing.chart.oursSpec', { n: ours.photos }), ours.price, ' is-ours')}
+        <p class="pm-price-note">${tf('top.pricing.chart.note', { date: L(PRICE_COMPARE, 'checked') })} <a href="column-${PRICE_COMPARE.columnId}.html">${t('top.pricing.chart.more')}</a></p>`;
+};
 
 // 料金カードの下の「全プラン共通」。guaranteeHref：マッチ数保証の説明へのリンク先。
 export const planCommonHtml = ({ guaranteeHref = '#guarantee' } = {}) => `
