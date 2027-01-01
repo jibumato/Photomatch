@@ -443,7 +443,8 @@ export const AREA_PAGES = [
     title: '名古屋のマッチングアプリ写真撮影｜プロが45分で出張撮影 ¥7,800〜 | PhotoMatch',
     description: '名古屋で、マッチングアプリ用プロフィール写真の出張撮影を予約できます。集合は季節のスポット（秋は名城公園、冬は栄・オアシス21前）。審査済みのプロカメラマンが45分で自然な一枚を撮影。¥7,800〜（税込）、通常3営業日以内に納品。',
     h1: '名古屋でマッチングアプリの写真撮影',
-    lead: '季節ごとの集合場所（秋は名城公園のスターバックス、冬は栄のオアシス21前）に集合して、45分で撮影。名古屋の街並みや公園を背景に、審査済みのプロカメラマンが、アプリ映えする自然な一枚を撮影します。表情やポーズはカメラマンがリードするので、撮られ慣れていない方も安心です。',
+    lead: '名古屋の街並みや公園を背景に、審査済みのプロカメラマンが、アプリ映えする自然な一枚を撮影します。',
+    howTo: '季節ごとの集合場所（秋は名城公園のスターバックス、冬は栄のオアシス21前）に集合して、45分で撮影。表情やポーズはカメラマンがリードするので、撮られ慣れていない方も安心です。',
     spotsLead: '庄内緑地公園・ガーデンふ頭・名城公園・栄。季節ごとに、いちばん映えるスポットで撮影できます。',
     ctaTitle: '名古屋で、次のマッチングにつながる一枚を。',
   },
@@ -452,7 +453,8 @@ export const AREA_PAGES = [
     title: '岐阜のマッチングアプリ写真撮影｜プロが45分で出張撮影 ¥7,800〜 | PhotoMatch',
     description: '岐阜で、マッチングアプリ用プロフィール写真の出張撮影を予約できます。川原町・清水緑地など季節のスポットに集合して、審査済みのプロカメラマンが45分で撮影。¥7,800〜（税込）。',
     h1: '岐阜でマッチングアプリの写真撮影',
-    lead: '季節ごとのスポットに集合して、45分で撮影。川原町の古い町並みや駅近くの緑地を背景に、審査済みのプロカメラマンが、アプリ映えする自然な一枚を撮影します。表情やポーズはカメラマンがリードするので、撮られ慣れていない方も安心です。',
+    lead: '川原町の古い町並みや駅近くの緑地を背景に、審査済みのプロカメラマンが、アプリ映えする自然な一枚を撮影します。',
+    howTo: '季節ごとのスポットに集合して、45分で撮影。表情やポーズはカメラマンがリードするので、撮られ慣れていない方も安心です。',
     spotsLead: '川原町・メディアコスモス・清水緑地・岐阜駅周辺。季節ごとに、いちばん映えるスポットで撮影できます。',
     ctaTitle: '岐阜で、次のマッチングにつながる一枚を。',
   },
@@ -1307,10 +1309,10 @@ export const COLUMN_ARTICLES = [
 export const isActivePlan = (plan) => !!plan && plan.is_active !== false;
 
 export const PRICING_PLANS = [
-  { name: 'スマホプラン', main: true, nameEn: 'Smartphone Plan', price: '7,800', desc: '45分・スマホ20枚納品', descEn: '45 min · 20 smartphone photos delivered', photos: 20,
+  { name: 'スマホプラン', nameEn: 'Smartphone Plan', price: '7,800', desc: '45分・スマホ20枚納品', descEn: '45 min · 20 smartphone photos delivered', photos: 20,
     recommend: ['まずは気軽にプロの撮影を試したい', 'スマホらしい自然な写り（盛りすぎない感じ）が好み'],
     recommendEn: ['You want to try a pro shoot without a big commitment', 'You like the natural look of smartphone photos'] },
-  { name: 'スタンダード', main: true, nameEn: 'Standard', price: '9,800', desc: '45分・一眼20枚納品', descEn: '45 min · 20 photos delivered · shot on a pro camera', photos: 20, featured: true,
+  { name: 'スタンダード', nameEn: 'Standard', price: '9,800', desc: '45分・一眼20枚納品', descEn: '45 min · 20 photos delivered · shot on a pro camera', photos: 20, featured: true,
     recommend: ['アプリのメイン写真を本気で変えたい', '背景がきれいにぼける、一眼ならではの写真がほしい'],
     recommendEn: ['You want to seriously upgrade your main profile photo', 'You want the soft, blurred background only a pro camera gives'] },
   { name: 'スタンダードプラス', nameEn: 'Standard Plus', price: '11,800', desc: '45分・一眼20枚納品＋スマホ用5枚', descEn: '45 min · 20 photos delivered · shot on a pro camera + 5 smartphone crops', photos: 20,

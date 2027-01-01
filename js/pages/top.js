@@ -4,10 +4,10 @@ import { mountStyleGuide } from '../styleGuide.js';
 import { SEASONS, SEASONAL_LOCATIONS, seasonForMonth, jstDateIso, TOP_COLUMN_IDS } from '../data.js';
 import { getLang, L, t, tf } from '../i18n.js';
 import { observeReveal, slideTabIndicator } from '../motion.js';
-import { trackEvent, trackEventOnce } from '../analytics.js';
+import { trackPricing } from '../analytics.js';
 import {
   statsHtml, heroProofHtml, heroPairs, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, heroPriceHtml, stickyPriceHtml,
-  campaignHtml, pricingHtml, mainPlans, otherPlansHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs, seasonNoteHtml, nextSeasonSpotNames,
+  campaignHtml, pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs, seasonNoteHtml, nextSeasonSpotNames,
 } from '../topSections.js';
 
 mountLayout({ ctaKey: 'top.cta.see' });
@@ -150,25 +150,9 @@ document.getElementById('pm-sticky-price').innerHTML = stickyPriceHtml();
   }
 }
 
-document.getElementById('pm-pricing').innerHTML = pricingHtml({ plans: mainPlans() });
-document.getElementById('pm-pricing-others').innerHTML = otherPlansHtml();
+document.getElementById('pm-pricing').innerHTML = pricingHtml();
 
-// 料金プランがどれだけ見られ、どのプランが押されたかを数える（GA4：view_pricing・select_plan）。
-{
-  const section = document.getElementById('pricing-section');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      trackEventOnce('view_pricing', 'view_pricing');
-    }, { threshold: 0.3 });
-    io.observe(document.getElementById('pm-pricing'));
-  }
-  section.addEventListener('click', (e) => {
-    const plan = e.target.closest('[data-plan]');
-    if (plan) trackEvent('select_plan', { plan_name: plan.dataset.plan });
-  });
-}
+trackPricing();
 
 // 安心・安全：選ばれる理由の下に、見出し＋ひとことの短い一覧で。
 document.getElementById('pm-safety').innerHTML = safetyHtml();

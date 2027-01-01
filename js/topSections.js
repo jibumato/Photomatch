@@ -126,7 +126,7 @@ const planMinutes = (pl) => (String(pl.desc || '').match(/(\d+)分/) || [])[1] |
 const planExtra = (pl) => (String(pl.desc || '').match(/スマホ用(\d+)枚/) || [])[1];
 
 // hrefFor：カードの行き先（エリアページは area つき）。nameTag：プラン名の要素（エリアページは見出しの h3）。
-export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURIComponent(pl.name)}`, nameTag = 'div', plans = PRICING_PLANS } = {}) => plans.map((pl) => {
+export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURIComponent(pl.name)}`, nameTag = 'div' } = {}) => PRICING_PLANS.map((pl) => {
   const kind = planShootKind(pl);
   const [c1, c2] = PLAN_THEME[pl.name] || PLAN_THEME['スタンダード'];
   const extra = planExtra(pl);
@@ -147,24 +147,12 @@ export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURICom
         <span style="font:700 11px var(--pm-font-body);color:#fff;background:var(--pm-warn);padding:2px 8px;border-radius:100px">${discountLabelText(pl.discountLabel)}</span>
       </div>` : ''}
       <div class="pm-plan-price"><b class="pm-plan-amount"><span class="pm-plan-yen">¥</span><span data-count data-count-duration="1100">${pl.price}</span></b><small>${t('profile.taxIncluded')}</small></div>
-      <div class="pm-plan-specs">${specs.map(([ic, v, sub], k) => `<div class="pm-plan-spec${k === 1 && kind !== 'phone' ? ' is-pro' : ''}">${ic}<span>${v}</span><em>${sub}</em></div>`).join('')}</div>
+      <div class="pm-plan-specs">${specs.map(([ic, v, sub], k) => `<div class="pm-plan-spec${k === 1 && kind !== 'phone' ? ' is-pro' : ''}${k === 2 && extra ? ' has-extra' : ''}">${ic}<span>${v}</span><em>${sub}</em></div>`).join('')}</div>
       ${pl.recommend ? `<div class="pm-plan-rec-title">${t('top.pricing.recommend')}</div><ul class="pm-plan-rec2">${L(pl, 'recommend').map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>` : ''}
       <div class="pm-plan-cta">${t('profile.bookThisPlan')} <span class="pm-plan-cta-arrow" aria-hidden="true">→</span></div>
     </div>
   </a>`;
 }).join('');
-
-// トップの料金：中心の2プラン（main）は大きなカード、ほかのプランは1行ずつ。
-export const mainPlans = () => PRICING_PLANS.filter((pl) => pl.main);
-export const otherPlansHtml = (plans = PRICING_PLANS.filter((pl) => !pl.main)) => (plans.length ? `
-  <div class="pm-plans-sub-title">${t('top.pricing.others')}</div>
-  <div class="pm-plans-sub-list">${plans.map((pl) => `
-    <a class="pm-plan-row" data-plan="${escapeHtml(pl.name)}" href="search.html?plan=${encodeURIComponent(pl.name)}">
-      <span class="pm-plan-row-main"><b>${L(pl, 'name')}</b><span>${L(pl, 'desc')}</span></span>
-      <span class="pm-plan-row-price">¥${pl.price}<small>${t('profile.taxIncluded')}</small></span>
-      <span class="pm-plan-row-arrow" aria-hidden="true">›</span>
-    </a>`).join('')}
-  </div>` : '');
 
 // 料金カードの下の「全プラン共通」。guaranteeHref：マッチ数保証の説明へのリンク先。
 export const planCommonHtml = ({ guaranteeHref = '#guarantee' } = {}) => `

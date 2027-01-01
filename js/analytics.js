@@ -94,3 +94,23 @@ export function trackEventOnce(key, name, params = {}) {
   } catch (e) { /* storage unavailable: send anyway (GA4 also dedupes purchases by transaction_id) */ }
   trackEvent(name, params);
 }
+
+// 料金プランがどれだけ見られ、どのプランが押されたかを数える（トップと、名古屋・岐阜のページ）。
+// view_pricing：料金カードが見えたとき（1回だけ）。select_plan：プランを押したとき。
+export function trackPricing() {
+  const section = document.getElementById('pricing-section');
+  const cards = section && section.querySelector('.pm-plans-grid');
+  if (!cards) return;
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      trackEventOnce('view_pricing', 'view_pricing');
+    }, { threshold: 0.3 });
+    io.observe(cards);
+  }
+  section.addEventListener('click', (e) => {
+    const plan = e.target.closest('[data-plan]');
+    if (plan) trackEvent('select_plan', { plan_name: plan.dataset.plan });
+  });
+}
