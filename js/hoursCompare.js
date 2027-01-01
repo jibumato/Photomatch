@@ -36,6 +36,7 @@ export function initHoursCompare(root = document) {
     clearTimeout(timer);
     io?.disconnect();
     box.classList.remove('is-auto');
+    range.step = '1'; // 自動で動く間だけ細かい目盛りにしているので戻す
   };
   range.addEventListener('input', () => { stop(); show(Number(range.value)); });
   ['pointerdown', 'keydown', 'focus'].forEach((type) => range.addEventListener(type, () => {
@@ -60,6 +61,7 @@ export function initHoursCompare(root = document) {
     io.disconnect();
     box.classList.add('is-auto');
     show(open);
+    range.step = '0.01';
     range.value = String(open);
     timer = setTimeout(() => {
       const start = performance.now();
@@ -68,10 +70,15 @@ export function initHoursCompare(root = document) {
         const p = Math.min((now - start) / dur, 1);
         const eased = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
         const pos = open + (settled - open) * eased;
-        range.value = String(Math.floor(pos + 1e-6));
-        show(p < 1 ? pos : settled);
-        if (p < 1) raf = requestAnimationFrame(tick);
-        else box.classList.remove('is-auto');
+        if (p < 1) {
+          range.value = pos.toFixed(2);
+          show(pos);
+          raf = requestAnimationFrame(tick);
+        } else {
+          stop();
+          range.value = String(settled);
+          show(settled);
+        }
       };
       raf = requestAnimationFrame(tick);
     }, Math.max(700, chartAt + 3200 - performance.now()));
