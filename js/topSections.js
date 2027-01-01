@@ -62,7 +62,20 @@ export const stepsHtml = () => HOW_IT_WORKS.map((s) => `
     <div class="pm-step-tip" style="font:12px/1.7 var(--pm-font-body);color:oklch(0.42 0.1 215);background:var(--pm-bg-mint);border-radius:10px;padding:10px 12px">${L(s, 'note')}</div>
   </div>`).join('');
 
-export const heroPerPhotoText = () => tf('top.hero.perPhoto', { price: minPlanPrice().toLocaleString() });
+// ファーストビューの料金：スマホ撮影と一眼撮影の、それぞれいちばん安い料金（一眼はほかのプランもあるので「〜」）。
+export const heroPriceHtml = () => {
+  const yen = (pl) => Number(String(pl.price).replace(/\D/g, ''));
+  const box = (isPhone, icon, label) => {
+    const prices = PRICING_PLANS.filter((pl) => (planShootKind(pl) === 'phone') === isPhone).map(yen);
+    if (!prices.length) return '';
+    const from = new Set(prices).size > 1;
+    return `<span class="pm-hero2-price-item"><span class="pm-hero2-price-kind">${icon.replace('width="18" height="18"', 'width="14" height="14"')}${t(label)}</span><b>${from ? tf('top.hero.perPhoto', { price: Math.min(...prices).toLocaleString() }) : `¥${prices[0].toLocaleString()}`}</b></span>`;
+  };
+  return `
+    <a class="pm-hero2-price-row" href="#pricing-section">${box(true, PLAN_ICON.phone, 'top.hero.price.phone')}${box(false, PLAN_ICON.camera, 'top.hero.price.camera')}</a>
+    <div class="pm-hero2-price-note">${t('top.hero.price.note')}</div>
+    <a class="pm-hero2-price-guard" href="#guarantee"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>${t('top.hero.chip4.v')}</b><span>${t('top.hero.chip4.l')}</span></span><i aria-hidden="true">›</i></a>`;
+};
 
 export const stickyPriceHtml = () => `
     ${DISCOUNT_CAMPAIGN ? `<span class="pm-sticky-cta-total-label" style="color:var(--pm-warn-text);font-weight:700">${t('top.sticky.off')}</span>` : ''}
@@ -113,7 +126,7 @@ const planMinutes = (pl) => (String(pl.desc || '').match(/(\d+)分/) || [])[1] |
 const planExtra = (pl) => (String(pl.desc || '').match(/スマホ用(\d+)枚/) || [])[1];
 
 // hrefFor：カードの行き先（エリアページは area つき）。nameTag：プラン名の要素（エリアページは見出しの h3）。
-export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURIComponent(pl.name)}`, nameTag = 'div' } = {}) => PRICING_PLANS.map((pl) => {
+export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURIComponent(pl.name)}`, nameTag = 'div', plans = PRICING_PLANS } = {}) => plans.map((pl) => {
   const kind = planShootKind(pl);
   const [c1, c2] = PLAN_THEME[pl.name] || PLAN_THEME['スタンダード'];
   const extra = planExtra(pl);
@@ -125,7 +138,7 @@ export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURICom
   ];
   const kindLabel = t({ phone: 'top.pricing.kindPhone', plus: 'top.pricing.kindPlus', camera: 'top.pricing.kindCamera' }[kind]);
   return `
-  <a href="${hrefFor(pl)}" class="pm-card pm-plan-card pm-plan-card2${pl.featured ? ' is-featured' : ''}" style="--plan-c1:${c1};--plan-c2:${c2}">
+  <a href="${hrefFor(pl)}" data-plan="${escapeHtml(pl.name)}" class="pm-card pm-plan-card pm-plan-card2${pl.featured ? ' is-featured' : ''}" style="--plan-c1:${c1};--plan-c2:${c2}">
     ${pl.featured ? `<span class="pm-plan-ribbon">★ ${t('top.pricing.featured')}</span>` : ''}
     <div class="pm-plan-head"><div class="pm-plan-kind">${(kind === 'phone' ? PLAN_ICON.phone : PLAN_ICON.camera).replace('width="18" height="18"', 'width="13" height="13"')}${kindLabel}</div><${nameTag} class="pm-plan-name">${L(pl, 'name')}</${nameTag}></div>
     <div class="pm-plan-body">
@@ -140,6 +153,18 @@ export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURICom
     </div>
   </a>`;
 }).join('');
+
+// トップの料金：中心の2プラン（main）は大きなカード、ほかのプランは1行ずつ。
+export const mainPlans = () => PRICING_PLANS.filter((pl) => pl.main);
+export const otherPlansHtml = (plans = PRICING_PLANS.filter((pl) => !pl.main)) => (plans.length ? `
+  <div class="pm-plans-sub-title">${t('top.pricing.others')}</div>
+  <div class="pm-plans-sub-list">${plans.map((pl) => `
+    <a class="pm-plan-row" data-plan="${escapeHtml(pl.name)}" href="search.html?plan=${encodeURIComponent(pl.name)}">
+      <span class="pm-plan-row-main"><b>${L(pl, 'name')}</b><span>${L(pl, 'desc')}</span></span>
+      <span class="pm-plan-row-price">¥${pl.price}<small>${t('profile.taxIncluded')}</small></span>
+      <span class="pm-plan-row-arrow" aria-hidden="true">›</span>
+    </a>`).join('')}
+  </div>` : '');
 
 // 料金カードの下の「全プラン共通」。guaranteeHref：マッチ数保証の説明へのリンク先。
 export const planCommonHtml = ({ guaranteeHref = '#guarantee' } = {}) => `

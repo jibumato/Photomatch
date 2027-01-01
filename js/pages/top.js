@@ -4,9 +4,10 @@ import { mountStyleGuide } from '../styleGuide.js';
 import { SEASONS, SEASONAL_LOCATIONS, seasonForMonth, jstDateIso, TOP_COLUMN_IDS } from '../data.js';
 import { getLang, L, t, tf } from '../i18n.js';
 import { observeReveal, slideTabIndicator } from '../motion.js';
+import { trackEvent, trackEventOnce } from '../analytics.js';
 import {
-  statsHtml, heroProofHtml, heroPairs, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, heroPerPhotoText, stickyPriceHtml,
-  campaignHtml, pricingHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs, seasonNoteHtml, nextSeasonSpotNames,
+  statsHtml, heroProofHtml, heroPairs, heroSlidesHtml, painsHtml, appsHtml, flowHtml, stepsHtml, heroPriceHtml, stickyPriceHtml,
+  campaignHtml, pricingHtml, mainPlans, otherPlansHtml, safetyHtml, locTimeHtml, locSpotHtml, locTabsHtml, locBandHtml, faqHtml, topFaqs, restFaqs, seasonNoteHtml, nextSeasonSpotNames,
 } from '../topSections.js';
 
 mountLayout({ ctaKey: 'top.cta.see' });
@@ -40,11 +41,10 @@ if (getLang() === 'en') {
   }
 }
 
-// 撮影実績は、撮影例の見出しの下に小さく添える（※注記はセクションの下）。
+// 撮影実績は「撮影実績・お客様の声」に出す（※注記はセクションの下）。
 document.getElementById('pm-stats').innerHTML = statsHtml();
 
-// ヒーローにも撮影実績を1行で（下の撮影例のところに注記がある）。
-// 枠なしの1行：星の印＋実績＋小さな注記（注記は下の撮影例のところへのリンク）。
+// ヒーローにも撮影実績を1行で：星の印＋実績＋小さな注記（注記は「撮影実績・お客様の声」へのリンク）。
 document.getElementById('pm-hero-proof').innerHTML = heroProofHtml();
 
 // ファーストビュー：ビフォーアフターを最初に見せる（お客様の声と同じ写真。heroRank の小さい順）。
@@ -136,8 +136,8 @@ document.getElementById('pm-flow').innerHTML = flowHtml();
 
 document.getElementById('pm-steps').innerHTML = stepsHtml();
 
-// いちばん安いプランの料金を、ヒーローと画面下のバーに出す（1枚あたりの価格は出さない）。
-document.getElementById('pm-hero-per-photo').textContent = heroPerPhotoText();
+// 料金を、ヒーロー（スマホ撮影・一眼撮影）と画面下のバーに出す（1枚あたりの価格は出さない）。
+document.getElementById('pm-hero-price').innerHTML = heroPriceHtml();
 document.getElementById('pm-sticky-price').innerHTML = stickyPriceHtml();
 
 // 割引と、その理由（キャンペーン中＝DISCOUNT_CAMPAIGN があるときだけ。ラベル・期間は入れたときだけ出す）。
@@ -150,7 +150,25 @@ document.getElementById('pm-sticky-price').innerHTML = stickyPriceHtml();
   }
 }
 
-document.getElementById('pm-pricing').innerHTML = pricingHtml();
+document.getElementById('pm-pricing').innerHTML = pricingHtml({ plans: mainPlans() });
+document.getElementById('pm-pricing-others').innerHTML = otherPlansHtml();
+
+// 料金プランがどれだけ見られ、どのプランが押されたかを数える（GA4：view_pricing・select_plan）。
+{
+  const section = document.getElementById('pricing-section');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      trackEventOnce('view_pricing', 'view_pricing');
+    }, { threshold: 0.3 });
+    io.observe(document.getElementById('pm-pricing'));
+  }
+  section.addEventListener('click', (e) => {
+    const plan = e.target.closest('[data-plan]');
+    if (plan) trackEvent('select_plan', { plan_name: plan.dataset.plan });
+  });
+}
 
 // 安心・安全：選ばれる理由の下に、見出し＋ひとことの短い一覧で。
 document.getElementById('pm-safety').innerHTML = safetyHtml();
