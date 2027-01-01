@@ -472,21 +472,51 @@
 .pm-price-label { grid-column: 1 / -1; font: 700 12px var(--pm-font-body); color: var(--pm-text-3); }
 .pm-price-label span { margin-left: 8px; font-weight: 500; }
 .pm-price-chart-title { font: 700 14px/1.5 var(--pm-font-body); text-align: center; }
-.pm-price-chart-title.is-second { border-top: 1px solid var(--pm-border); padding-top: 14px; }
-.pm-vshours-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 92px; align-items: center; column-gap: 10px; font: 700 12px var(--pm-font-body); color: var(--pm-text-3); }
-.pm-vshours-row .pm-price-track { height: 12px; }
-.pm-vshours-bar { display: block; height: 100%; border-radius: 100px; background: oklch(0.74 0.04 235); }
-.pm-vshours-val { text-align: right; white-space: nowrap; }
+/* 差額：フォトマッチと同じ金額から先の部分の色と「+¥」 */
+.pm-price-row:not(.is-ours) .pm-price-bar:not(.is-studio) { background: linear-gradient(90deg, oklch(0.74 0.04 235) 0 var(--same), oklch(0.8 0.11 55) var(--same)); }
+.pm-price-diff { margin-right: 7px; font: 700 11px var(--pm-font-num); color: oklch(0.55 0.13 45); }
+/* 撮影できる時間帯：つまみ（--at）と各社の棒は同じ目盛り */
+.pm-vshours { border-top: 1px solid var(--pm-border); padding-top: 16px; }
+.pm-vshours-hint { margin: 3px 0 0; text-align: center; font: 12px/1.6 var(--pm-font-body); color: var(--pm-text-3); }
+.pm-vshours-pick { position: relative; padding-top: 42px; }
+.pm-vshours-pick::before { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 10px; border-radius: 10px; background: linear-gradient(90deg, oklch(0.92 0.09 88) 0%, oklch(0.88 0.11 75) 30%, oklch(0.86 0.08 210) 62%, oklch(0.5 0.13 272) 69%, oklch(0.3 0.09 265) 100%); }
+.pm-vshours-pick input { -webkit-appearance: none; appearance: none; position: relative; display: block; width: calc(var(--span) + 28px); height: 28px; margin: 0 0 0 -14px; background: none; cursor: pointer; touch-action: pan-y; }
+.pm-vshours-pick input::-webkit-slider-runnable-track { height: 28px; background: none; }
+.pm-vshours-pick input::-moz-range-track { height: 28px; background: none; }
+.pm-vshours-pick input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 7px solid var(--sky); box-shadow: 0 3px 10px oklch(0.3 0.06 250 / 0.3); transition: border-color .3s ease, scale .2s ease; }
+.pm-vshours-pick input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 7px solid var(--sky); box-shadow: 0 3px 10px oklch(0.3 0.06 250 / 0.3); transition: border-color .3s ease; }
+.pm-vshours-pick input:active::-webkit-slider-thumb { scale: 1.15; }
+.pm-vshours-pick input:focus-visible { outline: 3px solid oklch(0.7 0.14 220); outline-offset: 2px; border-radius: 20px; }
+.pm-vshours { --sky: oklch(0.68 0.14 60); }
+.pm-vshours[data-sky="day"] { --sky: oklch(0.62 0.12 215); }
+.pm-vshours[data-sky="night"] { --sky: oklch(0.38 0.11 270); }
+.pm-vshours-bubble { position: absolute; top: 6px; left: var(--at); translate: -50% 0; display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 100px; background: var(--sky); color: #fff; font: 800 14px/1.2 var(--pm-font-num); font-variant-numeric: tabular-nums; white-space: nowrap; transition: background-color .3s ease; }
+.pm-vshours-bubble::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 9px; height: 9px; margin-left: -4.5px; rotate: 45deg; background: inherit; }
+.pm-vshours[data-sky="night"] .is-sun, .pm-vshours:not([data-sky="night"]) .is-moon { display: none; }
+.pm-vshours-rows { position: relative; display: grid; gap: 12px; padding-top: 12px; }
+/* 選んだ時刻の印（各社の棒の上だけに出す） */
+.pm-vshours-track::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: var(--at); width: 3px; margin-left: -1.5px; border-radius: 3px; background: var(--sky); box-shadow: 0 0 0 1.5px #fff; transition: background-color .3s ease; }
+.pm-vshours-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 10px; font: 700 12px/1.5 var(--pm-font-body); color: var(--pm-text-3); }
+.pm-vshours-name span { margin-left: 8px; font-weight: 500; white-space: nowrap; }
+.pm-vshours-state { position: relative; z-index: 2; min-width: 58px; padding: 2px 9px; border-radius: 100px; text-align: center; font-size: 11.5px; background: oklch(0.93 0.02 235); color: oklch(0.42 0.05 240); transition: background-color .3s ease, color .3s ease; }
+.pm-vshours-row.is-out .pm-vshours-state { background: oklch(0.95 0.035 45); color: oklch(0.5 0.12 40); }
+.pm-vshours-track { grid-column: 1 / -1; position: relative; height: 10px; border-radius: 100px; background: var(--pm-bg-soft); }
+.pm-vshours-track.is-ask { background: repeating-linear-gradient(135deg, oklch(0.93 0.015 235) 0 5px, oklch(0.97 0.01 235) 5px 10px); }
+.pm-vshours-bar { position: absolute; top: 0; bottom: 0; border-radius: 100px; background: oklch(0.74 0.04 235); transition: opacity .3s ease; }
+.pm-vshours-row.is-out .pm-vshours-bar { opacity: .45; }
 .pm-vshours-row.is-ours { color: oklch(0.42 0.14 215); }
+.pm-vshours-row.is-ours .pm-vshours-name { font-size: 13px; }
+.pm-vshours-row.is-ours .pm-vshours-track { height: 14px; }
 .pm-vshours-row.is-ours .pm-vshours-bar { background: var(--pm-brand-grad); }
-.pm-vshours-row.is-ours .pm-vshours-val { font-size: 15px; font-weight: 800; }
+.pm-vshours-row.is-ours:not(.is-out) .pm-vshours-state { background: oklch(0.45 0.12 220); color: #fff; }
 .pm-price-note { margin: 2px 0 0; font: 11px/1.7 var(--pm-font-body); color: var(--pm-text-3); }
-.pm-price-note a, .pm-area-vs-note a { color: oklch(0.45 0.14 210); text-decoration: underline; white-space: nowrap; }
+.pm-price-note a { color: oklch(0.45 0.14 210); text-decoration: underline; white-space: nowrap; }
 .pm-price-track { height: 16px; border-radius: 100px; background: var(--pm-bg-soft); overflow: hidden; }
 .pm-price-bar { display: block; height: 100%; background: oklch(0.74 0.04 235); width: var(--w); border-radius: 100px; transition: clip-path 1.3s cubic-bezier(0.2, 0.7, 0.2, 1); clip-path: inset(0 0 0 0 round 100px); }
 .pm-price-bar.is-studio { background: linear-gradient(90deg, oklch(0.72 0.02 240) 0 var(--solid), transparent var(--solid)), repeating-linear-gradient(135deg, oklch(0.8 0.02 240) 0 5px, oklch(0.88 0.015 240) 5px 10px); }
-.pm-price-row.is-ours .pm-price-bar { background: var(--pm-brand-grad); transition-delay: 0.5s; }
-.pm-motion .pm-price-chart:not(.is-in) .pm-price-bar { clip-path: inset(0 100% 0 0 round 100px); }
+.pm-price-bar { transition-delay: calc(var(--i, 0) * 220ms + 150ms); }
+.pm-price-row.is-ours .pm-price-bar { background: var(--pm-brand-grad); }
+.pm-motion .pm-price-chart:not(.is-in) .pm-price-bar { clip-path: inset(0 100% 0 0 round 100px); transition: none; }
 .pm-price-val { text-align: right; font: 700 15px var(--pm-font-num); color: var(--pm-text-3); white-space: nowrap; }
 .pm-price-row.is-ours .pm-price-label { color: oklch(0.42 0.14 215); }
 .pm-price-row.is-ours .pm-price-val { font-size: 22px; font-weight: 800; color: oklch(0.42 0.14 215); }
@@ -1371,6 +1401,12 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
 .pm-paymethod-brands span.is-logo { transition: translate .25s ease, box-shadow .25s ease; }
 @media (hover: hover) { .pm-paymethod-brands span.is-logo:hover { translate: 0 -3px; box-shadow: 0 6px 12px -6px oklch(0.4 0.08 230 / 0.45); } }
 @media (prefers-reduced-motion: no-preference) {
+  /* 比較グラフ：上の会社から順に出て、最後に PhotoMatch。そのあと差額が浮かぶ */
+  .pm-price-row { transition: opacity .5s ease calc(var(--i, 0) * 220ms), translate .6s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 220ms); }
+  .pm-motion .pm-price-chart:not(.is-in) .pm-price-row { opacity: 0; translate: 0 14px; transition: none; }
+  .pm-motion .pm-price-chart:not(.is-in) .pm-price-diff { opacity: 0; }
+  .pm-price-chart.is-in .pm-price-diff { animation: pm-ba-pop .45s cubic-bezier(.34,1.56,.64,1) calc(2s + var(--i, 0) * 120ms) both; }
+  .pm-vshours-row:not(.is-out)[data-from] .pm-vshours-state { animation: pm-vshours-pop .35s cubic-bezier(.34,1.56,.64,1); }
   /* 比較グラフ：PhotoMatch の棒が伸びきったら光が走り、先端に光の点。金額はポンと出る */
   .pm-price-row.is-ours .pm-price-bar { position: relative; overflow: hidden; }
   .pm-price-row.is-ours .pm-price-bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, oklch(1 0 0 / 0.7) 50%, transparent 70%) no-repeat; background-size: 220% 100%; background-position: 160% 0; }
@@ -1378,7 +1414,7 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
   .pm-price-row.is-ours .pm-price-track::after { content: ""; position: absolute; top: 50%; left: var(--w, 26%); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px oklch(0.7 0.14 205), 0 0 12px 2px oklch(0.75 0.15 200 / 0.8); opacity: 0; }
   .pm-price-chart.is-in .pm-price-row.is-ours .pm-price-track::after { animation: pm-price-dot 2.4s ease-out 1.9s infinite; }
   .pm-motion .pm-price-chart:not(.is-in) .pm-price-row.is-ours .pm-price-val { opacity: 0; scale: .6; }
-  .pm-price-chart.is-in .pm-price-row.is-ours .pm-price-val { animation: pm-ba-pop .55s cubic-bezier(.34,1.56,.64,1) .45s both; transform-origin: right center; }
+  .pm-price-chart.is-in .pm-price-row.is-ours .pm-price-val { animation: pm-ba-pop .55s cubic-bezier(.34,1.56,.64,1) .95s both; transform-origin: right center; }
 
   /* 料金カード：料金の下の線が伸び、数字に光が一度走る */
   .pm-motion .pm-plan-card2[data-reveal]:not(.is-in) .pm-plan-price::after { width: 0; }
@@ -1407,6 +1443,7 @@ html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap;
   .pm-paymethods.is-in .pm-paymethod:first-child .is-logo:nth-child(5) { animation-delay: .43s; }
   .pm-paymethods.is-in .pm-paymethod:nth-child(2) .is-logo { animation: pm-ba-badge .6s cubic-bezier(.34,1.56,.64,1) .55s both; }
 }
+@keyframes pm-vshours-pop { from { scale: .8; } to { scale: 1; } }
 @keyframes pm-price-shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
 @keyframes pm-price-dot { 0% { opacity: 0; scale: .4; } 20% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.8; } }
 @keyframes pm-price-text-shine { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
@@ -1782,23 +1819,5 @@ html[lang="en"].pm-theme-newyear .pm-season-ribbon { letter-spacing: 0.01em; }
 }
 
 /* ---------- 名古屋・岐阜のページ：専門サービスどうしの比較表 ---------- */
-.pm-area-vs-title { margin: 28px 0 12px; text-align: center; font: 700 16px/1.5 var(--pm-font-body); }
-.pm-area-vs { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--pm-border); border-radius: 16px; overflow: hidden; font: 13.5px/1.5 var(--pm-font-body); }
-.pm-area-vs th, .pm-area-vs td { padding: 11px 10px; text-align: center; vertical-align: middle; border-top: 1px solid var(--pm-border); word-break: keep-all; }
-.pm-area-vs thead th { border-top: 0; font-weight: 700; background: var(--pm-bg-soft); color: var(--pm-text-2); white-space: nowrap; }
-.pm-area-vs th:first-child { text-align: left; padding-left: 16px; }
-.pm-area-vs tbody th { font-weight: 700; color: var(--pm-text-2); }
-.pm-area-vs td b { font: 700 16px var(--pm-font-num); color: var(--pm-text-2); }
-.pm-area-vs th small { display: block; margin-top: 2px; font: 500 11.5px/1.4 var(--pm-font-body); color: var(--pm-text-3); }
-.pm-area-vs .is-ours > * { background: oklch(0.96 0.03 205); color: oklch(0.36 0.1 220); }
-.pm-area-vs .is-ours td b { font-size: 19px; color: inherit; }
 .pm-area-vs-lead { margin: 14px 0 0; font: 14px/1.8 var(--pm-font-body); color: var(--pm-text-2); text-align: center; text-wrap: balance; word-break: auto-phrase; }
-.pm-area-vs-note { margin: 8px 0 0; font: 11.5px/1.7 var(--pm-font-body); color: var(--pm-text-3); text-align: center; }
-@media (max-width: 480px) {
-  .pm-area-vs { font-size: 12.5px; }
-  .pm-area-vs th, .pm-area-vs td { padding: 10px 6px; }
-  .pm-area-vs th:first-child { padding-left: 12px; }
-  .pm-area-vs td b { font-size: 15px; }
-  .pm-area-vs .is-ours td b { font-size: 17px; }
-  .pm-area-vs-lead, .pm-area-vs-note { text-align: left; }
-}
+@media (max-width: 480px) { .pm-area-vs-lead { text-align: left; } }

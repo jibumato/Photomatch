@@ -1326,6 +1326,7 @@ export const isActivePlan = (plan) => !!plan && plan.is_active !== false;
 export const PRICE_COMPARE = {
   checked: '2027年1月1日', checkedEn: 'January 1, 2027', columnId: 'nagoya-compare',
   ours: { plan: 'スタンダード', hours: [6, 22] },
+  pickHour: 20, // 時間帯のつまみの最初の位置（仕事帰りの時刻）
   services: [
     { name: '専門サービスA', nameEn: 'Specialist service A', price: '16,500', spec: '45分・全データ（カフェ代は別）', specEn: '45 min · all photos (café bill extra)', hours: null },
     { name: '専門サービスB', nameEn: 'Specialist service B', price: '14,300', spec: '45分・一眼30枚', specEn: '45 min · 30 camera photos', hours: [10, 18] },

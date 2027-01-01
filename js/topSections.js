@@ -158,30 +158,49 @@ export const pricingHtml = ({ hrefFor = (pl) => `search.html?plan=${encodeURICom
 // 横棒は ¥30,000 を 100% とした長さ。スタジオは ¥20,000 まで濃い色、〜¥30,000 は斜線。
 export const priceChartHtml = () => {
   const ours = PRICING_PLANS.find((p) => p.name === PRICE_COMPARE.ours.plan);
-  const width = (price) => `${(Number(price.replace(/,/g, '')) / 300).toFixed(1)}%`;
-  const row = (name, spec, price, cls = '') => `
-        <div class="pm-price-row${cls}">
+  const yen = (price) => Number(price.replace(/,/g, ''));
+  const width = (price) => `${(yen(price) / 300).toFixed(1)}%`;
+  // --i：上から順に出す番号。--same：フォトマッチの料金と同じところまでの割合（その先が差額）。
+  const row = (name, spec, price, i) => {
+    const mine = price === ours.price && name === 'PhotoMatch';
+    return `
+        <div class="pm-price-row${mine ? ' is-ours' : ''}" style="--i:${i}">
           <div class="pm-price-label">${name}<span>${spec}</span></div>
-          <div class="pm-price-track" style="--w:${width(price)}"><span class="pm-price-bar"></span></div>
-          <div class="pm-price-val">${cls ? `<span data-count data-count-delay="500">¥${price}</span>` : `¥${price}`}</div>
+          <div class="pm-price-track" style="--w:${width(price)};--same:${((yen(ours.price) / yen(price)) * 100).toFixed(1)}%"><span class="pm-price-bar"></span></div>
+          <div class="pm-price-val">${mine ? '' : `<small class="pm-price-diff">+¥${(yen(price) - yen(ours.price)).toLocaleString('en-US')}</small>`}<span data-count data-count-delay="${i * 220 + 150}">¥${price}</span></div>
         </div>`;
-  // 時間帯の棒は、フォトマッチの受付時間（6〜22時）を端から端までとした目盛り。
+  };
   const [open, close] = PRICE_COMPARE.ours.hours;
-  const pct = (h) => `${((h / (close - open)) * 100).toFixed(1)}%`;
-  const hoursRow = (name, hours, cls = '') => `
-        <div class="pm-vshours-row${cls}">
-          <div class="pm-vshours-name">${name}</div>
-          <div class="pm-price-track">${hours ? `<span class="pm-vshours-bar" style="margin-left:${pct(hours[0] - open)};width:${pct(hours[1] - hours[0])}"></span>` : ''}</div>
-          <div class="pm-vshours-val">${hours ? tf('top.pricing.chart.hours', { from: hours[0], to: hours[1] }) : t('top.pricing.chart.hoursAsk')}</div>
-        </div>`;
+  const at = PRICE_COMPARE.pickHour;
+  const pct = (h) => `${(((h - open) / (close - open)) * 100).toFixed(2)}%`;
+  // 撮影できる時間帯。目盛りはフォトマッチの受付時間（6〜22時）を端から端までとする。つまみの動きは js/hoursCompare.js。
+  const hoursRow = (name, hours, cls = '') => {
+    const out = hours && !(at >= hours[0] && at < hours[1]);
+    return `
+          <div class="pm-vshours-row${cls}${out ? ' is-out' : ''}"${hours ? ` data-from="${hours[0]}" data-to="${hours[1]}"` : ''}>
+            <div class="pm-vshours-name">${name}<span>${hours ? tf('top.pricing.chart.hours', { from: hours[0], to: hours[1] }) : ''}</span></div>
+            <div class="pm-vshours-state">${hours ? t(out ? 'top.pricing.chart.hoursOut' : 'top.pricing.chart.hoursIn') : t('top.pricing.chart.hoursAsk')}</div>
+            <div class="pm-vshours-track${hours ? '' : ' is-ask'}">${hours ? `<span class="pm-vshours-bar" style="left:${pct(hours[0])};width:${(((hours[1] - hours[0]) / (close - open)) * 100).toFixed(2)}%"></span>` : ''}</div>
+          </div>`;
+  };
+  const n = PRICE_COMPARE.services.length;
   return `
         <div class="pm-price-chart-title">${t('top.pricing.chart.title')}</div>
-        <div class="pm-price-row">
+        <div class="pm-price-row" style="--i:0">
           <div class="pm-price-label">${t('top.pricing.chart.studio')}<span>${t('top.pricing.chart.studioSpec')}</span></div>
           <div class="pm-price-track" style="--w:100%;--solid:66.7%"><span class="pm-price-bar is-studio"></span></div>
           <div class="pm-price-val">${t('top.pricing.studioPrice')}</div>
-        </div>${PRICE_COMPARE.services.map((s) => row(L(s, 'name'), L(s, 'spec'), s.price)).join('')}${row('PhotoMatch', tf('top.pricing.chart.oursSpec', { n: ours.photos }), ours.price, ' is-ours')}
-        <div class="pm-price-chart-title is-second">${t('top.pricing.chart.hoursTitle')}</div>${PRICE_COMPARE.services.map((s) => hoursRow(L(s, 'name'), s.hours)).join('')}${hoursRow('PhotoMatch', PRICE_COMPARE.ours.hours, ' is-ours')}
+        </div>${PRICE_COMPARE.services.map((s, i) => row(L(s, 'name'), L(s, 'spec'), s.price, i + 1)).join('')}${row('PhotoMatch', tf('top.pricing.chart.oursSpec', { n: ours.photos }), ours.price, n + 1)}
+        <div class="pm-vshours" data-sky="${at < 9 ? 'dawn' : at < 17 ? 'day' : 'night'}" data-open="${open}" data-close="${close}" data-time="${t('top.pricing.chart.hoursAt')}" data-in="${t('top.pricing.chart.hoursIn')}" data-out="${t('top.pricing.chart.hoursOut')}" style="--at:${pct(at)}">
+          <div class="pm-price-chart-title">${t('top.pricing.chart.hoursTitle')}</div>
+          <p class="pm-vshours-hint">${t('top.pricing.chart.hoursHint')}</p>
+          <div class="pm-vshours-pick">
+            <div class="pm-vshours-bubble" aria-hidden="true"><svg class="is-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="is-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="pm-vshours-time">${tf('top.pricing.chart.hoursAt', { h: at })}</span></div>
+            <input type="range" min="${open}" max="${close - 1}" step="1" value="${at}" aria-label="${t('top.pricing.chart.hoursPick')}" aria-valuetext="${tf('top.pricing.chart.hoursAt', { h: at })}" style="--span:${((close - 1 - open) / (close - open)) * 100}%">
+          </div>
+          <div class="pm-vshours-rows">${PRICE_COMPARE.services.map((s) => hoursRow(L(s, 'name'), s.hours)).join('')}${hoursRow('PhotoMatch', PRICE_COMPARE.ours.hours, ' is-ours')}
+          </div>
+        </div>
         <p class="pm-price-note">${tf('top.pricing.chart.note', { date: L(PRICE_COMPARE, 'checked') })} <a href="column-${PRICE_COMPARE.columnId}.html">${t('top.pricing.chart.more')}</a></p>`;
 };
 

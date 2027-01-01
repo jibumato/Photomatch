@@ -1,3 +1,4 @@
+import { initHoursCompare } from '../hoursCompare.js';
 import { mountLayout } from '../layout.js';
 import { photoSurveyHtml } from '../surveyCharts.js';
 import { mountStyleGuide } from '../styleGuide.js';
@@ -152,6 +153,7 @@ document.getElementById('pm-sticky-price').innerHTML = stickyPriceHtml();
 
 document.getElementById('pm-pricing').innerHTML = pricingHtml();
 document.getElementById('pm-price-chart').innerHTML = priceChartHtml();
+initHoursCompare();
 
 trackPricing();
 
