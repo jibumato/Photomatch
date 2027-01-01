@@ -183,17 +183,15 @@ function compareHtml(page) {
     { h: '個人カメラマンに依頼', price: '数千円〜1万円台と幅広い', b: 'スキル販売サイトなどで気軽に頼めます。撮影の腕や納品枚数、アプリ向けの撮り方に慣れているかは人によって差があるので、実績や口コミの確認が大切です。' },
     { h: 'フォトマッチ（マッチングアプリ写真専門の出張撮影）', price: `¥${cheapest.price}〜（税込）`, b: `審査済みのカメラマンが、${page.name}の季節のロケーションで、自然光を使って撮影します。45分で${cheapest.desc.replace(/^45分・/, '')}${dslr ? `（一眼レフは¥${dslr.price}〜）` : ''}。朝6時から夜22時まで撮影できるので、出勤前や仕事帰りにも。3営業日以内に納品し、マッチング数保証もついています。`, featured: true },
   ];
-  const services = PRICE_COMPARE.services.filter((s) => s.areas.includes(page.key));
-  const ours = PRICE_COMPARE.ours.map((o) => ({ ...o, name: `フォトマッチ（${o.label}）`, price: PRICING_PLANS.find((p) => p.name === o.plan).price, hours: PRICE_COMPARE.oursHours, guarantee: PRICE_COMPARE.oursGuarantee, mine: true }));
-  const lowest = Math.min(...[...ours, ...services].map((c) => Number(c.price.replace(/,/g, ''))));
-  const oursLowest = ours.find((c) => Number(c.price.replace(/,/g, '')) === lowest);
+  const ours = PRICING_PLANS.find((p) => p.name === PRICE_COMPARE.ours.plan);
+  const rows = [{ name: 'フォトマッチ', spec: ours.desc.replace(/納品$/, ''), price: ours.price, hours: PRICE_COMPARE.ours.hours, mine: true }, ...PRICE_COMPARE.services];
   const table = `    <h3 class="pm-area-vs-title">専門サービスの45分プランと比べると</h3>
     <table class="pm-area-vs">
-      <thead><tr><th scope="col">サービス</th><th scope="col">税込料金</th><th scope="col">納品</th><th scope="col">時間帯</th><th scope="col">保証</th></tr></thead>
-      <tbody>${[...ours, ...services].map((c) => `<tr${c.mine ? ' class="is-ours"' : ''}><th scope="row">${esc(c.name).replace('専門サービス', '専門<wbr>サービス').replace('（', '<wbr>（')}</th><td><b>¥${c.price}</b>${c.extra ? `<small>${esc(c.extra)}</small>` : ''}</td><td>${esc(c.photos).replace(/^(一眼|スマホ)/, '$1<wbr>')}</td><td>${esc(c.hours)}</td><td>${esc(c.guarantee).replace(/(で|を)/, '$1<wbr>')}</td></tr>`).join('')}</tbody>
+      <thead><tr><th scope="col">サービス</th><th scope="col">税込料金</th><th scope="col">撮影できる時間帯</th></tr></thead>
+      <tbody>${rows.map((c) => `<tr${c.mine ? ' class="is-ours"' : ''}><th scope="row">${esc(c.name)}<small>${esc(c.spec).replace('（', '<wbr>（')}</small></th><td><b>¥${c.price}</b></td><td>${c.hours ? `<b>${c.hours[0]}〜${c.hours[1]}時</b>` : '要相談'}</td></tr>`).join('')}</tbody>
     </table>
-    <p class="pm-area-vs-lead">${oursLowest ? `この中で料金がいちばん低いのは、フォトマッチの${esc(oursLowest.label)}撮影（¥${oursLowest.price}）です。` : ''}写真をたくさん受け取りたい方は、枚数の多いサービスも候補になります。</p>
-    <p class="pm-area-vs-note">※専門サービスは、${esc(page.name)}に対応する、マッチングアプリ写真専門の${services.length}社の定番プランです。${esc(PRICE_COMPARE.checked)}に各社の公式サイトで確認しました。保証は、マッチやいいねが増えなかったときのもので、各社の条件があります。<a href="column-${PRICE_COMPARE.columnId}.html">社名と詳しい比較を見る</a></p>
+    <p class="pm-area-vs-lead">料金をおさえて一眼で撮りたい方や、出勤前・仕事帰りに撮りたい方には、フォトマッチが向いています。</p>
+    <p class="pm-area-vs-note">※専門サービスは、${esc(page.name)}に対応する、マッチングアプリ写真専門の${PRICE_COMPARE.services.length}社の定番プランです。スマホ撮影だけのサービスは除いています。${esc(PRICE_COMPARE.checked)}に各社の公式サイトで確認しました。<a href="column-${PRICE_COMPARE.columnId}.html">社名と5社の詳しい比較を見る</a></p>
 `;
   const col = page.compareColumnId && page.compareColumnId !== PRICE_COMPARE.columnId ? COLUMN_ARTICLES.find((a) => a.id === page.compareColumnId) : null;
   return `  <section class="pm-wrap-mid" style="padding:clamp(40px,8vw,56px) clamp(20px,5vw,32px) 0">

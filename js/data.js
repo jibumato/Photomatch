@@ -1314,27 +1314,22 @@ export const COLUMN_ARTICLES = [
 export const isActivePlan = (plan) => !!plan && plan.is_active !== false;
 
 // 同じ「マッチングアプリ写真の専門サービス」との比較（トップの料金グラフと、名古屋・岐阜ページの表）。
-// 条件をそろえるため、どの会社も45分の定番プランで比べる。数字は各社の公式サイトで確認したもの。
-// スマホで撮るサービスもあるので、フォトマッチも一眼とスマホの両方（ours）を並べる。
-// トップとエリアページでは社名を出さず、社名と出典はコラム（columnId）に載せる。
+// 比べるのは料金と時間帯。条件をそろえるため、どの会社も45分の定番プランで、フォトマッチは一眼のスタンダード。
+// スマホ撮影だけのサービス（サクフォト）は除き、その旨を注記に書く。枚数は小さく必ず残す（隠すと誤解を招く）。
+// 除いたサービスのほうが安いので、「最安」「いちばん安い」とは書かない。
+// トップとエリアページでは社名を出さず、社名・枚数・保証まで含めた5社の比較はコラム（columnId）に載せる。
 // 数字を変えるときは、確認日（checked）と、コラム nagoya-compare（日本語は下の COLUMN_ARTICLES、英語は js/i18n/columns-en.js）も一緒に直す。
-// A：オトフィー「ウケる写真を一式揃えるプラン」（otophee.jp のプラン一覧・otophee.thebase.in/law の返金条件）
-// B：フォトジョイ（photojoy.jp/topics/200/ のプラン一覧と撮影時間の選択肢・/topics/203/）
-// C：マッチングフォト（reservation.matching-photo.com/products/plan4・matching-photo.com の撮影営業時間・/henkin/）
-// D：サクフォト（sakuphoto.jp/products/standard。愛知は栄駅周辺で、岐阜は対応エリアにない → areas）
-// areas：そのサービスが対応するエリア（AREA_PAGES の key）。対応していないエリアのページには出さない。
+// A：オトフィー「ウケる写真を一式揃えるプラン」（otophee.jp のプラン一覧。日時は候補を送って調整）
+// B：フォトジョイ（photojoy.jp/topics/200/ のプラン一覧と撮影時間の選択肢）
+// C：マッチングフォト（reservation.matching-photo.com/products/plan4・matching-photo.com の撮影営業時間）
+// hours：撮影できる時間帯 [開始, 終了]。公式サイトに時間帯の記載がないサービスは null（「要相談」と出す）。
 export const PRICE_COMPARE = {
   checked: '2027年1月1日', checkedEn: 'January 1, 2027', columnId: 'nagoya-compare',
-  ours: [
-    { plan: 'スタンダード', label: '一眼', photos: '一眼20枚' },
-    { plan: 'スマホプラン', label: 'スマホ', photos: 'スマホ20枚' },
-  ],
-  oursHours: '6〜22時', oursGuarantee: '無料で撮り直し',
+  ours: { plan: 'スタンダード', hours: [6, 22] },
   services: [
-    { name: '専門サービスA', nameEn: 'Specialist service A', price: '16,500', spec: '45分・全データ（カフェ代は別）', specEn: '45 min · all photos (café bill extra)', photos: '全データ', hours: '要相談', guarantee: '撮影代を返金', extra: '＋カフェ代', areas: ['nagoya', 'gifu'] },
-    { name: '専門サービスB', nameEn: 'Specialist service B', price: '14,300', spec: '45分・一眼30枚', specEn: '45 min · 30 camera photos', photos: '一眼30枚', hours: '10〜18時', guarantee: '無料で撮り直し', areas: ['nagoya', 'gifu'] },
-    { name: '専門サービスC', nameEn: 'Specialist service C', price: '10,800', spec: '45分・35枚', specEn: '45 min · 35 photos', photos: '35枚', hours: '10〜20時', guarantee: '撮影代を返金', areas: ['nagoya', 'gifu'] },
-    { name: '専門サービスD', nameEn: 'Specialist service D', price: '8,800', spec: '45分・スマホ30枚', specEn: '45 min · 30 phone photos', photos: 'スマホ30枚', hours: '要相談', guarantee: '記載なし', areas: ['nagoya'] },
+    { name: '専門サービスA', nameEn: 'Specialist service A', price: '16,500', spec: '45分・全データ（カフェ代は別）', specEn: '45 min · all photos (café bill extra)', hours: null },
+    { name: '専門サービスB', nameEn: 'Specialist service B', price: '14,300', spec: '45分・一眼30枚', specEn: '45 min · 30 camera photos', hours: [10, 18] },
+    { name: '専門サービスC', nameEn: 'Specialist service C', price: '10,800', spec: '45分・35枚', specEn: '45 min · 35 photos', hours: [10, 20] },
   ],
 };
 

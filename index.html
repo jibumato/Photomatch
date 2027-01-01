@@ -25,7 +25,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Manrope:wght@500..800&family=Klee+One:wght@600&display=swap"></noscript>
 <link rel="stylesheet" href="css/tokens.css?v=8dafe677a7">
 <link rel="stylesheet" href="css/base.css?v=567610d4f8">
-<link rel="stylesheet" href="css/components.css?v=e2b5f9fe2f">
+<link rel="stylesheet" href="css/components.css?v=a6999cc530">
 <link rel="stylesheet" href="css/survey-charts.css?v=bcc27225b5">
 <link rel="stylesheet" href="css/style-guide.css?v=b0bc94168d">
 
@@ -280,12 +280,12 @@
     "/js/config.js": "/js/config.js?v=e841133368",
     "/js/coordChat.js": "/js/coordChat.js?v=dc90ebe24c",
     "/js/coordIntake.js": "/js/coordIntake.js?v=fc084209dc",
-    "/js/data.js": "/js/data.js?v=e764599238",
+    "/js/data.js": "/js/data.js?v=a21461085f",
     "/js/i18n/columns-en.js": "/js/i18n/columns-en.js?v=0a57fa8787",
     "/js/i18n/columns.js": "/js/i18n/columns.js?v=fa73676866",
     "/js/i18n/mypage.js": "/js/i18n/mypage.js?v=e90d001078",
     "/js/i18n/static-pages.js": "/js/i18n/static-pages.js?v=1cf8337206",
-    "/js/i18n.js": "/js/i18n.js?v=f3ec664314",
+    "/js/i18n.js": "/js/i18n.js?v=0755ac54c4",
     "/js/layout.js": "/js/layout.js?v=fc35b63f53",
     "/js/meetingPointsHtml.js": "/js/meetingPointsHtml.js?v=93172170cb",
     "/js/motion.js": "/js/motion.js?v=69b4d19268",
@@ -331,7 +331,7 @@
     "/js/surveyCharts.js": "/js/surveyCharts.js?v=27843513f2",
     "/js/surveyModal.js": "/js/surveyModal.js?v=618c2cc087",
     "/js/surveyView.js": "/js/surveyView.js?v=24dd001ad6",
-    "/js/topSections.js": "/js/topSections.js?v=5ca172afd1",
+    "/js/topSections.js": "/js/topSections.js?v=945ab97a6e",
     "/js/util.js": "/js/util.js?v=7532352c60",
     "/js/weather.js": "/js/weather.js?v=308937ac5b"
   }
@@ -528,22 +528,33 @@
           <div class="pm-price-track" style="--w:36.0%"><span class="pm-price-bar"></span></div>
           <div class="pm-price-val">¥10,800</div>
         </div>
-        <div class="pm-price-row">
-          <div class="pm-price-label">専門サービスD<span>45分・スマホ30枚</span></div>
-          <div class="pm-price-track" style="--w:29.3%"><span class="pm-price-bar"></span></div>
-          <div class="pm-price-val">¥8,800</div>
-        </div>
         <div class="pm-price-row is-ours">
           <div class="pm-price-label">PhotoMatch<span>45分・一眼20枚</span></div>
           <div class="pm-price-track" style="--w:32.7%"><span class="pm-price-bar"></span></div>
           <div class="pm-price-val"><span data-count data-count-delay="500">¥9,800</span></div>
         </div>
-        <div class="pm-price-row is-ours">
-          <div class="pm-price-label">PhotoMatch<span>45分・スマホ20枚</span></div>
-          <div class="pm-price-track" style="--w:26.0%"><span class="pm-price-bar"></span></div>
-          <div class="pm-price-val"><span data-count data-count-delay="500">¥7,800</span></div>
+        <div class="pm-price-chart-title is-second">撮影できる時間帯</div>
+        <div class="pm-vshours-row">
+          <div class="pm-vshours-name">専門サービスA</div>
+          <div class="pm-price-track"></div>
+          <div class="pm-vshours-val">要相談</div>
         </div>
-        <p class="pm-price-note">※専門サービスは、マッチングアプリ写真を専門に撮る4社の、45分の定番プラン（税込）です。2027年1月1日に各社の公式サイトで確認しました。 <a href="column-nagoya-compare.html">社名と詳しい比較を見る</a></p><!--/prerender--></div>
+        <div class="pm-vshours-row">
+          <div class="pm-vshours-name">専門サービスB</div>
+          <div class="pm-price-track"><span class="pm-vshours-bar" style="margin-left:25.0%;width:50.0%"></span></div>
+          <div class="pm-vshours-val">10〜18時</div>
+        </div>
+        <div class="pm-vshours-row">
+          <div class="pm-vshours-name">専門サービスC</div>
+          <div class="pm-price-track"><span class="pm-vshours-bar" style="margin-left:25.0%;width:62.5%"></span></div>
+          <div class="pm-vshours-val">10〜20時</div>
+        </div>
+        <div class="pm-vshours-row is-ours">
+          <div class="pm-vshours-name">PhotoMatch</div>
+          <div class="pm-price-track"><span class="pm-vshours-bar" style="margin-left:0.0%;width:100.0%"></span></div>
+          <div class="pm-vshours-val">6〜22時</div>
+        </div>
+        <p class="pm-price-note">※専門サービスは、マッチングアプリ写真専門の3社の、45分の定番プラン（税込）です。スマホ撮影だけのサービスは除いています。2027年1月1日に各社の公式サイトで確認しました。 <a href="column-nagoya-compare.html">社名と5社の詳しい比較を見る</a></p><!--/prerender--></div>
 
       <!-- 全プラン共通（どのプランでも受けられる内容） -->
       <div class="pm-plan-common" data-reveal>
