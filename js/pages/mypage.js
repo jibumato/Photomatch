@@ -383,6 +383,7 @@ async function load() {
   wireCardEvents(historyEl, bookingsById);
   handleAddonParams(bookingsById);
   handleSurveyParam(bookingsById);
+  handleReviewParam(bookingsById);
 }
 
 // メールの「アンケートに答える」のリンク（?survey=<予約ID>&kind=delivery|day30）。最初の読み込みのときだけ開き、URLから消す。
@@ -398,6 +399,20 @@ function handleSurveyParam(bookingsById) {
   history.replaceState(null, '', `${location.pathname}${params.toString() ? `?${params}` : ''}${location.hash}`);
   const b = bookingsById[id];
   if (b && surveyAvailable(b, kind) && surveysByBooking) surveyModal.open(b, kind, (surveysByBooking[id] || {})[kind] || null, () => load());
+}
+
+// メールの「口コミを書く」のリンク（?review=<予約ID>）。最初の読み込みのときだけ開き、URLから消す。
+let reviewParamHandled = false;
+function handleReviewParam(bookingsById) {
+  if (reviewParamHandled) return;
+  reviewParamHandled = true;
+  const params = new URLSearchParams(location.search);
+  const id = params.get('review');
+  if (!id) return;
+  params.delete('review');
+  history.replaceState(null, '', `${location.pathname}${params.toString() ? `?${params}` : ''}${location.hash}`);
+  const b = bookingsById[id];
+  if (b && isReviewable(b)) reviewModal.open(b, reviewsByBooking[id] || null, () => load());
 }
 
 // マイページへのリンクの ?addon=<予約ID>（オプション追加を開く）、?addon_canceled=1（決済をやめて
