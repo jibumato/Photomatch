@@ -1760,6 +1760,12 @@ html[lang="en"].pm-theme-newyear .pm-season-ribbon { letter-spacing: 0.01em; }
 /* ---------- 料金：4プランを同じ大きさで（PCは横1列、せまい画面は2枚×2段） ---------- */
 .pm-plans-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; max-width: 760px; margin: 0 auto; }
 @media (min-width: 1164px) { .pm-plans-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; } }
+/* 2枚×2段のときは、おすすめ（スタンダードプラス）とスタンダードを上の段に並べて見比べられるようにする（PCは料金の低い順のまま） */
+@media (max-width: 1163.98px) {
+  .pm-plans-grid > .is-featured { order: -2; --i: 0 !important; }
+  .pm-plans-grid > [data-plan="スタンダード"]:not(.is-featured) { order: -1; --i: 1 !important; }
+  .pm-plans-grid > [data-plan="スマホプラン"]:not(.is-featured) { --i: 2 !important; } /* 現れる順番も見た目の並びに合わせる */
+}
 #pricing-section .pm-price-chart { margin-top: 26px; }
 #results-section .pm-hero2-voice { max-width: 680px; margin: 0 auto; padding: 18px 20px; border: 1px solid oklch(0.88 0.04 210); border-left: 4px solid oklch(0.72 0.13 200); border-radius: 16px; background: #fff; }
 /* スマホ：2枚ずつ並べて見比べられるように、カードの中を詰める */
