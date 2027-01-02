@@ -1220,9 +1220,12 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 
 /* ---------- トップの料金プランのカード（色帯・料金・3つの枠・おすすめ・ボタン）。エリアページは .pm-plan-card のまま ---------- */
 .pm-plan-card2 { position: relative; display: flex !important; flex-direction: column; padding: 0 !important; overflow: hidden; border-radius: 20px !important; background: #fff; text-decoration: none; color: inherit; box-shadow: 0 1px 2px oklch(0.5 0.05 230 / 0.08), 0 16px 32px -18px oklch(0.4 0.08 230 / 0.35); transition: transform .2s ease, box-shadow .2s ease; }
-.pm-plan-card2:hover { transform: translateY(-3px); }
-.pm-plan-card2.is-featured { background: #fff; border: 0; box-shadow: 0 0 0 3px var(--plan-c2), 0 24px 44px -16px oklch(0.45 0.14 222 / 0.55); }
-@media (min-width: 861px) { .pm-plan-card2.is-featured { transform: translateY(-10px); } .pm-plan-card2.is-featured:hover { transform: translateY(-13px); } }
+/* 浮く動きはマウスのときだけ（スマホでは触ったカードが浮いたままになり、段がずれて見える） */
+@media (hover: hover) { .pm-plan-card2:hover { transform: translateY(-3px); } }
+/* 枠線はほかのカードと同じ太さにする（なくすと中身が2px広くなり、スマホの幅によってボタンの文字だけ1行になる） */
+.pm-plan-card2.is-featured { background: #fff; border: 1px solid var(--plan-c2); box-shadow: 0 0 0 3px var(--plan-c2), 0 24px 44px -16px oklch(0.45 0.14 222 / 0.55); }
+@media (min-width: 861px) { .pm-plan-card2.is-featured { transform: translateY(-10px); } }
+@media (min-width: 861px) and (hover: hover) { .pm-plan-card2.is-featured:hover { transform: translateY(-13px); } }
 .pm-plan-head { position: relative; overflow: hidden; padding: 18px 20px 16px; color: #fff; background: linear-gradient(135deg, var(--plan-c1), var(--plan-c2)); }
 .pm-plan-head::after { content: ""; position: absolute; right: -30px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: oklch(1 0 0 / 0.14); }
 .pm-plan-kind { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; background: oklch(1 0 0 / 0.22); font: 700 11px var(--pm-font-body); margin-bottom: 8px; }
@@ -1254,7 +1257,7 @@ a.pm-card:hover, #pm-pricing .pm-card:hover, .pm-loc-card:hover { box-shadow: in
 html:not([lang="en"]) .pm-plan-card2 .pm-plan-spec > span { white-space: nowrap; } /* 英語は長いので折り返す */
 .pm-plan-card2 .pm-plan-spec em { word-break: keep-all; }
 /* 料金カード：一眼で撮るプランの「一眼 撮影」の枠を、オーロラ色の枠＋「PRO」バッジに（グレードの違いを見せる） */
-.pm-plan-card2 .pm-plan-spec.is-pro { position: relative; overflow: visible; border: 2px solid transparent; background: linear-gradient(oklch(0.985 0.005 230), oklch(0.985 0.005 230)) padding-box, linear-gradient(120deg, oklch(0.85 0.1 350), oklch(0.9 0.09 90), oklch(0.87 0.1 160), oklch(0.83 0.1 230), oklch(0.82 0.11 300)) border-box; box-shadow: 0 4px 12px -6px oklch(0.6 0.12 300 / 0.5); }
+.pm-plan-card2 .pm-plan-spec.is-pro { position: relative; overflow: visible; border: 2px solid transparent; padding: 7px 2px; background: linear-gradient(oklch(0.985 0.005 230), oklch(0.985 0.005 230)) padding-box, linear-gradient(120deg, oklch(0.85 0.1 350), oklch(0.9 0.09 90), oklch(0.87 0.1 160), oklch(0.83 0.1 230), oklch(0.82 0.11 300)) border-box; box-shadow: 0 4px 12px -6px oklch(0.6 0.12 300 / 0.5); }
 .pm-plan-card2 .pm-plan-spec.is-pro::before { content: "PRO"; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: 100px; background: linear-gradient(120deg, oklch(0.75 0.14 350), oklch(0.75 0.13 250), oklch(0.72 0.14 300)); color: #fff; font: 800 9px/1.4 var(--pm-font-num); letter-spacing: .08em; white-space: nowrap; }
 
 /* ---------- 料金カードのアニメーション（動きを減らす設定の人には出さない） ---------- */
@@ -1773,6 +1776,7 @@ html[lang="en"].pm-theme-newyear .pm-season-ribbon { letter-spacing: 0.01em; }
   .pm-plans-grid .pm-plan-price small { white-space: nowrap; font-size: 11px; }
   .pm-plans-grid .pm-plan-specs { grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 12px 0; }
   .pm-plans-grid .pm-plan-spec { flex-direction: row; gap: 6px; padding: 8px 9px; text-align: left; }
+  .pm-plans-grid .pm-plan-spec.is-pro { padding: 6px 7px; } /* 枠線2pxの分を引いて、ほかの枠と同じ高さに */
   .pm-plans-grid .pm-plan-spec.has-extra { flex-wrap: wrap; row-gap: 2px; }
   .pm-plans-grid .pm-plan-spec.has-extra em { flex: 1 0 100%; }
   .pm-plans-grid .pm-plan-spec.has-extra em br { display: none; }
